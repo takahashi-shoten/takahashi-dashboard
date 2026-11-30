@@ -110,3 +110,6 @@
 
 ## 2026-11-30 需要研究: C-12 AI添削の測定
 事前登録→Actionsで実行。合成欠陥の検出 A 88%/B 95%(具体性の欠如のみ弱い)。能力は素朴な指示でも高く、差別化にならない見込み。C-12は条件付き継続検討を維持。詳細は `docs/projects/global_demand/CANDIDATES.md` 更新履歴。
+
+## 2026-11-30 感情起点への根本改善(オーナー最重要指示)
+実施: 既存の方針・調査・評価基準を監査。11-26に占いを価値判断と不適切な標本(AIプロンプト2件)で除外していたこと、市場を『AIで作れるか』で選んでいたことを、ファイルで確認。`docs/EMOTION_FRAMEWORK.md`(新規・最上位)、CLAUDE.md第10指示、MANAGEMENT_PRINCIPLES §11、SESSION_PROTOCOL(開始時に読む)、DECISIONS、global_demand一式、感情カードE-01、知識DB 3件、再評価文書を作成・更新。ココナラ占い45出品を実測(`docs/research/commerce_data/coconala_fortune_cat3_2026-11-30.csv`、費用0円)。オーナーの670件/3,394件/評価512件/¥10,000を再現。次: 需要研究セッションに感情起点の探索を指示。販売・出品は承認前。

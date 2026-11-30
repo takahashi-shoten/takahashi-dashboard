@@ -111,3 +111,8 @@
 ## 6i. 11-28 第3のプロジェクト新設(`docs/projects/global_demand/`)
 - 新設: Global Demand & AI Business Research。候補台帳 `CANDIDATES.md`(初期10件、判定4段階、網羅状況の表)、`OPPORTUNITY_HANDOFF.md`、`START_PROMPT.md`。親の調査資産(opportunity_ranking、commerce_data、議事録の検証)を出発点として参照(複製しない)。
 - 親の役割: 渡された商機の商業実験、測定、自律ループ、予算管理。結果は `CANDIDATES.md` に返す。
+
+## 6j. 11-30 最上位の経営思想: 感情起点(`docs/EMOTION_FRAMEWORK.md`)
+- 人は感情(得る/逃れる)を買う。市場選びは感情から。感情カード20項目(`docs/research/emotion_cards/`)。AIの実現性は需要理解の後。価値判断での除外は禁止。
+- 監査と再評価: `docs/research/emotion_reaudit_2026-11-30.md`。ココナラ占い(45出品、販売347,855件、最大91,467件、入口≦¥1,500が91%)を実測。11-26の『占い除外』を撤回。新候補 E-01(条件付き。倫理・規約ゲート、出品は承認待ち)。知識DBに感情の原則・占い市場の事実・価値判断除外の注意を追加(ID 27〜29)。
+- 未解決: 件数→売上の換算、購入者レビュー原文の大量分析、規約・倫理条件の確認、他国の同感情市場(米・韓・台・印・中・東南アジア・中南米)の調査。

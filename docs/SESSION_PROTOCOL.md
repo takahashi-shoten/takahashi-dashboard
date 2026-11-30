@@ -4,6 +4,7 @@
 
 ## 開始時(毎回。全チャットの読み直しではなく、索引から必要な原資料へ)
 1. `CLAUDE.md` と `docs/MANAGEMENT_PRINCIPLES.md` を読む(最新の有効な方針)。
+1b. **`docs/EMOTION_FRAMEWORK.md` を読む(最上位の思想。2026-11-30)**。市場・候補・商品・コピーを提案するときは、**感情カード(20項目)を付ける**。感情なしの提案、AIの実現性から始める提案は、出さない。
 2. `docs/PROJECT_STATE.md`(現在地・索引・次の仕事)と `docs/DECISIONS.md`(有効な指示と変更の経緯)を読む。
 3. ブランチを確認する: `git fetch` して `main` / `claude/funny-allen-4qkj7d` / 自分の作業ブランチ / 最新コミットを比べ、未統合の成果がないか見る。マージはオーナーの承認が必要。
 4. 前回の終了時点を確認する: `PROJECT_STATE.md` の「未完了」と、直近の `docs/SESSION_LOG.md` の末尾。
