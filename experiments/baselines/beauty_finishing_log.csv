@@ -1,0 +1,1 @@
+job_id,date,kind,source,clips_in,output_seconds,ai_run_seconds,human_check_min,rework_count,failure_point,automatable_step,posted_by_shop,measured_or_estimate
