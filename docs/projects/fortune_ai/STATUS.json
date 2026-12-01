@@ -1,0 +1,20 @@
+{
+ "project": "fortune_ai",
+ "updated_at": "",
+ "report_by": "",
+ "progress": "",
+ "achievements_since_last": [],
+ "market_results": [],
+ "finance": {
+  "revenue_jpy": 0,
+  "cost_jpy": 0,
+  "profit_jpy": 0,
+  "basis": "実測/推定/未確認を明記"
+ },
+ "technical_issues": [],
+ "failures_and_fixes": [],
+ "in_progress": [],
+ "next_actions": [],
+ "approvals_needed": [],
+ "acked_directives": []
+}
