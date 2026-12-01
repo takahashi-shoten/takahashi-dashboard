@@ -116,3 +116,6 @@
 
 ## 2026-11-30 需要研究: 感情起点への切り替えと横展開
 Appleレビュー約3,100件→感情カード E-02〜E-04、売上順22か国→パターン辞書 `docs/research/emotion_payment_patterns.md`・カバレッジ表 `emotion_coverage.md`、C-15〜C-17を追加。占いは売上順アプリに不在=人との関係を売る場に金が流れる仮説。費用0円。ココナラ19カテゴリは親が取得中(未取り込み)。
+
+## 2026-12-01 geo3d: 市場照合と3D地形試作v0
+ブランチ `claude/geo3d-main`。(1) Actions `geo3d-probe` でYouTube APIから参考チャンネルを実測し、ChatGPT暫定値と照合(ヒット依存・直近低下・参入急増を確認)。`docs/research/geo3d_market_check_2026-12-01.md`。(2) AWS Terrain Tiles+numpy+FFmpegで富士山30秒の3D動画(v0)を生成、費用0円。`geo3d/terrain_render.py`、`docs/projects/geo3d/prototype/`。(3) 地形データの帰属条件を記録。未了: Blender比較、国土地理院タイル、感情カード、通常動画3本の企画。承認待ち: 予算上限(提案3,000円)。
