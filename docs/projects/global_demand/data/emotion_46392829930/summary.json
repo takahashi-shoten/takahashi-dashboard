@@ -1,0 +1,184 @@
+[
+ {
+  "group": "sleep/anxiety",
+  "app": "AutoSleep",
+  "country": "us",
+  "id": 1164801111,
+  "n_reviews": 250,
+  "avg_rating": 4.3,
+  "share_B_escape_words": 0.044,
+  "share_A_gain_words": 0.348,
+  "dates": [
+   "2026-08-02",
+   "2026-11-28"
+  ]
+ },
+ {
+  "group": "sleep/anxiety",
+  "app": "White Noise",
+  "country": "us",
+  "id": 289894882,
+  "n_reviews": 250,
+  "avg_rating": 4.1,
+  "share_B_escape_words": 0.068,
+  "share_A_gain_words": 0.38,
+  "dates": [
+   "2021-12-05",
+   "2026-11-27"
+  ]
+ },
+ {
+  "group": "parent worry",
+  "app": "Cloud Baby Monitor",
+  "country": "us",
+  "id": 432791399,
+  "n_reviews": 250,
+  "avg_rating": 3.6,
+  "share_B_escape_words": 0.044,
+  "share_A_gain_words": 0.368,
+  "dates": [
+   "2020-01-01",
+   "2026-08-11"
+  ]
+ },
+ {
+  "group": "health fear",
+  "app": "Monash FODMAP",
+  "country": "us",
+  "id": 586149216,
+  "n_reviews": 250,
+  "avg_rating": 2.85,
+  "share_B_escape_words": 0.064,
+  "share_A_gain_words": 0.34,
+  "dates": [
+   "2021-07-14",
+   "2026-11-27"
+  ]
+ },
+ {
+  "group": "health fear",
+  "app": "Anxiety Release EMDR",
+  "country": "au",
+  "id": 647038074,
+  "n_reviews": 33,
+  "avg_rating": 3.76,
+  "share_B_escape_words": 0.576,
+  "share_A_gain_words": 0.455,
+  "dates": [
+   "2013-06-19",
+   "2026-11-24"
+  ]
+ },
+ {
+  "group": "exam anxiety",
+  "app": "Driving Theory Test 4 in 1 Kit",
+  "country": "gb",
+  "id": "829581836",
+  "n_reviews": 250,
+  "avg_rating": 4.9,
+  "share_B_escape_words": 0.032,
+  "share_A_gain_words": 0.58,
+  "dates": [
+   "2026-11-14",
+   "2026-11-28"
+  ]
+ },
+ {
+  "group": "exam anxiety",
+  "app": "Life in the UK 2026 Test Prep",
+  "country": "gb",
+  "id": "1113930361",
+  "n_reviews": 181,
+  "avg_rating": 3.92,
+  "share_B_escape_words": 0.055,
+  "share_A_gain_words": 0.503,
+  "dates": [
+   "2016-09-02",
+   "2026-11-17"
+  ]
+ },
+ {
+  "group": "exam anxiety",
+  "app": "Führerschein 2026 GOLD",
+  "country": "de",
+  "id": "1423115391",
+  "n_reviews": 100,
+  "avg_rating": 4.27,
+  "share_B_escape_words": 0.1,
+  "share_A_gain_words": 0.14,
+  "dates": [
+   "2026-04-08",
+   "2026-11-28"
+  ]
+ },
+ {
+  "group": "money worry",
+  "app": "理財幫手 AndroMoney",
+  "country": "tw",
+  "id": "679044544",
+  "n_reviews": 250,
+  "avg_rating": 3.45,
+  "share_B_escape_words": 0.048,
+  "share_A_gain_words": 0.132,
+  "dates": [
+   "2025-04-07",
+   "2026-11-28"
+  ]
+ },
+ {
+  "group": "money worry",
+  "app": "秒速記帳 1SecMoney",
+  "country": "tw",
+  "id": "926076608",
+  "n_reviews": 250,
+  "avg_rating": 3.37,
+  "share_B_escape_words": 0.064,
+  "share_A_gain_words": 0.208,
+  "dates": [
+   "2024-09-24",
+   "2026-10-31"
+  ]
+ },
+ {
+  "group": "money worry",
+  "app": "Money Pro: Personal Finance AR",
+  "country": "mx",
+  "id": "918609651",
+  "n_reviews": 250,
+  "avg_rating": 3.42,
+  "share_B_escape_words": 0.008,
+  "share_A_gain_words": 0.236,
+  "dates": [
+   "2019-09-29",
+   "2026-11-15"
+  ]
+ },
+ {
+  "group": "child learning hope",
+  "app": "Teach Your Monster to Read",
+  "country": "gb",
+  "id": "828392046",
+  "n_reviews": 250,
+  "avg_rating": 4.26,
+  "share_B_escape_words": 0.06,
+  "share_A_gain_words": 0.512,
+  "dates": [
+   "2019-03-10",
+   "2026-11-21"
+  ]
+ },
+ {
+  "group": "child learning hope",
+  "app": "Spelling Shed",
+  "country": "gb",
+  "id": "1264568098",
+  "n_reviews": 250,
+  "avg_rating": 3.28,
+  "share_B_escape_words": 0.032,
+  "share_A_gain_words": 0.192,
+  "dates": [
+   "2022-07-03",
+   "2026-10-28"
+  ]
+ }
+]

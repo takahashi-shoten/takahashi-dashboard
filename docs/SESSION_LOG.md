@@ -96,3 +96,23 @@
 
 ## 2026-11-27 親: 世界の他市場 第2回
 ココナラ6分野44件(文字起こし・翻訳・パワポ・SEO記事・EC商品ページ・YouTube編集)の販売件数を、`commerce_research/coconala_listing_probe.py`(低頻度、3秒間隔)で取得し、Web検索(Upwork 2026、AI電話応対、AI UGC広告、Gumroad/Etsyの収入、訪日客の多言語)と合わせて、9項目で比較。結論: 上位の少数に売れが集中。最優先の次の一歩は、専門分野の議事録(A)の技術検証。費用0円(読み取り・検索のみ)。
+
+## 2026-11-28 親: 議事録の技術検証 + 子セッション開始
+- 子(美容SNS)のClaudeセッションを開始(session_015qHeRAtiUF6hSmpjXFFQzD。START_PROMPT+複利の原則)。
+- 議事録(専門分野の文字起こし+要約)を、合成音声3条件で検証(結果は `opportunity_ranking_2026-11-26.md` 末尾)。重要: 本物の誤りは未検出、話者名の対応が課題、実会議は未検証。費用は約5〜10円(推定)。
+- 次: 無料の代替(Gemini直接利用等)との差を調べる。差が小さければ、Aは主力にしない。
+
+## 2026-11-28 第3のプロジェクトの新設
+オーナー指示(CLAUDE.md 第9指示)。既存構造を確認(親・子・docs/research・commerce_research・studio・key-check.yml)のうえ、`docs/projects/global_demand/` に README・CANDIDATES・OPPORTUNITY_HANDOFF・START_PROMPT を作成。新セッションを起動し、最初の実調査(`CANDIDATES.md` の次の作業)に入らせる。既存データ・コードは移動・複製せず参照。
+
+## 2026-11-28 需要研究(第3プロジェクト) 初回セッション
+サンドボックスの許可外ホストは全て403。Actions(`demand-probe.yml`、自ブランチpushで起動)から公開API/ページの到達性を測定し、Apple有料アプリ1,188行とSteam売れ筋を取得(費用0円)。結果と判定は `docs/projects/global_demand/CANDIDATES.md` の更新履歴。C-11を追加(保留)。未取得: 日・韓・伯・印のApple RSS、各ソースの規約確認。承認事項の実行なし。
+
+## 2026-11-30 需要研究: C-12 AI添削の測定
+事前登録→Actionsで実行。合成欠陥の検出 A 88%/B 95%(具体性の欠如のみ弱い)。能力は素朴な指示でも高く、差別化にならない見込み。C-12は条件付き継続検討を維持。詳細は `docs/projects/global_demand/CANDIDATES.md` 更新履歴。
+
+## 2026-11-30 感情起点への根本改善(オーナー最重要指示)
+実施: 既存の方針・調査・評価基準を監査。11-26に占いを価値判断と不適切な標本(AIプロンプト2件)で除外していたこと、市場を『AIで作れるか』で選んでいたことを、ファイルで確認。`docs/EMOTION_FRAMEWORK.md`(新規・最上位)、CLAUDE.md第10指示、MANAGEMENT_PRINCIPLES §11、SESSION_PROTOCOL(開始時に読む)、DECISIONS、global_demand一式、感情カードE-01、知識DB 3件、再評価文書を作成・更新。ココナラ占い45出品を実測(`docs/research/commerce_data/coconala_fortune_cat3_2026-11-30.csv`、費用0円)。オーナーの670件/3,394件/評価512件/¥10,000を再現。次: 需要研究セッションに感情起点の探索を指示。販売・出品は承認前。
+
+## 2026-11-30 需要研究: 感情起点への切り替えと横展開
+Appleレビュー約3,100件→感情カード E-02〜E-04、売上順22か国→パターン辞書 `docs/research/emotion_payment_patterns.md`・カバレッジ表 `emotion_coverage.md`、C-15〜C-17を追加。占いは売上順アプリに不在=人との関係を売る場に金が流れる仮説。費用0円。ココナラ19カテゴリは親が取得中(未取り込み)。
