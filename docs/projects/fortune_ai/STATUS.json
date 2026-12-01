@@ -1,20 +1,41 @@
 {
  "project": "fortune_ai",
- "updated_at": "",
- "report_by": "",
- "progress": "",
- "achievements_since_last": [],
+ "updated_at": "2026-12-01T17:15:43+09:00",
+ "report_by": "session_015qHeRBBosA6VfVKaV6LrKq",
+ "progress": "計算エンジン(太陽/月星座・天体位置・数秘・九星・四柱)を実装しテスト7件合格。ココナラ既存CSVの再集計で売れ筋の構造と標本の限界を記録。商品見本は骨組み(607文字)で販売品質には未達。Wikidata取得と規約ページ保存はActions(fortune-probe)で実行待ち。市場実験は未開始(承認待ち)。",
+ "achievements_since_last": [
+  "fortune_engine/: 計算エンジン実装済み・模擬テスト済み(既知値: 2000-01-01=戊午日、立春2024=2/4、太陽星座境界)。ephem(MIT)採用、pyswisseph(AGPLv3)は不採用=ライセンスをPyPIメタデータで確認(2026-12-01)",
+  "MARKET_COMPARISON_2026-12-01.md: 45出品の再集計。標本に0件の出品が無く、売れていない競合との比較は未達と明記。候補3件(ボリュームタロット/年運総合/相性。相性は購入証拠なし)",
+  "商品見本生成器(fortune_engine/sample_report.py): 再現可能なカード抽選+計算結果。AI明示・保証なしの文言入り。生成時間0.004秒、費用0円(AI未使用の骨組み)",
+  "fortune_research/probe.py と .github/workflows/fortune-probe.yml を追加(Wikidata人物サンプルと規約ページ13件の該当箇所を保存。push後に実行)"
+ ],
  "market_results": [],
  "finance": {
   "revenue_jpy": 0,
   "cost_jpy": 0,
   "profit_jpy": 0,
-  "basis": "実測/推定/未確認を明記"
+  "basis": "実測: 本セッションの支出0円(AI API未使用)。売上なし"
  },
- "technical_issues": [],
- "failures_and_fixes": [],
- "in_progress": [],
- "next_actions": [],
- "approvals_needed": [],
+ "technical_issues": [
+  "サンドボックスはWikidata・各規約サイトに接続不可(403/接続失敗)。公開取得はActions経由。新規ワークフローは自ブランチのpushで起動する設計(未確認: 起動の成否)",
+  "四柱推命の日柱は23時台の扱いに流派差。現状は暦日固定。時柱は出生時刻が必要"
+ ],
+ "failures_and_fixes": [
+  "テストの期待値(数秘 1990-5-17)を暗算ミスで誤記→手計算で修正。エンジン側は正しかった。常に通る無意味なアサーションは削除"
+ ],
+ "in_progress": [
+  "fortune-probe の実行結果の取り込み(規約・Wikidata件数)",
+  "商品見本の品質向上(AI下書き→品質確認)"
+ ],
+ "next_actions": [
+  "probe結果から legal/ に出典URL・確認日・該当条項を保存(不明は未確認)",
+  "ココナラ占いの長い裾(売れていない出品)を公開ページのみ・3秒間隔で追加取得",
+  "候補1の見本を販売品質へ(文字数・構成)し、原価・時間を実測",
+  "仮説1件の事前登録(Wikidata人物サンプルでの対照群つき検証)"
+ ],
+ "approvals_needed": [
+  "月3,000円の実験・生成予算(提案。月3万円は全体合計)",
+  "(将来)出品投稿はオーナー。出品文・価格・AI明示の文面は投稿前に提示する"
+ ],
  "acked_directives": []
 }
