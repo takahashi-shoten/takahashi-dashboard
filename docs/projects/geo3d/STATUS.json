@@ -1,6 +1,6 @@
 {
  "project": "geo3d",
- "updated_at": "2026-12-01T07:10:00+00:00",
+ "updated_at": "2026-12-01T07:20:00+00:00",
  "report_by": "session_015qHeR7M1QQ3dRZu39NygGy",
  "progress": "市場照合(API実測)と3D地形試作v0(30秒の再生可能な動画)が完了。公開・チャンネル作成・予算は未承認で、未実行。",
  "achievements_since_last": [
@@ -40,5 +40,7 @@
   "geo3dの月間予算上限の承認(提案: 技術試作期は月3,000円。現時点の支出は0円)",
   "(将来)動画の公開・チャンネル作成は、承認パッケージ作成後に別途依頼"
  ],
- "acked_directives": []
+ "acked_directives": [
+  "D-001"
+ ]
 }
