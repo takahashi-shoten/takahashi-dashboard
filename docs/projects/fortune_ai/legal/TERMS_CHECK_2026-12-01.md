@@ -2,7 +2,7 @@
 | 対象 | 出典URL | 確認した事実 | 判定 |
 |---|---|---|---|
 | ココナラ | `docs/research/ethics_rules_E01_C17_2026-12-01.md`(親が公式原文を確認済み) | 霊視の伝授・呪い・不倫成就/縁切り・病気や妊娠の変化を期待させる出品は禁止、月額払い・外部誘導・無料役務は禁止、AI明示は必須(誤認禁止) | 適合する形のみ可。投稿はオーナー |
-| **Stripe(日本語)** | https://stripe.com/ja-jp/legal/restricted-businesses | 表(禁止=P、制限付き=R)に『**サイキックサービス / 占い師 P**』の記載。**どの国の表かは抜粋だけでは未確認**。英語版(https://stripe.com/legal/restricted-businesses)の抜粋には該当語が出ず**未確認** | **自前サイトの決済にStripeを使う案は、確認が済むまで不可(使える前提にしない)** |
+| **Stripe(日本語)** | https://stripe.com/ja-jp/legal/restricted-businesses | 表(禁止=P、制限付き=R)に『**サイキックサービス / 占い師 P**』の記載。全文保存(`data/probe_46605743239/stripe_prohibited_{jp,en}_fulltext.txt`)で確認: 『Japan』の節の禁止リストに『Psychic services and fortune tellers』(直前が日本向けのドロップシッピング関連、直後が特商法『Commercial Disclosure』ページ要件)。同語はメキシコ・タイの表にも出現 | **日本でStripeは占い師として禁止(確認済み・2026-12-01)。自前サイト決済にStripeは使えない前提。別の決済会社は未確認** |
 | YouTube | https://support.google.com/youtube/answer/2801973?hl=ja | AIで生成・大幅改変したコンテンツは開示が必要。自動化・AIによる類似コンテンツの大量生成は禁止 | 量産せず、開示する |
 | TikTok | https://www.tiktok.com/community-guidelines/ja-jp | AIでリアルな人物・場面を描写する場合は明確なラベルが必要(2026-09-24発効版) | 人物を模した映像にはラベル |
 | Instagram | https://help.instagram.com/477434105621119 | コミュニティ基準はAI生成コンテンツを含む全コンテンツに適用。占いの個別規定は抜粋に出ず**未確認** | 追加確認 |
