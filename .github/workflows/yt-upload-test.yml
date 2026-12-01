@@ -1,9 +1,6 @@
 name: yt-upload-test
-# 非公開アップロード試験(オーナー承認 2026-12-01、公開は含まない)。private固定。自ブランチへのpushで1回動く。
+# 非公開アップロード試験(オーナー承認 2026-12-01、公開は含まない)。private固定。手動実行のみ(初回はpushで1回実行済み)。
 on:
-  push:
-    branches: [claude/youtube-quiet-work]
-    paths: [".github/workflows/yt-upload-test.yml"]
   workflow_dispatch:
 permissions:
   contents: read

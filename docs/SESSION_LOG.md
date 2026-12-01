@@ -119,3 +119,6 @@ Appleレビュー約3,100件→感情カード E-02〜E-04、売上順22か国�
 
 ## 2026-12-01 YouTube「静かなる逆転劇」: 優先1(E1未確認7件)
 ブランチ `claude/youtube-quiet-work`。E1台本の未確認の引用・細部に『とされる/紹介されている』を付け、限界を冒頭・結論・説明欄に明示した `experiments/E1_revision/script_v2.json` を作成(`apply_hedges.py`、事実の追加なし)。原文確認は、この環境で史料サイトが403、Web検索も二次記事のみで未達。品質確認の再実行(Actions要)・音声画像の再生成は未実施。費用0円。承認待ち: 非公開アップロード試験、予算(月5,000円案)。次: 題材と名前の整合(感情カード)。
+
+## 2026-12-01 YouTube: 非公開アップロード試験(承認済み・公開は含まない)
+承認の根拠: 親ブランチ DECISIONS 12-01、TASKS末尾、BUDGET_LEDGER(親セッションからの連絡も同内容。記録で確認)。実施: `studio/studio/upload_test.py` + `yt-upload-test.yml`(private固定)。Actions run 46558521629 成功: 5秒の合成クリップ(E1ではない)を非公開で上げ、video_stats で `privacyStatus=private` を確認、video_id `nG0MkjCAgfg`。状態: **アップロードは実動作確認済み(非公開・1回)**。未確認: E1相当の長尺(19分)での上げ下ろし、処理完了後の挙動、測定(動画が公開されるまでAnalyticsは空)。YouTube Studioに非公開のテスト動画が1本残る(オーナーが削除可)。費用0円(Actions無料枠)。公開・PRマージは未承認のまま。
