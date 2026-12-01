@@ -1,0 +1,54 @@
+{
+ "projects": [
+  {
+   "id": "parent",
+   "name": "親(経営本部)",
+   "kind": "parent",
+   "branch": "claude/epic-albattani-qohzgb",
+   "session_id": "session_015qHeR9Q4m51cJjY5VjP8x1",
+   "stale_hours": 36
+  },
+  {
+   "id": "global_demand",
+   "name": "需要研究(世界の購買需要×AI)",
+   "kind": "child",
+   "branch": "claude/demand-research",
+   "branch_prefix": "claude/demand-",
+   "session_id": "session_015qHeRB2rcPoj1DvZaowMEq",
+   "status_path": "docs/projects/global_demand/STATUS.json",
+   "stale_hours": 36
+  },
+  {
+   "id": "beauty_sns",
+   "name": "美容業界SNS事業",
+   "kind": "child",
+   "branch": "claude/beauty-sns-main",
+   "branch_prefix": "claude/beauty-",
+   "session_id": "session_015qHeRAtiUF6hSmpjXFFQzD",
+   "status_path": "docs/projects/beauty_sns/STATUS.json",
+   "stale_hours": 72
+  },
+  {
+   "id": "youtube_quiet",
+   "name": "YouTube『静かなる逆転劇』",
+   "kind": "child",
+   "branch": "",
+   "branch_prefix": "claude/youtube-",
+   "session_id": "session_015qHeRAhEQ9wmBBdQBeqZRq",
+   "status_path": "docs/projects/youtube_quiet/STATUS.json",
+   "stale_hours": 36,
+   "monthly_cap_jpy": 5000
+  },
+  {
+   "id": "geo3d",
+   "name": "3D地理・データ可視化事業(仮)",
+   "kind": "child",
+   "branch": "",
+   "branch_prefix": "claude/geo3d-",
+   "session_id": "",
+   "status_path": "docs/projects/geo3d/STATUS.json",
+   "stale_hours": 36,
+   "monthly_cap_jpy": null
+  }
+ ]
+}

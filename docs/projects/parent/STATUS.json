@@ -1,0 +1,41 @@
+{
+ "project": "parent",
+ "updated_at": "2026-12-01T15:47:39+09:00",
+ "report_by": "session_015qHeR9Q4m51cJjY5VjP8x1",
+ "progress": "経営本部: 4つの子(需要研究・美容SNS・YouTube・3D地理)を管理。報告収集・統合の仕組みを実装・テスト済み。市場実験は0件(出品・公開はまだ)",
+ "achievements_since_last": [
+  "portfolio.py(収集・異常検知・指示伝達・新規子の登録)を実装、テスト4件+全件180通過",
+  "3D地理事業の子プロジェクトの資料を作成",
+  "書類添削(ココナラ)の出品案を作成(オーナー確認待ち)"
+ ],
+ "market_results": [
+  "実測なし(売上0・公開動画0・出品0)"
+ ],
+ "finance": {
+  "revenue_jpy": 0,
+  "cost_jpy": 0,
+  "profit_jpy": 0,
+  "basis": "親の直近の費用は未集計(推定: 研究API累計は2,000円上限内)"
+ },
+ "technical_issues": [
+  "GitHub Actionsの定期実行は、mainに無いワークフローは動かない(PRのmainへのマージが承認待ち)"
+ ],
+ "failures_and_fixes": [
+  "11-26に占いを価値判断で除外していた誤りを撤回(感情起点へ)"
+ ],
+ "in_progress": [
+  "子プロジェクトの管理体制の検証",
+  "書類添削の出品準備"
+ ],
+ "next_actions": [
+  "子の初回STATUS.jsonの受領と検証",
+  "geo3dセッションの起動",
+  "日次の定期実行の設定"
+ ],
+ "approvals_needed": [
+  "書類添削の出品文・価格の確認",
+  "PRのmainへのマージ(定期実行の有効化)",
+  "3D地理事業の月間予算(提案: 試作期は月3,000円)"
+ ],
+ "acked_directives": []
+}
