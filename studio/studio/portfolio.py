@@ -130,6 +130,7 @@ def collect(root=None, fetch=True, now=None):
     reg = load_registry(root)["projects"]
     found = discover(root)
     rows, seen = [], set()
+    parent_branches = {p.get("branch") for p in reg if p.get("kind") == "parent"}
     for p in reg:
         pid = p["id"]
         seen.add(pid)
@@ -138,7 +139,7 @@ def collect(root=None, fetch=True, now=None):
             branch = p.get("branch", "")
             probs = validate(status) if status else []
         else:
-            branch = p.get("branch") or (found.get(pid) or [""])[0] or (branch_by_prefix(root, p.get("branch_prefix", "")) if p.get("branch_prefix") else "")
+            branch = p.get("branch") or next((b for b in found.get(pid, []) if b not in parent_branches), "") or (branch_by_prefix(root, p.get("branch_prefix", "")) if p.get("branch_prefix") else "")
             path = p.get("status_path") or f"docs/projects/{pid}/STATUS.json"
             status, probs = read_status(root, branch, path) if branch else (None, ["no branch"])
             if status is None:

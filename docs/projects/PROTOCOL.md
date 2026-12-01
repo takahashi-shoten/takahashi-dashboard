@@ -26,3 +26,6 @@
 
 ## 5. 新規の子を立ち上げる手順(親)
 1. `python -m studio.portfolio new ID "名前" claude/ID-`(登録とひな形)。2. README・START_PROMPT・TASKS を書く。3. `create_session`(START_PROMPT を送る)。4. REGISTRY.json に session_id を書く。5. 子のセッションに、日次の scheduled task を作る。6. 最初の STATUS.json が来るまで、collect が MISSING で警告する(=忘れても検知される)。
+
+## 6. 設定済みの定期実行(2026-12-01 作成。トリガーIDは REGISTRY.json の `daily_trigger_id`)
+毎日(日本時間)8:41 需要研究 / 8:44 美容SNS / 8:47 YouTube / 8:50 3D地理(各セッションを起こして STATUS.json 更新)→ 9:23 親(収集・評価・指示)。**状態: 作成済み・有効。初回の自動実行は 12-02 の朝。それまでは『定期実行が機能した』とは報告しない**(手動で起こした収集・指示伝達の検証は、下の検証記録)。止め方: `update_trigger enabled=false`。

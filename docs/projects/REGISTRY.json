@@ -6,7 +6,8 @@
    "kind": "parent",
    "branch": "claude/epic-albattani-qohzgb",
    "session_id": "session_015qHeR9Q4m51cJjY5VjP8x1",
-   "stale_hours": 36
+   "stale_hours": 36,
+   "daily_trigger_id": "trig_015QjLV2VTZ3qvcxWm2PhAs3"
   },
   {
    "id": "global_demand",
@@ -16,7 +17,8 @@
    "branch_prefix": "claude/demand-",
    "session_id": "session_015qHeRB2rcPoj1DvZaowMEq",
    "status_path": "docs/projects/global_demand/STATUS.json",
-   "stale_hours": 36
+   "stale_hours": 36,
+   "daily_trigger_id": "trig_01W7kP6A4w38UrM8WcL7p1vM"
   },
   {
    "id": "beauty_sns",
@@ -26,7 +28,8 @@
    "branch_prefix": "claude/beauty-",
    "session_id": "session_015qHeRAtiUF6hSmpjXFFQzD",
    "status_path": "docs/projects/beauty_sns/STATUS.json",
-   "stale_hours": 72
+   "stale_hours": 72,
+   "daily_trigger_id": "trig_01L9WdMeW9VCJYbdxxHiBYEn"
   },
   {
    "id": "youtube_quiet",
@@ -37,7 +40,8 @@
    "session_id": "session_015qHeRAhEQ9wmBBdQBeqZRq",
    "status_path": "docs/projects/youtube_quiet/STATUS.json",
    "stale_hours": 36,
-   "monthly_cap_jpy": 5000
+   "monthly_cap_jpy": 5000,
+   "daily_trigger_id": "trig_014KSXVKfZD3GGHyr77PA6ta"
   },
   {
    "id": "geo3d",
@@ -48,7 +52,8 @@
    "session_id": "session_015qHeR7M1QQ3dRZu39NygGy",
    "status_path": "docs/projects/geo3d/STATUS.json",
    "stale_hours": 36,
-   "monthly_cap_jpy": null
+   "monthly_cap_jpy": null,
+   "daily_trigger_id": "trig_01REG9GwgZPomWSqUEaEVALS"
   }
  ]
 }
