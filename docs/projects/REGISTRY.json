@@ -54,6 +54,17 @@
    "stale_hours": 36,
    "monthly_cap_jpy": null,
    "daily_trigger_id": "trig_01REG9GwgZPomWSqUEaEVALS"
+  },
+  {
+   "id": "fortune_ai",
+   "name": "AI占い収益化事業",
+   "kind": "child",
+   "branch": "",
+   "branch_prefix": "claude/fortune-",
+   "session_id": "",
+   "status_path": "docs/projects/fortune_ai/STATUS.json",
+   "stale_hours": 36,
+   "monthly_cap_jpy": null
   }
  ]
 }
