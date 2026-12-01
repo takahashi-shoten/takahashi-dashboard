@@ -139,7 +139,9 @@ def collect(root=None, fetch=True, now=None):
             branch = p.get("branch", "")
             probs = validate(status) if status else []
         else:
-            branch = p.get("branch") or next((b for b in found.get(pid, []) if b not in parent_branches), "") or (branch_by_prefix(root, p.get("branch_prefix", "")) if p.get("branch_prefix") else "")
+            pref = p.get("branch_prefix", "")
+            cands = [b for b in found.get(pid, []) if b not in parent_branches]
+            branch = p.get("branch") or next((b for b in cands if pref and b.startswith(pref)), "") or (cands[0] if cands else "") or (branch_by_prefix(root, p.get("branch_prefix", "")) if p.get("branch_prefix") else "")
             path = p.get("status_path") or f"docs/projects/{pid}/STATUS.json"
             status, probs = read_status(root, branch, path) if branch else (None, ["no branch"])
             if status is None:
@@ -167,6 +169,9 @@ def collect(root=None, fetch=True, now=None):
             ct, ut = parse_time(r["branch_last_commit"]), parse_time((r["status"] or {}).get("updated_at"))
             if ct and ut and ut - ct > timedelta(hours=24):
                 alerts.append(f"{r['id']}: report newer than any commit by >24h (report not backed by pushed work?)")
+        ut_ = parse_time((r["status"] or {}).get("updated_at"))
+        if ut_ and ut_ - now > timedelta(minutes=30):
+            alerts.append(f"{r['id']}: updated_at is in the future ({ut_.isoformat()}) - report time not trustworthy")
         if r["unacked_directives"]:
             alerts.append(f"{r['id']}: unacknowledged directives {', '.join(r['unacked_directives'])}")
     total_cost = sum((r["status"] or {}).get("finance", {}).get("cost_jpy") or 0 for r in rows if r["status"])
