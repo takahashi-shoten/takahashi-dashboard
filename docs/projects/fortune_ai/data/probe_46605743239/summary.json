@@ -1,0 +1,92 @@
+{
+ "wikidata": {
+  "status": 200,
+  "rows": 1000,
+  "distinct_people": 979,
+  "dob_with_nonmidnight_time": 0,
+  "example_fields": [
+   "p(QID)",
+   "dob",
+   "occupation"
+  ],
+  "license": "CC0(Wikidata公式)",
+  "note": "日付のみ。時刻付きは極めて稀か偽の値の可能性。人物単位の検証前"
+ },
+ "terms": {
+  "instagram_terms": {
+   "url": "https://help.instagram.com/581066165581870",
+   "status": 200,
+   "chars": 13,
+   "snippets": 0
+  },
+  "instagram_community": {
+   "url": "https://help.instagram.com/477434105621119",
+   "status": 200,
+   "chars": 4644,
+   "snippets": 2
+  },
+  "tiktok_community": {
+   "url": "https://www.tiktok.com/community-guidelines/ja-jp",
+   "status": 200,
+   "chars": 3651,
+   "snippets": 3
+  },
+  "youtube_policies": {
+   "url": "https://support.google.com/youtube/answer/2801973?hl=ja",
+   "status": 200,
+   "chars": 5563,
+   "snippets": 4
+  },
+  "x_rules": {
+   "url": "https://help.x.com/ja/rules-and-policies/x-rules",
+   "status": 403,
+   "error": "HTTP Error 403: Forbidden"
+  },
+  "stripe_prohibited_jp": {
+   "url": "https://stripe.com/ja-jp/legal/restricted-businesses",
+   "status": 200,
+   "chars": 13964,
+   "snippets": 7
+  },
+  "stripe_prohibited_en": {
+   "url": "https://stripe.com/legal/restricted-businesses",
+   "status": 200,
+   "chars": 28631,
+   "snippets": 20
+  },
+  "paypay_merchant": {
+   "url": "https://paypay.ne.jp/guidelines/merchant/",
+   "status": 404,
+   "error": "HTTP Error 404: Not Found"
+  },
+  "etsy_prohibited": {
+   "url": "https://www.etsy.com/legal/prohibited",
+   "status": 403,
+   "error": "HTTP Error 403: Forbidden"
+  },
+  "etsy_creativity": {
+   "url": "https://www.etsy.com/legal/creativity-standards",
+   "status": 403,
+   "error": "HTTP Error 403: Forbidden"
+  },
+  "caa_keihyo": {
+   "url": "https://www.caa.go.jp/policies/policy/representation/fair_labeling/",
+   "status": 200,
+   "chars": 4864,
+   "snippets": 7
+  },
+  "caa_tokusho": {
+   "url": "https://www.no-trouble.caa.go.jp/",
+   "status": 200,
+   "chars": 1807,
+   "snippets": 4
+  },
+  "ppc_apia": {
+   "url": "https://www.ppc.go.jp/personalinfo/",
+   "status": 200,
+   "chars": 4594,
+   "snippets": 11
+  }
+ },
+ "observed_at": "2026-12-01T08:19:30.388677Z"
+}
