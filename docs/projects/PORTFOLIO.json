@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-01T15:48:30.530807+09:00",
+ "generated_at": "2026-12-01T15:48:57.887770+09:00",
  "rows": [
   {
    "id": "parent",
@@ -74,14 +74,51 @@
    "name": "美容業界SNS事業",
    "branch": "claude/beauty-sns-main",
    "session_id": "session_015qHeRAtiUF6hSmpjXFFQzD",
-   "state": "MISSING",
+   "state": "OK",
    "problems": [],
-   "status": null,
-   "branch_last_commit": "2026-12-01T01:14:32+00:00",
-   "branch_last_subject": "beauty_sns: S1 removed from dependencies (owner 12-01)",
-   "unacked_directives": [
-    "D-001"
-   ],
+   "status": {
+    "project": "beauty_sns",
+    "updated_at": "2026-12-01T15:48:37+09:00",
+    "report_by": "session_015qHeRAtiUF6hSmpjXFFQzD",
+    "progress": "フェーズ1(奥さんの店1店での実写仕上げの実測)の準備完了、最初の実写素材の到着待ち。市場検証は未実施(売上0・有料顧客0・外部への提案0)。S1はオーナー判断(12-01)で対象外・保留",
+    "achievements_since_last": [
+     "P4計画書JSONの混在文面(別商品)を修正し、フェーズ1(奥さんの店1店=提供の実測。需要の証拠には数えない)/フェーズ2(外部店、別承認)に再編(12-01、親ブランチの決定で確認済み)",
+     "最初の素材の受け取り手順 docs/projects/beauty_sns/FIRST_FOOTAGE.md、実測ログ experiments/baselines/beauty_finishing_log.csv、素材の誤コミット防止(.gitignore)を用意",
+     "footage_short.py のテスト3件を再確認(合格、合成素材)。実写素材での動作は未確認",
+     "S1を依存・待ち条件から外した(12-01オーナー判断)。ファイルは残している"
+    ],
+    "market_results": [],
+    "finance": {
+     "revenue_jpy": 0,
+     "cost_jpy": 0,
+     "profit_jpy": 0,
+     "basis": "売上は実測0。今回(11-28〜12-01)の追加費用は0(読み取り・既存コードのテストのみ)。累計の美容側費用は約820〜920円[推定、docs/BUDGET_LEDGER.md、実請求は未確認]"
+    },
+    "technical_issues": [
+     "実写素材での footage_short.py は未確認(合成素材のみ)",
+     "studio 全体のpytestは収集時エラー(studio/live_test.py)と実行時間超過で全件の結果は未確認。footage_short のテスト3件のみ確認済み"
+    ],
+    "failures_and_fixes": [],
+    "in_progress": [
+     "最初の実写素材の到着待ち(奥さんの店。受け渡しはチャット添付/共有リンク)"
+    ],
+    "next_actions": [
+     "素材が来たら受け渡し成功を確認し、footage_short.pyで1本仕上げ、確認時間・手戻りを実測ログに記録",
+     "投稿(店側)の2週間後に数字を記録",
+     "RETURN_TO_PARENT.md を週1で更新"
+    ],
+    "approvals_needed": [
+     "最初の素材の撮影・提供(オーナー/奥さん側の作業。承認ではなく依頼)",
+     "フェーズ2(外部店への無料パイロット提案・価格3水準の測定)の開始は、フェーズ1の結果の後に、別途承認が必要(現時点では未申請)",
+     "非公開の置き場(段階2)は当面作らない方針(12-01)。顧客素材が増えた時点で再判断"
+    ],
+    "acked_directives": [
+     "D-001"
+    ]
+   },
+   "branch_last_commit": "2026-12-01T06:48:40+00:00",
+   "branch_last_subject": "beauty_sns: STATUS.json per PROTOCOL (ack D-001), merge parent",
+   "unacked_directives": [],
    "monthly_cap_jpy": null
   },
   {
@@ -89,20 +126,62 @@
    "name": "YouTube『静かなる逆転劇』",
    "branch": "claude/youtube-quiet-work",
    "session_id": "session_015qHeRAhEQ9wmBBdQBeqZRq",
-   "state": "MISSING",
+   "state": "OK",
    "problems": [],
-   "status": null,
-   "branch_last_commit": "2026-12-01T02:07:46+00:00",
-   "branch_last_subject": "youtube_quiet: emotion card E-09 (theme vs channel name), recommendation",
-   "unacked_directives": [
-    "D-001"
-   ],
+   "status": {
+    "project": "youtube_quiet",
+    "updated_at": "2026-12-01T15:48:38+09:00",
+    "report_by": "session_youtube_quiet(作業ブランチ claude/youtube-quiet-work)",
+    "progress": "動画0本・公開0本・収益0円(実測)。E1台本の弱める修正は実施、品質確認の再実行と音声画像の再生成は未実施。非公開アップロードは実動作確認済み(合成クリップ1本)。公開は未承認。",
+    "achievements_since_last": [
+     "E1台本の未確認箇所に『とされる/紹介されている』を付けた experiments/E1_revision/script_v2.json を作成(事実の追加なし)。一次史料の原文確認は、この環境で史料サイトが403・Web検索も二次記事のみで未達",
+     "非公開アップロード試験を実施(承認: 親ブランチ DECISIONS 12-01で記録確認)。Actions run 46558521629、5秒の合成クリップ、privacyStatus=private を video_stats で確認、video_id nG0MkjCAgfg [実測]",
+     "感情カード E-09 を作成。名前『静かなる逆転劇』と題材(E1歴史/E2資産形成/E3職場の逆転劇)を整理。推奨: 柱=歴史の逆転の瞬間、E1先行、E3・E2は保留",
+     "親ブランチ取り込み、PROTOCOL.md・D-001 を確認して本ファイルを作成"
+    ],
+    "market_results": [],
+    "finance": {
+     "revenue_jpy": 0,
+     "cost_jpy": 0,
+     "profit_jpy": 0,
+     "basis": "実測: 今セッションのYouTube分の追加費用は0円(Actions無料枠、API未使用)。月5,000円の枠の使用=0円。E1制作の過去費用(Claude実測$1.10、画像推定$4.92、音声・レビューは台帳に金額なし=未確認)は11-24分で、本枠の計上は未整理"
+    },
+    "technical_issues": [
+     "この環境にAPIキーがなく、品質確認(qa)・音声画像の再生成はActions経由が必要",
+     "史料サイト(wikisource・青空文庫・Wikipedia)が接続拒否で、一次史料の原文確認ができない",
+     "長尺(19分)の非公開アップロードは未試験。測定は動画の公開まで空"
+    ],
+    "failures_and_fixes": [
+     "原文確認の失敗 → 表現を弱める方針に切替(修正済み・script_v2)",
+     "E1の過去QA再実行結果(未確認7件)の原ファイルがリポジトリにない。初回qa.jsonの10件で作業(要:再実行で最新を取得)"
+    ],
+    "in_progress": [
+     "優先3: 題名・説明・サムネの確定、7日判定条件(事前登録)のE1.jsonへの反映"
+    ],
+    "next_actions": [
+     "E1.json に判定条件を反映(インプレッション、CTR、冒頭30秒維持、平均視聴率)",
+     "品質確認の再実行と音声・画像の再生成をActionsで実施(費用約$1〜2の見込み=推定、月5,000円の枠内)",
+     "公開の承認パッケージ(非公開リンク、題名・説明・サムネ、費用、期待値、判定条件)を作成",
+     "E1長尺を非公開でアップロードして確認"
+    ],
+    "approvals_needed": [
+     "題材の方針の確認(推奨: 柱=歴史の逆転の瞬間、E1を先に出す。E3・E2は保留)。根拠 docs/research/emotion_cards/E-09_youtube_quiet_reversal_jp.md",
+     "最初の公開(承認パッケージ作成後、投稿の直前に動画・題名・説明・サムネを提示して別途承認)。現在は未承認で実行しない",
+     "PRのmainへのマージ(測定の定期実行 yt-measure.yml を動かすために必要。未承認)"
+    ],
+    "acked_directives": [
+     "D-001"
+    ]
+   },
+   "branch_last_commit": "2026-12-01T06:48:38+00:00",
+   "branch_last_subject": "youtube_quiet: STATUS.json (D-001 acked)",
+   "unacked_directives": [],
    "monthly_cap_jpy": 5000
   },
   {
    "id": "geo3d",
    "name": "3D地理・データ可視化事業(仮)",
-   "branch": "claude/epic-albattani-qohzgb",
+   "branch": "claude/beauty-sns-main",
    "session_id": "session_015qHeR7M1QQ3dRZu39NygGy",
    "state": "INVALID",
    "problems": [
@@ -128,8 +207,8 @@
     "approvals_needed": [],
     "acked_directives": []
    },
-   "branch_last_commit": "2026-12-01T06:48:05+00:00",
-   "branch_last_subject": "Registry: geo3d session; send directive D-001 (STATUS.json) to all children",
+   "branch_last_commit": "2026-12-01T06:48:40+00:00",
+   "branch_last_subject": "beauty_sns: STATUS.json per PROTOCOL (ack D-001), merge parent",
    "unacked_directives": [
     "D-001"
    ],
@@ -139,10 +218,6 @@
  "alerts": [
   "global_demand: MISSING ",
   "global_demand: unacknowledged directives D-001",
-  "beauty_sns: MISSING ",
-  "beauty_sns: unacknowledged directives D-001",
-  "youtube_quiet: MISSING ",
-  "youtube_quiet: unacknowledged directives D-001",
   "geo3d: INVALID updated_at is not an ISO time",
   "geo3d: unacknowledged directives D-001"
  ],
@@ -158,6 +233,30 @@
   [
    "parent",
    "3D地理事業の月間予算(提案: 試作期は月3,000円)"
+  ],
+  [
+   "beauty_sns",
+   "最初の素材の撮影・提供(オーナー/奥さん側の作業。承認ではなく依頼)"
+  ],
+  [
+   "beauty_sns",
+   "フェーズ2(外部店への無料パイロット提案・価格3水準の測定)の開始は、フェーズ1の結果の後に、別途承認が必要(現時点では未申請)"
+  ],
+  [
+   "beauty_sns",
+   "非公開の置き場(段階2)は当面作らない方針(12-01)。顧客素材が増えた時点で再判断"
+  ],
+  [
+   "youtube_quiet",
+   "題材の方針の確認(推奨: 柱=歴史の逆転の瞬間、E1を先に出す。E3・E2は保留)。根拠 docs/research/emotion_cards/E-09_youtube_quiet_reversal_jp.md"
+  ],
+  [
+   "youtube_quiet",
+   "最初の公開(承認パッケージ作成後、投稿の直前に動画・題名・説明・サムネを提示して別途承認)。現在は未承認で実行しない"
+  ],
+  [
+   "youtube_quiet",
+   "PRのmainへのマージ(測定の定期実行 yt-measure.yml を動かすために必要。未承認)"
   ]
  ],
  "total_cost_jpy": 0
