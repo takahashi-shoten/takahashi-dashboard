@@ -1,0 +1,40 @@
+{
+ "project": "beauty_sns",
+ "updated_at": "2026-12-01T15:48:37+09:00",
+ "report_by": "session_015qHeRAtiUF6hSmpjXFFQzD",
+ "progress": "フェーズ1(奥さんの店1店での実写仕上げの実測)の準備完了、最初の実写素材の到着待ち。市場検証は未実施(売上0・有料顧客0・外部への提案0)。S1はオーナー判断(12-01)で対象外・保留",
+ "achievements_since_last": [
+  "P4計画書JSONの混在文面(別商品)を修正し、フェーズ1(奥さんの店1店=提供の実測。需要の証拠には数えない)/フェーズ2(外部店、別承認)に再編(12-01、親ブランチの決定で確認済み)",
+  "最初の素材の受け取り手順 docs/projects/beauty_sns/FIRST_FOOTAGE.md、実測ログ experiments/baselines/beauty_finishing_log.csv、素材の誤コミット防止(.gitignore)を用意",
+  "footage_short.py のテスト3件を再確認(合格、合成素材)。実写素材での動作は未確認",
+  "S1を依存・待ち条件から外した(12-01オーナー判断)。ファイルは残している"
+ ],
+ "market_results": [],
+ "finance": {
+  "revenue_jpy": 0,
+  "cost_jpy": 0,
+  "profit_jpy": 0,
+  "basis": "売上は実測0。今回(11-28〜12-01)の追加費用は0(読み取り・既存コードのテストのみ)。累計の美容側費用は約820〜920円[推定、docs/BUDGET_LEDGER.md、実請求は未確認]"
+ },
+ "technical_issues": [
+  "実写素材での footage_short.py は未確認(合成素材のみ)",
+  "studio 全体のpytestは収集時エラー(studio/live_test.py)と実行時間超過で全件の結果は未確認。footage_short のテスト3件のみ確認済み"
+ ],
+ "failures_and_fixes": [],
+ "in_progress": [
+  "最初の実写素材の到着待ち(奥さんの店。受け渡しはチャット添付/共有リンク)"
+ ],
+ "next_actions": [
+  "素材が来たら受け渡し成功を確認し、footage_short.pyで1本仕上げ、確認時間・手戻りを実測ログに記録",
+  "投稿(店側)の2週間後に数字を記録",
+  "RETURN_TO_PARENT.md を週1で更新"
+ ],
+ "approvals_needed": [
+  "最初の素材の撮影・提供(オーナー/奥さん側の作業。承認ではなく依頼)",
+  "フェーズ2(外部店への無料パイロット提案・価格3水準の測定)の開始は、フェーズ1の結果の後に、別途承認が必要(現時点では未申請)",
+  "非公開の置き場(段階2)は当面作らない方針(12-01)。顧客素材が増えた時点で再判断"
+ ],
+ "acked_directives": [
+  "D-001"
+ ]
+}
