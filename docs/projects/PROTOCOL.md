@@ -1,0 +1,28 @@
+# 親子の報告・指示・監視の規約(2026-12-01、オーナー指示。恒久)
+目的: オーナーが子プロジェクトを巡回しなくても、**親(経営本部)が最新状況を取得・評価・指示・追跡**できる。実装: `studio/studio/portfolio.py`(テスト `studio/tests/test_portfolio.py`)、登録簿 `docs/projects/REGISTRY.json`。
+
+## 1. 子の義務(共通形式)
+各子は、自分のブランチの `docs/projects/<id>/STATUS.json` を、**1日1回以上と、作業の区切りごと**に更新して push する。必須キー:
+`project`(ID)/ `updated_at`(ISO、タイムゾーン付き)/ `report_by`(セッションID)/ `progress`(現在の進捗。完了率は書かない)/ `achievements_since_last`(前回以降の具体的な成果)/ `market_results`(市場検証の実測。なければ空で『実測なし』)/ `finance`{`revenue_jpy`,`cost_jpy`,`profit_jpy`,`basis`(実測/推定/未確認)}/ `technical_issues` / `failures_and_fixes` / `in_progress` / `next_actions` / `approvals_needed`(オーナーの承認が必要な事項。**ここに書いたものだけが、親からオーナーへの報告の対象になる**)/ `acked_directives`(実行した親の指示のID)。ひな形: `portfolio.STATUS_TEMPLATE`。
+- 実測・推定・未確認を区別。自己評価・作業量ではなく、**事業として何が前進したか**を書く。
+
+## 2. 親の機能(実装済み・テスト済み)
+| 機能 | 実装 | 状態 |
+|---|---|---|
+| 報告収集・統合 | `python -m studio.portfolio collect` → `docs/projects/PORTFOLIO.md` / `.json`。各子のブランチを `git fetch` し、STATUS.json を読む。**要求された時は、保存済みの古い報告を読み上げず、このコマンドで最新を取得してから答える** | 実動作確認済み(下の検証記録) |
+| 新規子の自動追加 | `portfolio new ID 名前 ブランチ接頭辞` で、`docs/projects/ID/`(README・TASKS・STATUS.json・INBOX)を作り、REGISTRY.json に登録。さらに、**登録がなくても、`origin/claude/*` に `docs/projects/*/STATUS.json` を置いた子は、自動で発見され UNREGISTERED と表示される** | テスト済み。実動作確認済み(geo3dで) |
+| 異常検知 | 報告が古い(STALE。既定36時間)/ 報告なし(MISSING)/ 必須項目欠落(INVALID)/ 未登録(UNREGISTERED)/ 指示の未確認(unacked)/ 費用が上限超過 / 報告が新しいのにコミットがない | テスト済み |
+| 指示の伝達 | `portfolio send ID "文"` → `docs/projects/ID/INBOX_FROM_PARENT.md` に D-番号つきで追記。子は実行後 `acked_directives` に書く。**即時の連絡は、親のセッションから `send_message`(実動作確認済み)** | テスト済み |
+| 子セッションの生死 | 親のセッションが `list_sessions`/`get_session` で確認(コマンドでは取れない) | 手動(親の手順) |
+| 定期実行 | 親・子のセッションを、予定の時刻に起こす scheduled task(下の3) | 実装(下の検証記録で状態を明記) |
+
+## 3. 定期実行(Claude Codeの scheduled task。GitHub Actionsは、mainに無いワークフローは動かない)
+- 子: 1日1回、`STATUS.json` を更新して push するよう、子のセッションを起こす。
+- 親: 1日1回、`collect` を実行 → 評価(`PORTFOLIO_REVIEW.md`)→ 異常があれば子に指示、オーナーの承認が要る事項は、オーナーへ報告。
+- 止め方: scheduled task を無効にする(`update_trigger enabled=false`)。費用: セッションの利用量(月3万円への算入は、オーナー未決のまま)。
+
+## 4. 親の経営判断(`PORTFOLIO_REVIEW.md`)
+収集した事実を並べるだけでなく、親が評価する: 事業間の優先順位、費用対効果、予算配分(月3万円は全体)、技術共有(重複開発の防止)、改善・拡大・縮小・撤退。承認済みの権限・予算の範囲で改善指示を出し(`send`)、次の収集で、実行結果まで追跡する。承認が必要なものだけ、オーナーに報告。
+
+## 5. 新規の子を立ち上げる手順(親)
+1. `python -m studio.portfolio new ID "名前" claude/ID-`(登録とひな形)。2. README・START_PROMPT・TASKS を書く。3. `create_session`(START_PROMPT を送る)。4. REGISTRY.json に session_id を書く。5. 子のセッションに、日次の scheduled task を作る。6. 最初の STATUS.json が来るまで、collect が MISSING で警告する(=忘れても検知される)。
