@@ -1,0 +1,27 @@
+name: yt-upload-test
+# 非公開アップロード試験(オーナー承認 2026-12-01、公開は含まない)。private固定。自ブランチへのpushで1回動く。
+on:
+  push:
+    branches: [claude/youtube-quiet-work]
+    paths: [".github/workflows/yt-upload-test.yml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      YT_OAUTH_CLIENT_ID: ${{ secrets.YT_OAUTH_CLIENT_ID }}
+      YT_OAUTH_CLIENT_SECRET: ${{ secrets.YT_OAUTH_CLIENT_SECRET }}
+      YT_OAUTH_REFRESH_TOKEN: ${{ secrets.YT_OAUTH_REFRESH_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests pillow
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - name: Private upload (private only)
+        working-directory: studio
+        run: python -m studio.upload_test
