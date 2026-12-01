@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-01T16:02:19.704475+09:00",
+ "generated_at": "2026-12-01T17:20:28.150090+09:00",
  "rows": [
   {
    "id": "parent",
@@ -293,6 +293,64 @@
    "branch_last_subject": "geo3d: ack D-001 (STATUS.json created and pushed)",
    "unacked_directives": [],
    "monthly_cap_jpy": null
+  },
+  {
+   "id": "fortune_ai",
+   "name": "AI占い収益化事業",
+   "branch": "claude/fortune-ops",
+   "session_id": "session_015qHeRBBosA6VfVKaV6LrKq",
+   "state": "OK",
+   "problems": [],
+   "status": {
+    "project": "fortune_ai",
+    "updated_at": "2026-12-01T17:19:55+09:00",
+    "report_by": "session_015qHeRBBosA6VfVKaV6LrKq",
+    "progress": "計算エンジン(太陽/月星座・天体位置・数秘・九星・四柱)を実装しテスト7件合格。ココナラ既存CSVの再集計で売れ筋の構造と標本の限界を記録。商品見本は骨組み(607文字)で販売品質には未達。Wikidata取得と規約ページ保存はActions(fortune-probe)で実行待ち。市場実験は未開始(承認待ち)。",
+    "achievements_since_last": [
+     "fortune_engine/: 計算エンジン実装済み・模擬テスト済み(既知値: 2000-01-01=戊午日、立春2024=2/4、太陽星座境界)。ephem(MIT)採用、pyswisseph(AGPLv3)は不採用=ライセンスをPyPIメタデータで確認(2026-12-01)",
+     "MARKET_COMPARISON_2026-12-01.md: 45出品の再集計。標本に0件の出品が無く、売れていない競合との比較は未達と明記。候補3件(ボリュームタロット/年運総合/相性。相性は購入証拠なし)",
+     "商品見本生成器(fortune_engine/sample_report.py): 再現可能なカード抽選+計算結果。AI明示・保証なしの文言入り。生成時間0.004秒、費用0円(AI未使用の骨組み)",
+     "fortune_research/probe.py と .github/workflows/fortune-probe.yml を追加(Wikidata人物サンプルと規約ページ13件の該当箇所を保存。push後に実行)",
+     "規約確認(Actions run 46605743239): 日本でStripeは『Psychic services and fortune tellers』を禁止(原文全文を保存)。→ 自前サイト決済は別の決済会社の確認が済むまで不可。YouTube/TikTokはAI生成の開示/ラベルが必要",
+     "研究基盤の最初の実取得(実測): Wikidata(CC0)から日本国籍の俳優979人(生年月日あり)。出生時刻付きは0件=時刻依存の占術(時柱・アセンダント)は検証できず、日付のみで検証可能な仮説(太陽星座・数秘・九星・日柱)に限る"
+    ],
+    "market_results": [],
+    "finance": {
+     "revenue_jpy": 0,
+     "cost_jpy": 0,
+     "profit_jpy": 0,
+     "basis": "実測: 本セッションの支出0円(AI API未使用)。売上なし"
+    },
+    "technical_issues": [
+     "サンドボックスはWikidata・各規約サイトに接続不可(403/接続失敗)。公開取得はActions経由。新規ワークフローは自ブランチのpushで起動する設計(未確認: 起動の成否)",
+     "四柱推命の日柱は23時台の扱いに流派差。現状は暦日固定。時柱は出生時刻が必要"
+    ],
+    "failures_and_fixes": [
+     "テストの期待値(数秘 1990-5-17)を暗算ミスで誤記→手計算で修正。エンジン側は正しかった。常に通る無意味なアサーションは削除"
+    ],
+    "in_progress": [
+     "fortune-probe の実行結果の取り込み(規約・Wikidata件数)",
+     "商品見本の品質向上(AI下書き→品質確認)"
+    ],
+    "next_actions": [
+     "Instagram/X/Etsyの占い関連規定の確認(取得不可分は別経路)、景表法・特商法の条項単位の確認",
+     "ココナラ占いの売れていない裾の追加取得(公開ページのみ・3秒間隔)",
+     "仮説1件の事前登録(Wikidata 979人+対照群。職業×太陽星座など。多重比較の補正つき)",
+     "候補1の見本を販売品質へ(AI下書き+品質確認)し原価・時間を実測"
+    ],
+    "approvals_needed": [
+     "月3,000円の実験・生成予算(提案。月3万円は全体合計)",
+     "(将来)出品投稿はオーナー。出品文・価格・AI明示の文面は投稿前に提示する",
+     "自前サイト・決済を使う場合は、占い師を許可する決済会社の確認と契約が必要(Stripeは日本で禁止)。当面はココナラ内のみで検討"
+    ],
+    "acked_directives": [
+     "D-001"
+    ]
+   },
+   "branch_last_commit": "2026-12-01T08:20:17+00:00",
+   "branch_last_subject": "fortune: ack D-001",
+   "unacked_directives": [],
+   "monthly_cap_jpy": null
   }
  ],
  "alerts": [],
@@ -360,6 +418,18 @@
   [
    "geo3d",
    "(将来)動画の公開・チャンネル作成は、承認パッケージ作成後に別途依頼"
+  ],
+  [
+   "fortune_ai",
+   "月3,000円の実験・生成予算(提案。月3万円は全体合計)"
+  ],
+  [
+   "fortune_ai",
+   "(将来)出品投稿はオーナー。出品文・価格・AI明示の文面は投稿前に提示する"
+  ],
+  [
+   "fortune_ai",
+   "自前サイト・決済を使う場合は、占い師を許可する決済会社の確認と契約が必要(Stripeは日本で禁止)。当面はココナラ内のみで検討"
   ]
  ],
  "total_cost_jpy": 50

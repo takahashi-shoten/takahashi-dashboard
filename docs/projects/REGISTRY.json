@@ -61,10 +61,11 @@
    "kind": "child",
    "branch": "",
    "branch_prefix": "claude/fortune-",
-   "session_id": "",
+   "session_id": "session_015qHeRBBosA6VfVKaV6LrKq",
    "status_path": "docs/projects/fortune_ai/STATUS.json",
    "stale_hours": 36,
-   "monthly_cap_jpy": null
+   "monthly_cap_jpy": null,
+   "daily_trigger_id": "trig_012Vo2DfJiefht1GZqtGem85"
   }
  ]
 }
