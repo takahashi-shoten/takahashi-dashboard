@@ -122,3 +122,6 @@ Appleレビュー約3,100件→感情カード E-02〜E-04、売上順22か国�
 
 ## 2026-12-01 YouTube: 非公開アップロード試験(承認済み・公開は含まない)
 承認の根拠: 親ブランチ DECISIONS 12-01、TASKS末尾、BUDGET_LEDGER(親セッションからの連絡も同内容。記録で確認)。実施: `studio/studio/upload_test.py` + `yt-upload-test.yml`(private固定)。Actions run 46558521629 成功: 5秒の合成クリップ(E1ではない)を非公開で上げ、video_stats で `privacyStatus=private` を確認、video_id `nG0MkjCAgfg`。状態: **アップロードは実動作確認済み(非公開・1回)**。未確認: E1相当の長尺(19分)での上げ下ろし、処理完了後の挙動、測定(動画が公開されるまでAnalyticsは空)。YouTube Studioに非公開のテスト動画が1本残る(オーナーが削除可)。費用0円(Actions無料枠)。公開・PRマージは未承認のまま。
+
+## 2026-12-01 YouTube: 親の報告規約(D-001)に対応
+`docs/projects/youtube_quiet/STATUS.json` を共通形式で作成、`acked_directives` に D-001。以後、1日1回以上と作業の区切りごとに更新。REGISTRY.json にyoutube_quietの登録があるかは親側の管理(未登録でも自動発見される規約)。
