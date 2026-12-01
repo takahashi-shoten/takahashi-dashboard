@@ -7,8 +7,7 @@ def get(u, timeout=60):
     req = urllib.request.Request(u, headers={"User-Agent": UA, "Accept": "application/sparql-results+json, text/html"})
     with urllib.request.urlopen(req, timeout=timeout) as r: return r.status, r.read().decode("utf-8", "ignore")
 # 1) Wikidata: 生年月日が日精度で入っている人物(人間)のサンプル。時刻情報の有無を測る
-Q = """SELECT ?p ?pLabel ?dob ?occLabel WHERE { ?p wdt:P31 wd:Q5; wdt:P569 ?dob. ?p wdt:P106 ?occ.
- FILTER(YEAR(?dob) > 1850 && YEAR(?dob) < 2000) SERVICE wikibase:label { bd:serviceParam wikibase:language "en". } } LIMIT 5000"""
+Q = """SELECT ?p ?dob ?occ WHERE { ?p wdt:P31 wd:Q5; wdt:P569 ?dob; wdt:P106 wd:Q33999; wdt:P27 wd:Q17. BIND(wd:Q33999 AS ?occ) } LIMIT 1000"""  # 日本国籍の俳優(軽量。ラベル無し)
 res = {}
 try:
     st, b = get("https://query.wikidata.org/sparql?format=json&query=" + urllib.parse.quote(Q), 120)
@@ -43,6 +42,7 @@ for k, u in URLS.items():
             last = m.start(); sn.append(t[max(0, m.start() - 150): m.start() + 350])
             if len(sn) >= 20: break
         pages[k] = {"url": u, "status": st, "chars": len(t), "snippets": sn}
+        if k.startswith("stripe"): open(os.path.join(out, k + "_fulltext.txt"), "w").write(t)  # 出典として全文保存(公開規約)
     except Exception as e:
         pages[k] = {"url": u, "status": getattr(e, "code", 0), "error": str(e)[:120]}
     time.sleep(3)
