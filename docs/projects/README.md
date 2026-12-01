@@ -13,3 +13,5 @@
 - 子セッションの開始: 2026-11-28(session_015qHeRAtiUF6hSmpjXFFQzD)。最初の報告(現在地・未承認事項・次の作業を3行ずつ)を待つ。
 
 - 第3のプロジェクト(2026-11-28 新設): **Global Demand & AI Business Research** — 世界の購買需要とAI実現可能性の研究、消去法の候補選別、新規事業の考案、商機の供給。記録: `docs/projects/global_demand/`(README=目的・連携・規律、CANDIDATES=候補台帳、OPPORTUNITY_HANDOFF=親へ渡す商機、START_PROMPT)。親の「世界の他市場の調査」は、この新プロジェクトの出発点の資産で、以後の市場探索・候補選別の主担当は新プロジェクト。親は、商業実験・測定・自律ループに専念する(作業は継続)。
+
+- 第4のプロジェクト(2026-12-01 独立): **YouTubeチャンネル『静かなる逆転劇』** — 実験→公開→測定→診断→改善の輪を実際に回す。記録: `docs/projects/youtube_quiet/`(README=引き継ぎと承認事項、TASKS、START_PROMPT)。オーナー指示: 優先を下げず同時進行、手をつけたことは最後までやる。
