@@ -119,3 +119,6 @@ Appleレビュー約3,100件→感情カード E-02〜E-04、売上順22か国�
 
 ## 2026-12-01 geo3d: 市場照合と3D地形試作v0
 ブランチ `claude/geo3d-main`。(1) Actions `geo3d-probe` でYouTube APIから参考チャンネルを実測し、ChatGPT暫定値と照合(ヒット依存・直近低下・参入急増を確認)。`docs/research/geo3d_market_check_2026-12-01.md`。(2) AWS Terrain Tiles+numpy+FFmpegで富士山30秒の3D動画(v0)を生成、費用0円。`geo3d/terrain_render.py`、`docs/projects/geo3d/prototype/`。(3) 地形データの帰属条件を記録。未了: Blender比較、国土地理院タイル、感情カード、通常動画3本の企画。承認待ち: 予算上限(提案3,000円)。
+
+## 2026-12-02 geo3d: v1・感情カード・実験計画
+D-002(予算3,000円)確認。3D地形v1(ラベル・端処理)。コメント実測→`docs/projects/geo3d/EMOTION_CARD.md`。通常動画3本の事前登録 `EXPERIMENT_PLAN.md`。支出0円。次: G1の台本・事実確認、高精細地形、公開承認パッケージ。
