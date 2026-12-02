@@ -1,6 +1,6 @@
 """AI占い子: 公開データの実取得(Actions上で実行)。Wikidata(CC0)の人物サンプルと、各社規約ページの該当箇所。
 個人の私的データは扱わない。3秒間隔、汎用UA、公開ページのみ。Usage: python3 probe.py OUTDIR"""
-import json, re, sys, time, html, urllib.request, urllib.parse, os
+import json, re, sys, time, html, urllib.request, urllib.parse, urllib.error, os
 UA = "fortune-research-bot/0.1 (public-data research; contact via repository issues)"
 out = sys.argv[1]; os.makedirs(out, exist_ok=True)
 def get(u, timeout=60):
@@ -13,13 +13,18 @@ for g, occ in GROUPS.items():
     Q = ("SELECT ?p ?dob WHERE { ?p wdt:P31 wd:Q5; wdt:P106 wd:%s; wdt:P27 wd:Q17; p:P569 ?st. ?st psv:P569 ?v. ?v wikibase:timeValue ?dob; wikibase:timePrecision 11. "
          "FILTER(YEAR(?dob) >= 1850 && YEAR(?dob) < 2000) } LIMIT 1000") % occ
     try:
-        st, b = get("https://query.wikidata.org/sparql?format=json&query=" + urllib.parse.quote(Q), 120)
+        for attempt in range(3):  # Wikidataは障害時に1分1リクエスト制限(429)。待って再試行
+            try:
+                st, b = get("https://query.wikidata.org/sparql?format=json&query=" + urllib.parse.quote(Q), 120); break
+            except urllib.error.HTTPError as e:
+                if e.code != 429 or attempt == 2: raise
+                time.sleep(75)
         rows = [{"p": r["p"]["value"].rsplit("/", 1)[-1], "dob": r["dob"]["value"]} for r in json.loads(b)["results"]["bindings"]]
         res["wikidata"][g] = {"status": st, "rows": len(rows), "distinct_people": len({r["p"] for r in rows}), "license": "CC0"}
         json.dump(rows, open(os.path.join(out, "wd_%s.json" % g), "w"), ensure_ascii=False)
     except Exception as e:
         res["wikidata"][g] = {"error": str(e)[:200], "status": getattr(e, "code", 0)}
-    time.sleep(5)
+    time.sleep(75)
 # 2) 規約ページ: キーワード周辺のみ保存
 URLS = {  # 規約ページは前回確認済みのため今回は再取得しない
 }
