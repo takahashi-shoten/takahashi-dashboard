@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
   push:
     branches: [claude/fortune-ops]
-    paths: [fortune_research/probe.py]
+    paths: [fortune_research/probe.py, fortune_research/pay_probe.py]
 permissions:
   contents: write
 jobs:
@@ -12,8 +12,8 @@ jobs:
     timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
-      - name: Run probe
-        run: python3 fortune_research/probe.py docs/projects/fortune_ai/data/probe_${{ github.run_id }}
+      - name: Run pay probe
+        run: python3 fortune_research/pay_probe.py docs/projects/fortune_ai/data/pay_${{ github.run_id }}
       - name: Commit results
         if: always()
         run: |
