@@ -10,3 +10,8 @@
 | PayPay加盟店 | https://paypay.ne.jp/guidelines/merchant/ | 404。**未確認** | 正しいURLを探す |
 | 景表法・特商法・個人情報保護法 | caa.go.jp、no-trouble.caa.go.jp、ppc.go.jp | トップページのみ取得。**条項単位の確認は未了** | 条項の確認が必要 |
 **結論(事実)**: 『占い師』は決済会社で禁止されうる業種。販売はまずココナラ内に限り、自前サイト・独自決済は、**決済契約の可否を確認するまで検討しない**。
+
+## 追記 2026-12-02(決済・販売経路。原文 `data/pay_46887573870/`。詳細は `HUMAN_STEPS.md`)
+- Paddle: 『Digital services associated with pseudo-science, including clairvoyance, horoscopes, fortune-telling』は販売不可(paddle.com/help/start/intro-to-paddle/what-am-i-not-allowed-to-sell-on-paddle)→不可
+- Gumroad(gumroad.com/prohibited『A note on fortune tellers』): 結果を断言する予言・助言として売る鑑定・施術者への継続相談は禁止。占星術・タロット・数秘・出生図の素材、ガイド、チャート生成ツール、作成済みレポート、『内省/娯楽として売り、起こることを具体的に約束しない単発の個別鑑定』は許可→条件付きで可
+- PayPal/Square/Lemon Squeezy/Ko-fi/BASE/PAY.JP/Univapay/fincode: 取得本文に占い関連の語なし=許可の根拠にならない→未確認。note/BOOTH/STORES/KOMOJU: 取得不可→未確認
