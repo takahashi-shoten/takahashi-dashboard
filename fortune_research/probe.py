@@ -6,22 +6,24 @@ out = sys.argv[1]; os.makedirs(out, exist_ok=True)
 def get(u, timeout=60):
     req = urllib.request.Request(u, headers={"User-Agent": UA, "Accept": "application/sparql-results+json, text/html"})
     with urllib.request.urlopen(req, timeout=timeout) as r: return r.status, r.read().decode("utf-8", "ignore")
-# 1) Wikidata: 生年月日が日精度で入っている人物(人間)のサンプル。時刻情報の有無を測る
-Q = """SELECT ?p ?dob ?occ WHERE { ?p wdt:P31 wd:Q5; wdt:P569 ?dob; wdt:P106 wd:Q33999; wdt:P27 wd:Q17. BIND(wd:Q33999 AS ?occ) } LIMIT 1000"""  # 日本国籍の俳優(軽量。ラベル無し)
-res = {}
-try:
-    st, b = get("https://query.wikidata.org/sparql?format=json&query=" + urllib.parse.quote(Q), 120)
-    rows = json.loads(b)["results"]["bindings"]
-    ids = {r["p"]["value"] for r in rows}
-    with_time = [r for r in rows if not re.search(r"T00:00:00Z$", r["dob"]["value"])]
-    res["wikidata"] = {"status": st, "rows": len(rows), "distinct_people": len(ids), "dob_with_nonmidnight_time": len(with_time),
-                       "example_fields": ["p(QID)", "dob", "occupation"], "license": "CC0(Wikidata公式)", "note": "日付のみ。時刻付きは極めて稀か偽の値の可能性。人物単位の検証前"}
-    json.dump(rows, open(os.path.join(out, "wikidata_sample.json"), "w"), ensure_ascii=False)
-except Exception as e:
-    res["wikidata"] = {"error": str(e)[:200], "status": getattr(e, "code", 0)}
-time.sleep(3)
+# 1) Wikidata: R-1(事前登録 docs/projects/fortune_ai/research/PREREG_R1_2026-12-02.md)。日精度の生年月日のみ。群ごと最大1000件
+GROUPS = {"actor": "Q33999", "athlete": "Q2066131", "scientist": "Q901"}
+res = {"wikidata": {}}
+for g, occ in GROUPS.items():
+    Q = ("SELECT ?p ?dob WHERE { ?p wdt:P31 wd:Q5; wdt:P106 wd:%s; wdt:P27 wd:Q17; p:P569 ?st. ?st psv:P569 ?v. ?v wikibase:timeValue ?dob; wikibase:timePrecision 11. "
+         "FILTER(YEAR(?dob) >= 1850 && YEAR(?dob) < 2000) } LIMIT 1000") % occ
+    try:
+        st, b = get("https://query.wikidata.org/sparql?format=json&query=" + urllib.parse.quote(Q), 120)
+        rows = [{"p": r["p"]["value"].rsplit("/", 1)[-1], "dob": r["dob"]["value"]} for r in json.loads(b)["results"]["bindings"]]
+        res["wikidata"][g] = {"status": st, "rows": len(rows), "distinct_people": len({r["p"] for r in rows}), "license": "CC0"}
+        json.dump(rows, open(os.path.join(out, "wd_%s.json" % g), "w"), ensure_ascii=False)
+    except Exception as e:
+        res["wikidata"][g] = {"error": str(e)[:200], "status": getattr(e, "code", 0)}
+    time.sleep(5)
 # 2) 規約ページ: キーワード周辺のみ保存
-URLS = {
+URLS = {  # 規約ページは前回確認済みのため今回は再取得しない
+}
+URLS_OLD = {
  "instagram_terms": "https://help.instagram.com/581066165581870", "instagram_community": "https://help.instagram.com/477434105621119",
  "tiktok_community": "https://www.tiktok.com/community-guidelines/ja-jp", "youtube_policies": "https://support.google.com/youtube/answer/2801973?hl=ja",
  "x_rules": "https://help.x.com/ja/rules-and-policies/x-rules", "stripe_prohibited_jp": "https://stripe.com/ja-jp/legal/restricted-businesses",
