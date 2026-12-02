@@ -29,7 +29,7 @@ for k, u in URLS.items():
     snips, last = [], -999
     for m in re.finditer(KW, t, re.I):
         if m.start() - last < 500: continue
-        last = m.start(); snips.append(t[max(0, m.start() - 200): m.start() + 450])
+        last = m.start(); snips.append(re.sub(r"\b(sk|pk|rk|whsec)_(test|live)?_?[A-Za-z0-9]{8,}", "[REDACTED-KEY]", t[max(0, m.start() - 200): m.start() + 450]))
         if len(snips) >= 22: break
     out[k] = {"url": u, "status": st, "chars": len(t), "snippets": snips}
     time.sleep(2)
