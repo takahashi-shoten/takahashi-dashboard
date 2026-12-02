@@ -36,25 +36,52 @@ def colour(h):
     xs = [r[0] for r in RAMP]
     return np.stack([np.interp(h, xs, [r[1][c] for r in RAMP]) for c in range(3)], -1)
 
-def render(h, col, mpp, t, T, exag=1.8):
-    n = h.shape[0]
-    gx = (np.arange(n) - n / 2) * mpp
-    X, Y = np.meshgrid(gx, gx[::-1])
-    # camera: orbit around Fuji summit region, slow descent then rise
+LABELS = [("富士山", 35.3606, 138.7274), ("駿河湾", 35.0500, 138.6800), ("箱根", 35.2330, 139.0230)]
+
+def ll_to_xy(lat, lon, mpp, n):
+    tx = (lon + 180) / 360 * 2 ** Z
+    ty = (1 - math.asinh(math.tan(math.radians(lat))) / math.pi) / 2 * 2 ** Z
+    return ((tx - X0) * 256 - n / 2) * mpp, (n / 2 - (ty - Y0) * 256) * mpp, (tx - X0) * 256, (ty - Y0) * 256
+
+def camera(t, T):
     cx, cy = 0.0 + 6000, -4000
     u = t / T
     ang = np.radians(200 + 160 * u)
     R = 90000 - 55000 * np.sin(np.pi * u) ** 0.8
     cam_h = 9000 + 15000 * (1 - np.sin(np.pi * u))
     cam = np.array([cx + R * np.cos(ang), cy + R * np.sin(ang), cam_h])
-    tgt = np.array([cx, cy, 1500.0])
-    f = tgt - cam; f /= np.linalg.norm(f)
+    f = np.array([cx, cy, 1500.0]) - cam; f /= np.linalg.norm(f)
     r = np.cross(f, [0, 0, 1.0]); r /= np.linalg.norm(r)
-    up = np.cross(r, f)
+    return cam, f, r, np.cross(r, f)
+
+FOC = 0.9 * W / (2 * math.tan(math.radians(25)))
+
+def labels(img_pil, h, mpp, t, T, exag=1.8, alpha=255):
+    n = h.shape[0]
+    cam, f, r, up = camera(t, T)
+    d = ImageDraw.Draw(img_pil, "RGBA"); font = ImageFont.truetype(FONT, 26)
+    for name, lat, lon in LABELS:
+        x, y, px, py = ll_to_xy(lat, lon, mpp, n)
+        if not (0 <= px < n and 0 <= py < n): continue
+        z = h[int(py), int(px)] * exag + 600
+        p = np.array([x, y, z]) - cam; zc = p @ f
+        if zc < 2000: continue
+        sx, sy = W / 2 + FOC * (p @ r) / zc, H / 2 - FOC * (p @ up) / zc
+        if 20 < sx < W - 150 and 20 < sy < H - 170:
+            d.ellipse([sx - 5, sy - 5, sx + 5, sy + 5], fill=(255, 255, 255, alpha), outline=(0, 0, 0, alpha))
+            d.text((sx + 10, sy - 16), name, font=font, fill=(255, 255, 255, alpha), stroke_width=3, stroke_fill=(0, 0, 0, alpha))
+
+def render(h, col, mpp, t, T, exag=1.8):
+    n = h.shape[0]
+    gx = (np.arange(n) - n / 2) * mpp
+    X, Y = np.meshgrid(gx, gx[::-1])
+    cam, f, r, up = camera(t, T)
+    cx, cy = 0.0 + 6000, -4000
+    u = t / T
     P = np.stack([X - cam[0], Y - cam[1], h * exag - cam[2]], -1).reshape(-1, 3)
     zc = P @ f
     ok = zc > 500
-    foc = 0.9 * W / (2 * math.tan(math.radians(25)))
+    foc = FOC
     sx = (W / 2 + foc * (P @ r) / np.where(ok, zc, 1)).astype(np.int32)
     sy = (H / 2 - foc * (P @ up) / np.where(ok, zc, 1)).astype(np.int32)
     sel = ok & (sx >= 0) & (sx < W - 1) & (sy >= 0) & (sy < H - 1)
@@ -77,8 +104,9 @@ def render(h, col, mpp, t, T, exag=1.8):
     img[py[order], px[order]] = c[idx[order]]
     return img
 
-def overlay(img, t, T):
+def overlay(img, t, T, h=None, mpp=None):
     im = Image.fromarray(np.clip(img, 0, 255).astype(np.uint8))
+    if h is not None: labels(im, h, mpp, t, T, alpha=int(255 * min(1, t / 2, (T - t) / 1.5)))
     d = ImageDraw.Draw(im, "RGBA")
     big, small = ImageFont.truetype(FONT, 54), ImageFont.truetype(FONT, 22)
     a = int(255 * min(1, t / 1.5, (T - t) / 1.5))
@@ -87,19 +115,26 @@ def overlay(img, t, T):
     d.text((48, H - 52), "標高データ: AWS Terrain Tiles (SRTM等) ・ 地形を縦1.8倍に強調 ・ 試作映像(非公開)", font=small, fill=(230, 230, 230, a))
     return np.asarray(im)
 
+def taper(h, col, m=110):
+    n = h.shape[0]
+    d = np.minimum.reduce(np.meshgrid(np.minimum(np.arange(n), n - 1 - np.arange(n)), np.minimum(np.arange(n), n - 1 - np.arange(n))))
+    w = np.clip(d / m, 0, 1); w = w * w * (3 - 2 * w)
+    return h * w, col * w[..., None] + np.array([200, 215, 235]) * (1 - w[..., None])
+
 def main(out, T=30, fps=24):
     t0 = time.time()
     h = dem()
     mpp = 156543.03392 * math.cos(math.radians(35.36)) / 2 ** Z
     h = np.maximum(h, 0)
     col = colour(h) * (0.45 + 0.75 * shade(h, mpp))[..., None]
+    h, col = taper(h, col)
     print("dem", h.shape, "max", h.max(), "mpp", round(mpp, 1), "load s", round(time.time() - t0, 1), flush=True)
     ff = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(fps),
                            "-i", "-", "-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", "20", out], stdin=subprocess.PIPE)
     nf = int(T * fps)
     for i in range(nf):
         t = i / fps
-        ff.stdin.write(overlay(render(h, col, mpp, t, T), t, T).tobytes())
+        ff.stdin.write(overlay(render(h, col, mpp, t, T), t, T, h, mpp).tobytes())
         if i % 48 == 0: print("frame", i, "/", nf, round(time.time() - t0, 1), "s", flush=True)
     ff.stdin.close(); ff.wait()
     print("done", out, "total s", round(time.time() - t0, 1))
