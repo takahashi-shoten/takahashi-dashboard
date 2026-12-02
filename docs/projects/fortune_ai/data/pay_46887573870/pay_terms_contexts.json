@@ -1,0 +1,33 @@
+{
+ "gumroad_terms": {
+  "url": "https://gumroad.com/terms",
+  "chars": 110842,
+  "hit_contexts": []
+ },
+ "gumroad_payouts_help": {
+  "url": "https://gumroad.com/help/article/260-your-payout-settings-page",
+  "chars": 6374,
+  "hit_contexts": []
+ },
+ "gumroad_discover": {
+  "url": "https://gumroad.com/discover",
+  "chars": 358,
+  "hit_contexts": []
+ },
+ "paddle_prohibited": {
+  "url": "https://www.paddle.com/help/start/intro-to-paddle/what-am-i-not-allowed-to-sell-on-paddle",
+  "chars": 11980,
+  "hit_contexts": [
+   "r courses for which the business is not the owner or creator of the underlying product, or does not have the authority to resell Travel Services, including but not limited to reservation services, travel clubs, timeshares Digital services associated with pseudo-science, including but not limited to clairvoyance, horoscopes, fortune-telling Medical advice, including but not limited to any product or service that provides advice (e.g., weight loss, muscle building) Content generation, including but not limited to : Human-like faces in realistic, stylized, or animated forms (Restricted Category) "
+  ]
+ },
+ "gumroad_prohibited": {
+  "url": "https://gumroad.com/prohibited",
+  "chars": 7348,
+  "hit_contexts": [
+   "d to physical or digital goods or services or otherwise exit the virtual world deceptive marketing practices door-to-door sales drug paraphernalia essay mills/paper mills extended warranties flea markets food products and ingredients (including consumer packaged goods, livestock, plants, and seeds) fortune tellers. See the note on fortune tellers below. gambling (including legal gambling where the cardholder is not present when the bet is made, lotteries, illegal gambling, internet gambling, sports forecasting and odds making). See the note on gambling below. government IDs or documents which ",
+   "es characters who are minors, are depicted as minors, or are suggested to be minors in any sexual or sensual context) shipping/forwarding brokers substances designed to mimic illegal drugs telemarketing timeshares tobacco products weapons or ammunition wire transfers or money orders eSIMs A note on fortune tellers. The fortune teller entry above covers operating a prediction service: concrete claims about what will happen to a buyer, and readings framed as medical, legal or financial advice. It also covers open-ended personal consultations sold as access to a practitioner who will tell the buy",
+   "er entry above covers operating a prediction service: concrete claims about what will happen to a buyer, and readings framed as medical, legal or financial advice. It also covers open-ended personal consultations sold as access to a practitioner who will tell the buyer what to do. It does not cover astrology, tarot, numerology, birth-chart and divination material sold for insight, reflection or entertainment. That work has its own Discover category , and courses, decks, guidebooks, chart-generation tools and pre-written reports are all allowed. A one-off personalized reading is also allowed wh"
+  ]
+ }
+}
