@@ -1,12 +1,12 @@
 {
  "project": "youtube_quiet",
- "updated_at": "2026-12-02T10:52:56+09:00",
+ "updated_at": "2026-12-02T22:04:32+09:00",
  "report_by": "session_youtube_quiet(作業ブランチ claude/youtube-quiet-work)",
  "progress": "動画0本・公開0本・収益0円(実測)。E1台本修正済み(script_v2)・判定条件を事前登録済み。品質確認の再実行は、Anthropic APIの残高不足で失敗(12-02)=E1の再生成・公開準備が停止中。非公開アップロードと測定の接続は実動作確認済み。公開は未承認。",
  "achievements_since_last": [
-  "D-002実行: 題材方針・PRマージの承認を、DECISIONS 12-02で記録確認",
-  "main の yt-measure の定期実行: 12-01 03:11 の run 46566711375 は success(公開動画なし=測定対象なし、実測)。OAuth check(run 46790302623, main, 12-02)=成功、scopes_missing []、analytics ok [実測]",
-  "E1台本v2の品質確認を Actions(key-check qarerun、run 46790477191)で実行 → Anthropic API 400『credit balance too low』で失敗 [実測]"
+  "D-003実行: docs/projects/youtube_quiet/HUMAN_STEPS.md を作成(人間必須ステップ4件、AIに置換した項目、未確認項目、オーナー時間の記録表)",
+  "サムネ設定(thumbnails.set)を、非公開のテスト動画で実測=成功(run 46887318203)。オーナー作業ではないと判明 [実測]",
+  "youtube.set_thumbnail を追加(studio/studio/youtube.py)"
  ],
  "market_results": [],
  "finance": {
@@ -26,16 +26,18 @@
   "優先3の残り: 題名・サムネの確定(題名は『逆転』の感情を前面にするか検討)"
  ],
  "next_actions": [
-  "残高が戻り次第: qarerun を再実行(約$0.6の見込み=推定)→ 未確認の件数を確認 → 音声・画像を再生成(約$1〜2の見込み=推定)",
-  "公開の承認パッケージ(題名・説明・サムネ・費用・期待値・判定条件)を作成",
-  "残高待ちの間: 題名・説明・サムネ案の確定とパッケージの下書き"
+  "バナーのAI設定(channelBanners.insert+channels.update)を非公開で試す",
+  "長尺(15分超)の非公開アップロードをActionsで実測",
+  "クレジット購入後: E1台本v2の品質確認→音声・画像の再生成→承認パッケージ",
+  "題名・説明・サムネ案の確定(AIが決定)"
  ],
  "approvals_needed": [
-  "Anthropic API のクレジット購入(残高不足で、E1の品質確認・再生成が停止中。金額はオーナーが決定。費用の発生=承認が必要)",
-  "最初の公開(承認パッケージ作成後、投稿の直前に動画・題名・説明・サムネを提示して別途承認)"
+  "Anthropic API のクレジット購入(決済のため避けられない。残高不足で品質確認が停止中。理由・手順は HUMAN_STEPS.md #1)",
+  "最初の公開(承認パッケージ作成後に提示。避けられない=オーナー規則)"
  ],
  "acked_directives": [
   "D-001",
-  "D-002"
+  "D-002",
+  "D-003"
  ]
 }

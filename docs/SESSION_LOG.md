@@ -128,3 +128,6 @@ Appleレビュー約3,100件→感情カード E-02〜E-04、売上順22か国�
 
 ## 2026-12-02 YouTube: D-002 と残高不足
 承認(題材方針・PRマージ)をDECISIONS 12-02で確認。main の yt-measure: 12-01の定期実行 success、手動 check (run 46790302623) = scopes_missing [] / analytics ok。E1台本v2の品質確認(key-check qarerun、topic=claude/youtube-qa-v2、run 46790477191)は、Anthropic API 400『credit balance too low』で失敗。再試行せず、approvals_needed にクレジット購入を記載。費用0円。定期実行の履歴が12-01 03:11で止まっている点は原因未確認。
+
+## 2026-12-02 YouTube: D-003(人間必須ステップ)
+`HUMAN_STEPS.md` を作成。避けられないのは、API決済(クレジット)・最初の公開の承認・PRマージ・将来の収益化契約のみ。サムネ設定は実測でAI可能(run 46887318203)。バナーはAIで試す。題材方針をオーナーに確認させたのは不要だった(自己点検に記載)。費用0円。
