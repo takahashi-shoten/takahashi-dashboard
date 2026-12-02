@@ -161,6 +161,20 @@ def set_privacy(video_id, privacy, con, project_id, session=None, timeout=60):
     return r.json()
 
 
+def set_thumbnail(video_id, path, session=None, timeout=120):
+    """thumbnails.set (<=2MB, PNG/JPEG). 403 usually = channel not verified (phone) -> a human step, see docs/projects/youtube_quiet/HUMAN_STEPS.md."""
+    data = Path(path).read_bytes()
+    if len(data) > 2 * 1024 * 1024:
+        raise YouTubeError("thumbnail larger than 2MB")
+    ctype = "image/png" if str(path).lower().endswith(".png") else "image/jpeg"
+    s = session or requests
+    r = s.post("https://www.googleapis.com/upload/youtube/v3/thumbnails/set", params={"videoId": video_id, "uploadType": "media"},
+               timeout=timeout, data=data, headers={**_auth(session), "Content-Type": ctype})
+    if r.status_code != 200:
+        raise _err(r, "set_thumbnail")
+    return r.json()
+
+
 # ---------------------------------------------------------------- measurement
 def _get(url, params, session, what, timeout=60):
     r = (session or requests).get(url, params=params, headers=_auth(session), timeout=timeout)
