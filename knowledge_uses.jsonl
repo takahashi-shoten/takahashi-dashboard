@@ -1,0 +1,13 @@
+{"knowledge_id": 18, "outcome": "inconclusive", "outcome_detail": "A/Bに有意な差なし(平均-0.03)。K18は課題文の事実と重複", "task": "outcome", "used_at": "2026-11-26T01:21:27Z", "used_in": "ablation_20261126:T1:B"}
+{"knowledge_id": 15, "outcome": "inconclusive", "outcome_detail": "A/Bに有意な差なし(平均-0.03)。K18は課題文の事実と重複", "task": "outcome", "used_at": "2026-11-26T01:21:27Z", "used_in": "ablation_20261126:T1:B"}
+{"knowledge_id": 15, "outcome": "inconclusive", "outcome_detail": "B<A(平均-0.72、C3 -1.75)。知識の適用が成果の改善に結びつかなかった", "task": "outcome", "used_at": "2026-11-26T01:21:27Z", "used_in": "ablation_20261126:T2:B"}
+{"knowledge_id": 14, "outcome": "inconclusive", "outcome_detail": "B<A(平均-0.72、C3 -1.75)。知識の適用が成果の改善に結びつかなかった", "task": "outcome", "used_at": "2026-11-26T01:21:27Z", "used_in": "ablation_20261126:T2:B"}
+{"knowledge_id": 18, "outcome": "inconclusive", "outcome_detail": "B<A(平均-0.72、C3 -1.75)。知識の適用が成果の改善に結びつかなかった", "task": "outcome", "used_at": "2026-11-26T01:21:27Z", "used_in": "ablation_20261126:T2:B"}
+{"knowledge_id": 9, "outcome": "inconclusive", "outcome_detail": "B<A(平均-0.72、C3 -1.75)。知識の適用が成果の改善に結びつかなかった", "task": "outcome", "used_at": "2026-11-26T01:21:27Z", "used_in": "ablation_20261126:T2:B"}
+{"knowledge_id": 10, "outcome": "inconclusive", "outcome_detail": "B<A(平均-0.72、C3 -1.75)。知識の適用が成果の改善に結びつかなかった", "task": "outcome", "used_at": "2026-11-26T01:21:27Z", "used_in": "ablation_20261126:T2:B"}
+{"knowledge_id": 3, "outcome": "inconclusive", "outcome_detail": "B<A(平均-0.22)。別業界への応用で、K2/K3/K7/K5は選択的に使われたが改善は示されず", "task": "outcome", "used_at": "2026-11-26T01:21:27Z", "used_in": "ablation_20261126:T3:B"}
+{"knowledge_id": 2, "outcome": "inconclusive", "outcome_detail": "B<A(平均-0.22)。別業界への応用で、K2/K3/K7/K5は選択的に使われたが改善は示されず", "task": "outcome", "used_at": "2026-11-26T01:21:27Z", "used_in": "ablation_20261126:T3:B"}
+{"knowledge_id": 7, "outcome": "inconclusive", "outcome_detail": "B<A(平均-0.22)。別業界への応用で、K2/K3/K7/K5は選択的に使われたが改善は示されず", "task": "outcome", "used_at": "2026-11-26T01:21:27Z", "used_in": "ablation_20261126:T3:B"}
+{"knowledge_id": 5, "outcome": "inconclusive", "outcome_detail": "B<A(平均-0.22)。別業界への応用で、K2/K3/K7/K5は選択的に使われたが改善は示されず", "task": "outcome", "used_at": "2026-11-26T01:21:27Z", "used_in": "ablation_20261126:T3:B"}
+{"knowledge_id": 18, "outcome": "inconclusive", "outcome_detail": "差なし(平均-0.06、位置で結果が逆転)", "task": "outcome", "used_at": "2026-11-26T01:21:27Z", "used_in": "ablation_20261126:T4:B"}
+{"knowledge_id": 15, "outcome": "inconclusive", "outcome_detail": "差なし(平均-0.06、位置で結果が逆転)", "task": "outcome", "used_at": "2026-11-26T01:21:27Z", "used_in": "ablation_20261126:T4:B"}
