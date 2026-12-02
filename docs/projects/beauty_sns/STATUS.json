@@ -1,10 +1,10 @@
 {
  "project": "beauty_sns",
- "updated_at": "2026-12-02T22:02:27+09:00",
+ "updated_at": "2026-12-03T08:44:59+09:00",
  "report_by": "session_015qHeRAtiUF6hSmpjXFFQzD",
  "progress": "フェーズ1(奥さんの店1店での実写仕上げの実測)の準備完了、最初の実写素材の到着待ち。市場検証は未実施(売上0・有料顧客0・外部への提案0)。S1はオーナー判断(12-01)で対象外・保留",
  "achievements_since_last": [
-  "D-002を実行: 人間必須ステップ一覧と削減計画 docs/projects/beauty_sns/HUMAN_STEPS.md を作成(人手の分数は未測定の推定)"
+  "前回(12-02)以降の新規成果なし。INBOX に新しい指示なし(D-001・D-002は実行済み)。最初の実写素材は未受領(intake/ に素材なし)。オーナーの手を借りた作業: 0分(実測、今回の更新)"
  ],
  "market_results": [],
  "finance": {
