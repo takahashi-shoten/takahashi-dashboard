@@ -10,21 +10,22 @@ def get(u, timeout=60):
 GROUPS = {"actor": "Q33999", "athlete": "Q2066131", "scientist": "Q901"}
 res = {"wikidata": {}}
 for g, occ in GROUPS.items():
-    Q = ("SELECT ?p ?dob WHERE { ?p wdt:P31 wd:Q5; wdt:P106 wd:%s; wdt:P27 wd:Q17; p:P569 ?st. ?st psv:P569 ?v. ?v wikibase:timeValue ?dob; wikibase:timePrecision 11. "
-         "FILTER(YEAR(?dob) >= 1850 && YEAR(?dob) < 2000) } LIMIT 1000") % occ
+    Q = ("SELECT ?p ?dob ?prec WHERE { ?p wdt:P31 wd:Q5; wdt:P106 wd:%s; wdt:P27 wd:Q17; wdt:P569 ?dob. ?p p:P569/psv:P569/wikibase:timePrecision ?prec. "
+         "FILTER(YEAR(?dob) >= 1850 && YEAR(?dob) < 2000) } LIMIT 2500") % occ  # 精度はPython側で11(日)のみに絞る
     try:
-        for attempt in range(3):  # Wikidataは障害時に1分1リクエスト制限(429)。待って再試行
+        for attempt in range(4):  # Wikidataは障害時に1分1リクエスト制限(429)。待って再試行
             try:
                 st, b = get("https://query.wikidata.org/sparql?format=json&query=" + urllib.parse.quote(Q), 120); break
             except urllib.error.HTTPError as e:
-                if e.code != 429 or attempt == 2: raise
-                time.sleep(75)
-        rows = [{"p": r["p"]["value"].rsplit("/", 1)[-1], "dob": r["dob"]["value"]} for r in json.loads(b)["results"]["bindings"]]
-        res["wikidata"][g] = {"status": st, "rows": len(rows), "distinct_people": len({r["p"] for r in rows}), "license": "CC0"}
+                if e.code != 429 or attempt == 3: raise
+                time.sleep(90)
+        allr = json.loads(b)["results"]["bindings"]
+        rows = [{"p": r["p"]["value"].rsplit("/", 1)[-1], "dob": r["dob"]["value"]} for r in allr if r["prec"]["value"] == "11"][:1000]
+        res["wikidata"][g] = {"status": st, "raw_rows": len(allr), "rows": len(rows), "distinct_people": len({r["p"] for r in rows}), "license": "CC0"}
         json.dump(rows, open(os.path.join(out, "wd_%s.json" % g), "w"), ensure_ascii=False)
     except Exception as e:
         res["wikidata"][g] = {"error": str(e)[:200], "status": getattr(e, "code", 0)}
-    time.sleep(75)
+    time.sleep(90)
 # 2) 規約ページ: キーワード周辺のみ保存
 URLS = {  # 規約ページは前回確認済みのため今回は再取得しない
 }
