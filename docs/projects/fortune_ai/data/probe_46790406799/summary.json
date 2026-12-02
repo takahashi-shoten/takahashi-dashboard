@@ -1,0 +1,22 @@
+{
+ "wikidata": {
+  "actor": {
+   "status": 200,
+   "rows": 0,
+   "distinct_people": 0,
+   "license": "CC0"
+  },
+  "athlete": {
+   "status": 200,
+   "rows": 0,
+   "distinct_people": 0,
+   "license": "CC0"
+  },
+  "scientist": {
+   "error": "HTTP Error 429: Aggressively rate-limiting to 1 req / min - this rule was created during active wdqs outage (797a132)",
+   "status": 429
+  }
+ },
+ "terms": {},
+ "observed_at": "2026-12-02T01:56:55.048186Z"
+}
