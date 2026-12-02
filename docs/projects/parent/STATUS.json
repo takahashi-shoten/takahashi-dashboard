@@ -1,0 +1,42 @@
+{
+ "project": "parent",
+ "updated_at": "2026-12-02T09:24:06+09:00",
+ "report_by": "session_015qHeR9Q4m51cJjY5VjP8x1",
+ "progress": "経営本部: 5つの子(需要研究・美容SNS・YouTube・3D地理・AI占い)を管理。日次の定期実行が初めて自動で動作(12-02朝、全子+親)。市場実験は0件(出品・公開はオーナーの承認待ち)",
+ "achievements_since_last": [
+  "日次の自動報告が初回稼働: 5つの子すべてが8:45〜8:54(JST)にSTATUS.jsonを自動更新、親の定期処理も9:23に起動(実動作確認済み)",
+  "AI占い子プロジェクトを立ち上げ、決済(Stripe)が日本で占い師を禁止していることを原文で確認"
+ ],
+ "market_results": [
+  "実測なし(売上0・公開動画0・出品0)"
+ ],
+ "finance": {
+  "revenue_jpy": 0,
+  "cost_jpy": 0,
+  "profit_jpy": 0,
+  "basis": "親の直近の費用は未集計(推定: 研究API累計は2,000円上限内)"
+ },
+ "technical_issues": [
+  "GitHub Actionsの定期実行は、mainに無いワークフローは動かない(PRのmainへのマージが承認待ち)"
+ ],
+ "failures_and_fixes": [
+  "11-26に占いを価値判断で除外していた誤りを撤回(感情起点へ)"
+ ],
+ "in_progress": [
+  "日次の収集・評価・指示",
+  "オーナーの承認待ちの整理(書類添削の出品など)"
+ ],
+ "next_actions": [
+  "オーナーの返答待ち事項の催促(1日経過)",
+  "12/8に美容SNSの素材の状況を確認",
+  "子のSTATUSの内容の評価(PORTFOLIO_REVIEW)"
+ ],
+ "approvals_needed": [
+  "書類添削の出品文・価格の確認",
+  "YouTube題材方針の確認",
+  "3D地理の月間予算 3,000円",
+  "AI占いの月間予算 3,000円",
+  "PRのmainへのマージ(測定の定期実行用)"
+ ],
+ "acked_directives": []
+}
