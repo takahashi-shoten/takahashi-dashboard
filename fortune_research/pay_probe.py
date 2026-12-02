@@ -2,6 +2,9 @@
 import json, re, sys, time, html, os, datetime, urllib.request
 UA = "fortune-research-bot/0.1 (public terms research)"
 URLS = {
+ "gumroad_terms": "https://gumroad.com/terms", "gumroad_payouts_help": "https://gumroad.com/help/article/260-your-payout-settings-page", "gumroad_discover": "https://gumroad.com/discover",
+ "paypal_aup_us2": "https://www.paypal.com/us/legalhub/paypal/acceptableuse-full", "paypal_aup_jp2": "https://www.paypal.com/jp/legalhub/paypal/acceptableuse-full",
+ "paddle_prohibited": "https://www.paddle.com/help/start/intro-to-paddle/what-am-i-not-allowed-to-sell-on-paddle",
  "paypal_aup_us": "https://www.paypal.com/us/legalhub/acceptable-use-full", "paypal_aup_jp": "https://www.paypal.com/jp/legalhub/acceptable-use-full",
  "square_prohibited_us": "https://squareup.com/us/en/legal/general/ua", "square_jp": "https://squareup.com/jp/ja/legal/general/ua",
  "gumroad_prohibited": "https://gumroad.com/prohibited", "lemonsqueezy_prohibited": "https://docs.lemonsqueezy.com/help/getting-started/prohibited-products",
@@ -22,7 +25,8 @@ for k, u in URLS.items():
             if m.start() - last < 300: continue
             last = m.start(); hits.append(t[max(0, m.start() - 300): m.start() + 300])
             if len(hits) >= 30: break
-        res[k] = {"url": u, "status": st, "chars": len(t), "hits": len(hits)}; full[k] = {"url": u, "chars": len(t), "hit_contexts": hits}
+        res[k] = {"url": u, "status": st, "chars": len(t), "hits": len(hits)}
+        if k.startswith("gumroad") or hits: open(os.path.join(out, k + "_fulltext.txt"), "w").write(t[:200000]); full[k] = {"url": u, "chars": len(t), "hit_contexts": hits}
     except Exception as e:
         res[k] = {"url": u, "status": getattr(e, "code", 0), "error": str(e)[:100]}
     time.sleep(3)
