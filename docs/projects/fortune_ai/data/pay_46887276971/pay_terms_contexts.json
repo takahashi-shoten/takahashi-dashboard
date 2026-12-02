@@ -1,0 +1,51 @@
+{
+ "square_prohibited_us": {
+  "url": "https://squareup.com/us/en/legal/general/ua",
+  "chars": 74056,
+  "hit_contexts": []
+ },
+ "square_jp": {
+  "url": "https://squareup.com/jp/ja/legal/general/ua",
+  "chars": 54552,
+  "hit_contexts": []
+ },
+ "gumroad_prohibited": {
+  "url": "https://gumroad.com/prohibited",
+  "chars": 7348,
+  "hit_contexts": [
+   "d to physical or digital goods or services or otherwise exit the virtual world deceptive marketing practices door-to-door sales drug paraphernalia essay mills/paper mills extended warranties flea markets food products and ingredients (including consumer packaged goods, livestock, plants, and seeds) fortune tellers. See the note on fortune tellers below. gambling (including legal gambling where the cardholder is not present when the bet is made, lotteries, illegal gambling, internet gambling, sports forecasting and odds making). See the note on gambling below. government IDs or documents which ",
+   "es characters who are minors, are depicted as minors, or are suggested to be minors in any sexual or sensual context) shipping/forwarding brokers substances designed to mimic illegal drugs telemarketing timeshares tobacco products weapons or ammunition wire transfers or money orders eSIMs A note on fortune tellers. The fortune teller entry above covers operating a prediction service: concrete claims about what will happen to a buyer, and readings framed as medical, legal or financial advice. It also covers open-ended personal consultations sold as access to a practitioner who will tell the buy",
+   "er entry above covers operating a prediction service: concrete claims about what will happen to a buyer, and readings framed as medical, legal or financial advice. It also covers open-ended personal consultations sold as access to a practitioner who will tell the buyer what to do. It does not cover astrology, tarot, numerology, birth-chart and divination material sold for insight, reflection or entertainment. That work has its own Discover category , and courses, decks, guidebooks, chart-generation tools and pre-written reports are all allowed. A one-off personalized reading is also allowed wh"
+  ]
+ },
+ "lemonsqueezy_prohibited": {
+  "url": "https://docs.lemonsqueezy.com/help/getting-started/prohibited-products",
+  "chars": 4784,
+  "hit_contexts": []
+ },
+ "kofi_terms": {
+  "url": "https://ko-fi.com/home/terms",
+  "chars": 67641,
+  "hit_contexts": []
+ },
+ "base_terms": {
+  "url": "https://thebase.in/terms",
+  "chars": 4269,
+  "hit_contexts": []
+ },
+ "payjp_terms": {
+  "url": "https://pay.jp/terms",
+  "chars": 1164,
+  "hit_contexts": []
+ },
+ "univapay": {
+  "url": "https://www.univapay.com/",
+  "chars": 2694,
+  "hit_contexts": []
+ },
+ "fincode": {
+  "url": "https://www.fincode.jp/",
+  "chars": 5367,
+  "hit_contexts": []
+ }
+}

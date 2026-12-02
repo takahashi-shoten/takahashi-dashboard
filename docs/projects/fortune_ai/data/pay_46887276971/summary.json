@@ -1,0 +1,97 @@
+{
+ "paypal_aup_us": {
+  "url": "https://www.paypal.com/us/legalhub/acceptable-use-full",
+  "status": 404,
+  "error": "HTTP Error 404: Not Found"
+ },
+ "paypal_aup_jp": {
+  "url": "https://www.paypal.com/jp/legalhub/acceptable-use-full",
+  "status": 404,
+  "error": "HTTP Error 404: Not Found"
+ },
+ "square_prohibited_us": {
+  "url": "https://squareup.com/us/en/legal/general/ua",
+  "status": 200,
+  "chars": 74056,
+  "hits": 0
+ },
+ "square_jp": {
+  "url": "https://squareup.com/jp/ja/legal/general/ua",
+  "status": 200,
+  "chars": 54552,
+  "hits": 0
+ },
+ "gumroad_prohibited": {
+  "url": "https://gumroad.com/prohibited",
+  "status": 200,
+  "chars": 7348,
+  "hits": 3
+ },
+ "lemonsqueezy_prohibited": {
+  "url": "https://docs.lemonsqueezy.com/help/getting-started/prohibited-products",
+  "status": 200,
+  "chars": 4784,
+  "hits": 0
+ },
+ "paddle_aup": {
+  "url": "https://www.paddle.com/legal/acceptable-use",
+  "status": 404,
+  "error": "HTTP Error 404: Not Found"
+ },
+ "kofi_terms": {
+  "url": "https://ko-fi.com/home/terms",
+  "status": 200,
+  "chars": 67641,
+  "hits": 0
+ },
+ "booth_terms": {
+  "url": "https://booth.pm/ja/terms",
+  "status": 404,
+  "error": "HTTP Error 404: Not Found"
+ },
+ "note_terms": {
+  "url": "https://note.com/terms",
+  "status": 403,
+  "error": "HTTP Error 403: Forbidden"
+ },
+ "base_terms": {
+  "url": "https://thebase.in/terms",
+  "status": 200,
+  "chars": 4269,
+  "hits": 0
+ },
+ "stores_terms": {
+  "url": "https://stores.jp/terms",
+  "status": 404,
+  "error": "HTTP Error 404: Not Found"
+ },
+ "payjp_terms": {
+  "url": "https://pay.jp/terms",
+  "status": 200,
+  "chars": 1164,
+  "hits": 0
+ },
+ "komoju_prohibited": {
+  "url": "https://ja.komoju.com/prohibited-businesses/",
+  "status": 404,
+  "error": "HTTP Error 404: Not Found"
+ },
+ "univapay": {
+  "url": "https://www.univapay.com/",
+  "status": 200,
+  "chars": 2694,
+  "hits": 0
+ },
+ "fincode": {
+  "url": "https://www.fincode.jp/",
+  "status": 200,
+  "chars": 5367,
+  "hits": 0
+ },
+ "coconala_terms": {
+  "url": "https://coconala.com/rules/terms",
+  "status": 404,
+  "error": "HTTP Error 404: Not Found"
+ },
+ "observed_at": "2026-12-02T13:03:42.328217Z"
+}
