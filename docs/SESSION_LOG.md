@@ -125,3 +125,6 @@ Appleレビュー約3,100件→感情カード E-02〜E-04、売上順22か国�
 
 ## 2026-12-01 YouTube: 親の報告規約(D-001)に対応
 `docs/projects/youtube_quiet/STATUS.json` を共通形式で作成、`acked_directives` に D-001。以後、1日1回以上と作業の区切りごとに更新。REGISTRY.json にyoutube_quietの登録があるかは親側の管理(未登録でも自動発見される規約)。
+
+## 2026-12-02 YouTube: D-002 と残高不足
+承認(題材方針・PRマージ)をDECISIONS 12-02で確認。main の yt-measure: 12-01の定期実行 success、手動 check (run 46790302623) = scopes_missing [] / analytics ok。E1台本v2の品質確認(key-check qarerun、topic=claude/youtube-qa-v2、run 46790477191)は、Anthropic API 400『credit balance too low』で失敗。再試行せず、approvals_needed にクレジット購入を記載。費用0円。定期実行の履歴が12-01 03:11で止まっている点は原因未確認。
