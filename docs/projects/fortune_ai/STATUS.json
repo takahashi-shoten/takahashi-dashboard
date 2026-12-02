@@ -1,18 +1,15 @@
 {
  "project": "fortune_ai",
- "updated_at": "2026-12-02T22:06:55+09:00",
+ "updated_at": "2026-12-03T08:54:14+09:00",
  "report_by": "session_015qHeRBBosA6VfVKaV6LrKq",
- "progress": "D-003実行: 人間必須ステップ一覧(HUMAN_STEPS.md)を作成。決済・販売経路を公式原文で確認: Stripe・Paddleは占い不可、Gumroadは『結果を約束せず内省/娯楽として売る作成済みレポート・チャート生成・単発の個別鑑定』なら許可(条件付き)。他の経路は未確認(許可と推測しない)。商品見本は骨組みのまま。市場実験は未開始。",
- "achievements_since_last": [
-  "HUMAN_STEPS.md(D-003): 人間必須ステップ8件(理由・分・減らす計画つき)と、オーナーへの依頼を1回にまとめる計画",
-  "決済・販売経路の公式原文確認(取得 2026-12-02、data/pay_46887573870/): Paddleは占いを禁止、Gumroadは条件付きで許可。PayPal払いの受取は身分証提出が不要と原文にある(日本の銀行払いの可否は未確認)"
- ],
+ "progress": "定期連絡のみ。前回(12-02)以降の新しい成果なし、新しい指示なし(D-001〜D-003確認済み)。実測済み: 計算エンジン(テスト7件合格)、R-1(獅子座と職業の関連は支持されず)、決済経路の公式原文確認(Stripe・Paddle不可、Gumroadは条件付き可)。未達: Gumroad公式API/納品自動化の可否確認、商品見本の品質向上(骨組みのまま)、原価・時間の実測。売上0円・市場実験は未開始。",
+ "achievements_since_last": [],
  "market_results": [],
  "finance": {
   "revenue_jpy": 0,
   "cost_jpy": 0,
   "profit_jpy": 0,
-  "basis": "実測: 今回の支出0円(AI API未使用。GitHub Actions無料枠)。月3,000円の上限は承認済み、使用額0円"
+  "basis": "実測: 累計支出0円(AI API未使用。Actions無料枠)。月3,000円の上限は承認済み、使用額0円"
  },
  "technical_issues": [
   "サンドボックスはWikidata・各規約サイトに接続不可(403/接続失敗)。公開取得はActions経由。新規ワークフローは自ブランチのpushで起動する設計(未確認: 起動の成否)",
