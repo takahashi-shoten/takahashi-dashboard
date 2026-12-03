@@ -8,7 +8,7 @@ if not sid:
 r = probe(str(sid))
 t = subprocess.run(["curl", "-sS", "-m", "25", "-L", "-A", "Mozilla/5.0 (non-commercial research; low volume)", f"https://coconala.com/services/{sid}"], capture_output=True, text=True).stdout
 txt = html.unescape(re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", re.sub(r"<script.*?</script>|<style.*?</style>", "", t, flags=re.S))))
-m = re.search(r"お気に入り\s*(?:登録)?\s*(\d[\d,]*)", txt)
+m = re.search(r"お気に入り\s*\(\s*(\d[\d,]*)\s*\)", txt)
 row = {"observed_at_utc": datetime.datetime.utcnow().isoformat(timespec="seconds") + "Z", "service_id": sid, "status": r.get("status"), "sales_listing": r.get("sales_listing"),
        "rating": r.get("rating"), "rating_count": r.get("rating_count"), "sales_seller_total": r.get("sales_seller_total"), "closed": r.get("closed"),
        "favorites": int(m.group(1).replace(",", "")) if m else None, "price_min": r.get("price_min")}
