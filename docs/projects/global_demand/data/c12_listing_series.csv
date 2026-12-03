@@ -1,3 +1,4 @@
 observed_at_utc,service_id,status,sales_listing,rating,rating_count,sales_seller_total,closed,favorites,price_min
 2026-12-03T09:23:35Z,4553440,ok,0,-,,0,False,,1500
 2026-12-03T09:24:11Z,4553440,ok,0,-,,0,False,,1500
+2026-12-03T09:25:20Z,4553440,ok,0,-,,0,False,0,1500
