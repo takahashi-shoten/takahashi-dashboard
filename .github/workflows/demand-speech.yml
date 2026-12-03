@@ -1,0 +1,24 @@
+name: demand-speech
+on:
+  workflow_dispatch:
+  push:
+    branches: [claude/demand-research]
+    paths: [commerce_research/speech_probe.py]
+permissions:
+  contents: write
+jobs:
+  terms:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Speech probe
+        run: mkdir -p docs/projects/global_demand/data/speech_${{ github.run_id }} && python3 commerce_research/speech_probe.py docs/projects/global_demand/data/speech_${{ github.run_id }}
+      - name: Commit results
+        if: always()
+        run: |
+          git config user.name "demand-probe"; git config user.email "actions@users.noreply.github.com"
+          git add docs/projects/global_demand/data
+          git commit -m "demand-speech: public terms snippets (run ${{ github.run_id }})" || exit 0
+          git pull --rebase origin ${{ github.ref_name }} || true
+          git push origin HEAD:${{ github.ref_name }}
