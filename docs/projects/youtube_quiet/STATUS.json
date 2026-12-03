@@ -1,13 +1,12 @@
 {
  "project": "youtube_quiet",
- "updated_at": "2026-12-03T08:52:01+09:00",
+ "updated_at": "2026-12-04T08:49:03+09:00",
  "report_by": "session_youtube_quiet(作業ブランチ claude/youtube-quiet-work)",
- "progress": "動画0本・公開0本・収益0円(実測)。E1台本v2・判定条件は用意済み。品質確認の再実行はAnthropic API残高不足のまま(12-02 23:50 再試行、run 46997805098も失敗)=E1の再生成が停止中。非公開アップロード(5秒・16.7分)、サムネ設定、OAuth接続は実動作確認済み。公開は未承認。",
+ "progress": "動画0本・公開0本・収益0円(実測)。Anthropic API残高不足が12-02から継続(12-04 08:47 JST の再試行も失敗、run 47230582658)=E1台本v2の品質確認・再生成が停止。公開の承認パッケージは下書きのみ(PUBLISH_PACKAGE_DRAFT.md、QA未合格のため未提示)。公開は未承認。",
  "achievements_since_last": [
-  "親の新規指示なし(INBOXは D-001〜003)",
-  "長尺(1000秒≒16.7分)の非公開アップロード: 成功、privacyStatus=private、run 46998103876、video_id e-Vspah16pQ [実測]。15分超でも人間の手順は不要",
-  "品質確認の再実行を再試行: Anthropic API 400『credit balance too low』のまま(run 46997805098) [実測]",
-  "バナー設定の計画を訂正: 非公開では試せず、実験に必須でないため当面しない"
+  "親の新規指示なし(D-001〜003のみ)",
+  "品質確認の再実行を再試行: 同じ『credit balance too low』(run 47230582658) [実測]",
+  "承認パッケージの下書きを作成(docs/projects/youtube_quiet/PUBLISH_PACKAGE_DRAFT.md)。QA合格まで提示しない"
  ],
  "market_results": [],
  "finance": {
@@ -17,8 +16,7 @@
   "basis": "実測: 本日のYouTube分の追加費用0円(月5,000円の枠の使用0円)。E1の過去費用の一部は台帳に金額なし=未確認"
  },
  "technical_issues": [
-  "Anthropic API のクレジット残高不足が継続(E1の品質確認・再生成が停止)",
-  "Actions上の非公開テスト動画が2本、YouTubeに残っている(nG0MkjCAgfg、e-Vspah16pQ)。削除はAIにはAPIで可能だが、未実施"
+  "Anthropic API のクレジット残高不足が約2日継続。YouTube以外のAI利用(他プロジェクト)にも影響する可能性"
  ],
  "failures_and_fixes": [
   "品質確認の再実行失敗(残高不足)→ 修正はオーナーのクレジット購入が必要。再試行はしていない"
@@ -27,12 +25,12 @@
   "優先3の残り: 題名・サムネの確定(題名は『逆転』の感情を前面にするか検討)"
  ],
  "next_actions": [
-  "残高が戻り次第: qarerun → 音声・画像の再生成 → 承認パッケージ",
-  "残高待ちの間: 題名・説明・サムネ案の確定、承認パッケージの下書き、テスト動画2本のAPI削除"
+  "残高が戻り次第: qarerun → 音声・画像の再生成 → 承認パッケージを完成して親経由で提示",
+  "残高待ちの間: 題名の『逆転』訴求の検討、テスト動画2本のAPI削除"
  ],
  "approvals_needed": [
-  "Anthropic API のクレジット購入(決済のため避けられない。12-02から継続して停止中。理由・手順は HUMAN_STEPS.md #1)",
-  "最初の公開(承認パッケージ作成後に提示)"
+  "Anthropic API のクレジット購入(決済のため避けられない。停止が約2日継続。HUMAN_STEPS.md #1)",
+  "最初の公開(承認パッケージ完成後に提示。現時点ではQA未合格のため依頼しない)"
  ],
  "acked_directives": [
   "D-001",
