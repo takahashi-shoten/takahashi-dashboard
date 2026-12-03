@@ -11,3 +11,8 @@
 - 国土地理院 標高タイル(日本、10m/5m): 当環境から `cyberjapandata.gsi.go.jp` に到達できなかった(000)。Actions経由なら取得できる可能性。測量法・出典明記の条件は、取得時に確認。
 - Copernicus GLO-30 / OpenTopography / 地球観測衛星画像: 未調査。
 - 地図タイル(OSM等)・衛星画像は、帰属・規約が異なる。使う前に個別に確認。
+
+## 追記 2026-12-03(Actions取得、`docs/projects/geo3d/data/*/license_probe.json`)
+- **AWS Terrain Tiles**: AWS Open Data登録簿(registry.opendata.aws/terrain-tiles)のLicense欄が、joerdの `attribution.md`(上記の帰属表示)を指すことを確認 [公式ページ原文]。これで『AWS規約の原文未照合』のうち、ライセンスの所在は解消。商用利用の明示文言は同ページでは確認できず(未確認)。
+- **Copernicus DEM GLO-30**: AWS登録簿とOpenTopographyの原文で『一般向けに無償、Copernicusライセンスの条件に従う』を確認 [公式ページ原文]。ライセンス本文(ESA PDF)はタイムアウトで未取得=商用利用・帰属の詳細は**未確認**。OpenTopographyの表記に『© DLR e.V. …』の帰属表示あり(全文未確認)。
+- **国土地理院DEM**: タイルの取得は可(Actions)。規約ページはSSLエラーで未取得=**未確認**。公開動画への使用は、確認が済むまで行わない。
