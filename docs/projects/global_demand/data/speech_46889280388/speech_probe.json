@@ -1,0 +1,285 @@
+{
+ "robots_status": 200,
+ "robots_disallow": [
+  "Disallow: /tags/",
+  "Disallow: /magazine/wp-admin/",
+  "Disallow: /login",
+  "Disallow: /smartphone/login",
+  "Disallow: /*?a8=",
+  "Disallow: /*&a8=",
+  "Disallow: /*?_rsc=",
+  "Disallow: /*&_rsc=",
+  "Disallow: /search?*technique_ids*=*technique_ids*=",
+  "Disallow: /categories/*?*technique_ids*=*technique_ids*=",
+  "Disallow: /register?",
+  "Disallow: /register/top?",
+  "Disallow: /register/auth",
+  "Disallow: /smartphone/register",
+  "Disallow: /customize",
+  "Disallow: /smartphone/users/customize",
+  "Disallow: /message",
+  "Disallow: /mypage",
+  "Disallow: /points",
+  "Disallow: /smartphone/points",
+  "Disallow: /services/add",
+  "Disallow: /services/new_open",
+  "Disallow: /talkrooms",
+  "Disallow: /bankcodes",
+  "Disallow: /customize_offers",
+  "Disallow: /direct_offers",
+  "Disallow: /follows",
+  "Disallow: /smartphone/follows",
+  "Disallow: /offers",
+  "Disallow: /orders",
+  "Disallow: /smartphone/orders",
+  "Disallow: /samples",
+  "Disallow: /smartphone/samples",
+  "Disallow: /service_receipts",
+  "Disallow: /smartphone/direct_messages",
+  "Disallow: /smartphone/revenues",
+  "Disallow: /ratings",
+  "Disallow: /smartphone/ratings",
+  "Disallow: /web-vitals",
+  "Disallow: /tags/",
+  "Disallow: /magazine/wp-admin/",
+  "Disallow: /login",
+  "Disallow: /smartphone/login",
+  "Disallow: /*?a8=",
+  "Disallow: /*&a8=",
+  "Disallow: /*?_rsc=",
+  "Disallow: /*&_rsc=",
+  "Disallow: /search?*technique_ids*=*technique_ids*=",
+  "Disallow: /categories/*?*technique_ids*=*technique_ids*=",
+  "Disallow: /register?",
+  "Disallow: /register/top?",
+  "Disallow: /register/auth",
+  "Disallow: /smartphone/register",
+  "Disallow: /customize",
+  "Disallow: /smartphone/users/customize",
+  "Disallow: /message",
+  "Disallow: /mypage",
+  "Disallow: /points",
+  "Disallow: /smartphone/points",
+  "Disallow: /services/add"
+ ],
+ "search": {
+  "スピーチ 添削": {
+   "status": 200,
+   "n_ids": 25
+  },
+  "結婚式 スピーチ 原稿": {
+   "status": 200,
+   "n_ids": 25
+  },
+  "挨拶 原稿 作成": {
+   "status": 200,
+   "n_ids": 25
+  },
+  "プレゼン 原稿 添削": {
+   "status": 200,
+   "n_ids": 25
+  },
+  "スピーチ 話し方 指導": {
+   "status": 200,
+   "n_ids": 25
+  },
+  "司会 台本": {
+   "status": 200,
+   "n_ids": 25
+  },
+  "弁論 スピーチ 原稿": {
+   "status": 200,
+   "n_ids": 25
+  }
+ },
+ "pages": {
+  "yoodli": {
+   "url": "https://yoodli.ai/",
+   "status": 200,
+   "chars": 7982,
+   "snippets": [
+    " Yoodli | AI Roleplays for Sales Training, Onboarding and L&D Skip to main content Save Your Spot Platform Solutions Pricing Resources About Sign In Try Yoodli Get a Demo The AI Platform for Human Skills AI that helps your team win more deals train partner sellers onboard faster lead effectively learn new concepts use AI tools communicate",
+    "ols communicate confidently win more deals A single platform, powered by AI roleplays, to activate revenue teams, drive AI tool training, and deliver coaching at scale. Get a Demo Try Yoodli Free 4.8 over 1M+ trained Sales readiness Learning Training companies Trusted by 100 s of revenue and enablement teams including Announcement Case study Case study Webinar Case study Case study Case study Announcement Case study Case study Case study Announce",
+    "rs of manager time saved each quarter at Snowflake 90% 0 % less time to certify RingCentral agents 75% 0 % less sales training review time at Harness 67% 0 % fewer seller certification attempts at Loopio 36% 0 % skill improvement per goal at Clari + 20% + 0 % client sales lift for MTW in 3 months Up to 50% Up to 0 % less sales team turnover at LAK Group 934,000 0 minutes practiced by El Salvador doctors See all customer stories “ “Some of the bes",
+    "atch real conversations they’ve had on the job.” Sophie Verdal, Learning Strategy Manager, Salesforce “Some of the best feedback we got about Yoodli is how realistic the scenarios feel. Tenured employees shared that the roleplays match real conversations they’ve had on the job.” Sophie Verdal , Learning Strategy Manager , Salesforce “Beyond being a massively cool feature, this has profound implications for the future of AI-Native learning.” Adam ",
+    "evelopment Programs Director , Mayo Clinic “The Yoodli rollout was such a success that Google Cloud is now using Yoodli AI coaching for additional enablement programs across the company.” Jason Nager , Head of GTM , Google Cloud “Our reps loved it—and we were able to get thousands of sellers pitch-ready, quickly and consistently, without overloading our managers.” Nathan Irby , Principal Technical Platform Enablement Strategist , Snowflake “It’s ",
+    "ght now.” Bety Garcia , Senior Enablement Program Manager , Loopio 01 / 06 Read the Wall of Love One system, powered by AI roleplays, that drives measurable outcomes Learn and practice Yoodli Roleplays AI tutors, hyper-realistic practice, certifications, and more Explore Roleplays Embed Yoodli Personas AI experts in a roleplay on Yoodli or embedded on your site Explore Personas Build Yoodli Create Full learning journeys from a prompt Explore Crea",
+    "learning journeys from a prompt Explore Create Reinforce Yoodli Coach Personalized coaching in the flow of work Explore Coach Prove Yoodli Measure Skill comprehension, proved Explore Measure See it in action Yoodli Roleplays Yoodli Personas Yoodli Create Yoodli Coach Yoodli Measure Yoodli meets your team in the flow of work Meetings and messaging Zoom Google Meet Microsoft Teams Slack CRM and conversation intelligence Salesforce HubSpot Outreach ",
+    "esforce HubSpot Outreach Gong AI assistants Claude ChatGPT Copilot Identity and access Okta Microsoft Entra Google Workspace OpenID Connect Learning and enablement Docebo Intellum Seismic Showpad Highspot Workday One flexible platform for every team and organization Sales Onboarding Managers Tool rollouts Healthcare Partners VP Great job, you hit all your talking points! Clearer transitions Example roleplay A discovery call with a skeptical VP wh",
+    "% to 83% 10 % 83 % client connection in three months, with problem quantification up 29% Read the story Explore sales training Example feedback: Great job, you hit all your talking points! To work on: Clearer transitions Nailed the value prop! Slow down on pricing Example roleplay A first-week product walkthrough with a curious new customer Scored on Product knowledge Clarity Confidence Explore onboarding Example feedback: Nailed the value prop! ",
+    "Nailed the value prop! To work on: Slow down on pricing Great use of specifics! Pause for their view Example roleplay A feedback conversation with a high performer who missed a target Scored on Empathy Specific feedback Agreed next steps Explore manager training Example feedback: Great use of specifics! To work on: Pause for their view Clear, step-by-step demo! Address the time cost Example roleplay Walking a skeptical team through a new CRM work",
+    "am through a new CRM workflow Scored on Clear explanation Handling pushback Adoption plan Explore tool rollouts Example feedback: Clear, step-by-step demo! To work on: Address the time cost Warm and reassuring tone! Less medical jargon Example roleplay Explaining a treatment plan to an anxious patient Scored on Plain language Empathy Checking understanding Explore healthcare Example feedback: Warm and reassuring tone! To work on: Less medical jar",
+    "lution alongside a partner rep Scored on Positioning Discovery Co-selling next steps Explore partner enablement Example feedback: Strong joint story! To work on: Tighter handoffs SOC 2 Type 2 certified GDPR compliant SSO and SCIM Role-based access Visit the Trust Center Press Featured in TIME TIME Best Inventions 2026 WSJ ChatGPT Spotlights Microsoft's Early Efforts to Monetize AI Forbes The ROI Crisis: Why Companies Fail to See Returns from AI P",
+    "300M+ with AI built to assist, not replace, people Business Insider As Middle Managers Thin Out, Companies Hand Sales Training to AI Simulations Axios Exclusive: AI role-playing startup Yoodli raises $40M Fast Company Why your employees aren't using the AI you bought The Information Why Databricks Is Paying for an AI Sales Coach Inc. Mark Cuban Says AI Will Start Training Employees the Same Way Pilots Learn Entrepreneur Yoodli Raises USD 40 Mn in",
+    "dli Raises USD 40 Mn in Series B to Advance Experiential Learning The Seattle Times Seattle attracts tech startups amid AI boom GeekWire AI roleplay startup Yoodli raises $40M, reports 900% revenue growth Help your teams get measurably better Get a Demo Try Yoodli Free Platform Yoodli Roleplays Yoodli Personas Yoodli Create Yoodli Coach Yoodli Measure Sales readiness AI Sales Training AI Sales Roleplay AI Sales Coaching Sales Enablement Revenue E"
+   ]
+  },
+  "yoodli_pricing": {
+   "url": "https://yoodli.ai/pricing",
+   "status": 200,
+   "chars": 5890,
+   "snippets": [
+    " Pricing & Plans | Yoodli Skip to main content Save Your Spot Platform Solutions Pricing Resources About Sign In Try Yoodli Get a Demo Pricing Plans that scale with your team's skills Individuals can get started for free. Organizations get straightforward per seat pricing. For individuals Get started for free Interview prep, publ",
+    "d for free Interview prep, public speaking and pitch practice. Start free and upgrade when you're ready. See individual plans Most popular For teams Train your team or organization Yoodli Create, Coach, Roleplays, Personas and Measure with per seat pricing, SSO and enterprise controls. Get a Demo Plans for organizations Straightforward per seat pricing, built around your program. Business Get a Demo Per seat, billed annually Yoodli Create and cus",
+    "ness Embedded roleplays and personas off platform Dedicated deployment and security review Named CSM and program design Plans for individuals Individuals can get started for free. Upgrade when you're serious about your next step. These plans are for individual use. Business adds Yoodli Create, Measure dashboards and admin controls. Building a program for your team or organization? Get a Demo Billed monthly Billed monthly Billed annually Billed an",
+    " over 30 seconds counts as a roleplay, including sales roleplays, objection handling, interview and pitch practice, and feedback on uploaded call recordings. The Starter plan includes 5 lifetime sessions, Pro includes up to 10 per week, and Advanced includes unlimited roleplays. Business and Enterprise plans include unlimited custom roleplays for every learner, with scenarios built in Yoodli Create around your methodology, onboarding paths, and p",
+    "olio. Can my employer reimburse Yoodli? Yes. Yoodli is reimbursable as a professional development, learning, or sales training benefit, and many companies cover tools like Yoodli under existing L&D or professional development budgets. Reimbursement is supported on the Advanced plan, and users can download a reimbursement letter directly from their Yoodli account to submit with an invoice. For larger rollouts, most teams skip reimbursement and mov",
+    "ling, admin controls, and procurement support. How do I get Yoodli for my team or organization? Business and Enterprise plans are built for org-wide programs and include Yoodli Create and custom rubrics, Yoodli Coach for every learner, Measure dashboards and exports, LMS, CRM and MCP integrations, SSO, SCIM, and SOC 2 Type 2. Enterprise (5,000+ employees) adds embedded roleplays and personas off platform, a dedicated deployment and security revie",
+    "customized demo to see how Yoodli helps teams get started. What is the difference between Yoodli Pro and Advanced? Pro ($8/month billed annually) is built for individuals who want regular practice and includes up to 10 roleplays per week, live AI roleplays, feedback on uploaded recordings, and access to the user community. Advanced ($20/month billed annually) is built for serious individual users and adds unlimited roleplays, data exclusion from ",
+    "ining, and reimbursement as a professional development benefit. For team or organizational use, Business and Enterprise plans add Yoodli Create, Measure dashboards, integrations, and SSO. Contact sales for pricing. Does Yoodli train its AI on my data? No, not on paid business plans. On the Advanced , Business , and Enterprise plans, your roleplay data is excluded from AI training by default. On individual Starter and Pro plans, session data may b",
+    "e the platform. Yoodli is SOC 2 Type 2 certified, GDPR compliant, and meets enterprise security requirements across all plans, with additional security features (SSO, SCIM, audit trails, custom data retention) available on Business and Enterprise . Can I change or cancel my Yoodli subscription? Yes. To change or cancel an individual plan, sign in to Yoodli, go to Account → Billing, and select your plan. Cancellation stops auto-renewal, and you'll",
+    "illing period. Yoodli does not offer refunds on cancellation. Business and Enterprise customers can adjust seat counts, plan tiers, or contracts directly with their account manager. Ready to get measurably better? Join Snowflake, Google Cloud, Harness, and hundreds of enterprise teams using Yoodli to prove the skill moved. Get a demo SOC 2 Type 2 certified GDPR compliant 95% enterprise retention Platform Yoodli Roleplays Yoodli Personas Yoodli Cr",
+    "Roleplays Yoodli Personas Yoodli Create Yoodli Coach Yoodli Measure Sales readiness AI Sales Training AI Sales Roleplay AI Sales Coaching Sales Enablement Revenue Enablement Sales Onboarding & Certification Partner Enablement Customer Support Learning Manager Coaching Difficult Conversations Training AI Tool Training Interviewer Training Executive Coaching Leadership Individuals Public Speaking Engineering Training companies Sales Training Firms ",
+    "aching & Consulting Outplacement Speech Coaches Industries Technology & SaaS Financial Services Healthcare Education Retail & Hospitality About Our Team Careers FAQ Partnerships Status Coach Directory Glossary Info for AI Wall of Love Resources Resource Hub Blog Feature Announcements Case Studies Webinars Press Help Center Trust Center Sample Speeches Courses Video Tutorials See pricing plans Get a Demo © 2026 Yoodli, Inc. Contact Us Privacy Poli"
+   ]
+  },
+  "orai": {
+   "url": "https://orai.com/",
+   "status": 200,
+   "chars": 2714,
+   "snippets": [
+    " Orai | AI-Powered Public Speaking Coach Features Pricing Free Tools For Teams Blog Get the app Features Pricing Free Tools For Teams Blog Get the app Your AI speaking coach Speak with confidence. Every time. Orai is the friendly pocket coach that listens, gives you honest feedback, and turns nervous rambling into clear, confident ",
+    "load on the App Store Get it on Google Play Use on Web ★★★★★ 4.6 · 500k+ downloads Today's practice The 60-second pitch Filler words 2 · great Pace a touch fast Clarity 92% 7-day streak +18% clarity this week Trusted by speakers at How Orai helps A coach that actually listens. Instant feedback Filler words, pace, clarity, and energy - scored the moment you finish speaking. No waiting, no judgment. Daily practice Bite-sized scenarios - the pitch, ",
+    "progress Streaks and trends that prove how far your voice has come - so the work always feels worth it. The core Honest feedback on every single word. Speak and Orai analyzes your delivery live, then hands you a scorecard and one concrete thing to try next time. Filler words Pace Clarity Live feedback Investor pitch rehearsal 01:12 92 clarity Filler words 2 Pace 147 wpm Energy Strong Try this next Pause after the problem statement so the audience",
+    "m statement so the audience can catch up. ★★★★★ I went from dreading standups to actually enjoying them. Two weeks of Orai did what years of advice never could. Priya N. Product Manager ★★★★★ The filler-word counter is brutal in the best way. I finally hear my own 'ums' - and now I don't. Marcus T. Founder ★★★★★ We rolled Orai out to our whole sales team. Demo confidence is up and ramp time is down. Easy win. Dana K. Head of L&D Progress you can ",
+    "Dana K. Head of L&D Progress you can measure. What users achieved after ten or more practice sessions. 23% Lower median filler-word use across 4,280 users completing 10 or more sessions. 71% Improved at least two measured speaking skills after 10 practice sessions. 78% Reported feeling more confident after completing 10 Orai sessions. Your coach is in your pocket. Download Orai free and give your next 60 seconds of speaking a real coach. Download",
+    " Google Play Use on Web Privacy Terms Trust Center Alternatives Contact Privacy Choices / Do Not Sell or Share © 2026 Orai Your privacy choices Privacy Policy Reject optional Customize Accept all Privacy choices Necessary storage keeps this site working and remembers your choices. Analytics Google Analytics helps us understand website use. Advertising Meta Pixel measures advertising and supports personalized ads. Global Privacy Control is enabled"
+   ]
+  },
+  "orai_pricing": {
+   "url": "https://orai.com/pricing",
+   "status": 200,
+   "chars": 2923,
+   "snippets": [
+    " Orai Pricing | AI Speech Coach Plans Features Pricing Free Tools For Teams Blog Get the app Features Pricing Free Tools For Teams Blog Get the app Pricing Simple, honest pricing. Try Orai Pro free for 7 days. Cancel before the trial ends and you won't be charged. Orai Pro 7-day free trial $12 /month Billed monthly · cancel anytime",
+    "ncel anytime Annual plan $49.99/year Full access to everything Orai does - unlimited practice, all scenarios, real-time coaching, and deep progress tracking. Start free trial Credit card required · Cancel anytime Unlimited practice sessions Full scenario library Real-time feedback - filler words, pace, clarity, energy AI coaching tips after every session Progress trends & streaks Available on iOS & Android Orai Enterprise Custom Custom team prici",
+    "ricing Built for L&D teams, sales orgs, and companies that want to move the needle on communication at scale. Explore Orai for Teams . Contact us Response within one business day Everything in Pro Team admin & analytics dashboard Custom scenarios for your org SSO & bulk provisioning GDPR-ready controls Dedicated customer success SLA & invoice billing Lifetime Prefer a one-time purchase? Get Orai Pro with one payment and keep access without a mont",
+    "access without a monthly subscription. $149 one-time payment Get Lifetime 4-week training program Want a guided path? Orai Journey is a focused presentation skills program for building confidence, concise delivery, and stronger workplace presentations. $200 one-time fee Explore Orai Journey Still comparing? See how Orai differs from other speech coaches. Compare alternatives Common questions Can I really try it free? Yes - 7 days full access. A c",
+    " to start, but you won't be charged until the trial ends. Cancel any time before then and you owe nothing. Is an annual plan available? Yes. Orai Pro is $49.99 per year. What's included with lifetime? Lifetime ($149 one-time) is yours forever - same features available at purchase, plus free updates. Can I cancel anytime? Yes, from your account settings or the App Store / Google Play at any time. You keep access through the end of the billing peri",
+    "se pricing is customized for your team size and rollout needs. Contact us and we'll put together a custom quote. 7 days free. No excuses. Start your Orai Pro trial today and speak with confidence by the end of the week. Download on the App Store Get it on Google Play Use on Web Privacy Terms Trust Center Alternatives Contact Privacy Choices / Do Not Sell or Share © 2026 Orai Your privacy choices Privacy Policy Reject optional Customize Accept all"
+   ]
+  },
+  "speeko": {
+   "url": "https://www.speeko.co/",
+   "status": 200,
+   "chars": 2168,
+   "snippets": [
+    " Speeko - AI Speech Coach for Public Speaking Live Coaching Buy for My Team Log In Try It Free Live Coaching Buy for My Team Log In Try It Free Scroll Speak confidently. Speak with confidence. Ace your presentations . Be heard in meetings . Crush your interviews . Try It Free A speaker coach when you need one. Track your voice and speech ",
+    " voice and speech patterns in real-time. Simple, friendly alerts keep you speaking your best. Everywhere your voice is. Feedback just for you. AI you can trust. An intuitive interface makes it easy to see where you can improve. Speeko analyzes your pace, tone, words, and more. And don’t worry, no one has access to your audio data except you. Pace Your average pace is 145 WPM, which is easy to follow. Eloquence You can sound more credible and prep",
+    " a day, you’ll become poised and polished. A complete toolkit. Digital notecards. Interview prompts. Vocal warm-ups. An AI speech coach right at your fingertips. Learn from the best. Get exclusive content from America’s #1 voice coach, Roger Love. And work 1:1 with a coach to achieve vocal greatness. Trusted by more than 500,000 professionals. You deserve to be heard. Everyone can be a great speaker. But don’t take our word for it. and over 4,000",
+    "e our word for it. and over 4,000 five-star reviews! Join over 500,000 people supercharging their communication. Try It Free For iOS, macOS, Android, and web home1 home2 home3 home4 home5 home6 home7 home8 home9 Speeko’s mission is to help the world communicate with confidence, clarity, and empathy. 💙 Made with love in Chicago © Speeko, Inc. About Subscriptions Live Coaching Speeko for Business Affiliates Our Team Roger Love Support How-To Guides"
+   ]
+  },
+  "ted_usage": {
+   "url": "https://www.ted.com/about/our-organization/our-policies-terms/ted-talks-usage-policy",
+   "status": 200,
+   "chars": 16285,
+   "snippets": [
+    " TED Talks Usage Policy Skip to main content Ideas change everything WATCH TED Talks Browse the library of TED talks and speakers TED Playlists 100+ collections of TED Talks, for curious minds TED Series Go deeper into fascinating topics with original video series from TED TED-Ed videos Watch, share and create lessons with TED-Ed TEDx Talks Talks from independe",
+    " your language DISCOVER Topics Explore TED offerings by topic Podcasts Explore the TED Audio Collective Ideas Blog Our daily coverage of the world of ideas Newsletters Inspiration delivered straight to your inbox TED Games Innovative games that challenge you to think differently ATTEND Conferences Take part in our events: TED, TEDGlobal and more TEDx Events Find and attend local, independently organized events TED on Screen Experience TED from ho",
+    " Recommend speakers, TED Prize recipients, Fellows and more Organize a local TEDx Event Rules and resources to help you plan a local TEDx event TED-Ed Award-winning educational content and programs Translate Bring TED to the non-English speaking world TED Fellows Join or support innovators from around the globe ABOUT Our Organization Our mission, history, team, and more Conferences TED Conferences, past, present, and future Programs & Initiatives",
+    "lines for sharing, embedding and distributing TED Talks content to ensure its responsible and proper use. The policy details what is permitted for individuals, educators, the media and organizations and how to submit requests to TED. Usage policy sections Personal use (Non-Commercial) Commercial / Corporate use Projecting TED Talks to a group Media requests Personal use (Non-Commercial) Personal use only (non-commercial): We encourage you to shar",
+    "nse, or ( CC BY–NC–ND 4.0 International, which means it may be shared under the conditions below: CC: means the type of license rights associated with TED Talks, or Creative Commons BY: means the requirement to include an attribution to TED as the owner of the TED Talk and include a link to the talk, but do not include any other TED branding on your website or platform, or language that may imply an endorsement. NC: means you cannot use TED Talks",
+    "t. NC: means you cannot use TED Talks in any commercial context or to gain any type of revenue, payment or fee from the license sublicense, access or usage of TED Talks in an app of any kind for any advertising, or in exchange for payment of any kind, including in any ad supported content or format. ND: means that no derivative works are permitted so you cannot edit, remix, create, modify or alter the form of the TED Talks in any way. This includ",
+    "the United States, and the equivalent in all other countries), may share one or more TED Talks under a Creative Commons license, provided that they follow the rest of the guidelines on this page, and sharing the TED Talks is not the central purpose of your site. This means that we expect the usage under Creative Commons to be for the purpose of sharing ideas, not to use TED Talks as the main content for your site, which generates revenue or other",
+    "g. If you are interested in licensing TED Talks for other purposes, or for general usage, please contact us for more details. Transcripts and subtitles may be used under the same Creative Commons license in conjunction with the TED Talk video. Copyright on the transcripts is owned by TED and any edits, alternate usage rights or changes to these documents are not permitted without permission. Therefore, if you wanted to publish a TED Talk in a boo",
+    "erving the integrity of the speaker's ideas. Lists on blogs and articles: If you are posting a blog or article that contains curations of TED Talks that can be easily integrated by an organization into its learning program (e.g. talks relating to leadership, DEI, wellness, etc.), which constitutes commercial use, please include the following attribution and link to TED@Work: For more information on these topics and how TED can be used for corpora",
+    "please visit https://tedatwork.ted.com / Commercial / Corporate use Using a TED Talk in a commercial context requires a license. This type of use is not limited to uses that generate profit, but includes employee learning, on an intranet system, at a company event, in training and educational materials, within a TED-branded video offering or editorial program, in tv/film including documentaries, in an in-person, online or virtual course, in a pod",
+    "an in-person, online or virtual course, in a podcast, and more. Non-profit or educational institutions may also require licenses if the use is commercial in nature. To license TED Talks for use within your organization, we’ve created a new program called TED@Work . This program is designed for organizations interested in using TED Talks for initiatives including Learning and Development, Leadership, or Diversity, Equity, and Inclusion (DE&I). Lea",
+    ", and Inclusion (DE&I). Learn more about TED@Work here - you can make inquiries through a form on that page. A TED@Work license enables: access to an exclusive library of TED@Work learning content and tools that make TED Talks actionable learning experiences; curation and metadata created for organizational use, that doesn't exist on ted.com or YouTube; and distribution of TED Talks for other uses within your organization. Companies and organizat",
+    " embedding or hyperlinking TED content in other contexts; such as internal communications, company websites and one-off licenses must submit a TED media request . Please note that no promotional applications of TED content are permitted. Licenses for commercial applications involve a fee, which supports TED’s nonprofit mission. If you are a for-profit company seeking to: create a TED-branded video offering, television series or film (including do",
+    "D is required: Internet Video Service Audio Service (including podcasts) Specialized Cable/Satellite Channel Home Entertainment Device IPTV Service and Set Top Box Manufacturer Mobile and Tablet Manufacturer Web Browser Applications and Stores Subscription-Based Educational Service (Online Education Company) Corporate Education Provider In-flight, Hospitality or Hotel Entertainment Provider TV or Film Creator (including documentaries) For-Profit "
+   ]
+  },
+  "americanrhetoric": {
+   "url": "https://www.americanrhetoric.com/",
+   "status": 200,
+   "chars": 8359,
+   "snippets": [
+    " Plato on Rhetoric Aristotle on Rhetoric Cool Exercises Rhetoric Quiz Rodman and de Ref Corax v. Tisias Legal / Contact Copyright / IP Privacy Policy Contact Search Go Established 2001 · Founded and Produced by Michael E. Eidenmuller, Ph.D. Jump to Epic Moments 21st Century Foreign Recent --> when ready) ─ Colors per spec 4b: Collections label = dark navy ─ Card h3 (OSB, Top 100, etc) sub-descriptions: title line → text-primary description → stee",
+    "hes Iconic cinematic oratory with transcripts and clips covering 8 decades of moviemaking. Recent Additions New Speech Haile Selassie: “Discours à l’Assemblée de la Société des Nations” — HTML5 UI. New Speech Miriam Defensor Santiago: “Navigating the Crimes of the Plunder Mastermind” — HTML5 UI, Transcript, Video. Upgrade Thomas Bach: “Statement on the International Olympic Committee’s Sanctions Against Russia for the 2018 Winter Olympics” — Enti",
+    "───────────────────────── --> Key Excerpts ▸ “Through the ensuing decades, President Bush would frequently ask, nearly daily, he’d ask himself, ‘Why me? Why was I spared?’ And in a sense, the rest of his life was a perennial effort to prove himself worthy of his salvation on that distant morning. To him, his life was no longer his own. There were always more missions to undertake, more lives to touch, and more love to give. “Now, of course, there",
+    "give. “Now, of course, there was ambition, too -- loads of that. To serve, he had to succeed. To preside, he had to prevail. Politics, he once admitted, isn’t a pure undertaking -- not if you want to win, it’s not. An imperfect man, he left us a more perfect union. “That was the real George H.W. Bush, a loving man with a big, vibrant, all-enveloping heart. And so we ask, as we commend his soul to God, and as he did, ‘Why him? Why was he spared?’ ",
+    "that fiery fall into the waters of the Pacific three-quarters-of-a-century ago, made our lives and the lives of nations freer, better, warmer, and nobler. “That was his mission. That was his heartbeat. And if we listen closely enough, we can hear that heartbeat even now. For it’s the heartbeat of a lion, a lion who not only led us, but who loved us. “That’s -- why him. “That’s -- why he was spared.” Speech of the Week & Recent Additions Speech of",
+    "erpt · December 5th, 2018 · Washington, D.C. “Through the ensuing decades, President Bush would frequently ask, nearly daily, he’d ask himself, ‘Why me? Why was I spared?’ And in a sense, the rest of his life was a perennial effort to prove himself worthy of his salvation on that distant morning. To him, his life was no longer his own. There were always more missions to undertake, more lives to touch, and more love to give. “Now, of course, there",
+    "give. “Now, of course, there was ambition, too -- loads of that. To serve, he had to succeed. To preside, he had to prevail. Politics, he once admitted, isn’t a pure undertaking -- not if you want to win, it’s not. An imperfect man, he left us a more perfect union. “That was the real George H.W. Bush, a loving man with a big, vibrant, all-enveloping heart. And so we ask, as we commend his soul to God, and as he did, ‘Why him? Why was he spared?’ ",
+    "that fiery fall into the waters of the Pacific three-quarters-of-a-century ago, made our lives and the lives of nations freer, better, warmer, and nobler. “That was his mission. That was his heartbeat. And if we listen closely enough, we can hear that heartbeat even now. For it’s the heartbeat of a lion, a lion who not only led us, but who loved us. “That’s -- why him. “That’s -- why he was spared.” Jon Meacham · Eulogy for George H.W. Bush Recen",
+    "mind” HTML5 UI, Transcript, Video. Upgrade Thomas Bach: “Statement on the International Olympic Committee’s Sanctions Against Russia for the 2018 Winter Olympics” Entire Video Restored. Upgrade Paul Harvey: “So God Made a Farmer” HTML5 UI Added. New Speech Ferdinand Marcos, Jr.: “Post-ASEAN Press Briefing” HTML5 UI, Transcript, Enhanced Audio, Video. New Speech Vladimir Putin: “Post-Trilateral Summit Press Conference” HTML5 UI, English Transcript"
+   ]
+  },
+  "kantei_terms": {
+   "url": "https://www.kantei.go.jp/jp/riyou.html",
+   "status": 404,
+   "chars": 0,
+   "snippets": []
+  },
+  "wikisource_speeches": {
+   "url": "https://en.wikisource.org/wiki/Category:Speeches",
+   "status": 200,
+   "chars": 10826,
+   "snippets": [
+    " Category:Speeches - Wikisource, the free online library Jump to content Main menu Main menu move to sidebar hide Navigation Main Page Community portal Central discussion Recent changes Subject index Authors Random work Random author Random transcription Help Special pages Search Search Appearance Donate Create account Log in Personal tools Donate Create account Lo",
+    "zərbaycanca Беларуская Български Català Čeština Dansk Deutsch Ελληνικά Esperanto Español Eesti Euskara فارسی Suomi Français עברית Hrvatski Bahasa Indonesia 日本語 Latina Bahasa Melayu Nederlands Norsk bokmål Polski Română Русский Slovenčina Slovenščina Српски / srpski Svenska ไทย Türkçe 中文 Edit links Category Discussion English Read Edit View history Tools Tools move to sidebar hide Actions Read Edit View history General What links here Related chan",
+    "ddress to African Leaders 1963 speech on Higher Education 1963 University graduation speech 1966 Graduation Address at Haile Selassie I University 1973 Address To Parliament A Index:A thanksgiving plea for free labor, North and South. (IA thanksgivingplea1864twom).pdf Achievements of the Democratic Party Address at the First Zionist Congress Address by President Trump on Operation Epic Fury Essays and Addresses (Jebb)/An Address Delivered at the ",
+    "ollege An address delivered before the senior class in Divinity College, Cambridge Address to House of Parliament in Jamaica Address to judges on Justice and the Law Address to President Johnson An address to the middle and working classes engaged in trade and manufactures throughout the empire on the necessity of union at the present crisis Address to the United Nations General Assembly (Bachelet, 2006-09-20) Address to the United Nations Genera",
+    " The Belgrade Conference Addressing the House for the Final Time The Afghan War (Hardy) African Liberation Day speech Against the Plague of Nations; An Address to Thinking People on the Polish Question Aiding The Farmer Alla memoria dei martiri di Cosenza America's Accomplishments America's Choice and Opportunity American Rights The American Scholar The American Soldier Americanism (Harding) Anglo African writers Appeal to The League of Nations A",
+    " occasions D Day of Affirmation Address Declaration of V.E. Day Dedication of the Debre Libanos Church Defender of The Faith Democracy's Achievement Democratic Achievement Democrats in the World War The Discovery of Radium A dream of Midlothian E Education (Selassie 1956 speech) Education of Women (Selassie) Encouraging Vaccination Efforts Ahead of Holiday Season Equal Rights Essays and Addresses (Jebb)/On Present Tendencies in Classical Studies ",
+    "Life The Essence of Power Ethiopia's 18th Anniversary Address F Farewell to the House of Representatives First Speech Against Unconditional Repeal For the Great Empire of Liberty, Forward! Freedom from Hunger Campaign speech The future of democracy G George W. Bush's address to joint session of Congress, 2001 George W. Bush's remarks at the Islamic Center of Washington Go Russia! H Haile Selassie's Address on International Education Year Haile Se",
+    "assie's address to the United Nations, 1963 Historical Lectures and Addresses/Heroes Historical Lectures and Addresses/Saint Edward the Confessor Honoring Dr. Robert Gunn Honoring LTC Joey Errington Honoring Master Sergeant Brent P. Schol Honoring Staff Sergeant Patricia Salazar Honoring the Life and Legacy of Ronald Rogers The Hunterian Oration for 1829 The Hunterian Oration: Delivered in the Theatre of the Royal College of Surgeons in London, o",
+    "d on Modern Life International Literacy Day Isim – e – Zat conference Speech K The King of Terrors L Labor's Service to Freedom Law and Order League of Nations (Harding) League of Nations (Lodge) Translation:Letter announcing Selassie's Ascension Liberty Under the Law Loyalty (Colby) Loyalty (Gerard) M Maiden Speech on Defending Immigrant Communities The March of the Flag The Marshall Plan Speech Masterpieces of Negro Eloquence The Meaning of a L",
+    "ldier Nationalism and Americanism The Navy is Ready The New Ideal in Education New Way of Life O Obama's address to Ghanaian Parliament, 2009 On Conciliation with America On League of Nations On Liberation: \"The Golden Declaration\" Translation:On Sweden's Future On the Nomination of Archbishop Basilios On the Passing of Empress Menen On the Visit of Queen Elizabeth II One Hundred Million Soldiers Opening Address to the World Council of Churches O",
+    "ech on International Politics Selassie's speech on Leadership Selassie's speech on Living in Peace Selassie's speech on Planning Selassie's speech on Resources Selassie's speech on Responsibility Selassie's speech on Self Help Selassie's speech on the Bible Selassie's speech on Tolerance Selassie's speech on Work Senator Warnock Fights for the Sacred Right to Vote on the Floor of the U.S. Senate September 14, 2001 speech Sermon on the Mount (Matt",
+    "gory : Works by type This page was last edited on 27 January 2023, at 07:40. Page was rendered with Parsoid . Text is available under the Creative Commons Attribution-ShareAlike License ; additional terms may apply. By using this site, you agree to the Terms of Use and Privacy Policy. Privacy policy About Wikisource Disclaimers Legal & safety contacts Code of Conduct Developers Statistics Cookie statement Mobile view Search Search Category : Spee"
+   ]
+  },
+  "loc_rights": {
+   "url": "https://www.loc.gov/legal/",
+   "status": 200,
+   "chars": 6518,
+   "snippets": [
+    " Legal | Library of Congress Loading... Top of page Skip to main content Library of Congress Everything Audio Recordings Books/Printed Material Films, Videos Legislation Manuscripts/Mixed Material Maps Notated Music Newspapers Periodicals Personal Narratives Photos, Prints, Drawings Software, E-Resources Web Archives Web Pages 3D Objects Legal Search Toggle Search Global Menu Discover Ser",
+    "e Search Global Menu Discover Services Visit Education Connect About Ask a Librarian Help Contact Search Online Catalog Copyright.gov Congress.gov Library of Congress More Legal Share Copied! Error copying link to clipboard. Library Information Legal Menu Overview Overview Standard Disclaimer for External Links Security, Copyright, and Privacy Security, Copyright, and Privacy Library of Congress Vulnerability Disclosure Program Using Items from t",
+    "to a wide range of information, including historical materials that are products of their particular times, and may contain offensive language or negative stereotypes. General Disclaimer Materials displayed on our websites are intended for reference use only. Our websites link to other federal agencies’ and other organizations’ websites when there is a business reason to do so. The links are not endorsements of the content of the websites, or of ",
+    "content of the websites, or of their policies or products. View the standard disclaimer for external links Security To maintain the security of our websites, and to ensure that they remain available to you, we use software programs to monitor network traffic. The programs identify unauthorized attempts to upload or change information, deny service, or otherwise cause damage or access non-public information. Unauthorized attempts to upload or chan",
+    "ion about possible violations of the law to law enforcement officials. We reserve the right to block IP addresses that fail to honor our websites’ robot.txt files, or submit requests at a rate that negatively impacts service delivery to patrons. Current guidelines recommend that software programs submit a total of no more than 10 requests per minute to our applications, regardless of the number of machines used to submit requests. We also reserve",
+    " public-facing websites and how the Library will work with a researcher after a vulnerability has been validated. About Copyright and the Collections As a publicly supported institution, we generally do not own the rights to materials in our collections. You should determine for yourself whether or not an item is protected by copyright or in the public domain, and then satisfy any copyright or use restrictions when publishing or distributing mate",
+    "distributing materials from our collections. Transmission or reproduction of protected items beyond what is allowed by fair use or other exemptions requires written permission from the copyright holder. If you have more information about material on our websites or are able to provide specific, additional information about the copyright status of a particular item in our collection, please contact us at https://ask.loc.gov/ or at the address list",
+    "If you are the copyright holder and believe our websites have not properly attributed your work or have used it without permission, please contact Legal@loc.gov with your contact information and a link to the relevant content. More on copyright Privacy Policy Protecting our patrons’ personal information is important. We collect, use, and share information obtained from online visitors only in the following ways: We collect personal information wh",
+    "ersonal information when you voluntarily provide it to the Library through our websites or when you grant third parties permission to allow the Library's uses of your personal information We use personal information only for its intended purpose We may disclose personal information to contractors or associates to carry out your requests (for example, to complete a pay.gov transaction) We will not otherwise disclose personal information to outside",
+    "therwise disclose personal information to outside parties, including other government agencies, without first obtaining permission from you, unless disclosure is required by law or court order or to protect the website itself We provide a safe online environment for children in accordance with Children's Online Privacy Protection Act (COPPA) principles (detailed below) We have safeguards in place to protect the information collected The Library o",
+    "the largest library in the world, with hundreds of millions of items in its collections. Many of these items are made available digitally to users on our websites. Because of the wide breadth and variety of our collections, it is possible that some online collections items contain personally identifiable information. Regardless of the format in which our collections materials are presented to users, all users are responsible for complying with al",
+    "rivacy December 17, 2020 Back to top Follow Us Take our survey Accessibility Legal Inspector General External Link Disclaimer USA.gov Contact Media Donate Shop Opens in new window Download "
+   ]
+  },
+  "usa_gov_copyright": {
+   "url": "https://www.usa.gov/government-works",
+   "status": 200,
+   "chars": 115,
+   "snippets": [
+    " Redirecting to https://www.usa.gov/government-copyright Redirecting to https://www.usa.gov/government-copyright . "
+   ]
+  },
+  "youtube_api_tos": {
+   "url": "https://developers.google.com/youtube/terms/api-services-terms-of-service",
+   "status": 200,
+   "chars": 43488,
+   "snippets": [
+    " YouTube API Services Terms of Service | Google for Developers Skip to main content YouTube Home APIs & services Overview All APIs and services Authentication Players and widgets IFrame Player API iOS Helper Library Player Parameters YouTube Subscribe Buttons YouTube Playables Data and reporting APIs YouTube Data API YouTube Analytics & Reporting APIs YouTube Live Streaming API YouTube Content ID AP",
+    "g with the YouTube Developer Policies Required Minimum Functionality Branding Guidelines / English Deutsch Español Français Indonesia Português – Brasil Русский 中文 – 简体 日本語 한국어 YouTube Studio Sign in Resources YouTube Home APIs & services More Resources More YouTube Studio Overview All developer resources Tools and samples Google APIs Explorer Google Cloud console Quota Calculator YouTube Player Demo Configure a Subscribe Button Code samples Clie",
+    "ta API YouTube Analytics & Reporting APIs YouTube Live Streaming API YouTube Content ID API YouTube Video Third-Party Trainability API Devices and integrations Cobalt Overview All developer resources Tools and samples Google APIs Explorer Google Cloud console Quota Calculator YouTube Player Demo Configure a Subscribe Button Code samples Client libraries Support and updates Issue Tracker File a bug YouTube Blog YouTube Researcher Program Terms and",
+    "rtions of the YouTube API Services Terms and Policies (API TOS). The guide offers insight into how YouTube enforces certain aspects of the API TOS, but it does not replace any existing documents. The following YouTube API Services Terms of Service is a legal document you must follow when accessing or using the YouTube API Services. Please read it often, and make sure you understand it. When reviewing the following YouTube API Services Terms of Se",
+    "Services \" means (i) the YouTube API services (e.g., YouTube Data API service and YouTube Reporting API service) made available by YouTube including those YouTube API services made available on the YouTube Developer Site (as defined below), (ii) documentation, information, materials, sample code and software (including any human-readable programming instructions) relating to YouTube API services that are made available on the YouTube Developer Si",
+    " or using, the YouTube API Services. YouTube Brand Features means the trade names, trademarks, service marks, logos, domain names, and other distinctive brand features of YouTube. YouTube Branding Guidelines means the YouTube API Services Branding Guidelines currently located at https://developers.google.com/youtube/terms/branding-guidelines . YouTube Confidential Information means any information of YouTube or its Affiliates provided to you in c",
+    "ment carefully and make sure you understand them. If you disagree with any aspect of the Agreement, you do not have our permission to, and you must not, access or use any of the YouTube API Services. 2.3 Modification of the Agreement. YouTube may modify the Terms of Service or any of the other documents comprising the Agreement at any time. YouTube will provide notice of changes to the Terms of Service by posting the changes at https://developers",
+    "ting the changes at https://developers.google.com/youtube/terms/revision-history (or any successor URL), emailing the email address associated with the credentials assigned to you or your API Client(s) by YouTube or Google, or otherwise notifying you. The changes will not apply retroactively, and will become effective no sooner than 30 calendar days after posting. However, changes specific to new functionality or changes made for legal reasons ma",
+    "or entity). 4. Registration Registration. To access and use the YouTube API Services you may be required to provide certain information (such as identification or contact details) as part of the registration process, or as part of your continued access to, or use of, the YouTube API Services. We may retain this information until it is no longer needed by us, including for contractual and integrity purposes. Our Privacy Policy currently located at",
+    "are permitted to access or use data, you and your API Client(s) will, and will require those acting on your behalf to, maintain reasonable and appropriate administrative, organizational, technical and physical controls designed to ensure the privacy, security, and confidentiality of YouTube data (including API Data), YouTube Confidential Information and user data collected by your API Client(s) (including Personal Data) to protect from accidental",
+    "reen or window in which the end user clicks the \"upload\" button must display the following warning in the language(s) available on your API Client(s): \"By clicking 'upload,' you certify that the content you are uploading complies with the YouTube Terms of Service (including the YouTube Community Guidelines) at [select and insert appropriate URL from following paragraph] . Please be sure not to violate others' copyright or privacy rights.\" If the ",
+    "ent(s) also allow users to upload videos to your YouTube channel, it must (i) provide clear notice of the terms of your license to those videos including a clear notice to users that you will now either own or have rights to such videos, and (ii) ensure that the option to upload to the user's YouTube channel is featured at least as prominently as the option to upload videos to your YouTube channel. If your API Client (or any part thereof) targets",
+    "le.com/about/company/user-consent-policy.html . 10. Brand Features and Attribution Brand Features and Attribution. 10.1 License Grant. YouTube grants you a personal, non-transferable, non-assignable, non-sublicensable, non-exclusive, revocable and limited license to display YouTube Brand Features that are specified in the YouTube Branding Guidelines on or through your API Client(s) only in accordance with the YouTube Branding Guidelines and these",
+    "nure to YouTube’s benefit. You irrevocably assign and will assign to YouTube any right, title, and interest that you obtain in any of the YouTube Brand Features. You will not, at any time, challenge or assist others to challenge the validity of the YouTube Brand Features or their registration (except to the extent you cannot give up that right by law) and you will not attempt to register any trade names, trademarks, service marks, logos or domain"
+   ]
+  }
+ },
+ "n_listings": 60
+}
