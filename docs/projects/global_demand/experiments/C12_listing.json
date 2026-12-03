@@ -1,0 +1,7 @@
+{
+ "service_id": null,
+ "d0": "2026-12-03",
+ "published_at_jst": "2026-12-03T18:19:00+09:00",
+ "judgement_date": "2026-12-17",
+ "note": "出品URLの数字(services/の後)を service_id に入れて push すると、公開ページの定期取得が始まる"
+}
