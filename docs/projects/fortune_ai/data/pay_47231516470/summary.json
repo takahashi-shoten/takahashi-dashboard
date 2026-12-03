@@ -1,0 +1,45 @@
+{
+ "gumroad_api": {
+  "url": "https://gumroad.com/api",
+  "status": 200,
+  "chars": 5,
+  "hits": 1
+ },
+ "gumroad_ping": {
+  "url": "https://gumroad.com/ping",
+  "status": 200,
+  "chars": 6,
+  "hits": 1
+ },
+ "gumroad_help_api": {
+  "url": "https://gumroad.com/help/article/280-create-application-api",
+  "status": 200,
+  "chars": 5451,
+  "hits": 7
+ },
+ "gumroad_license": {
+  "url": "https://gumroad.com/help/article/76-license-keys",
+  "status": 200,
+  "chars": 10429,
+  "hits": 21
+ },
+ "gumroad_custom_fields": {
+  "url": "https://gumroad.com/help/article/149-custom-fields",
+  "status": 200,
+  "chars": 3968,
+  "hits": 3
+ },
+ "gumroad_workflows": {
+  "url": "https://gumroad.com/help/article/135-workflows",
+  "status": 200,
+  "chars": 3968,
+  "hits": 3
+ },
+ "gumroad_delivery": {
+  "url": "https://gumroad.com/help/article/62-product-delivery",
+  "status": 200,
+  "chars": 3968,
+  "hits": 3
+ },
+ "observed_at": "2026-12-03T23:54:28.405575Z"
+}
