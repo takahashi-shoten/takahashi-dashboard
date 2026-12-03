@@ -1,0 +1,28 @@
+{
+ "https://coconala.com/guide/seller": {
+  "status": 404,
+  "error": "HTTP Error 404: Not Found"
+ },
+ "https://coconala.com/help": {
+  "status": 404,
+  "error": "HTTP Error 404: Not Found"
+ },
+ "https://help.coconala.com/hc/ja": {
+  "status": 403,
+  "error": "HTTP Error 403: Forbidden"
+ },
+ "https://coconala.com/categories/6": {
+  "status": 200,
+  "chars": 511896,
+  "snippets": [
+   "sland { font-family: 'Hiragino Kaku Gothic ProN','Hiragino Kaku Gothic Pro','メイリオ','Meiryo','Helvetica Neue',Helvetica,Arial,sans-serif; font-size: 14px; line-height: 1.6; word-break: break-all; word-wrap: break-word; } astro-island button, astro-island input, astro-island select, astro-island textarea { font-family: inherit; font-size: inherit; line-height: inherit; } astro-island,astro-slot,astr",
+   "r-box;color:#202a2e}ol,ul,menu,summary{list-style:none}ul,ol,li{padding:0;margin:0;list-style-type:none}a{cursor:pointer}.beforeLoginHeader{height:108px;background-color:#fff;box-shadow:0 2px 6px #00000014}@media (max-width: 767px){.beforeLoginHeader{height:48px;border-bottom:1px solid #e7eaeb;box-shadow:none}.beforeLoginHeader_sub{display:none}} *:where(:not(html,iframe,canvas,img,svg,video,audio",
+   "list-style:none}ul,ol,li{padding:0;margin:0;list-style-type:none}a{cursor:pointer}.beforeLoginHeader{height:108px;background-color:#fff;box-shadow:0 2px 6px #00000014}@media (max-width: 767px){.beforeLoginHeader{height:48px;border-bottom:1px solid #e7eaeb;box-shadow:none}.beforeLoginHeader_sub{display:none}} *:where(:not(html,iframe,canvas,img,svg,video,audio):not(svg *,symbol *)){all:unset;displa",
+   "-style:none}ul,ol,li{padding:0;margin:0;list-style-type:none}a{cursor:pointer}.beforeLoginHeader{height:108px;background-color:#fff;box-shadow:0 2px 6px #00000014}@media (max-width: 767px){.beforeLoginHeader{height:48px;border-bottom:1px solid #e7eaeb;box-shadow:none}.beforeLoginHeader_sub{display:none}} *:where(:not(html,iframe,canvas,img,svg,video,audio):not(svg *,symbol *)){all:unset;display:re",
+   "in:0;list-style-type:none}a{cursor:pointer}.beforeLoginHeader{height:108px;background-color:#fff;box-shadow:0 2px 6px #00000014}@media (max-width: 767px){.beforeLoginHeader{height:48px;border-bottom:1px solid #e7eaeb;box-shadow:none}.beforeLoginHeader_sub{display:none}} *:where(:not(html,iframe,canvas,img,svg,video,audio):not(svg *,symbol *)){all:unset;display:revert}*,*:before,*:after{box-sizing:",
+   "or:pointer}.beforeLoginHeader{height:108px;background-color:#fff;box-shadow:0 2px 6px #00000014}@media (max-width: 767px){.beforeLoginHeader{height:48px;border-bottom:1px solid #e7eaeb;box-shadow:none}.beforeLoginHeader_sub{display:none}} *:where(:not(html,iframe,canvas,img,svg,video,audio):not(svg *,symbol *)){all:unset;display:revert}*,*:before,*:after{box-sizing:border-box;color:#202a2e}ol,ul,m",
+   "LoginHeader{height:108px;background-color:#fff;box-shadow:0 2px 6px #00000014}@media (max-width: 767px){.beforeLoginHeader{height:48px;border-bottom:1px solid #e7eaeb;box-shadow:none}.beforeLoginHeader_sub{display:none}} *:where(:not(html,iframe,canvas,img,svg,video,audio):not(svg *,symbol *)){all:unset;display:revert}*,*:before,*:after{box-sizing:border-box;color:#202a2e}ol,ul,menu,summary{list-s",
+   "n:0;list-style-type:none}a{cursor:pointer}.isPC{display:block}.isSP{display:none}.mainBeforeLoginHeader{display:flex;align-items:center;max-width:1280px;height:60px;padding:0 24px;margin:auto}.mainBeforeLoginHeader_logo{line-height:1}.mainBeforeLoginHeader_logoImage{width:137.4545454545px;height:24px}.mainBeforeLoginHeader_mainNav{display:flex;align-items:center;margin-left:auto}.mainBeforeLoginHe"
+  ]
+ }
+}

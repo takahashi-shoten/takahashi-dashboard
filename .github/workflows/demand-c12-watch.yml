@@ -1,0 +1,27 @@
+name: demand-c12-watch
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 21 * * *"   # daily 06:17 JST (runs only once this file is on the default branch)
+  push:
+    branches: [claude/demand-research]
+    paths: [docs/projects/global_demand/experiments/C12_listing.json]
+permissions:
+  contents: write
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: claude/demand-research
+      - name: Fetch public listing page (1 request)
+        run: python3 commerce_research/c12_listing_watch.py docs/projects/global_demand/experiments/C12_listing.json docs/projects/global_demand/data/c12_listing_series.csv
+      - name: Commit
+        run: |
+          git config user.name "demand-probe"; git config user.email "actions@users.noreply.github.com"
+          git add docs/projects/global_demand/data
+          git commit -m "demand-c12-watch: daily public-page observation" || exit 0
+          git pull --rebase origin claude/demand-research || true
+          git push origin HEAD:claude/demand-research
