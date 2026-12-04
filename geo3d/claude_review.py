@@ -19,3 +19,4 @@ def main(sp, out):
     rv["_usage"] = {"model": MODEL, "in": tin, "out": tout, "web_searches": ws, "usd_tokens_only": round(usd(MODEL, tin, tout), 4), "stop": resp.stop_reason}
     json.dump(rv, open(out, "w"), ensure_ascii=False, indent=1); print(json.dumps(rv["_usage"]), rv.get("verdict"))
 if __name__ == "__main__": main(sys.argv[1], sys.argv[2])
+# retrigger 1796428281
