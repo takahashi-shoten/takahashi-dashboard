@@ -1,0 +1,45 @@
+{
+ "coconala_contents_top": {
+  "url": "https://coconala.com/contents",
+  "status": 404,
+  "error": "HTTP Error 404: Not Found"
+ },
+ "coconala_contents_guide": {
+  "url": "https://coconala.com/pages/guide_contents",
+  "status": 404,
+  "error": "HTTP Error 404: Not Found"
+ },
+ "coconala_contents_sell": {
+  "url": "https://coconala.com/pages/guide_contents_sell",
+  "status": 404,
+  "error": "HTTP Error 404: Not Found"
+ },
+ "coconala_guide_top": {
+  "url": "https://coconala.com/pages/guide",
+  "status": 404,
+  "error": "HTTP Error 404: Not Found"
+ },
+ "coconala_guide_sell": {
+  "url": "https://coconala.com/pages/guide_sell",
+  "status": 200,
+  "chars": 5700,
+  "hits": 3
+ },
+ "coconala_qa": {
+  "url": "https://coconala.com/pages/faq",
+  "status": 403,
+  "error": "HTTP Error 403: Forbidden"
+ },
+ "coconala_guide_rule_links": {
+  "url": "https://coconala.com/pages/guide_rule",
+  "status": 200,
+  "chars": 6349,
+  "hits": 3
+ },
+ "coconala_news_top": {
+  "url": "https://coconala.com/news",
+  "status": 404,
+  "error": "HTTP Error 404: Not Found"
+ },
+ "observed_at": "2026-12-04T08:09:35.881788Z"
+}
