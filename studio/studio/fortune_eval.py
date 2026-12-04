@@ -34,14 +34,17 @@ def main(outdir):
     out = Path(outdir); out.mkdir(parents=True, exist_ok=True); res = {"abs": [], "pair": [], "tokens": {"in": 0, "out": 0, "thought": 0}}
     def tally(u):
         res["tokens"]["in"] += u["input_tokens"]; res["tokens"]["out"] += u["output_tokens"]; res["tokens"]["thought"] += u["thought_tokens"]
+    import os
+    VERS = os.environ.get("EVAL_VERSIONS", "v1,v2").split(","); PAIRS = [tuple(x.split("-")) for x in os.environ.get("EVAL_PAIRS", "v1-v2").split(",")]
     for sign, age in PERSONAS:
-        for v in ("v1", "v2"):
+        for v in VERS:
             for rep in (1, 2):
                 s, u = call(ABS.format(sign=sign, age=age, text=persona_text(v, sign))); tally(u)
                 res["abs"].append({"persona": sign, "version": v, "rep": rep, "chars": len(persona_text(v, sign)), "raw": parse(s)})
-        for order in (("v1", "v2"), ("v2", "v1")):
-            s, u = call(PAIR.format(sign=sign, age=age, a=persona_text(order[0], sign), b=persona_text(order[1], sign))); tally(u)
-            ans = parse(s); pick = ans.get("選択"); chosen = order[0] if pick == "A" else order[1] if pick == "B" else None
-            res["pair"].append({"persona": sign, "A": order[0], "B": order[1], "chosen": chosen, "raw": ans})
+        for pr in PAIRS:
+          for order in (pr, pr[::-1]):
+              s, u = call(PAIR.format(sign=sign, age=age, a=persona_text(order[0], sign), b=persona_text(order[1], sign))); tally(u)
+              ans = parse(s); pick = ans.get("選択"); chosen = order[0] if pick == "A" else order[1] if pick == "B" else None
+              res["pair"].append({"persona": sign, "A": order[0], "B": order[1], "chosen": chosen, "raw": ans})
     (out / "eval_raw.json").write_text(json.dumps(res, ensure_ascii=False, indent=1)); print(json.dumps(res["tokens"]))
 if __name__ == "__main__": main(sys.argv[1])

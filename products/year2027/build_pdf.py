@@ -11,6 +11,7 @@ from reportlab.pdfbase.ttfonts import TTFont
 from fortune_engine.ephemeris2027 import year_events
 from products.year2027.content import *
 from products.year2027.content2 import ACT, REV, EL, ELEMENT, STRONG, THEMES
+from products.year2027.content3 import STORY, ACT2, ACT3, REV2, REV3
 VERSION = os.environ.get("REPORT_VERSION", "v2")
 FD = os.environ.get("JP_FONT_DIR", "/tmp/fonts")  # Noto Sans JP(SIL OFL)の標準(400)と太字(700)。PDFに部分埋め込みされる
 pdfmetrics.registerFont(TTFont("NotoJP", f"{FD}/NotoSansJP-Regular.ttf")); pdfmetrics.registerFont(TTFont("NotoJP-B", f"{FD}/NotoSansJP-Bold.ttf"))
@@ -27,10 +28,14 @@ def house(sign, sun): return (SIGNS.index(sign) - SIGNS.index(sun)) % 12 + 1
 RETRO_SIGNS = {s for r in EV["水星逆行"] for s in (r["開始星座"], r["終了星座"])}
 def monthly_guide(sg):
     """月ごとの新月・満月×星座の領域と、その月の『小さな行動』(領域の行動+元素の進め方)。水星逆行・木星移動の月は注記。"""
-    el = ELEMENT[sg]; r = [["日付", "月の位置と領域", "今月の小さな行動(提案)"]]
+    el = ELEMENT[sg]; r = [["日付", "月の位置と領域", "今月の小さな行動(提案)"]]; seen = {}
     for m in EV["新月満月"]:
         h = house(m["月の星座"], sg); mo = int(m["日時JST"][5:7])
-        if m["種類"] == "新月": txt = f"{ACT[h]}。{EL[el]}"
+        if VERSION == "v3":
+            k = (m["種類"], h); n = seen.get(k, 0); seen[k] = n + 1
+            pool = (ACT, ACT2, ACT3) if m["種類"] == "新月" else (REV, REV2, REV3)
+            txt = pool[n % 3][h] + "。"
+        elif m["種類"] == "新月": txt = f"{ACT[h]}。{EL[el]}"
         else: txt = f"{REV[h]}。"
         note = [f"水星逆行({x['開始'][5:].replace('-','/')}〜{x['終了'][5:].replace('-','/')})を含む月:連絡・契約・予定は一度多く確認" for x in EV["水星逆行"] if int(x["開始"][5:7]) <= mo <= int(x["終了"][5:7])]
         if note and m["種類"] == "新月": txt += " ※" + note[0]
@@ -83,9 +88,10 @@ for sg in SIGNS:
            P(f"土星 ― 通年:{hs}番目の領域({HOUSE[hs]})", H2), P(SAT[hs]),
            P("水星逆行", H2), P(retro),
            *( [P("今年の3つの行動目標(あなたの木星・土星の位置から)", H2), P(f"①前半(〜{JUP_DATE[5:].replace('-','/')}):{ACT[h1]}"), P(f"②後半({JUP_DATE[5:].replace('-','/')}〜):{ACT[h2]}"), P(f"③通年(土星の領域の見直し):{REV[hs]}"),
+              *( [P(f"{sg}の2027年の物語", H2), P(STORY[sg]), P(f"進め方のコツ({ELEMENT[sg]}のサイン):{EL[ELEMENT[sg]]}")] if VERSION == "v3" else [] ),
               P("強み・つまずきやすい点・今年の合言葉", H2), P(f"強み:{STRONG[sg][0]}/つまずきやすい点:{STRONG[sg][1]}/合言葉:『{STRONG[sg][2]}』"),
               P("テーマ別の見どころ日(新月・満月があなたのその領域で起こる日)", H2), *[P(x) for x in theme_windows(sg)],
-              P("月ごとの新月・満月と小さな行動(計算した日付 × あなたの星座の領域)", H2), P("新月は『小さく始める目安』、満月は『区切り・見直しの目安』という伝統的な読みです。", SM), monthly_guide(sg)] if VERSION == "v2" else
+              P("月ごとの新月・満月と小さな行動(計算した日付 × あなたの星座の領域)", H2), P("新月は『小さく始める目安』、満月は『区切り・見直しの目安』という伝統的な読みです。", SM), monthly_guide(sg)] if VERSION in ("v2", "v3") else
             [P("月ごとの新月・満月(計算した日付 × あなたの星座の領域)", H2), P("新月は『小さく始める目安』、満月は『区切り・見直しの目安』という伝統的な読みです。", SM), moon_table(sg)] ),
            P("テーマ別のヒント(提案であり、保証ではありません)", H2),
            P(f"・恋愛:{LOVE[sg]}"), P(f"・仕事:{WORK[sg]}"), P(f"・お金:{MONEY[sg]}"), Spacer(1, 4*mm),
