@@ -22,11 +22,14 @@ def birthday_2027_moon(m, d):
     return {"月の星座": ZODIAC[int(_ecl_lon(ephem.Moon(), t) // 30)], "位相": ph}
 
 def facts_for(prof, interest, year_ev=None):
-    """LLMに渡す『計算済みの事実』(日本語の辞書)。Jupiter/Saturnは2027年の星座移動を含む。"""
+    """LLMに渡す『計算済みの事実』。月星座は、出生時刻不明で当日中に変わる場合は確定させず候補を示す。"""
     from .ephemeris2027 import year_events
     ev = year_ev or year_events(2027); sun = prof["太陽"]; Z = ZODIAC
-    def house(sign, base): return (Z.index(sign) - Z.index(base)) % 12 + 1
-    jA, jB = ev["木星の期首星座"], ev["木星の星座移動"][0]["へ"]; sat = ev["土星の期首星座"]
-    return {"関心": interest, "太陽星座": sun, "月星座": prof["月"], "水星": prof["水星"], "金星": prof["金星"], "火星": prof["火星"], "数秘ライフパス": prof["lp"],
-            "2027年_木星_前半の領域番号": house(jA, sun), "2027年_木星_後半の領域番号": house(jB, sun), "木星の移動日": ev["木星の星座移動"][0]["日"][5:].replace("-", "/"),
-            "2027年_土星の領域番号": house(sat, sun), "領域の数え方": "太陽星座を1番目とするホールサイン"}
+    def house(sign): return (Z.index(sign) - Z.index(sun)) % 12 + 1
+    jA, jB, sat = ev["木星の期首星座"], ev["木星の星座移動"][0]["へ"], ev["土星の期首星座"]
+    f = {"関心": interest, "太陽星座": sun, "月星座": prof["月"], "水星": prof["水星"], "金星": prof["金星"], "火星": prof["火星"], "数秘ライフパス": prof["lp"],
+         "2027年_木星_前半の領域番号": house(jA), "2027年_木星_後半の領域番号": house(jB), "木星の移動日": ev["木星の星座移動"][0]["日"][5:].replace("-", "/"),
+         "2027年_土星の領域番号": house(sat), "領域の数え方": "太陽星座を1番目とするホールサイン"}
+    if prof.get("moon_uncertain"):
+        f["月星座"] = "出生時刻不明のため確定しない(" + "または".join(prof["moon_candidates"]) + "のどちら)"; f["月星座候補"] = prof["moon_candidates"]
+    return f
