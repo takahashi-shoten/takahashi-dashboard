@@ -18,7 +18,8 @@ from products.year2027.content2 import ACT, STRONG, ELEMENT, EL
 from products.year2027.content3 import ACT2, ACT3
 from products.year2027.content3 import STORY
 from products.year2027.content4 import LETTER
-from products.personal.texts import MOON, MERCURY, VENUS, MARS, LP, THEME_PLANETS, THEME_HOUSES
+from products.personal.texts import MOON, MERCURY, VENUS, MARS, LP, THEME_PLANETS, THEME_HOUSES, ACT_I, VENUS_MONEY
+from products.year2027.content import LOVE, WORK, MONEY
 FD = os.environ.get("JP_FONT_DIR", "/tmp/fonts")
 pdfmetrics.registerFont(TTFont("NotoJP", f"{FD}/NotoSansJP-Regular.ttf")); pdfmetrics.registerFont(TTFont("NotoJP-B", f"{FD}/NotoSansJP-Bold.ttf"))
 registerFontFamily("NotoJP", normal="NotoJP", bold="NotoJP-B", italic="NotoJP", boldItalic="NotoJP-B")
@@ -46,8 +47,9 @@ def build(nick, ymd, interest, narrative, out, hhmm=None):
            tbl([["天体", "星座", "伝統的な読み"], ["太陽(基本の性格)", sun, f"{STRONG[sun][0]}が強み。つまずきやすい点:{STRONG[sun][1]}。"], ["月(心の安心)", prof["月"] if not prof["moon_uncertain"] else "または".join(prof["moon_candidates"]), moon_txt],
                 ["水星(話し方・考え方)", prof["水星"], MERCURY[prof["水星"]]], ["金星(愛情・好み)", prof["金星"], VENUS[prof["金星"]]], ["火星(行動の仕方)", prof["火星"], MARS[prof["火星"]]], ["数秘ライフパス", str(prof["lp"]), LP[prof["lp"]]]], [34*mm, 22*mm, 110*mm]),
            P("天体の位置は、独立した別の天文計算ライブラリ(astropy)でも検算し、1,050件で星座が一致しています。出生時刻が不明な場合、月星座は当日中に変わることがあります。", SM), PageBreak()]
-    tp = THEME_PLANETS[interest]; pm = {"太陽": sun, "月": prof["月"], "水星": prof["水星"], "金星": prof["金星"], "火星": prof["火星"]}; rd = {"太陽": STRONG[sun][0], "月": MOON[prof["月"]], "水星": MERCURY[prof["水星"]], "金星": VENUS[prof["金星"]], "火星": MARS[prof["火星"]]}
+    tp = THEME_PLANETS[interest]; pm = {"太陽": sun, "月": prof["月"], "水星": prof["水星"], "金星": prof["金星"], "火星": prof["火星"]}; rd = {"太陽": f"{STRONG[sun][0]}が強みとされます。", "月": MOON[prof["月"]], "水星": MERCURY[prof["水星"]], "金星": (VENUS_MONEY if interest == "お金" else VENUS)[prof["金星"]], "火星": MARS[prof["火星"]]}
     st += [P(f"あなたの『{interest}』を、星で読むと", H1)] + [P(f"・{pn}({pm[pn]}):{rd[pn]}") for pn in tp]
+    hint = {"恋愛": LOVE, "仕事": WORK, "お金": MONEY}[interest][sun]; st += [P(f"{interest}のヒント({sun}の傾向から):{hint}")]
     hh = THEME_HOUSES[interest]; wins = [f"{x['日時JST'][5:10].replace('-','/')}{x['種類']}" for x in EV["新月満月"] if hs(x["月の星座"], sun) in hh]
     st += [P(f"{interest}の見どころ日(新月・満月があなたの{'・'.join(str(h)+'番目' for h in hh)}の領域で起こる日)", H2), P("、".join(wins) if wins else "該当なし"), P("新月は『小さく始める目安』、満月は『区切り・見直しの目安』という伝統的な読みです。", SM),
            P(f"{y}年生まれのあなたの2027年", H1), P(f"木星 ― 1月〜{JD}:{h1}番目の領域({HOUSE[h1]})", H2), P(JUP[h1]), P(f"木星 ― {JD}〜12月:{h2}番目の領域({HOUSE[h2]})", H2), P(JUP[h2]),
@@ -58,7 +60,7 @@ def build(nick, ymd, interest, narrative, out, hhmm=None):
         if mo["種類"] != "新月": continue
         h = hs(mo["月の星座"], sun); n = seen.get(h, 0); seen[h] = n + 1
         nxt = next((x for x in ms[i + 1:] if x["種類"] == "満月"), None)
-        rows.append([mo["日時JST"][5:10].replace("-", "/"), f"{h}番目:{HOUSE[h].split('・')[0]}", (ACT, ACT2, ACT3)[n % 3][h], f"{nxt['日時JST'][5:10].replace('-','/')}:{HOUSE[hs(nxt['月の星座'], sun)].split('・')[0]}" if nxt else "―"])
+        rows.append([mo["日時JST"][5:10].replace("-", "/"), f"{h}番目:{HOUSE[h].split('・')[0]}", ACT_I[interest][h][n % 2], f"{nxt['日時JST'][5:10].replace('-','/')}:{HOUSE[hs(nxt['月の星座'], sun)].split('・')[0]}" if nxt else "―"])
     st += [P("月ごとの小さな行動(提案)", H1), tbl(rows, [16*mm, 34*mm, 84*mm, 32*mm]), Spacer(1, 4*mm),
            P("個人情報の取り扱い", H2), P("入力された生年月日・関心は、このレポートの作成にのみ使い、納品後に削除します。公開の場所には保存しません。"),
            P("ご利用について", H2), P("医療・法律・投資の助言ではありません。大きな決断は、ご自身の状況と専門家の意見を優先してください。個人の私的な利用の範囲でお使いください。ご不明な点は、購入したサービスのメッセージ機能からご連絡ください。"), P("作成: AI / 天体計算: ephem / 検算: astropy / 版: 2026年12月版", SM)]

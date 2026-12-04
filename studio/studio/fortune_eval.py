@@ -51,3 +51,4 @@ def main(outdir):
               res["pair"].append({"persona": sign, "A": order[0], "B": order[1], "chosen": chosen, "raw": ans})
     (out / "eval_raw.json").write_text(json.dumps(res, ensure_ascii=False, indent=1)); print(json.dumps(res["tokens"]))
 if __name__ == "__main__": main(sys.argv[1])
+# eval round 5 trigger 2026-12-04T08:36:39Z
