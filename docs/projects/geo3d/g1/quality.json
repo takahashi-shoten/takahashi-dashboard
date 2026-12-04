@@ -46,7 +46,7 @@
  },
  "Q8b": {
   "ok": true,
-  "deepest_label_visible_ratio": {
+  "main_label_visible_ratio": {
    "sec2": 0.9,
    "sec3": 1.0
   }
