@@ -48,6 +48,9 @@ def main(argv=None):
     ip = visuals.HybridImage(style=style, max_share=0.3)
     paths = storyboard.render_beats(out, ip)
     print("images:", len(paths), flush=True)
+    from . import produce as _produce
+    tok, usd = _produce.image_cost(ip)
+    ledger.record_usage(con, pid, "images", "gemini", getattr(ip, "model", "?"), 0, tok, usd)
     edit.assemble(out)
     edit.make_thumbnail(out, data["title_options"][0], data.get("thumbnail_text"))
     edit.make_preview(out)
