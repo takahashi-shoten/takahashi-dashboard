@@ -1,12 +1,12 @@
 {
  "project": "youtube_quiet",
- "updated_at": "2026-12-04T08:49:03+09:00",
+ "updated_at": "2026-12-04T16:56:22+09:00",
  "report_by": "session_youtube_quiet(作業ブランチ claude/youtube-quiet-work)",
- "progress": "動画0本・公開0本・収益0円(実測)。Anthropic API残高不足が12-02から継続(12-04 08:47 JST の再試行も失敗、run 47230582658)=E1台本v2の品質確認・再生成が停止。公開の承認パッケージは下書きのみ(PUBLISH_PACKAGE_DRAFT.md、QA未合格のため未提示)。公開は未承認。",
+ "progress": "顧客に近づく作業(12-04): Anthropic残高を待たず、Gemini単独でE1台本v2の制作(台割・音声・画像・編集)を実行中(Actions run 47292956966、結果は完了後に記録)。公開は未承認。収益0円・動画0本公開(実測)。",
  "achievements_since_last": [
-  "親の新規指示なし(D-001〜003のみ)",
-  "品質確認の再実行を再試行: 同じ『credit balance too low』(run 47230582658) [実測]",
-  "承認パッケージの下書きを作成(docs/projects/youtube_quiet/PUBLISH_PACKAGE_DRAFT.md)。QA合格まで提示しない"
+  "親の指示(12-04)を実行: ①残高を待たない経路をGeminiで構築。品質確認: Gemini2系統は旧台本v1でも未確認0件で合格(Claudeは同じ旧台本で10件を指摘)=Geminiは品質確認の代替にならない [実測、事前登録 QA_GEMINI_PREREG.md、run 47292533315]",
+  "Gemini単独の制作(studio/studio/produce_gemini.py)を実装し、E1台本v2で実行を開始(run 47292956966)",
+  "次の2本の計画: E4(桶狭間)・E5(中国大返し)を、調査DBの実測根拠つきで作成(experiments/plans/E4.json, E5.json)。同型の足軽視点動画が256,083回/92,145回(登録者約1万)=型の需要の根拠(生存者寄り)"
  ],
  "market_results": [],
  "finance": {
@@ -16,21 +16,24 @@
   "basis": "実測: 本日のYouTube分の追加費用0円(月5,000円の枠の使用0円)。E1の過去費用の一部は台帳に金額なし=未確認"
  },
  "technical_issues": [
-  "Anthropic API のクレジット残高不足が約2日継続。YouTube以外のAI利用(他プロジェクト)にも影響する可能性"
+  "Anthropic API残高不足は継続(2社独立QAは未達)。Gemini QAは感度不足(旧台本の未確認10件を0件と判定)",
+  "E4・E5の台本生成は、Claude依存のscript.py。Gemini台本生成器は未実装"
  ],
  "failures_and_fixes": [
   "品質確認の再実行失敗(残高不足)→ 修正はオーナーのクレジット購入が必要。再試行はしていない"
  ],
  "in_progress": [
-  "優先3の残り: 題名・サムネの確定(題名は『逆転』の感情を前面にするか検討)"
+  "E1 v2 のGemini単独制作(run 47292956966)",
+  "承認パッケージ(12-06期限)の完成"
  ],
  "next_actions": [
-  "残高が戻り次第: qarerun → 音声・画像の再生成 → 承認パッケージを完成して親経由で提示",
-  "残高待ちの間: 題名の『逆転』訴求の検討、テスト動画2本のAPI削除"
+  "制作完了後: preview・サムネ・費用を確認し、承認パッケージに反映→親に提出(12-06まで)",
+  "E4・E5: 台本生成をGemini経由で実装し、制作に着手",
+  "品質確認: Claudeの確認が使えない間の代替として、台本の事実主張を削る/弱める方針の再点検"
  ],
  "approvals_needed": [
-  "Anthropic API のクレジット購入(決済のため避けられない。停止が約2日継続。HUMAN_STEPS.md #1)",
-  "最初の公開(承認パッケージ完成後に提示。現時点ではQA未合格のため依頼しない)"
+  "Anthropic API のクレジット購入(最小で足りる額: Claude確認1回約$0.6の見込み=推定。2社独立QAを満たすため。決済のため避けられない)",
+  "最初の公開(承認パッケージ完成後に提示。QAの状態=Gemini単独・感度不足を明記して判断を仰ぐ)"
  ],
  "acked_directives": [
   "D-001",
