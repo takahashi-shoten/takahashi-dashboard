@@ -35,6 +35,9 @@ jobs:
             git archive ytr-data | tar -x -C /tmp/ytr-data
             if [ -f /tmp/ytr-data/data/ytr.sqlite.gz ]; then
               gunzip -c /tmp/ytr-data/data/ytr.sqlite.gz > yt_research/data/ytr.sqlite
+            elif ls /tmp/ytr-data/data/ytr.sqlite.gz.part-* >/dev/null 2>&1; then
+              # snapshot stored as <=80MB parts (GitHub rejects files > 100MB)
+              cat /tmp/ytr-data/data/ytr.sqlite.gz.part-* | gunzip -c > yt_research/data/ytr.sqlite
             fi
           fi
 
@@ -76,8 +79,12 @@ jobs:
           gzip -t /tmp/out/data/ytr.sqlite.gz
           SIZE=$(stat -c %s /tmp/out/data/ytr.sqlite.gz)
           echo "packed size: $SIZE bytes"
-          # GitHub rejects files > 100MB; fail loudly well before that so the artifact backup still works.
-          [ "$SIZE" -lt 90000000 ] || { echo "::error::snapshot too large for git ($SIZE bytes)"; exit 1; }
+          # GitHub rejects files > 100MB. Above 80MB, store the snapshot as 80MB parts (restore step re-joins them).
+          if [ "$SIZE" -ge 80000000 ]; then
+            (cd /tmp/out/data && split -b 80000000 -d ytr.sqlite.gz ytr.sqlite.gz.part- && rm ytr.sqlite.gz)
+            cat /tmp/out/data/ytr.sqlite.gz.part-* | gzip -t
+            echo "stored as $(ls /tmp/out/data | grep -c part-) parts"
+          fi
 
       - name: Backup as workflow artifact
         if: always()
