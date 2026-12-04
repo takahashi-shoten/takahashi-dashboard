@@ -21,6 +21,7 @@ jobs:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEO3D_PROVIDER: gemini
+          GEO3D_REVISE_SRC: docs/projects/geo3d/data/g1_47292557664
         run: python3 geo3d/script_gen.py geo3d/briefs/G1.json docs/projects/geo3d/data/g1_${{ github.run_id }}
       - name: Commit results
         if: always()

@@ -50,6 +50,22 @@ def main_gemini(brief_path, out):
     json.dump(review, open(os.path.join(out, "review.json"), "w"), ensure_ascii=False, indent=1)
     log["note"] = "cost: token counts only; Gemini price table not held, USD unknown"
     json.dump(log, open(os.path.join(out, "cost.json"), "w"), indent=1); print(json.dumps(log))
+def main_revise(src, out):
+    from studio import gemini
+    os.makedirs(out, exist_ok=True); model = os.environ.get("GEO3D_GEMINI_MODEL", "gemini-pro-latest")
+    script = json.load(open(os.path.join(src, "script.json"))); review = json.load(open(os.path.join(src, "review.json"))); log = {"provider": "gemini", "model": model, "from": src}
+    instr = "次の事実確認の指摘(issues)と未確認(unverified_claims)を全て反映して、台本全体を同じスキーマで書き直す。指摘された誤りは訂正値に直し、訂正に伴う前後の文脈も整合させる。確認できない数値は削るか『約』『とされる』で書く。総文字数は元と同程度を保つ。"
+    body = {"systemInstruction": {"parts": [{"text": SYSTEM + "\n" + instr}]}, "contents": [{"parts": [{"text": json.dumps({"script": script, "review": review}, ensure_ascii=False)}]}],
+            "generationConfig": {"responseMimeType": "application/json", "responseSchema": _strip(SCHEMA), "maxOutputTokens": 30000}}
+    r = gemini.generate_content(model, body); log["revise"] = gemini.usage(r)
+    new = json.loads(gemini.text_of(r)); new["_chars"] = sum(len(s["narration"]) for s in new["sections"]); new["_target_chars"] = script.get("_target_chars")
+    json.dump(new, open(os.path.join(out, "script.json"), "w"), ensure_ascii=False, indent=1)
+    body = {"systemInstruction": {"parts": [{"text": REVIEW.replace("ウェブ検索", "Google検索")}]}, "contents": [{"parts": [{"text": json.dumps({"script": new}, ensure_ascii=False)}]}], "tools": [{"google_search": {}}]}
+    r = gemini.generate_content(model, body); log["review"] = gemini.usage(r); text = gemini.text_of(r); m = re.search(r"\{.*\}", text, re.S)
+    try: rv = json.loads(m.group(0)) if m else {"verdict": "revise", "issues": ["no JSON"], "raw": text[:2000]}
+    except Exception: rv = {"verdict": "revise", "issues": ["bad JSON"], "raw": text[:2000]}
+    json.dump(rv, open(os.path.join(out, "review.json"), "w"), ensure_ascii=False, indent=1)
+    json.dump(log, open(os.path.join(out, "cost.json"), "w"), indent=1); print(json.dumps(log))
 def main(brief_path, out):
     os.makedirs(out, exist_ok=True); b = json.load(open(brief_path)); c = anthropic.Anthropic(); total = 0.0; log = {}
     target = int(b["target_minutes"] * 60 * CPS)
@@ -80,4 +96,5 @@ def main(brief_path, out):
     json.dump(review, open(os.path.join(out, "review.json"), "w"), ensure_ascii=False, indent=1)
     log["total_usd_tokens_only"] = round(total, 4); log["note"] = "web search is billed per search on top; not included"
     json.dump(log, open(os.path.join(out, "cost.json"), "w"), indent=1); print(json.dumps(log))
-if __name__ == "__main__": (main_gemini if os.environ.get("GEO3D_PROVIDER") == "gemini" else main)(sys.argv[1], sys.argv[2])
+if __name__ == "__main__" and os.environ.get("GEO3D_REVISE_SRC"): main_revise(os.environ["GEO3D_REVISE_SRC"], sys.argv[2])
+elif __name__ == "__main__": (main_gemini if os.environ.get("GEO3D_PROVIDER") == "gemini" else main)(sys.argv[1], sys.argv[2])
