@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
   push:
     branches: [claude/fortune-ops]
-    paths: [studio/studio/fortune_eval.py]
+    paths: [studio/studio/fortune_eval.py, products/year2027/text_v4.txt]
 permissions:
   contents: write
 jobs:
@@ -20,8 +20,8 @@ jobs:
         working-directory: studio
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          EVAL_VERSIONS: "v1,v2,v3"
-          EVAL_PAIRS: "v1-v3,v2-v3"
+          EVAL_VERSIONS: "v1,v3,v4"
+          EVAL_PAIRS: "v3-v4,v1-v4"
         run: python -m studio.fortune_eval ../docs/projects/fortune_ai/data/eval_${{ github.run_id }}
       - name: Commit results
         if: always()

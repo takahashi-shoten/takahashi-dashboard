@@ -12,6 +12,7 @@ from fortune_engine.ephemeris2027 import year_events
 from products.year2027.content import *
 from products.year2027.content2 import ACT, REV, EL, ELEMENT, STRONG, THEMES
 from products.year2027.content3 import STORY, ACT2, ACT3, REV2, REV3
+from products.year2027.content4 import LETTER
 VERSION = os.environ.get("REPORT_VERSION", "v2")
 FD = os.environ.get("JP_FONT_DIR", "/tmp/fonts")  # Noto Sans JP(SIL OFL)の標準(400)と太字(700)。PDFに部分埋め込みされる
 pdfmetrics.registerFont(TTFont("NotoJP", f"{FD}/NotoSansJP-Regular.ttf")); pdfmetrics.registerFont(TTFont("NotoJP-B", f"{FD}/NotoSansJP-Bold.ttf"))
@@ -28,10 +29,11 @@ def house(sign, sun): return (SIGNS.index(sign) - SIGNS.index(sun)) % 12 + 1
 RETRO_SIGNS = {s for r in EV["水星逆行"] for s in (r["開始星座"], r["終了星座"])}
 def monthly_guide(sg):
     """月ごとの新月・満月×星座の領域と、その月の『小さな行動』(領域の行動+元素の進め方)。水星逆行・木星移動の月は注記。"""
+    if VERSION == "v4": return monthly_compact(sg)
     el = ELEMENT[sg]; r = [["日付", "月の位置と領域", "今月の小さな行動(提案)"]]; seen = {}
     for m in EV["新月満月"]:
         h = house(m["月の星座"], sg); mo = int(m["日時JST"][5:7])
-        if VERSION == "v3":
+        if VERSION in ("v3", "v4"):
             k = (m["種類"], h); n = seen.get(k, 0); seen[k] = n + 1
             pool = (ACT, ACT2, ACT3) if m["種類"] == "新月" else (REV, REV2, REV3)
             txt = pool[n % 3][h] + "。"
@@ -41,6 +43,17 @@ def monthly_guide(sg):
         if note and m["種類"] == "新月": txt += " ※" + note[0]
         r.append([f"{m['日時JST'][5:10].replace('-','/')}<br/>{m['種類']}", f"{h}番目:{HOUSE[h]}<br/>({m['月の星座']})", txt])
     t = Table([[Paragraph(c, SM) for c in row] for row in r], colWidths=[18*mm, 52*mm, 96*mm], repeatRows=1)
+    t.setStyle(TableStyle([("BACKGROUND", (0,0), (-1,0), colors.HexColor("#e6e8f8")), ("GRID", (0,0), (-1,-1), 0.25, colors.HexColor("#bbbbbb")), ("VALIGN", (0,0), (-1,-1), "TOP"), ("TOPPADDING", (0,0), (-1,-1), 2), ("BOTTOMPADDING", (0,0), (-1,-1), 2)]))
+    return t
+def monthly_compact(sg):
+    r = [["新月", "あなたの領域", "小さく始めるなら(提案)", "満月(見直し)"]]; seen = {}; ms = EV["新月満月"]
+    for i, m in enumerate(ms):
+        if m["種類"] != "新月": continue
+        h = house(m["月の星座"], sg); n = seen.get(h, 0); seen[h] = n + 1; txt = (ACT, ACT2, ACT3)[n % 3][h]
+        nxt = next((x for x in ms[i + 1:] if x["種類"] == "満月"), None)
+        fm = f"{nxt['日時JST'][5:10].replace('-','/')}:{HOUSE[house(nxt['月の星座'], sg)].split('・')[0]}" if nxt else "―"
+        r.append([m["日時JST"][5:10].replace("-", "/"), f"{h}番目:{HOUSE[h].split('・')[0]}", txt, fm])
+    t = Table([[Paragraph(c, SM) for c in row] for row in r], colWidths=[16*mm, 34*mm, 84*mm, 32*mm], repeatRows=1)
     t.setStyle(TableStyle([("BACKGROUND", (0,0), (-1,0), colors.HexColor("#e6e8f8")), ("GRID", (0,0), (-1,-1), 0.25, colors.HexColor("#bbbbbb")), ("VALIGN", (0,0), (-1,-1), "TOP"), ("TOPPADDING", (0,0), (-1,-1), 2), ("BOTTOMPADDING", (0,0), (-1,-1), 2)]))
     return t
 def theme_windows(sg):
@@ -82,16 +95,16 @@ for sg in SIGNS:
     h1, h2, hs = house(JUP_A, sg), house(JUP_B, sg), house(SAT_SIGN, sg)
     retro = (f"水星逆行の期間のうち、あなたの星座({sg})を通る時期があります。この期間は連絡・契約・予定の見直しを、いつもより一度多く確認するのがおすすめです。" if sg in RETRO_SIGNS
              else "今年の水星逆行は、あなたの星座を直接は通りません。ただし日常の連絡や予定の確認を見直す時期としては、どの星座にも共通です。")
-    st += [P(f"{sg}({DATES[sg]})の2027年", H1), P(CHAR[sg]),
+    st += [P(f"{sg}({DATES[sg]})の2027年", H1), *( [P(LETTER[sg], S("ltr", 11, textColor=colors.HexColor("#3b3f9a"), leftIndent=6, borderPadding=6)), Spacer(1, 3*mm)] if VERSION == "v4" else [] ), P(CHAR[sg]),
            P(f"木星 ― 1月〜{JUP_DATE[5:].replace('-','/')}:{h1}番目の領域({HOUSE[h1]})", H2), P(JUP[h1]),
            P(f"木星 ― {JUP_DATE[5:].replace('-','/')}〜12月:{h2}番目の領域({HOUSE[h2]})", H2), P(JUP[h2]),
            P(f"土星 ― 通年:{hs}番目の領域({HOUSE[hs]})", H2), P(SAT[hs]),
            P("水星逆行", H2), P(retro),
            *( [P("今年の3つの行動目標(あなたの木星・土星の位置から)", H2), P(f"①前半(〜{JUP_DATE[5:].replace('-','/')}):{ACT[h1]}"), P(f"②後半({JUP_DATE[5:].replace('-','/')}〜):{ACT[h2]}"), P(f"③通年(土星の領域の見直し):{REV[hs]}"),
-              *( [P(f"{sg}の2027年の物語", H2), P(STORY[sg]), P(f"進め方のコツ({ELEMENT[sg]}のサイン):{EL[ELEMENT[sg]]}")] if VERSION == "v3" else [] ),
+              *( [P(f"{sg}の2027年の物語", H2), P(STORY[sg]), P(f"進め方のコツ({ELEMENT[sg]}のサイン):{EL[ELEMENT[sg]]}")] if VERSION in ("v3", "v4") else [] ),
               P("強み・つまずきやすい点・今年の合言葉", H2), P(f"強み:{STRONG[sg][0]}/つまずきやすい点:{STRONG[sg][1]}/合言葉:『{STRONG[sg][2]}』"),
               P("テーマ別の見どころ日(新月・満月があなたのその領域で起こる日)", H2), *[P(x) for x in theme_windows(sg)],
-              P("月ごとの新月・満月と小さな行動(計算した日付 × あなたの星座の領域)", H2), P("新月は『小さく始める目安』、満月は『区切り・見直しの目安』という伝統的な読みです。", SM), monthly_guide(sg)] if VERSION in ("v2", "v3") else
+              P("月ごとの新月・満月と小さな行動(計算した日付 × あなたの星座の領域)", H2), P("新月は『小さく始める目安』、満月は『区切り・見直しの目安』という伝統的な読みです。", SM), monthly_guide(sg)] if VERSION in ("v2", "v3", "v4") else
             [P("月ごとの新月・満月(計算した日付 × あなたの星座の領域)", H2), P("新月は『小さく始める目安』、満月は『区切り・見直しの目安』という伝統的な読みです。", SM), moon_table(sg)] ),
            P("テーマ別のヒント(提案であり、保証ではありません)", H2),
            P(f"・恋愛:{LOVE[sg]}"), P(f"・仕事:{WORK[sg]}"), P(f"・お金:{MONEY[sg]}"), Spacer(1, 4*mm),
@@ -106,6 +119,6 @@ st += [P("研究の記録:星座と職業の関連を検証しました", H1),
        P("ご利用について", H2), P("本レポートの著作権は作成者にあります。個人の私的な利用の範囲でお使いください。再配布・転載はご遠慮ください。ご不明な点・ご不満は、購入したサービスのメッセージ機能からご連絡ください。"),
        P("作成: AI(Claude)/ 天体計算: Python天文計算ライブラリ ephem / 版: 2026年12月版", SM)]
 def footer(c, d):
-    c.saveState(); c.setFont(F, 8); c.setFillColor(colors.HexColor("#777777")); c.drawCentredString(A4[0]/2, 10*mm, f"2027年 12星座別 傾向レポート ― AIが作成した読み物です。当たることを保証するものではありません ― {d.page}"); c.restoreState()
+    c.saveState(); c.setFont(F, 8); c.setFillColor(colors.HexColor("#777777")); c.drawCentredString(A4[0]/2, 10*mm, (f"2027年 12星座別 傾向レポート ― AIが作成した読み物です ― {d.page}" if VERSION == "v4" else f"2027年 12星座別 傾向レポート ― AIが作成した読み物です。当たることを保証するものではありません ― {d.page}")); c.restoreState()
 SimpleDocTemplate(out, pagesize=A4, leftMargin=20*mm, rightMargin=20*mm, topMargin=18*mm, bottomMargin=18*mm, title="2027年 12星座別 傾向レポート", author="AI(Claude)").build(st, onFirstPage=footer, onLaterPages=footer)
 print(json.dumps({"生成秒": round(time.time() - t0, 2), "出力": out, "bytes": os.path.getsize(out)}, ensure_ascii=False))
