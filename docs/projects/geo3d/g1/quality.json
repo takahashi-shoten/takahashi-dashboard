@@ -5,20 +5,20 @@
    "h264",
    "aac"
   ],
-  "size_mb": 90.6
+  "size_mb": 57.3
  },
  "Q2": {
-  "ok": false,
-  "seconds": 465.4
+  "ok": true,
+  "seconds": 526.6
  },
  "Q3": {
   "ok": true,
-  "video_s": 465.33,
-  "audio_s": 465.39
+  "video_s": 526.6,
+  "audio_s": 526.66
  },
  "Q4": {
   "ok": true,
-  "ratio": 1.423
+  "ratio": 1.0
  },
  "Q5": {
   "ok": true,
@@ -27,7 +27,7 @@
  },
  "Q6": {
   "ok": true,
-  "lufs": -16.3
+  "lufs": -16.2
  },
  "Q7": {
   "ok": true,
@@ -51,5 +51,5 @@
   "two_vendor_rule": "UNMET (Anthropic credit balance low)"
  },
  "voice": "青山龍星(ノーマル)",
- "pass_all_auto": false
+ "pass_all_auto": true
 }
