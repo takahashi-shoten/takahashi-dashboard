@@ -1,0 +1,66 @@
+{
+ "Q1": {
+  "ok": true,
+  "codecs": [
+   "h264",
+   "aac"
+  ],
+  "size_mb": 39.5
+ },
+ "Q2": {
+  "ok": true,
+  "seconds": 506.4
+ },
+ "Q3": {
+  "ok": true,
+  "video_s": 506.33,
+  "audio_s": 506.38
+ },
+ "Q4": {
+  "ok": true,
+  "ratio": 1.0
+ },
+ "Q5": {
+  "ok": true,
+  "black_starts": [],
+  "freeze": false
+ },
+ "Q6": {
+  "ok": true,
+  "lufs": -16.4
+ },
+ "Q7": {
+  "ok": true,
+  "hook": "陸上で最も低い場所、死海。海面より約430メートルも深い場所にあるこの窪地は、なぜ生まれたのでしょうか。"
+ },
+ "Q8": {
+  "ok": true,
+  "dem": {
+   "deadsea_min_m": -455.4755859375,
+   "deadsea_lat": 31.538749033860967,
+   "deadsea_lon": 35.40618896484375,
+   "galilee_area_min_m": -216.7392578125,
+   "fuji_max_m": 3776.0,
+   "bay_min_m": -2500.0,
+   "deep_label_frames": 389,
+   "frames": 389
+  }
+ },
+ "Q8b": {
+  "ok": false,
+  "main_label_visible_ratio": {
+   "sec1": 0.26,
+   "sec3": 1.0
+  }
+ },
+ "Q10": {
+  "ok": true,
+  "verdict": "pass",
+  "vendors": [
+   "gemini"
+  ],
+  "two_vendor_rule": "UNMET (Anthropic credit balance low)"
+ },
+ "voice": "青山龍星(ノーマル)",
+ "pass_all_auto": false
+}
