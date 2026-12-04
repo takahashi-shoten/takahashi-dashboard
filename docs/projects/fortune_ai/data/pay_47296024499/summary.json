@@ -1,0 +1,21 @@
+{
+ "coconala_contents_market": {
+  "url": "https://coconala.com/contents_market",
+  "status": 200,
+  "chars": 1452,
+  "hits": 1
+ },
+ "coconala_guide_market": {
+  "url": "https://coconala.com/pages/guide_market",
+  "status": 200,
+  "chars": 5467,
+  "hits": 3
+ },
+ "coconala_guide_payment": {
+  "url": "https://coconala.com/pages/guide_payment",
+  "status": 200,
+  "chars": 4981,
+  "hits": 3
+ },
+ "observed_at": "2026-12-04T08:16:20.702361Z"
+}
