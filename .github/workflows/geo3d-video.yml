@@ -1,0 +1,93 @@
+name: geo3d-video
+on:
+  workflow_dispatch:
+  push:
+    branches: ['claude/geo3d-**']
+    paths: [geo3d/scene.py, geo3d/tts.py, geo3d/assemble.py, geo3d/thumb.py, .github/workflows/geo3d-video.yml]
+permissions:
+  contents: write
+env:
+  SCRIPT_DIR: docs/projects/geo3d/data/g1_47292875068
+jobs:
+  tts:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    services:
+      voicevox:
+        image: voicevox/voicevox_engine:cpu-latest
+        ports: ["50021:50021"]
+    env:
+      VOICEVOX_URL: http://127.0.0.1:50021
+      VOICEVOX_SPEAKER: "13"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install requests
+      - name: Wait for engine
+        run: for i in $(seq 1 60); do curl -fsS $VOICEVOX_URL/version && break; sleep 3; done
+      - name: TTS
+        run: python3 geo3d/tts.py $SCRIPT_DIR/script.json audio
+      - uses: actions/upload-artifact@v4
+        with: {name: audio, path: audio, retention-days: 14}
+  render:
+    needs: tts
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        sec: [0, 1, 2, 3, 4, 5]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: |
+          pip install numpy pillow
+          sudo apt-get update -qq && sudo apt-get install -y -qq fonts-ipafont-gothic
+      - uses: actions/download-artifact@v4
+        with: {name: audio, path: audio}
+      - name: Render section clip
+        run: |
+          D=$(python3 -c "import json;print(json.load(open('audio/timing.json'))['sections'][${{ matrix.sec }}]['duration'])")
+          echo "section ${{ matrix.sec }} duration $D"
+          python3 geo3d/scene.py ${{ matrix.sec }} $D clip${{ matrix.sec }}.mp4 15
+      - uses: actions/upload-artifact@v4
+        with:
+          name: clip${{ matrix.sec }}
+          path: |
+            clip${{ matrix.sec }}.mp4
+            clip${{ matrix.sec }}.mp4.facts.json
+          retention-days: 14
+  assemble:
+    needs: render
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: |
+          pip install numpy pillow
+          sudo apt-get update -qq && sudo apt-get install -y -qq fonts-ipafont-gothic
+      - uses: actions/download-artifact@v4
+        with: {name: audio, path: work}
+      - uses: actions/download-artifact@v4
+        with: {pattern: "clip*", path: work, merge-multiple: true}
+      - name: Assemble + quality
+        run: python3 geo3d/assemble.py work $SCRIPT_DIR/script.json $SCRIPT_DIR/review.json out
+      - name: Thumbnail
+        run: |
+          python3 geo3d/scene.py hero hero.png 2 0.5
+          T=$(python3 -c "import json;print(json.load(open('$SCRIPT_DIR/script.json'))['thumbnail_text'])")
+          python3 geo3d/thumb.py hero.png "$T" out/thumbnail.jpg
+      - uses: actions/upload-artifact@v4
+        with: {name: g1_package, path: out, retention-days: 30}
+      - name: Commit package
+        run: |
+          mkdir -p docs/projects/geo3d/g1 && cp out/quality.json out/title.txt out/description.txt out/thumbnail.jpg out/G1_final.mp4 docs/projects/geo3d/g1/ && cp work/timing.json docs/projects/geo3d/g1/
+          git config user.name "geo3d-video"; git config user.email "actions@users.noreply.github.com"
+          git add docs/projects/geo3d/g1
+          git commit -m "geo3d-video: G1 package (run ${{ github.run_id }})" || exit 0
+          git pull --rebase origin ${{ github.ref_name }} || true
+          git push origin HEAD:${{ github.ref_name }}
