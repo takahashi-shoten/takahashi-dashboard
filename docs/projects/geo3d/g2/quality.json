@@ -5,7 +5,7 @@
    "h264",
    "aac"
   ],
-  "size_mb": 39.5
+  "size_mb": 39.1
  },
  "Q2": {
   "ok": true,
@@ -47,9 +47,9 @@
   }
  },
  "Q8b": {
-  "ok": false,
+  "ok": true,
   "main_label_visible_ratio": {
-   "sec1": 0.26,
+   "sec1": 1.0,
    "sec3": 1.0
   }
  },
@@ -62,5 +62,5 @@
   "two_vendor_rule": "UNMET (Anthropic credit balance low)"
  },
  "voice": "青山龍星(ノーマル)",
- "pass_all_auto": false
+ "pass_all_auto": true
 }
