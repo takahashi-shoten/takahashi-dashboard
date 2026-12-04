@@ -1,0 +1,1077 @@
+{
+  "style_bible": {
+    "look": "Painterly realistic historical illustration, cinematic lighting, muted earthy palette, accurate 16th-century Sengoku period Japanese details. Chiaroscuro lighting emphasizing dawn shadows, firelight, and atmospheric mist. Anonymous period people, authentic textures of silk, wood, and armor. No visible modern elements, text, or letters.",
+    "cast": [
+      {
+        "id": "lord",
+        "description": "Middle-aged samurai warlord, tall and lean build, hair tied in a traditional topknot (chonmage), wearing a simple white silk kimono (kosode) slightly stained with soot."
+      },
+      {
+        "id": "young_retainer",
+        "description": "Young samurai attendant, late teens, slender build, hair in a neat topknot, wearing a formal but battle-torn hakama and carrying a short sword."
+      },
+      {
+        "id": "chronicler",
+        "description": "Older samurai scholar, balding with gray hair, wearing formal kamishimo, holding a writing brush."
+      },
+      {
+        "id": "court_noble",
+        "description": "Aristocrat, middle-aged, thin face, wearing traditional Heian-style court robes (kariginu) and a tall black eboshi hat."
+      },
+      {
+        "id": "foot_soldier",
+        "description": "Ashigaru infantryman, weathered face, wearing a standard conical hat (jingasa) and simple chest armor (okegawa dou)."
+      },
+      {
+        "id": "missionary",
+        "description": "European Jesuit priest, bearded, wearing a long black cassock and carrying a wooden rosary."
+      }
+    ],
+    "locations": [
+      {
+        "id": "temple_interior",
+        "description": "Inside a traditional wooden Japanese temple, tatami mats, sliding paper doors (shoji), thick wooden pillars, dimly lit by dawn or firelight."
+      },
+      {
+        "id": "temple_exterior",
+        "description": "Courtyard of a grand Kyoto temple, white gravel, stone lanterns, surrounded by wooden walls and pine trees."
+      },
+      {
+        "id": "scholar_room",
+        "description": "A quiet, traditional Japanese room with a low wooden desk, inkstone, and parchment."
+      }
+    ]
+  },
+  "beats": [
+    {
+      "section": 1,
+      "beat": 1,
+      "chars": 59,
+      "narration": "『明智が者と見え申し候』。夜明けの本能寺で、若者がそう告げた。信長が返した言葉は、たった一言だった。『是非に及ばず』。",
+      "shot": "back_view",
+      "cast_ids": [
+        "young_retainer",
+        "lord"
+      ],
+      "visual_prompt": "Kneeling before the seated warlord, sliding doors open to a dark misty dawn in the temple.",
+      "replaced": false
+    },
+    {
+      "section": 1,
+      "beat": 2,
+      "chars": 47,
+      "narration": "この短いやりとりは、太田牛一がまとめた『信長公記』に書き残されている、と広く紹介されています。",
+      "shot": "object",
+      "cast_ids": [],
+      "visual_prompt": "An old, bound Japanese manuscript resting on a tatami mat, cover completely blank.",
+      "replaced": false
+    },
+    {
+      "section": 1,
+      "beat": 3,
+      "chars": 60,
+      "narration": "この動画では、原文そのものではなく、校注や解説書で紹介されている形をもとに話を進めます。天正十年六月二日、夜明けの京都。",
+      "shot": "environment",
+      "cast_ids": [],
+      "visual_prompt": "Dawn mist rolling over the tiled wooden roofs of 16th-century Kyoto streets.",
+      "replaced": false
+    },
+    {
+      "section": 1,
+      "beat": 4,
+      "chars": 68,
+      "narration": "天下の大半を手にしかけていた男が、わずかな時間のうちに姿を消しました。この事件が語られるとき、話題はたいてい『黒幕は誰か』に向かいます。",
+      "shot": "hands_detail",
+      "cast_ids": [
+        "lord"
+      ],
+      "visual_prompt": "Hands dropping a closed folding fan onto the wooden floor.",
+      "replaced": false
+    },
+    {
+      "section": 1,
+      "beat": 5,
+      "chars": 66,
+      "narration": "でも、この動画ではその問いをいったん脇に置きます。追いかけたいのは、もっと手前の問いです。あの朝、寺の中で実際に何が起きていたのか。",
+      "shot": "object",
+      "cast_ids": [],
+      "visual_prompt": "A single candle flickering, casting long shadows on a blank sliding paper door.",
+      "replaced": false
+    },
+    {
+      "section": 1,
+      "beat": 6,
+      "chars": 85,
+      "narration": "そして、主君のそばで『明智が者』と告げた若者は何者だったのか。ドラマや小説で、私たちはこの場面を何度も見てきました。燃え上がる御殿、舞を舞う信長、静かに障子を閉める背中。",
+      "shot": "medium",
+      "cast_ids": [
+        "young_retainer"
+      ],
+      "visual_prompt": "Looking tense, gripping the hilt of his short sword in the dim light.",
+      "replaced": false
+    },
+    {
+      "section": 1,
+      "beat": 7,
+      "chars": 60,
+      "narration": "けれど、どれが当時の記録に書かれていて、どれが後から付け加えられたものなのか。意外なほど区別されないまま語られています。",
+      "shot": "object",
+      "cast_ids": [],
+      "visual_prompt": "Two ancient scrolls unrolled side by side, showing abstract ink brushstrokes.",
+      "replaced": false
+    },
+    {
+      "section": 1,
+      "beat": 8,
+      "chars": 79,
+      "narration": "手がかりになるのは、立場のまったく違う四つの記録です。信長の家臣だった人物の記録、京都の公家の日記、攻め込んだ側の一兵士の覚え書き、そして外国人宣教師の報告。",
+      "shot": "wide",
+      "cast_ids": [
+        "chronicler",
+        "court_noble",
+        "foot_soldier",
+        "missionary"
+      ],
+      "visual_prompt": "Silhouettes of the four men standing far apart in a misty, abstract void.",
+      "replaced": false
+    },
+    {
+      "section": 1,
+      "beat": 9,
+      "chars": 42,
+      "narration": "この四つを並べて、確かめられることと確かめられないことを、ひとつずつ分けていきます。",
+      "shot": "hands_detail",
+      "cast_ids": [],
+      "visual_prompt": "Hands sorting four small blank wooden blocks on a table.",
+      "replaced": false
+    },
+    {
+      "section": 2,
+      "beat": 1,
+      "chars": 68,
+      "narration": "まず、多くの人が思い浮かべる本能寺の最期を、ざっとたどってみます。明け方、物音で目を覚ました信長が、そばに控える森蘭丸に何事かと尋ねる。",
+      "shot": "medium",
+      "cast_ids": [
+        "lord"
+      ],
+      "visual_prompt": "Sitting up from a sleeping futon, looking sharply to the side as if hearing a noise.",
+      "replaced": false
+    },
+    {
+      "section": 2,
+      "beat": 2,
+      "chars": 81,
+      "narration": "蘭丸が明智の謀反だと告げると、信長は『是非もなし』とつぶやく。弓を取り、槍を振るって戦うが、多勢に無勢。やがて御殿に火を放ち、炎の中で『人間五十年』と敦盛を舞う。",
+      "shot": "back_view",
+      "cast_ids": [
+        "lord"
+      ],
+      "visual_prompt": "Holding a long spear, facing a wall of roaring flames.",
+      "replaced": false
+    },
+    {
+      "section": 2,
+      "beat": 3,
+      "chars": 64,
+      "narration": "そして奥の間に入り、静かに障子を閉めて腹を切る。蘭丸は最後まで主君を守って戦い、討ち死にする。遺体は見つからず、謎だけが残った。",
+      "shot": "hands_detail",
+      "cast_ids": [
+        "lord"
+      ],
+      "visual_prompt": "Hands gently sliding a paper door shut.",
+      "replaced": false
+    },
+    {
+      "section": 2,
+      "beat": 4,
+      "chars": 79,
+      "narration": "映画やドラマ、時代小説で、この流れはほとんど定番になっています。でも、こうした場面のひとつひとつに出どころがあります。同時代の記録にそのまま書かれているもの。",
+      "shot": "object",
+      "cast_ids": [],
+      "visual_prompt": "A traditional Noh theater mask resting on a silk cloth.",
+      "replaced": false
+    },
+    {
+      "section": 2,
+      "beat": 5,
+      "chars": 72,
+      "narration": "記録をもとに、後から膨らませたもの。そして、記録にはまったく見当たらないもの。それらが混ざり合って、ひとつの『有名な最期』ができあがっています。",
+      "shot": "environment",
+      "cast_ids": [],
+      "visual_prompt": "Thick black smoke rising from the roofs of the temple courtyard.",
+      "replaced": false
+    },
+    {
+      "section": 2,
+      "beat": 6,
+      "chars": 61,
+      "narration": "たとえば『是非もなし』という言い回しは、信長公記の『是非に及ばず』を言い換えたものです。似ていますが、同じではありません。",
+      "shot": "close_up",
+      "cast_ids": [
+        "lord"
+      ],
+      "visual_prompt": "Speaking calmly, face illuminated by warm, flickering firelight.",
+      "replaced": false
+    },
+    {
+      "section": 2,
+      "beat": 7,
+      "chars": 65,
+      "narration": "この動画では、記録に書かれていることには出典の名前を添え、後世の伝承には伝承だと言い、私自身の推測には推測だと断りながら進めます。",
+      "shot": "hands_detail",
+      "cast_ids": [
+        "chronicler"
+      ],
+      "visual_prompt": "Hands holding a brush, painting abstract ink strokes on a thick piece of parchment.",
+      "replaced": false
+    },
+    {
+      "section": 3,
+      "beat": 1,
+      "chars": 70,
+      "narration": "最初に、最も詳しい記録である『信長公記』を見ていきます。著者の太田牛一は、もともと信長に仕えた武士で、のちに主君の事績を書き記した人物です。",
+      "shot": "medium",
+      "cast_ids": [
+        "chronicler"
+      ],
+      "visual_prompt": "Sitting at a low desk, writing diligently with a brush, creating abstract ink marks.",
+      "replaced": false
+    },
+    {
+      "section": 3,
+      "beat": 2,
+      "chars": 81,
+      "narration": "ただ、牛一があの朝、寺の中にいたわけではないと考えられています。ではなぜ、寺の中の様子を書けたのか。その手がかりは本文の中にあるのですが、それは少し後で触れます。",
+      "shot": "over_shoulder",
+      "cast_ids": [
+        "chronicler"
+      ],
+      "visual_prompt": "Looking over the shoulder at an empty, quiet courtyard through an open window.",
+      "replaced": false
+    },
+    {
+      "section": 3,
+      "beat": 3,
+      "chars": 49,
+      "narration": "明智光秀の軍勢は、丹波の亀山から夜のうちに京へ向かい、夜明けのころに本能寺を取り囲んだとされます。",
+      "shot": "environment",
+      "cast_ids": [],
+      "visual_prompt": "An army of anonymous samurai marching through thick fog towards the temple walls.",
+      "replaced": false
+    },
+    {
+      "section": 3,
+      "beat": 4,
+      "chars": 42,
+      "narration": "寺の中の人々が最初に感じたのは、敵襲だという確信ではなく、ただの騒ぎだったようです。",
+      "shot": "back_view",
+      "cast_ids": [],
+      "visual_prompt": "Anonymous guards in simple armor standing at a gate, looking confused into the dark mist.",
+      "replaced": false
+    },
+    {
+      "section": 3,
+      "beat": 5,
+      "chars": 85,
+      "narration": "信長公記には、はじめは身分の低い者たちが喧嘩でも始めたのだろうと思っていた、という趣旨の記述があるとされます。ところが、そうではなかった。鬨の声が上がり、鉄砲の音が響く。",
+      "shot": "object",
+      "cast_ids": [],
+      "visual_prompt": "Thick smoke billowing from the barrel of a matchlock gun.",
+      "replaced": false
+    },
+    {
+      "section": 3,
+      "beat": 6,
+      "chars": 80,
+      "narration": "続く流れは、紹介されている形では、こうです。信長が、謀反か、誰の企てか、と問う。森乱が『明智が者と見え申し候』と答える。明智の手の者と見えます、という意味です。",
+      "shot": "close_up",
+      "cast_ids": [
+        "young_retainer"
+      ],
+      "visual_prompt": "Speaking urgently, eyes wide with alarm.",
+      "replaced": false
+    },
+    {
+      "section": 3,
+      "beat": 7,
+      "chars": 84,
+      "narration": "それに対して信長が返したのが『是非に及ばず』だと伝えられています。細かな語句や順序は、版や紹介によって表記が揺れます。この言葉の現代語訳は、訳す人によって幅があります。",
+      "shot": "hands_detail",
+      "cast_ids": [
+        "lord"
+      ],
+      "visual_prompt": "Hands tightly gripping the lacquered sheath of a sword.",
+      "replaced": false
+    },
+    {
+      "section": 3,
+      "beat": 8,
+      "chars": 68,
+      "narration": "『仕方がない』という諦めとして読むこともできますし、『あれこれ言っている場合ではない』という切迫した言葉として読むこともできるでしょう。",
+      "shot": "object",
+      "cast_ids": [],
+      "visual_prompt": "A cracked ceramic teacup on a wooden tray.",
+      "replaced": false
+    },
+    {
+      "section": 3,
+      "beat": 9,
+      "chars": 56,
+      "narration": "原文はこの一言だけで、信長の表情も声の調子も書かれていません。どちらに読むかは、読み手にゆだねられているのです。",
+      "shot": "back_view",
+      "cast_ids": [
+        "lord"
+      ],
+      "visual_prompt": "Standing in a dark corridor, looking out into the misty dawn.",
+      "replaced": false
+    },
+    {
+      "section": 4,
+      "beat": 1,
+      "chars": 80,
+      "narration": "では、この答えを返した『森乱』とは誰なのか。一般には森蘭丸の名で知られていますが、信長公記など当時に近い記録では『森乱』と書かれています。実名は成利とされます。",
+      "shot": "medium",
+      "cast_ids": [
+        "young_retainer"
+      ],
+      "visual_prompt": "Kneeling in a formal, perfectly straight posture on tatami mats.",
+      "replaced": false
+    },
+    {
+      "section": 4,
+      "beat": 2,
+      "chars": 61,
+      "narration": "父は森可成という信長の古くからの家臣で、可成は信長がまだ天下に遠かったころ、近江での戦いで討ち死にしたと伝えられています。",
+      "shot": "environment",
+      "cast_ids": [],
+      "visual_prompt": "An old battlefield at dusk, broken spears and torn banners scattered across the mud.",
+      "replaced": false
+    },
+    {
+      "section": 4,
+      "beat": 3,
+      "chars": 70,
+      "narration": "小姓とは、主君の身の回りに仕える若い側近のことです。身辺の世話だけでなく、来客の取り次ぎ、命令の伝達、そして居所の近くでの警護も担いました。",
+      "shot": "hands_detail",
+      "cast_ids": [
+        "young_retainer"
+      ],
+      "visual_prompt": "Hands carefully pouring green tea from an iron kettle into a bowl.",
+      "replaced": false
+    },
+    {
+      "section": 4,
+      "beat": 4,
+      "chars": 63,
+      "narration": "主君にもっとも近い場所で働く人々です。森乱も、そうした側近の一人として、変より前から信長のそばで務めていたと考えられています。",
+      "shot": "over_shoulder",
+      "cast_ids": [
+        "young_retainer",
+        "lord"
+      ],
+      "visual_prompt": "Walking a few paces behind the warlord down a long wooden corridor.",
+      "replaced": false
+    },
+    {
+      "section": 4,
+      "beat": 5,
+      "chars": 48,
+      "narration": "また同じ天正十年、甲斐の武田氏が滅んだあとの領地の配分で、美濃国内に所領を与えられたとされます。",
+      "shot": "object",
+      "cast_ids": [],
+      "visual_prompt": "A hand-drawn map of Japanese geography with abstract shapes, no labels, spread on a floor.",
+      "replaced": false
+    },
+    {
+      "section": 4,
+      "beat": 6,
+      "chars": 54,
+      "narration": "ただ、その場所は書物によって伝え方が異なり、美濃の岩村とするものもあれば、金山や米田島とするものもあります。",
+      "shot": "hands_detail",
+      "cast_ids": [],
+      "visual_prompt": "A finger pointing at a specific region on the abstract map.",
+      "replaced": false
+    },
+    {
+      "section": 4,
+      "beat": 7,
+      "chars": 85,
+      "narration": "年齢についても、生まれた年に諸説があり、はっきりとは定まっていません。後世の物語では、絶世の美少年、あるいは信長の寵愛を一身に受けた若者として描かれることが多い人物です。",
+      "shot": "close_up",
+      "cast_ids": [
+        "young_retainer"
+      ],
+      "visual_prompt": "A stoic, determined expression on his face.",
+      "replaced": false
+    },
+    {
+      "section": 4,
+      "beat": 8,
+      "chars": 35,
+      "narration": "けれども、容姿について当時の記録が詳しく語っているわけではありません。",
+      "shot": "object",
+      "cast_ids": [],
+      "visual_prompt": "A completely blank scroll unrolled on a wooden table.",
+      "replaced": false
+    },
+    {
+      "section": 4,
+      "beat": 9,
+      "chars": 59,
+      "narration": "記録から言えるのは、彼が主君の近くで務める側近だったこと、そしてあの朝、主君の問いにすぐ答えられる位置にいたことです。",
+      "shot": "back_view",
+      "cast_ids": [
+        "young_retainer"
+      ],
+      "visual_prompt": "Standing guard outside a closed paper door in the dim temple interior.",
+      "replaced": false
+    },
+    {
+      "section": 5,
+      "beat": 1,
+      "chars": 78,
+      "narration": "信長公記に戻りましょう。ここからの記述は、紹介されている限りでは、短い文の積み重ねで、驚くほど具体的です。明智勢は間を置かずに御殿へ攻め入った、とされます。",
+      "shot": "environment",
+      "cast_ids": [],
+      "visual_prompt": "Dozens of anonymous soldiers rushing through the open gates of the temple courtyard.",
+      "replaced": false
+    },
+    {
+      "section": 5,
+      "beat": 2,
+      "chars": 38,
+      "narration": "表の御堂に詰めていた番の者たちも御殿に合流して、ひとかたまりになって防いだ。",
+      "shot": "wide",
+      "cast_ids": [],
+      "visual_prompt": "A chaotic clash of spears and swords on the wooden steps of a temple building, anonymous samurai fighting.",
+      "replaced": false
+    },
+    {
+      "section": 5,
+      "beat": 3,
+      "chars": 51,
+      "narration": "厩のほうからは、矢代勝介、伴太郎左衛門、伴正林、村田吉五といった名が挙げられ、討ち死にしたとされます。",
+      "shot": "object",
+      "cast_ids": [],
+      "visual_prompt": "Broken arrows scattered across white gravel.",
+      "replaced": false
+    },
+    {
+      "section": 5,
+      "beat": 4,
+      "chars": 71,
+      "narration": "さらに、中間と呼ばれる身分の低い奉公人たちの名前まで、牛一は書き留めています。そして御殿の中で討ち死にした人々として、長い名前の列が続きます。",
+      "shot": "hands_detail",
+      "cast_ids": [
+        "chronicler"
+      ],
+      "visual_prompt": "Hands writing dense, abstract ink marks on a scroll.",
+      "replaced": false
+    },
+    {
+      "section": 5,
+      "beat": 5,
+      "chars": 68,
+      "narration": "その中に、森乱、森力、森坊の兄弟の名が挙がっていると紹介されています。森乱だけでなく、弟たちもそこにいたのです。信長自身はどうしたのか。",
+      "shot": "medium",
+      "cast_ids": [
+        "young_retainer"
+      ],
+      "visual_prompt": "Standing shoulder-to-shoulder with two other similar young samurai, drawing their swords.",
+      "replaced": false
+    },
+    {
+      "section": 5,
+      "beat": 6,
+      "chars": 85,
+      "narration": "紹介されている信長公記の記述では、はじめは弓を取って二つ三つ矢を放ったが、どの弓も弦が切れた。その後は槍で戦い、肘に槍の傷を受けて退いた。ここで注目したい一文があります。",
+      "shot": "object",
+      "cast_ids": [],
+      "visual_prompt": "A broken wooden bow with a snapped string lying on tatami.",
+      "replaced": false
+    },
+    {
+      "section": 5,
+      "beat": 7,
+      "chars": 70,
+      "narration": "それまで信長のそばには女性たちが付き添っていたが、信長は『女はくるしからず、急ぎ罷り出でよ』と言って、彼女たちを外へ出させた、というのです。",
+      "shot": "back_view",
+      "cast_ids": [],
+      "visual_prompt": "Several women in traditional kimono running away down a long wooden corridor.",
+      "replaced": false
+    },
+    {
+      "section": 5,
+      "beat": 8,
+      "chars": 72,
+      "narration": "女は構わない、早く出て行け、という意味です。この言葉の正確な表記は、原文では確かめていません。そのあとで、御殿には火がかけられ、炎が迫ってきた。",
+      "shot": "environment",
+      "cast_ids": [],
+      "visual_prompt": "Flames climbing up a thick wooden pillar in the temple interior.",
+      "replaced": false
+    },
+    {
+      "section": 5,
+      "beat": 9,
+      "chars": 71,
+      "narration": "信長は、姿を見せまいと思ったのか、御殿の奥深くへ入り、内側から納戸の口を閉ざして、腹を切った、とされます。信長公記の記述は、ここで途切れます。",
+      "shot": "object",
+      "cast_ids": [],
+      "visual_prompt": "A heavy iron lock securing a thick wooden sliding door.",
+      "replaced": false
+    },
+    {
+      "section": 5,
+      "beat": 10,
+      "chars": 55,
+      "narration": "そして、この流れの中に、さきほどの疑問へのヒントがあるように思えます。牛一はなぜ、寺の中の言葉まで書けたのか。",
+      "shot": "close_up",
+      "cast_ids": [
+        "chronicler"
+      ],
+      "visual_prompt": "Pausing his brush, looking thoughtful and contemplative.",
+      "replaced": false
+    },
+    {
+      "section": 5,
+      "beat": 11,
+      "chars": 42,
+      "narration": "その場から逃がされた女性たちが、のちに様子を語ったのではないか。私はそう想像します。",
+      "shot": "over_shoulder",
+      "cast_ids": [
+        "chronicler"
+      ],
+      "visual_prompt": "Looking over his shoulder as a woman in a hood whispers to him.",
+      "replaced": false
+    },
+    {
+      "section": 5,
+      "beat": 12,
+      "chars": 48,
+      "narration": "ただし、牛一自身が情報源をはっきり書いているわけではないので、これはあくまで推測にとどまります。",
+      "shot": "object",
+      "cast_ids": [],
+      "visual_prompt": "An inkstone with a brush resting on it, black ink slowly drying.",
+      "replaced": false
+    },
+    {
+      "section": 6,
+      "beat": 1,
+      "chars": 45,
+      "narration": "次は、まったく別の立場の記録です。『言経卿記』。京都に住んでいた公家、山科言経の日記です。",
+      "shot": "medium",
+      "cast_ids": [
+        "court_noble"
+      ],
+      "visual_prompt": "Sitting elegantly in his room, looking out a window.",
+      "replaced": false
+    },
+    {
+      "section": 6,
+      "beat": 2,
+      "chars": 80,
+      "narration": "軍記でも回想録でもなく、その日その日の出来事を書き付けていく日記であるところに価値があります。六月二日の条は、要約して紹介されている形では、次のようなものです。",
+      "shot": "hands_detail",
+      "cast_ids": [
+        "court_noble"
+      ],
+      "visual_prompt": "Hands meticulously painting abstract strokes in a bound diary.",
+      "replaced": false
+    },
+    {
+      "section": 6,
+      "beat": 3,
+      "chars": 68,
+      "narration": "原文の表記そのものは、私は確かめていません。卯の刻、明智日向守が謀反によって本能寺へ押し寄せた。すぐに前右府、つまり信長が討ち死にした。",
+      "shot": "environment",
+      "cast_ids": [],
+      "visual_prompt": "The first rays of dawn hitting the wooden gates of a temple.",
+      "replaced": false
+    },
+    {
+      "section": 6,
+      "beat": 4,
+      "chars": 64,
+      "narration": "続けて、信長の嫡男信忠が妙覚寺を出て、二条の御所、日記の言葉では下御所に立てこもったところへも押し寄せ、のちに討ち死にした、と。",
+      "shot": "back_view",
+      "cast_ids": [],
+      "visual_prompt": "A young samurai lord walking into the courtyard of a heavily guarded mansion.",
+      "replaced": false
+    },
+    {
+      "section": 6,
+      "beat": 5,
+      "chars": 68,
+      "narration": "この下御所は、天皇のお住まいではなく、当時誠仁親王が暮らしていた二条の新しい御所のことです。卯の刻は、おおよそ午前六時ごろにあたります。",
+      "shot": "wide",
+      "cast_ids": [],
+      "visual_prompt": "Wide shot of a grand, peaceful aristocratic mansion surrounded by high walls.",
+      "replaced": false
+    },
+    {
+      "section": 6,
+      "beat": 6,
+      "chars": 69,
+      "narration": "ここで大事なのは『則時に』、つまり『すぐに』という言葉です。言経の記録では、襲撃から信長の死までは、ほとんど間がないように書かれています。",
+      "shot": "object",
+      "cast_ids": [],
+      "visual_prompt": "A traditional Japanese water clock dripping into a basin.",
+      "replaced": false
+    },
+    {
+      "section": 6,
+      "beat": 7,
+      "chars": 73,
+      "narration": "一方、信長公記では、弓から槍へ、手傷、女性たちを逃がす、火、納戸へ、という流れがありました。この二つは矛盾するのでしょうか。私はそうは考えません。",
+      "shot": "hands_detail",
+      "cast_ids": [],
+      "visual_prompt": "Hands holding two different scrolls, comparing them side by side.",
+      "replaced": false
+    },
+    {
+      "section": 6,
+      "beat": 8,
+      "chars": 68,
+      "narration": "言経は寺の外にいて、伝わってきた知らせを書いた人です。外から見れば、明け方に襲われ、あっという間に終わった、という印象だったのでしょう。",
+      "shot": "over_shoulder",
+      "cast_ids": [
+        "court_noble"
+      ],
+      "visual_prompt": "Looking towards a distant plume of smoke rising over the city roofs.",
+      "replaced": false
+    },
+    {
+      "section": 6,
+      "beat": 9,
+      "chars": 39,
+      "narration": "信長公記の一つひとつの場面も、それほど長い時間を必要とするわけではありません。",
+      "shot": "wide",
+      "cast_ids": [],
+      "visual_prompt": "A brief, violent skirmish between anonymous samurai in a narrow hallway.",
+      "replaced": false
+    },
+    {
+      "section": 6,
+      "beat": 10,
+      "chars": 57,
+      "narration": "二つの記録をあわせて言えるのは、襲撃は夜明けのころで、寺の中の戦いは長くは続かなかったらしい、ということまでです。",
+      "shot": "environment",
+      "cast_ids": [],
+      "visual_prompt": "Smoke slowly clearing over the charred, ruined remains of a temple.",
+      "replaced": false
+    },
+    {
+      "section": 6,
+      "beat": 11,
+      "chars": 54,
+      "narration": "何分だったのか、何時間だったのか、正確な長さを示す記述は、ここで取り上げる四つの記録の中には見当たりません。",
+      "shot": "object",
+      "cast_ids": [],
+      "visual_prompt": "A blank sundial casting a long morning shadow on the ground.",
+      "replaced": false
+    },
+    {
+      "section": 6,
+      "beat": 12,
+      "chars": 61,
+      "narration": "『最期の一時間』のような言い方を見かけることがありますが、少なくともこれらの記録からは、そこまで言うことはできないのです。",
+      "shot": "hands_detail",
+      "cast_ids": [
+        "court_noble"
+      ],
+      "visual_prompt": "Hands gently closing a thick, bound book.",
+      "replaced": false
+    },
+    {
+      "section": 7,
+      "beat": 1,
+      "chars": 28,
+      "narration": "三つ目は、攻め込んだ側の記録です。『本城惣右衛門覚書』。",
+      "shot": "medium",
+      "cast_ids": [
+        "foot_soldier"
+      ],
+      "visual_prompt": "As an old man, sitting by a hearth, recounting a story.",
+      "replaced": false
+    },
+    {
+      "section": 7,
+      "beat": 2,
+      "chars": 82,
+      "narration": "明智軍の一兵士だった本城惣右衛門が、ずっと後年、寛永十七年、西暦一六四〇年ごろに、自分の戦歴を書き残したものとされます。ただし成立の年は、紹介によって幅があります。",
+      "shot": "hands_detail",
+      "cast_ids": [
+        "foot_soldier"
+      ],
+      "visual_prompt": "Old, wrinkled hands holding a worn writing brush.",
+      "replaced": false
+    },
+    {
+      "section": 7,
+      "beat": 3,
+      "chars": 75,
+      "narration": "事件からおよそ六十年。記憶違いの可能性は当然あります。年老いた兵が若いころを振り返って書いたものですから、話が整えられている部分もあるかもしれません。",
+      "shot": "object",
+      "cast_ids": [],
+      "visual_prompt": "Faded, dented chest armor resting on a wooden stand.",
+      "replaced": false
+    },
+    {
+      "section": 7,
+      "beat": 4,
+      "chars": 38,
+      "narration": "それでも、攻め手の兵の目線で本能寺を語った記録は、ほかにほとんどありません。",
+      "shot": "back_view",
+      "cast_ids": [
+        "foot_soldier"
+      ],
+      "visual_prompt": "Looking up at the towering gates of a temple in the early morning.",
+      "replaced": false
+    },
+    {
+      "section": 7,
+      "beat": 5,
+      "chars": 61,
+      "narration": "この覚書でまず驚かされるのは、惣右衛門が、自分たちは家康を討ちに行くのだと思っていた、という趣旨のことを書いている点です。",
+      "shot": "close_up",
+      "cast_ids": [
+        "foot_soldier"
+      ],
+      "visual_prompt": "Looking surprised and confused, eyes wide.",
+      "replaced": false
+    },
+    {
+      "section": 7,
+      "beat": 6,
+      "chars": 77,
+      "narration": "徳川家康は当時信長の同盟者で、このころ上方方面に来ていたとされます。つまり兵の中には、標的が信長だとは知らされていなかった者がいた、ということになります。",
+      "shot": "environment",
+      "cast_ids": [],
+      "visual_prompt": "A distant, imposing Japanese castle on a hill.",
+      "replaced": false
+    },
+    {
+      "section": 7,
+      "beat": 7,
+      "chars": 69,
+      "narration": "考えてみれば、これは不思議ではないかもしれません。主君を討つという計画が早くから兵の末端にまで伝わっていれば、どこかで漏れていたでしょう。",
+      "shot": "hands_detail",
+      "cast_ids": [],
+      "visual_prompt": "A hand covering a mouth, whispering a secret.",
+      "replaced": false
+    },
+    {
+      "section": 7,
+      "beat": 8,
+      "chars": 48,
+      "narration": "これは私の推測ですが、本当の目的を知っていたのは、ごく限られた者だけだったのではないでしょうか。",
+      "shot": "back_view",
+      "cast_ids": [],
+      "visual_prompt": "A commander in heavy armor sitting on horseback, viewed from behind.",
+      "replaced": false
+    },
+    {
+      "section": 7,
+      "beat": 9,
+      "chars": 84,
+      "narration": "覚書には、寺に踏み込んだときの様子も書かれていて、入り口のあたりは思いのほか静かだったように読める、と紹介されることがあります。ここに、信長公記とは違う風景が見えます。",
+      "shot": "environment",
+      "cast_ids": [],
+      "visual_prompt": "The quiet, undisturbed entrance of the temple courtyard just before the attack.",
+      "replaced": false
+    },
+    {
+      "section": 7,
+      "beat": 10,
+      "chars": 66,
+      "narration": "信長公記の御殿の中は、名のある者たちが次々に倒れる激しい戦いの場でした。けれども一人の兵が見たのは、広い境内のごく一部にすぎません。",
+      "shot": "wide",
+      "cast_ids": [],
+      "visual_prompt": "A massive, chaotic battle deep inside the burning halls of a temple.",
+      "replaced": false
+    },
+    {
+      "section": 7,
+      "beat": 11,
+      "chars": 51,
+      "narration": "どちらかが嘘をついているというより、どこにいたかで見えたものがまるで違った、と考えるのが自然でしょう。",
+      "shot": "over_shoulder",
+      "cast_ids": [
+        "foot_soldier"
+      ],
+      "visual_prompt": "Looking over his shoulder, seeing only the quiet outer stone wall of the temple.",
+      "replaced": false
+    },
+    {
+      "section": 7,
+      "beat": 12,
+      "chars": 47,
+      "narration": "同じ朝の出来事でも、御殿の奥にいた者と、門の近くにいた者とでは、まったく別の記憶が残るのです。",
+      "shot": "object",
+      "cast_ids": [],
+      "visual_prompt": "A painting split in two: one side shows quiet gates, the other shows raging fire.",
+      "replaced": false
+    },
+    {
+      "section": 8,
+      "beat": 1,
+      "chars": 67,
+      "narration": "四つ目は、海の向こうへ送られた記録です。イエズス会の宣教師ルイス・フロイスは、事件のあと、本能寺の変について詳しい報告を書いています。",
+      "shot": "medium",
+      "cast_ids": [
+        "missionary"
+      ],
+      "visual_prompt": "Sitting at a wooden desk, writing by candlelight.",
+      "replaced": false
+    },
+    {
+      "section": 8,
+      "beat": 2,
+      "chars": 83,
+      "narration": "一五八二年に書かれた書簡と、のちにまとめた『日本史』です。フロイス自身はこのとき京都にいたわけではなく、京都にいた宣教師たちからの知らせなどをもとに書いたとされます。",
+      "shot": "hands_detail",
+      "cast_ids": [
+        "missionary"
+      ],
+      "visual_prompt": "Hands pressing a wax seal onto a folded letter.",
+      "replaced": false
+    },
+    {
+      "section": 8,
+      "beat": 3,
+      "chars": 60,
+      "narration": "京都の教会は、本能寺からそれほど遠くない場所にあったと言われます。フロイスの記述は、信長公記とは別の細部を伝えています。",
+      "shot": "environment",
+      "cast_ids": [],
+      "visual_prompt": "A modest, European-style wooden church built in 16th-century Kyoto.",
+      "replaced": false
+    },
+    {
+      "section": 8,
+      "beat": 4,
+      "chars": 84,
+      "narration": "信長はちょうど手と顔を洗い終え、手ぬぐいで体を拭いていたところに、背中に矢を受けた。その矢を引き抜き、長刀を手に取って戦ったが、腕に銃弾を受け、部屋に入って戸を閉じた。",
+      "shot": "back_view",
+      "cast_ids": [
+        "lord"
+      ],
+      "visual_prompt": "Wiping his face with a white cloth, viewed from behind.",
+      "replaced": false
+    },
+    {
+      "section": 8,
+      "beat": 5,
+      "chars": 80,
+      "narration": "そして、自ら腹を切ったと言う者もいれば、御殿に火を放って死んだと言う者もいる、と。さらに、信長の体は髪の毛一本残らず灰になった、という趣旨のことも書いています。",
+      "shot": "object",
+      "cast_ids": [],
+      "visual_prompt": "Ashes scattering in the wind against a grey sky.",
+      "replaced": false
+    },
+    {
+      "section": 8,
+      "beat": 6,
+      "chars": 84,
+      "narration": "信長公記と比べると、武器は弓と槍か長刀か、傷は肘の槍傷か腕の銃傷か、という違いがあります。一方で、腕に傷を負って奥へ退き、戸を閉ざしたという骨格は、驚くほど似ています。",
+      "shot": "hands_detail",
+      "cast_ids": [],
+      "visual_prompt": "Hands holding two separate parchment pages filled with abstract ink marks.",
+      "replaced": false
+    },
+    {
+      "section": 8,
+      "beat": 7,
+      "chars": 62,
+      "narration": "しかもフロイスは、腹を切ったのか火の中で死んだのか、断定していません。伝聞であることを踏まえて、二つの説を並べているのです。",
+      "shot": "object",
+      "cast_ids": [],
+      "visual_prompt": "A wooden cross and a samurai sword lying crossed on a table.",
+      "replaced": false
+    },
+    {
+      "section": 8,
+      "beat": 8,
+      "chars": 64,
+      "narration": "外国人の記録だから信用できないと切り捨てるのではなく、立場の違う証言として並べてみると、むしろ確かな部分が浮かび上がってきます。",
+      "shot": "wide",
+      "cast_ids": [
+        "chronicler",
+        "court_noble",
+        "foot_soldier",
+        "missionary"
+      ],
+      "visual_prompt": "The four men standing in a circle in an abstract space, looking at a central fire.",
+      "replaced": false
+    },
+    {
+      "section": 9,
+      "beat": 1,
+      "chars": 76,
+      "narration": "では、私たちがよく知るあの場面は、どこから来たのでしょうか。江戸時代になると、本能寺の変は軍記物や芝居の題材になり、場面はどんどん劇的になっていきます。",
+      "shot": "environment",
+      "cast_ids": [],
+      "visual_prompt": "A vibrant, dramatic stage setting resembling a traditional theater.",
+      "replaced": false
+    },
+    {
+      "section": 9,
+      "beat": 2,
+      "chars": 82,
+      "narration": "信長に槍をつけたのは明智方の安田作兵衛だった、蘭丸がその作兵衛と斬り結んだ、といった話も、後世の軍記や物語で語られるもので、同時代の記録には見当たらないとされます。",
+      "shot": "wide",
+      "cast_ids": [],
+      "visual_prompt": "Two anonymous samurai fiercely clashing spears in an exaggerated, theatrical pose.",
+      "replaced": false
+    },
+    {
+      "section": 9,
+      "beat": 3,
+      "chars": 70,
+      "narration": "燃える御殿で『人間五十年』と敦盛を舞う姿も、信長公記では桶狭間の戦いに向かう前の場面として出てくるとされ、本能寺の場面には書かれていません。",
+      "shot": "back_view",
+      "cast_ids": [
+        "lord"
+      ],
+      "visual_prompt": "Performing a traditional fan dance in front of a raging fire.",
+      "replaced": false
+    },
+    {
+      "section": 9,
+      "beat": 4,
+      "chars": 79,
+      "narration": "最期に静かに障子を閉めた、という描写も、出典のはっきりしない後世の伝承と考えられます。信長公記にあるのは、あくまで『納戸の口を内から閉ざした』という一文です。",
+      "shot": "hands_detail",
+      "cast_ids": [
+        "lord"
+      ],
+      "visual_prompt": "Hands slowly and deliberately sliding a paper door shut.",
+      "replaced": false
+    },
+    {
+      "section": 9,
+      "beat": 5,
+      "chars": 53,
+      "narration": "そして森乱について、記録に残る行動は実はごくわずかです。主君の問いに『明智が者と見え申し候』と答えたこと。",
+      "shot": "object",
+      "cast_ids": [],
+      "visual_prompt": "A single horizontal brushstroke of ink on a torn piece of paper.",
+      "replaced": false
+    },
+    {
+      "section": 9,
+      "beat": 6,
+      "chars": 74,
+      "narration": "御殿の中で、弟の力、坊とともに討ち死にした者の列に名前があること。それだけです。どこで、どのように倒れたのかは書かれていません。ここからは想像です。",
+      "shot": "environment",
+      "cast_ids": [],
+      "visual_prompt": "An empty, ruined hallway filled with thick smoke.",
+      "replaced": false
+    },
+    {
+      "section": 9,
+      "beat": 7,
+      "chars": 70,
+      "narration": "夜明けの騒ぎの中、外の様子を確かめ、見えたものから敵の名を主君に告げる。それは小姓として、いつもの取り次ぎと同じ動きだったのかもしれません。",
+      "shot": "over_shoulder",
+      "cast_ids": [
+        "young_retainer"
+      ],
+      "visual_prompt": "Looking out into a courtyard filled with enemy soldiers.",
+      "replaced": false
+    },
+    {
+      "section": 9,
+      "beat": 8,
+      "chars": 65,
+      "narration": "ただ、その知らせが自分と弟たちの最期を意味すると、彼がどこまで分かっていたのか。それは誰にも分かりません。想像はここまでにします。",
+      "shot": "close_up",
+      "cast_ids": [
+        "young_retainer"
+      ],
+      "visual_prompt": "A calm, accepting expression amidst the chaos.",
+      "replaced": false
+    },
+    {
+      "section": 10,
+      "beat": 1,
+      "chars": 72,
+      "narration": "結論をまとめます。まず、かなり確かなこと。襲撃は六月二日の夜明けごろで、言経卿記によれば卯の刻だった。寺の中の戦いは長くは続かず、信長は死んだ。",
+      "shot": "environment",
+      "cast_ids": [],
+      "visual_prompt": "Dawn breaking over the smoldering ruins of the temple courtyard.",
+      "replaced": false
+    },
+    {
+      "section": 10,
+      "beat": 2,
+      "chars": 72,
+      "narration": "信長のそばには森乱ら小姓衆がおり、多くが討ち死にした。御殿は燃えた。次に、ある程度確からしいこと。信長が手傷を負って奥へ退き、戸を閉ざしたこと。",
+      "shot": "object",
+      "cast_ids": [],
+      "visual_prompt": "A single, charred wooden pillar standing in the ashes.",
+      "replaced": false
+    },
+    {
+      "section": 10,
+      "beat": 3,
+      "chars": 53,
+      "narration": "信長公記とフロイスが、おそらく別々の経路で、似た骨格を伝えているからです。そして、この動画自体の限界です。",
+      "shot": "back_view",
+      "cast_ids": [
+        "lord"
+      ],
+      "visual_prompt": "Walking away into the deep shadows of an inner room.",
+      "replaced": false
+    },
+    {
+      "section": 10,
+      "beat": 4,
+      "chars": 76,
+      "narration": "引用した言葉や細部は、原文ではなく、解説書や紹介にもとづいています。確実に知りたい方は、校注本や史料集の原文をご覧ください。そして、確かめられないこと。",
+      "shot": "hands_detail",
+      "cast_ids": [],
+      "visual_prompt": "Hands opening a thick, blank-paged modern book.",
+      "replaced": false
+    },
+    {
+      "section": 10,
+      "beat": 5,
+      "chars": 72,
+      "narration": "正確な時間の長さ、信長が最後にどのように息絶えたのか、そして遺体の行方。信長の遺体が見つかったと書く記述は、今回の四つの記録には見当たりません。",
+      "shot": "environment",
+      "cast_ids": [],
+      "visual_prompt": "A vast, empty expanse of grey ashes.",
+      "replaced": false
+    },
+    {
+      "section": 10,
+      "beat": 6,
+      "chars": 40,
+      "narration": "記録は、納戸の戸が閉まったところで途切れています。ここから先は、誰も知りません。",
+      "shot": "object",
+      "cast_ids": [],
+      "visual_prompt": "A heavy wooden door, tightly shut and barred.",
+      "replaced": false
+    },
+    {
+      "section": 10,
+      "beat": 7,
+      "chars": 92,
+      "narration": "四百年以上たった今、あの朝の本能寺について私たちが手にしているのは、逃がされた女性たちの記憶だったかもしれない言葉、寺の外で聞いた知らせ、攻め手の老いた記憶、そして海を越えた報告です。",
+      "shot": "hands_detail",
+      "cast_ids": [],
+      "visual_prompt": "Four different pieces of paper, each covered in distinct abstract ink patterns, overlapping on a table.",
+      "replaced": false
+    },
+    {
+      "section": 10,
+      "beat": 8,
+      "chars": 61,
+      "narration": "黒幕を探す前に、まずその断片を、断片のまま見つめること。そこにこそ、あの朝のいちばん生々しい姿が残っているのだと思います。",
+      "shot": "environment",
+      "cast_ids": [],
+      "visual_prompt": "A quiet, misty morning in Kyoto, peaceful and undisturbed.",
+      "replaced": false
+    }
+  ]
+}
