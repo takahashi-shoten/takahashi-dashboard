@@ -1,0 +1,55 @@
+{
+ "Q1": {
+  "ok": true,
+  "codecs": [
+   "h264",
+   "aac"
+  ],
+  "size_mb": 90.6
+ },
+ "Q2": {
+  "ok": false,
+  "seconds": 465.4
+ },
+ "Q3": {
+  "ok": true,
+  "video_s": 465.33,
+  "audio_s": 465.39
+ },
+ "Q4": {
+  "ok": true,
+  "ratio": 1.423
+ },
+ "Q5": {
+  "ok": true,
+  "black_starts": [],
+  "freeze": false
+ },
+ "Q6": {
+  "ok": true,
+  "lufs": -16.3
+ },
+ "Q7": {
+  "ok": true,
+  "hook": "日本の最高峰3,776メートルと、最深約2,500メートルの海底。なぜこれらは、すぐ隣り合っているのでしょうか。"
+ },
+ "Q8": {
+  "ok": true,
+  "dem": {
+   "fuji_max_m": 3719.0,
+   "bay_min_m": -2685.390625,
+   "bay_min_lat": 34.550680300239804,
+   "bay_min_lon": 138.60763549804688
+  }
+ },
+ "Q10": {
+  "ok": true,
+  "verdict": "pass",
+  "vendors": [
+   "gemini"
+  ],
+  "two_vendor_rule": "UNMET (Anthropic credit balance low)"
+ },
+ "voice": "青山龍星(ノーマル)",
+ "pass_all_auto": false
+}
