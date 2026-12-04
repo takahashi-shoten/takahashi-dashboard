@@ -16,10 +16,15 @@ def srt_time(t):
 def main(script_path, out):
     out = Path(out); out.mkdir(parents=True, exist_ok=True)
     script = json.load(open(script_path)); v = VoicevoxVoice()
+    SPEED = float(os.environ.get("VOICEVOX_SPEED", "0.88"))   # first run at 1.0 gave 465 s (6.3 chars/s) < the 480 s floor of Q2 -> slower, calmer pace
+    def one(sentence):
+        q = v._post("/audio_query", params={"text": sentence, "speaker": v.speaker}).json(); q["speedScale"] = SPEED
+        return v._post("/synthesis", params={"speaker": v.speaker}, json=q).content
+    v._one = one
     import requests
     sp = requests.get(v.base_url + "/speakers", timeout=30).json()
     name = next((f"{s['name']}({st['name']})" for s in sp for st in s["styles"] if st["id"] == v.speaker), "unknown")
-    timing = {"speaker_id": v.speaker, "speaker": name, "sections": []}
+    timing = {"speed_scale": SPEED, "speaker_id": v.speaker, "speaker": name, "sections": []}
     t = 0.0; srt = []; n = 0
     for si, sec in enumerate(script["sections"]):
         files, sents, st = [], [], t

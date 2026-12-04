@@ -87,7 +87,7 @@ jobs:
         with: {name: g1_package, path: out, retention-days: 30}
       - name: Commit package
         run: |
-          mkdir -p docs/projects/geo3d/g1 && cp out/quality.json out/title.txt out/description.txt out/thumbnail.jpg out/G1_final.mp4 docs/projects/geo3d/g1/ && cp work/timing.json docs/projects/geo3d/g1/
+          mkdir -p docs/projects/geo3d/g1 && cp out/quality.json out/title.txt out/description.txt out/thumbnail.jpg docs/projects/geo3d/g1/ && cp work/timing.json docs/projects/geo3d/g1/
           git config user.name "geo3d-video"; git config user.email "actions@users.noreply.github.com"
           git add docs/projects/geo3d/g1
           git commit -m "geo3d-video: G1 package (run ${{ github.run_id }})" || exit 0

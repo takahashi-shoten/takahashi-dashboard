@@ -15,13 +15,13 @@ def main(w, script_p, review_p, out):
     final = out / "G1_final.mp4"
     run(["ffmpeg", "-y", "-v", "error", "-i", str(w / "video_raw.mp4"), "-i", str(w / "audio.wav"),
          "-vf", f"framerate=fps=30:interp_start=0:interp_end=255,subtitles={w / 'subs.srt'}:force_style='{style}'",
-         "-af", "loudnorm=I=-16:TP=-1.5:LRA=11", "-c:v", "libx264", "-crf", "23", "-preset", "medium", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "160k", "-shortest", str(final)])
+         "-af", "loudnorm=I=-16:TP=-1.5:LRA=11", "-c:v", "libx264", "-crf", "27", "-preset", "medium", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "160k", "-shortest", str(final)])
     q = {}; vd, ad = dur(final), dur(w / "audio.wav")
     pr = json.loads(run(["ffprobe", "-v", "error", "-show_streams", "-of", "json", str(final)]).stdout)
     q["Q1"] = {"ok": {s["codec_type"] for s in pr["streams"]} >= {"video", "audio"} and vd > 0, "codecs": [s["codec_name"] for s in pr["streams"]], "size_mb": round(final.stat().st_size / 1e6, 1)}
     q["Q2"] = {"ok": 480 <= vd <= 630, "seconds": round(vd, 1)}
     q["Q3"] = {"ok": abs(dur(w / "video_raw.mp4") - ad) <= 1.0, "video_s": round(dur(w / "video_raw.mp4"), 2), "audio_s": round(ad, 2)}
-    srt = (w / "subs.srt").read_text(encoding="utf-8"); sub_chars = sum(len(l) for l in srt.splitlines() if l and not re.match(r"^\d+$|-->", l)); sc = sum(len(s["narration"]) for s in script["sections"])
+    srt = (w / "subs.srt").read_text(encoding="utf-8"); sub_chars = sum(len(l) for l in srt.splitlines() if l and not re.search(r"^\d+$|-->", l)); sc = sum(len(s["narration"]) for s in script["sections"])
     q["Q4"] = {"ok": sub_chars / sc >= 0.98, "ratio": round(sub_chars / sc, 3)}
     bd = run(["ffmpeg", "-v", "info", "-i", str(final), "-vf", "blackdetect=d=0.5:pix_th=0.10", "-an", "-f", "null", "-"], ).stderr
     blacks = [(float(a)) for a in re.findall(r"black_start:([\d.]+)", bd)]; fz = run(["ffmpeg", "-v", "info", "-i", str(final), "-vf", "freezedetect=n=-60dB:d=5", "-an", "-f", "null", "-"]).stderr
