@@ -143,3 +143,6 @@ Gemini単独QAは旧台本でも未確認0件で合格(Claude10件)=代替にな
 
 ## 2026-12-04 YouTube: E1 v2 制作完了と承認パッケージ
 Gemini単独でE1 v2制作成功(run 47292956966)。承認パッケージ `PUBLISH_PACKAGE.md` を作成。Claude QAは残高$20でも400(run 47295718808)=鍵の所属が別の可能性。費用: Gemini分は金額未確定。
+
+## 2026-12-05 YouTube: 日次(D-004)
+Claude QAは400のまま。E4をGemini単独で台本→QA→制作(workflow yt-produce-e4)。STATUS更新。

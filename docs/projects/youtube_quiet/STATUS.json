@@ -1,12 +1,13 @@
 {
  "project": "youtube_quiet",
- "updated_at": "2026-12-04T17:15:24+09:00",
+ "updated_at": "2026-12-05T08:49:14+09:00",
  "report_by": "session_youtube_quiet(作業ブランチ claude/youtube-quiet-work)",
- "progress": "E1 v2(台割・音声・画像・編集)をGemini単独で制作完了(run 47292956966、94画像・約19.7分)。承認パッケージを作成(PUBLISH_PACKAGE.md、親に提出可)。Claude QAは、残高$20追加後も400のまま(run 47295718808)=ActionsのAPIキーの所属が別の可能性。公開は未承認・収益0円。",
+ "progress": "顧客に近づいた点: ①E1(本能寺 v2)が『公開承認待ち』の完成品になった(動画・サムネ・説明・QA状況・費用を PUBLISH_PACKAGE.md に。承認が出れば当日公開できる) ②E4(桶狭間)をGemini単独で台本→QA→制作する流れを開始(Actions run 実行中)。公開0本・収益0円(実測)。Claude QAは、残高$20後も400(run 47449552101、12-05朝も)。",
  "achievements_since_last": [
-  "E1 v2を制作: 94画像・ナレーション約19.7分・preview・サムネ・字幕(ブランチ claude/youtube-e1v2-out)。目視で品質良好 [実測]",
-  "公開の承認パッケージを完成(docs/projects/youtube_quiet/PUBLISH_PACKAGE.md)。QA状態=Gemini単独(感度不足)・Claude未実施・原文未照合を正直に記載",
-  "Claude QA再実行: $20追加後も400(run 47295718808)。キー所属の確認が必要(オーナー依頼は1点)"
+  "D-004の①: Gemini単独の台割・音声・画像・編集でE1 v2を制作(94画像・約19.7分)。Gemini QAは感度不足と実測(旧台本の未確認10件を見逃す)",
+  "D-004の②: 公開承認パッケージを完成し親に提出済み(12-04)",
+  "D-004の③: 2本目の制作を開始。Gemini台本生成器(script_gemini.py、検索つき)を実装し、E4を台本→QA→制作で実行中。E5は計画済み",
+  "Claude QA再実行(12-05朝): 400『credit balance too low』のまま(run 47449552101)=キー所属の確認待ち"
  ],
  "market_results": [],
  "finance": {
@@ -23,21 +24,21 @@
   "品質確認の再実行失敗(残高不足)→ 修正はオーナーのクレジット購入が必要。再試行はしていない"
  ],
  "in_progress": [
-  "承認の可否の取得(親経由)",
-  "E4・E5の台本生成(Gemini経由の実装)"
+  "E4(桶狭間)のGemini単独制作(.github/workflows/yt-produce-e4.yml)",
+  "E1公開の承認待ち(親→オーナー)"
  ],
  "next_actions": [
-  "承認が出たら: 非公開でアップロード→サムネ設定→公開→測定登録(yt-measure)",
-  "Claude QAが使えたら、公開前に1回実施(約$0.6)し、Geminiとの差を記録",
-  "E4台本をGemini経由で生成し、制作"
+  "E4完了後: 台本・動画・サムネを確認し、E4の承認パッケージを作る。続けてE5",
+  "E1の承認が出たら: 非公開アップロード→サムネ設定→公開→測定登録→7日後に判定"
  ],
  "approvals_needed": [
-  "E1の最初の公開の可否(PUBLISH_PACKAGE.md)",
-  "(任意・別件)ANTHROPIC_API_KEYの所属確認とGitHub Secretの差し替え(秘密情報の操作。Claude QAを使うため)"
+  "E1の最初の公開の可否(PUBLISH_PACKAGE.md。数分)",
+  "(任意・別件)ANTHROPIC_API_KEYの所属確認とSecret差し替え(秘密情報の操作)"
  ],
  "acked_directives": [
   "D-001",
   "D-002",
-  "D-003"
+  "D-003",
+  "D-004"
  ]
 }
