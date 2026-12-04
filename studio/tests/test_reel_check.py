@@ -57,3 +57,12 @@ def test_run_job_logs_one_row(tmp_path):
     assert r["ok"] and r["total_seconds"] > 0
     rows = log.read_text(encoding="utf-8").strip().splitlines()
     assert len(rows) == 2 and rows[0].startswith("job_id,")
+
+
+def test_telop_crossing_scene_change_is_detected():
+    spec = {"clips": [{"path": "a.jpg", "seconds": 3}, {"path": "b.jpg", "seconds": 3}], "xfade": 0.4,
+            "telops": [{"at": 0.3, "dur": 2.5, "text": "長すぎ"}]}
+    assert reel_check.scene_starts(spec) == [0.0, 2.6]
+    assert reel_check.telop_boundary_crossings(spec) == [("長すぎ", 2.6)]
+    spec["telops"] = [{"at": 0.3, "dur": 2.0, "text": "ok"}]
+    assert reel_check.telop_boundary_crossings(spec) == []
