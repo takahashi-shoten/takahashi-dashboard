@@ -5,7 +5,7 @@
    "h264",
    "aac"
   ],
-  "size_mb": 57.3
+  "size_mb": 51.2
  },
  "Q2": {
   "ok": true,
@@ -39,7 +39,16 @@
    "fuji_max_m": 3719.0,
    "bay_min_m": -2685.390625,
    "bay_min_lat": 34.550680300239804,
-   "bay_min_lon": 138.60763549804688
+   "bay_min_lon": 138.60763549804688,
+   "deep_label_frames": 0,
+   "frames": 177
+  }
+ },
+ "Q8b": {
+  "ok": true,
+  "deepest_label_visible_ratio": {
+   "sec2": 0.9,
+   "sec3": 1.0
   }
  },
  "Q10": {
