@@ -24,7 +24,7 @@ jobs:
         run: |
           git fetch origin ytr-data:ytr-data
           mkdir -p /tmp/ytr && git archive ytr-data | tar -x -C /tmp/ytr
-          gunzip -c /tmp/ytr/data/ytr.sqlite.gz > /tmp/ytr.sqlite
+          if [ -f /tmp/ytr/data/ytr.sqlite.gz ]; then gunzip -c /tmp/ytr/data/ytr.sqlite.gz > /tmp/ytr.sqlite; else cat /tmp/ytr/data/ytr.sqlite.gz.part-* | gunzip -c > /tmp/ytr.sqlite; fi
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
