@@ -8,10 +8,12 @@ if not sid:
 r = probe(str(sid))
 t = subprocess.run(["curl", "-sS", "-m", "25", "-L", "-A", "Mozilla/5.0 (non-commercial research; low volume)", f"https://coconala.com/services/{sid}"], capture_output=True, text=True).stdout
 txt = html.unescape(re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", re.sub(r"<script.*?</script>|<style.*?</style>", "", t, flags=re.S))))
-m = re.search(r"お気に入り\s*(?:登録)?\s*(\d[\d,]*)", txt)
+m = re.search(r"お気に入り\s*\(\s*(\d[\d,]*)\s*\)", txt)
 row = {"observed_at_utc": datetime.datetime.utcnow().isoformat(timespec="seconds") + "Z", "service_id": sid, "status": r.get("status"), "sales_listing": r.get("sales_listing"),
        "rating": r.get("rating"), "rating_count": r.get("rating_count"), "sales_seller_total": r.get("sales_seller_total"), "closed": r.get("closed"),
        "favorites": int(m.group(1).replace(",", "")) if m else None, "price_min": r.get("price_min")}
+ctx = [txt[max(0, x.start()-60): x.start()+80] for x in re.finditer(r"お気に入り", txt)][:6]
+json.dump({"observed_at_utc": row["observed_at_utc"], "favorites_context": ctx}, open(os.path.join(os.path.dirname(sys.argv[2]), "c12_listing_debug.json"), "w"), ensure_ascii=False, indent=1)
 new = not os.path.exists(sys.argv[2])
 with open(sys.argv[2], "a", newline="", encoding="utf-8") as f:
     w = csv.DictWriter(f, list(row)); new and w.writeheader(); w.writerow(row)

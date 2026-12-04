@@ -34,6 +34,8 @@ jobs:
             git archive ytr-data | tar -x -C /tmp/ytr-data
             if [ -f /tmp/ytr-data/data/ytr.sqlite.gz ]; then
               gunzip -c /tmp/ytr-data/data/ytr.sqlite.gz > yt_research/data/ytr.sqlite
+            elif ls /tmp/ytr-data/data/ytr.sqlite.gz.part-* >/dev/null 2>&1; then
+              cat /tmp/ytr-data/data/ytr.sqlite.gz.part-* | gunzip -c > yt_research/data/ytr.sqlite
             fi
           fi
 
