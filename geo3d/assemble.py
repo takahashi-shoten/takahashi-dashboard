@@ -30,6 +30,8 @@ def main(w, script_p, review_p, out):
     q["Q6"] = {"ok": bool(m) and -19 <= float(m[-1]) <= -13, "lufs": float(m[-1]) if m else None}
     h = script["hook"]; q["Q7"] = {"ok": script["sections"][0]["narration"].strip().startswith(h[:12]) and not re.match(r"^(こんにちは|皆さん|今回は|今日は)", h), "hook": h}
     fa = json.load(open(w / "clip0.mp4.facts.json")); q["Q8"] = {"ok": abs(fa["fuji_max_m"] - 3776) / 3776 <= 0.10 and abs(-fa["bay_min_m"] - 2500) / 2500 <= 0.10, "dem": fa}
+    dl = {i: json.load(open(w / f"clip{i}.mp4.facts.json")) for i in (2, 3)}; fr = {i: v["deep_label_frames"] / max(1, v["frames"]) for i, v in dl.items()}
+    q["Q8b"] = {"ok": fr[2] >= 0.8 and fr[3] >= 0.8, "deepest_label_visible_ratio": {"sec2": round(fr[2], 2), "sec3": round(fr[3], 2)}}
     unresolved = review.get("issues", []) + review.get("unverified_claims", [])
     q["Q10"] = {"ok": review.get("verdict") == "pass" and not unresolved, "verdict": review.get("verdict"), "vendors": ["gemini"], "two_vendor_rule": "UNMET (Anthropic credit balance low)"}
     q["voice"] = tim["speaker"]; q["pass_all_auto"] = all(v["ok"] for k, v in q.items() if isinstance(v, dict) and "ok" in v)

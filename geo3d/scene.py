@@ -64,9 +64,9 @@ def facts(h):
 # camera keyframes: (t_frac, cam_lat, cam_lon, cam_alt_m, tgt_lat, tgt_lon, tgt_alt_m)
 SHOTS = {
  0: [(0, 34.20, 138.70, 24000, 35.36, 138.73, 0), (1, 34.55, 138.72, 14000, 35.36, 138.73, 1500)],
- 1: [(0, 34.90, 139.45, 9000, 35.30, 138.70, 1200), (0.5, 34.75, 138.05, 12000, 35.15, 138.70, 800), (1, 35.05, 138.15, 5000, 35.30, 138.72, 1500)],
- 2: [(0, 35.15, 138.05, 3500, 35.20, 138.75, 600), (0.5, 34.85, 138.05, 6000, 34.95, 138.72, -600), (1, 34.70, 138.15, 9000, 35.05, 138.70, 300)],
- 3: [(0, 34.25, 138.10, 30000, 34.95, 138.75, -500), (0.5, 34.30, 138.60, 33000, 34.95, 138.80, -500), (1, 34.30, 139.20, 30000, 35.05, 138.80, 0)],
+ 1: [(0, 34.90, 139.45, 12000, 35.30, 138.70, 1200), (0.5, 34.55, 138.00, 20000, 35.15, 138.70, 800), (1, 35.00, 138.10, 9000, 35.30, 138.72, 1500)],
+ 2: [(0, 34.20, 138.30, 14000, 34.80, 138.62, -1200), (0.35, 34.45, 138.20, 8000, 34.62, 138.61, -1500), (0.7, 34.35, 138.95, 9000, 34.62, 138.61, -1500), (1, 34.10, 138.80, 16000, 34.85, 138.65, -800)],
+ 3: [(0, 34.00, 138.20, 32000, 34.65, 138.60, -800), (0.5, 34.00, 138.95, 32000, 34.65, 138.60, -800), (1, 34.20, 139.25, 28000, 34.75, 138.65, -500)],
  4: [(0, 34.30, 139.30, 20000, 34.90, 138.95, 0), (0.5, 34.55, 139.45, 14000, 35.10, 138.90, 500), (1, 35.20, 139.55, 12000, 35.30, 138.75, 1500)],
  5: [(0, 35.00, 139.30, 7000, 35.30, 138.75, 1500), (0.6, 34.50, 139.00, 22000, 35.10, 138.70, 0), (1, 34.00, 138.70, 40000, 35.10, 138.70, 0)],
 }
@@ -111,6 +111,7 @@ def labels_for(sec, fa):
     if sec in (1, 4, 5): L.append(("箱根", 35.23, 139.02, ""))
     return L
 
+DEEP = {"seen": 0, "frames": 0}
 def draw(img, sec, t, T, h, cam, f, r, up, fa, title=None):
     im = Image.fromarray(np.clip(img, 0, 255).astype(np.uint8)); d = ImageDraw.Draw(im, "RGBA")
     a = int(255 * min(1, t / 1.0, (T - t) / 1.0)); f1, f2, f3 = (ImageFont.truetype(FONT, s) for s in (28, 20, 17))
@@ -121,7 +122,8 @@ def draw(img, sec, t, T, h, cam, f, r, up, fa, title=None):
         z = h[int(py), int(px)] * EXAG + 500; x, y = ll_xy(lat, lon, hh, ww); p = np.array([x, y, z]) - cam; zc = p @ f
         if zc < 1500: continue
         sx, sy = W / 2 + FOC * (p @ r) / zc, H / 2 - FOC * (p @ up) / zc
-        if 20 < sx < W - 330 and 20 < sy < H - 190:
+        if 20 < sx < W - 330 and 20 < sy < H - 120:
+            if name == "駿河湾の最深部": DEEP["seen"] += 1
             d.ellipse([sx - 6, sy - 6, sx + 6, sy + 6], fill=(255, 255, 255, a), outline=(0, 0, 0, a))
             d.text((sx + 12, sy - 20), name, font=f1, fill=(255, 255, 255, a), stroke_width=3, stroke_fill=(0, 0, 0, a))
             if sub: d.text((sx + 12, sy + 12), sub, font=f2, fill=(255, 235, 150, a), stroke_width=2, stroke_fill=(0, 0, 0, a))
@@ -138,10 +140,11 @@ def clip(sec, T, out, fps=15):
     nf = int(round(T * fps))
     for i in range(nf):
         t = i / fps; cam, f, r, up = cam_at(sec, i / max(1, nf - 1), h)
+        DEEP["frames"] += 1
         ff.stdin.write(draw(render(h, col, cam, f, r, up), sec, t, T, h, cam, f, r, up, fa, "なぜ富士山のすぐ隣に、日本一深い湾があるのか" if sec == 0 else None).tobytes())
         if i % 150 == 0: print("frame", i, "/", nf, round(time.time() - t0), "s", flush=True)
     ff.stdin.close(); ff.wait(); print("done", out, round(time.time() - t0), "s")
-    import json; json.dump(fa, open(out + ".facts.json", "w"))
+    import json; fa["deep_label_frames"], fa["frames"] = DEEP["seen"], DEEP["frames"]; json.dump(fa, open(out + ".facts.json", "w"))
 
 if __name__ == "__main__":
     if sys.argv[1] == "hero":
