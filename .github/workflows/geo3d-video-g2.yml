@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
   push:
     branches: ['claude/geo3d-**']
-    paths: [.github/workflows/geo3d-video-g2.yml]
+    paths: [.github/workflows/geo3d-video-g2.yml, geo3d/scene.py]
 permissions:
   contents: write
 env:
@@ -94,6 +94,6 @@ jobs:
           mkdir -p docs/projects/geo3d/g2 && cp out/quality.json out/title.txt out/description.txt docs/projects/geo3d/g2/   # thumbnail.jpg is owned by geo3d-thumb (avoids rebase conflict) && cp work/timing.json docs/projects/geo3d/g2/
           git config user.name "geo3d-video"; git config user.email "actions@users.noreply.github.com"
           git add docs/projects/geo3d/g2
-          git commit -m "geo3d-video: G1 package (run ${{ github.run_id }})" || exit 0
+          git commit -m "geo3d-video: G2 package (run ${{ github.run_id }})" || exit 0
           git pull --rebase -X theirs origin ${{ github.ref_name }}
           git push origin HEAD:${{ github.ref_name }}
