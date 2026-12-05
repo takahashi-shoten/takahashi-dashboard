@@ -19,7 +19,7 @@ jobs:
       - run: sudo apt-get update -qq && sudo apt-get install -y -qq fonts-noto-cjk
       - name: Compare
         working-directory: studio
-        run: python -m studio.thumb_compare ../experiments/thumbs/nobunaga_hits.csv work/cmp g1=../experiments/E1_thumbs5/thumb_g1.png g3=../experiments/E1_thumbs5/thumb_g3.png
+        run: python -m studio.thumb_compare ../experiments/thumbs/nobunaga_hits.csv work/cmp k1=../experiments/E1_thumbs6/thumb_k1.png k2=../experiments/E1_thumbs6/thumb_k2.png k3=../experiments/E1_thumbs6/thumb_k3.png
       - name: Publish results
         if: always()
         run: |
@@ -27,3 +27,4 @@ jobs:
           git init -q -b claude/youtube-thumb-compare && git config user.name ytr-bot && git config user.email ytr-bot@users.noreply.github.com
           git remote add origin "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"
           git add -A && git commit -qm "thumb compare $(date -u +%FT%TZ)" && git push -q --force origin HEAD:claude/youtube-thumb-compare
+# rerun v6
