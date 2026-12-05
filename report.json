@@ -1,0 +1,105 @@
+{
+ "script": "work/rev_e1/script.json",
+ "style": "history",
+ "narration_seconds": 1295.6,
+ "images": 101,
+ "costs": [
+  {
+   "stage": "storyboard",
+   "provider": "gemini",
+   "model": "gemini-pro-latest",
+   "input_tokens": 6901,
+   "output_tokens": 11616,
+   "usd": null
+  },
+  {
+   "stage": "voice",
+   "provider": "gemini",
+   "model": "gemini-3.8-flash-tts",
+   "input_tokens": 384,
+   "output_tokens": 2500,
+   "usd": null
+  },
+  {
+   "stage": "voice",
+   "provider": "gemini",
+   "model": "gemini-3.8-flash-tts",
+   "input_tokens": 371,
+   "output_tokens": 2190,
+   "usd": null
+  },
+  {
+   "stage": "voice",
+   "provider": "gemini",
+   "model": "gemini-3.8-flash-tts",
+   "input_tokens": 433,
+   "output_tokens": 3613,
+   "usd": null
+  },
+  {
+   "stage": "voice",
+   "provider": "gemini",
+   "model": "gemini-3.8-flash-tts",
+   "input_tokens": 443,
+   "output_tokens": 3083,
+   "usd": null
+  },
+  {
+   "stage": "voice",
+   "provider": "gemini",
+   "model": "gemini-3.8-flash-tts",
+   "input_tokens": 568,
+   "output_tokens": 3901,
+   "usd": null
+  },
+  {
+   "stage": "voice",
+   "provider": "gemini",
+   "model": "gemini-3.8-flash-tts",
+   "input_tokens": 481,
+   "output_tokens": 3312,
+   "usd": null
+  },
+  {
+   "stage": "voice",
+   "provider": "gemini",
+   "model": "gemini-3.8-flash-tts",
+   "input_tokens": 501,
+   "output_tokens": 3816,
+   "usd": null
+  },
+  {
+   "stage": "voice",
+   "provider": "gemini",
+   "model": "gemini-3.8-flash-tts",
+   "input_tokens": 409,
+   "output_tokens": 2668,
+   "usd": null
+  },
+  {
+   "stage": "voice",
+   "provider": "gemini",
+   "model": "gemini-3.8-flash-tts",
+   "input_tokens": 542,
+   "output_tokens": 3753,
+   "usd": null
+  },
+  {
+   "stage": "voice",
+   "provider": "gemini",
+   "model": "gemini-3.8-flash-tts",
+   "input_tokens": 520,
+   "output_tokens": 3519,
+   "usd": null
+  },
+  {
+   "stage": "images",
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-image+gemini-3.1-flash-lite-image",
+   "input_tokens": 0,
+   "output_tokens": 158652,
+   "usd": 5.35704
+  }
+ ],
+ "qa": "NOT RUN here (Gemini x2 insensitive: see QA_GEMINI result); Claude QA pending credit"
+}

@@ -1,0 +1,10 @@
+[
+ {
+  "stage": "script_revise",
+  "provider": "anthropic",
+  "model": "claude-opus-5-5",
+  "input_tokens": 13807,
+  "output_tokens": 12953,
+  "usd": 0.314288
+ }
+]

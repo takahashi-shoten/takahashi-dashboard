@@ -1,0 +1,24 @@
+[
+ {
+  "round": 1,
+  "decision": "needs_human",
+  "issues": 9,
+  "unverified": 4,
+  "reasons": [
+   "only 1 independent (different-vendor, non-mock) reviewer(s) passed (need 2)",
+   "claude_web asks for revision",
+   "4 unverified claim(s)"
+  ]
+ },
+ {
+  "round": 2,
+  "decision": "needs_human",
+  "issues": 7,
+  "unverified": 4,
+  "reasons": [
+   "only 1 independent (different-vendor, non-mock) reviewer(s) passed (need 2)",
+   "claude_web asks for revision",
+   "4 unverified claim(s)"
+  ]
+ }
+]

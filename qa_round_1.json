@@ -1,0 +1,61 @@
+{
+ "decision": "needs_human",
+ "rule_findings": [
+  {
+   "id": "duration",
+   "severity": "warn",
+   "message": "total 1186s is outside 60..900"
+  }
+ ],
+ "reviews": [
+  {
+   "reviewer": "claude_web",
+   "verdict": "revise",
+   "issues": [
+    "Section 4 says sources disagree on Mori Ran's birth year (生まれた年に諸説があり). The reference works I found (Kotobank/Digital Daijisen, Wikipedia, Serai, Touken World, Bushoo Japan) all give 永禄8年 (1565). Only one low-authority note.com post mentions a 1565–1568 range. Either cite a scholarly source for the alternative years, or rephrase to something like 一般に永禄8年生まれとされる. Note that variants of his given name (長定/成利) are well documented, so you could point to those instead.",
+    "Section 4, land grant: name the source that says what. Shinchō Kōki records Kaneyama (兼山/金山) and Yonedashima (米田島). Iwamura Castle (5万石) comes from later reference works and tradition. Saying 書物によって伝え方が異なり is accurate, but it doesn't tell viewers that the Shinchō Kōki version is the earliest record.",
+    "Section 3 over-hedges a confirmed quote. The 当座の喧嘩を下々の者ども仕出し候 passage is in Shinchō Kōki (Kuwata edition), so 記述があるとされます can say 記述があります. The hedge is fine for the other claim: that Ōta Gyūichi wasn't inside the temple and drew on accounts such as the court ladies who escaped. That comes from secondary sources (citing the Ikeda-ke copy), so keep 考えられています there.",
+    "Policy: no problems found in sections 1–4. There's no defamation, minors, sexual content or real-person likeness issue (the 寵愛 line is mild and framed as later storytelling), and the AI disclosure is present.",
+    "Contradicted, or at least needs fixing: the 言経卿記 section says 信長公記 has nothing that shows how long the fighting lasted. But Japanese Wikipedia's 本能寺の変 article says 信長公記 places the end of the attack before 辰の刻 (about 8 a.m.). Together with the 卯刻 start in 言経卿記, that gives a rough time window. Check this against a printed edition of 信長公記, then either mention the 辰の刻 point or reword the line. Don't flatly say the record has no timing clue.",
+    "Minor: the 本城惣右衛門覚書 section says the writing date 'varies by source' (紹介によって幅があります). Every source checked (Wikipedia, 両丹日日新聞, 渡邊大門, 別府大学 paper) gives 寛永17年 (1640) without any range. Remove that hedge or name a source that gives a different date.",
+    "Minor wording: the narration says 信長公記's account ends at the seppuku. Per Wikisource, the text has more after that (the death lists and the 辰の刻 note). Say instead that its account of Nobunaga himself ends there.",
+    "Confirmed, no change needed: the 表御堂 guards joined the palace defense; 矢代勝介, 伴太郎左衛門, 伴正林 and 村田吉五 broke out from the stables and died; the low-ranking servants (中間衆) are named; the bowstrings broke and he switched to a spear; the elbow spear wound; 「女はくるしからず、急罷出よ」; the palace was already on fire (既); he shut the storeroom door from inside and committed seppuku; 卯刻 and 則時ニ前右府打死; the NDL reference service cites 言経卿記 for Nobutada's death; 覚書 written in 1640, about 58 years after the attack; the 家康様 line; described as the only record by a soldier on the attacking side; Frois was in 口之津, not Kyoto; the annual-report supplement dated 5 Nov 1582 includes washing, the arrow in the back, the gunshot to the arm and the closed door; the 日本史 also covers the event.",
+    "No policy problems found: speculation is clearly labeled, the visuals are non-graphic, there is no likeness of real people, and AI use is disclosed."
+   ],
+   "unverified_claims": [
+    "森乱の生年には諸説がある (reputable reference works consistently give 永禄8年/1565; only a weak blog source mentions a 1565–1568 range)",
+    "Some recent researchers read 惣右衛門's 家康 line as going to reinforce (加勢) 家康 rather than attack him. My search budget ran out before I could confirm this or find who proposed it.",
+    "The 1582 supplement records both the seppuku version and the died-in-the-fire version, and says not a single hair was left. I couldn't check this myself; the brief marks it confirmed (BEST TiMES / President Online), but my results only showed BEST TiMES's headline saying no bone or hair remained.",
+    "森乱, 森力 and 森坊 appear among those killed inside the palace in 信長公記. The brief marks this confirmed (President Online), but I couldn't recheck it in a primary text."
+   ],
+   "usage": {
+    "input_tokens": 250475,
+    "output_tokens": 8792,
+    "web_searches": 28
+   },
+   "model": "claude-opus-5-5"
+  },
+  {
+   "reviewer": "gemini",
+   "verdict": "pass",
+   "issues": [],
+   "unverified_claims": [],
+   "usage": {
+    "input_tokens": 12083,
+    "output_tokens": 6972
+   },
+   "model": "gemini-pro-latest"
+  }
+ ],
+ "unverified_claims": [
+  "森乱の生年には諸説がある (reputable reference works consistently give 永禄8年/1565; only a weak blog source mentions a 1565–1568 range)",
+  "Some recent researchers read 惣右衛門's 家康 line as going to reinforce (加勢) 家康 rather than attack him. My search budget ran out before I could confirm this or find who proposed it.",
+  "The 1582 supplement records both the seppuku version and the died-in-the-fire version, and says not a single hair was left. I couldn't check this myself; the brief marks it confirmed (BEST TiMES / President Online), but my results only showed BEST TiMES's headline saying no bone or hair remained.",
+  "森乱, 森力 and 森坊 appear among those killed inside the palace in 信長公記. The brief marks this confirmed (President Online), but I couldn't recheck it in a primary text."
+ ],
+ "reasons": [
+  "only 1 independent (different-vendor, non-mock) reviewer(s) passed (need 2)",
+  "claude_web asks for revision",
+  "4 unverified claim(s)"
+ ]
+}

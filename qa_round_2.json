@@ -1,0 +1,59 @@
+{
+ "decision": "needs_human",
+ "rule_findings": [
+  {
+   "id": "duration",
+   "severity": "warn",
+   "message": "total 1206s is outside 60..900"
+  }
+ ],
+ "reviews": [
+  {
+   "reviewer": "claude_web",
+   "verdict": "revise",
+   "issues": [
+    "Section 4 says 森可成 died 'when Nobunaga was still far from 天下' (信長がまだ天下に遠かったころ). He died at the Battle of Uzayama in Ōmi in 1570 (元亀元年). That was after Nobunaga had marched into Kyoto in 1568, so the phrase is misleading. Suggest replacing it with '元亀元年(1570年)、近江・宇佐山城の戦いで討ち死に'.",
+    "Section 2 states as fact that '是非もなし' is a rewording of the 信長公記 phrase '是非に及ばず'. That is reasonable but it is an interpretation. Suggest softening it to '〜を言い換えたものと考えられます'.",
+    "All other checked claims in sections 1-4 were confirmed. The Shinchō kōki Wikisource text has the passages 当座之喧嘩を下〳〵之者共仕出し候, 明智か者と見え申候, and 不及是非. It also has 金山よなだ島 森乱 for the 1582 land grant. Sources confirm the 永禄8年 birth, the names 長定 and 成利, father 森可成, the march from Kameyama at night with the temple surrounded around dawn, and that Ōta Gyūichi was not in Kyoto and later interviewed the women who were there. No policy, minors, sexual-content, or defamation problems were found in these sections. The beauty and favoritism legends are correctly labeled as later tradition.",
+    "Section 5 says the theory that the women who were sent away later told Gyūichi what happened is the narrator's own guess. That labeling is honest, but the idea is already common in secondary writing on Shinchō Kōki. Saying 'some have suggested this' would be more accurate than presenting it as a new idea.",
+    "Section 6 gives 辰の刻 as the time the attack had ended. The only sources found were secondary, such as Japanese Wikipedia, which says 'before 辰の刻 (about 8 a.m.)'. The exact wording could not be found in a primary text of Shinchō Kōki. Either check it against the Kuwata edition or attribute it explicitly to a secondary source.",
+    "Section 8: the arrow in the back while Nobunaga was washing, the bullet in the arm and the closed door are confirmed only as they appear in Frois's later Historia de Japam (日本史). The script attributes them generally to 'フロイスの記述' right after naming the November 5, 1582 letter. Say which text the details come from, because the two versions differ.",
+    "Section 8 sets 'shot in the arm' (Frois) against 'spear wound to the elbow' (Shinchō Kōki). This is accurate, but some translations of Historia have Nobunaga fighting with a naginata (長刀) after pulling out the arrow. The current phrase '戦った' is fine. Just don't add a weapon unless you can source it."
+   ],
+   "unverified_claims": [
+    "Shinchō Kōki says the guards stationed at the front hall (表御堂の番衆) joined the defenders in the main hall. The text found confirms the stable fighters and the 中間 servants' names, but not this sentence.",
+    "Shinchō Kōki has a passage saying the attack was over by 辰の刻. Only secondary sources (Wikipedia and blogs) say this; it was not found in a primary text.",
+    "The 1582 annual-report supplement reports both that Nobunaga cut his belly and that he died in the fire. The 'not a hair left, all turned to ash' passage and the November 5, 1582 date are confirmed, but the claim that the letter reports both deaths is not.",
+    "Frois was in Kuchinotsu at the time of the incident. The letter is confirmed as sent from Kuchinotsu (Keio column), but no direct source was found for where Frois himself was on June 2."
+   ],
+   "usage": {
+    "input_tokens": 250565,
+    "output_tokens": 8548,
+    "web_searches": 23
+   },
+   "model": "claude-opus-5-5"
+  },
+  {
+   "reviewer": "gemini",
+   "verdict": "pass",
+   "issues": [],
+   "unverified_claims": [],
+   "usage": {
+    "input_tokens": 10674,
+    "output_tokens": 7901
+   },
+   "model": "gemini-pro-latest"
+  }
+ ],
+ "unverified_claims": [
+  "Shinchō Kōki says the guards stationed at the front hall (表御堂の番衆) joined the defenders in the main hall. The text found confirms the stable fighters and the 中間 servants' names, but not this sentence.",
+  "Shinchō Kōki has a passage saying the attack was over by 辰の刻. Only secondary sources (Wikipedia and blogs) say this; it was not found in a primary text.",
+  "The 1582 annual-report supplement reports both that Nobunaga cut his belly and that he died in the fire. The 'not a hair left, all turned to ash' passage and the November 5, 1582 date are confirmed, but the claim that the letter reports both deaths is not.",
+  "Frois was in Kuchinotsu at the time of the incident. The letter is confirmed as sent from Kuchinotsu (Keio column), but no direct source was found for where Frois himself was on June 2."
+ ],
+ "reasons": [
+  "only 1 independent (different-vendor, non-mock) reviewer(s) passed (need 2)",
+  "claude_web asks for revision",
+  "4 unverified claim(s)"
+ ]
+}
