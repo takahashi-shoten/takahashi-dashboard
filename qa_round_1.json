@@ -1,0 +1,56 @@
+{
+ "decision": "needs_human",
+ "rule_findings": [
+  {
+   "id": "duration",
+   "severity": "warn",
+   "message": "total 1040s is outside 60..900"
+  }
+ ],
+ "reviews": [
+  {
+   "reviewer": "claude_web",
+   "verdict": "revise",
+   "issues": [
+    "The Matsui Munenobu passage says his death is known mainly from Edo and Meiji stone markers and gravestones in Toyoake. That is misleading. His death is also recorded in a contemporary primary source: Imagawa Ujizane's letter to Munenobu's heir. In it, Ujizane says Munenobu fought off the enemy several times and died along with relatives and retainers. Lead with that letter. Keep the markers (seven stone markers, 1771; gravestone at Kōtoku-in, Meiji era) as later commemorations.",
+    "Yanada Dewa-no-kami: saying he was 'rated first in merit after the battle' (第一の功績と評価された) goes slightly too far. No source actually ranks him first. The nearest is Hoan Shinchōki, which says his deed outranked Mōri Shinsuke's. Also, the name 'Masatsuna' appears in Mikawa Gofudoki, not in Hoan Shinchōki. 'こうした後世の書物' covers that, but it could be stated more precisely.",
+    "Small wording point: Shinchōkōki literally says 'beside the pine at the Kutsukake pass (到下), two- or three-armspan camphor trees fell to the east in the rain.' The narration's summary is acceptable, and the visual prompt matches it.",
+    "No policy problems found: no minors, sexual content, or medical or financial claims. Real historical figures are handled neutrally, AI use is disclosed, the speculation is clearly labelled, and the angle is original."
+   ],
+   "unverified_claims": [
+    "Some researchers think only part of the Imagawa army was around Yoshimoto's headquarters, and that near the headquarters the Oda side may not have been heavily outnumbered. My search limit ran out before I could find a source.",
+    "The 'two places' claim (Midori Ward, Nagoya, and Toyoake) is only partly confirmed. I confirmed the Toyoake Okehazama Battlefield legend site, and a secondary source says the two sites are about 1 km apart with no scholarly verdict. I could not check an official source for the Midori Ward site.",
+    "That researchers (not just pop-history writers) read the 'rain at the enemy's face, at our backs' line as a tailwind for the Oda. I only found it in popular articles (Tōyō Keizai, President), including mention of a 'strong west wind'.",
+    "The Imagawa army fell back toward Suruga after Yoshimoto's death (general narrative; not specifically checked)."
+   ],
+   "usage": {
+    "input_tokens": 172916,
+    "output_tokens": 5749,
+    "web_searches": 18
+   },
+   "model": "claude-opus-5-5"
+  },
+  {
+   "reviewer": "gemini",
+   "verdict": "pass",
+   "issues": [],
+   "unverified_claims": [],
+   "usage": {
+    "input_tokens": 8818,
+    "output_tokens": 4641
+   },
+   "model": "gemini-pro-latest"
+  }
+ ],
+ "unverified_claims": [
+  "Some researchers think only part of the Imagawa army was around Yoshimoto's headquarters, and that near the headquarters the Oda side may not have been heavily outnumbered. My search limit ran out before I could find a source.",
+  "The 'two places' claim (Midori Ward, Nagoya, and Toyoake) is only partly confirmed. I confirmed the Toyoake Okehazama Battlefield legend site, and a secondary source says the two sites are about 1 km apart with no scholarly verdict. I could not check an official source for the Midori Ward site.",
+  "That researchers (not just pop-history writers) read the 'rain at the enemy's face, at our backs' line as a tailwind for the Oda. I only found it in popular articles (Tōyō Keizai, President), including mention of a 'strong west wind'.",
+  "The Imagawa army fell back toward Suruga after Yoshimoto's death (general narrative; not specifically checked)."
+ ],
+ "reasons": [
+  "only 1 independent (different-vendor, non-mock) reviewer(s) passed (need 2)",
+  "claude_web asks for revision",
+  "4 unverified claim(s)"
+ ]
+}

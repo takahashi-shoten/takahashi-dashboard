@@ -1,0 +1,81 @@
+{
+ "script": "work/rev_e4/script.json",
+ "style": "history",
+ "narration_seconds": 1094.1,
+ "images": 88,
+ "costs": [
+  {
+   "stage": "storyboard",
+   "provider": "gemini",
+   "model": "gemini-pro-latest",
+   "input_tokens": 6162,
+   "output_tokens": 11848,
+   "usd": null
+  },
+  {
+   "stage": "voice",
+   "provider": "gemini",
+   "model": "gemini-3.8-flash-tts",
+   "input_tokens": 564,
+   "output_tokens": 3726,
+   "usd": null
+  },
+  {
+   "stage": "voice",
+   "provider": "gemini",
+   "model": "gemini-3.8-flash-tts",
+   "input_tokens": 547,
+   "output_tokens": 3606,
+   "usd": null
+  },
+  {
+   "stage": "voice",
+   "provider": "gemini",
+   "model": "gemini-3.8-flash-tts",
+   "input_tokens": 585,
+   "output_tokens": 3996,
+   "usd": null
+  },
+  {
+   "stage": "voice",
+   "provider": "gemini",
+   "model": "gemini-3.8-flash-tts",
+   "input_tokens": 536,
+   "output_tokens": 3729,
+   "usd": null
+  },
+  {
+   "stage": "voice",
+   "provider": "gemini",
+   "model": "gemini-3.8-flash-tts",
+   "input_tokens": 550,
+   "output_tokens": 3984,
+   "usd": null
+  },
+  {
+   "stage": "voice",
+   "provider": "gemini",
+   "model": "gemini-3.8-flash-tts",
+   "input_tokens": 582,
+   "output_tokens": 3926,
+   "usd": null
+  },
+  {
+   "stage": "voice",
+   "provider": "gemini",
+   "model": "gemini-3.8-flash-tts",
+   "input_tokens": 627,
+   "output_tokens": 4359,
+   "usd": null
+  },
+  {
+   "stage": "images",
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-image+gemini-3.1-flash-lite-image",
+   "input_tokens": 0,
+   "output_tokens": 140503,
+   "usd": 4.8462
+  }
+ ],
+ "qa": "NOT RUN here (Gemini x2 insensitive: see QA_GEMINI result); Claude QA pending credit"
+}
