@@ -7,7 +7,7 @@ on:
 permissions:
   contents: write
 env:
-  SCRIPT_DIR: docs/projects/geo3d/data/g1_47292875068
+  SCRIPT_DIR: docs/projects/geo3d/data/g1_twovendor_47455899562/round3
 jobs:
   tts:
     runs-on: ubuntu-latest
@@ -77,7 +77,7 @@ jobs:
       - uses: actions/download-artifact@v4
         with: {pattern: "clip*", path: work, merge-multiple: true}
       - name: Assemble + quality
-        run: python3 geo3d/assemble.py work $SCRIPT_DIR/script.json $SCRIPT_DIR/review.json out
+        run: python3 geo3d/assemble.py work $SCRIPT_DIR/script.json $SCRIPT_DIR/reviews.json out
       - name: Thumbnail
         run: |
           python3 geo3d/scene.py hero hero.png 2 0.5

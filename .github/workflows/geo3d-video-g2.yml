@@ -7,7 +7,7 @@ on:
 permissions:
   contents: write
 env:
-  SCRIPT_DIR: docs/projects/geo3d/data/g2_47310521443/r0
+  SCRIPT_DIR: docs/projects/geo3d/data/g2_twovendor_47455899562/round2
   GEO3D_SCENE: G2
   GEO3D_ID: G2
   GEO3D_TITLE: "なぜ海面より430m低い場所に、塩の湖があるのか?3D標高データで見る大地溝帯"
@@ -81,7 +81,7 @@ jobs:
       - uses: actions/download-artifact@v4
         with: {pattern: "clip*", path: work, merge-multiple: true}
       - name: Assemble + quality
-        run: python3 geo3d/assemble.py work $SCRIPT_DIR/script.json $SCRIPT_DIR/review.json out
+        run: python3 geo3d/assemble.py work $SCRIPT_DIR/script.json $SCRIPT_DIR/reviews.json out
       - name: Thumbnail
         run: |
           python3 geo3d/scene.py hero hero.png 1 0.5

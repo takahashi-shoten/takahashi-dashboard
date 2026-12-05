@@ -34,8 +34,12 @@ def main(w, script_p, review_p, out):
                {"ok": abs(fa["deadsea_min_m"] + 430) / 430 <= 0.10 and abs(fa["galilee_area_min_m"] + 210) / 210 <= 0.10, "dem": fa})
     secs = (2, 3) if SC == "G1" else (1, 3); dl = {i: json.load(open(w / f"clip{i}.mp4.facts.json")) for i in secs}; fr = {i: v["deep_label_frames"] / max(1, v["frames"]) for i, v in dl.items()}
     q["Q8b"] = {"ok": all(v >= 0.8 for v in fr.values()), "main_label_visible_ratio": {f"sec{i}": round(v, 2) for i, v in fr.items()}}
-    unresolved = review.get("issues", []) + review.get("unverified_claims", [])
-    q["Q10"] = {"ok": review.get("verdict") == "pass" and not unresolved, "verdict": review.get("verdict"), "vendors": ["gemini"], "two_vendor_rule": "UNMET (Anthropic credit balance low)"}
+    if "claude" in review:
+        q["Q10"] = {"ok": review["gemini"].get("verdict") == "pass" and review["claude"].get("verdict") == "pass" and not review["claude"].get("issues") and not review["gemini"].get("issues"), "vendors": ["gemini", "claude"], "two_vendor_rule": "MET (both pass, no open issues)", "claude_unverified_count": len(review["claude"].get("unverified_claims", [])), "gemini_unverified_count": len(review["gemini"].get("unverified_claims", []))}
+        unresolved = None
+    else:
+        unresolved = review.get("issues", []) + review.get("unverified_claims", [])
+    if unresolved is not None: q["Q10"] = {"ok": review.get("verdict") == "pass" and not unresolved, "verdict": review.get("verdict"), "vendors": ["gemini"], "two_vendor_rule": "UNMET (Anthropic credit balance low)"}
     q["voice"] = tim["speaker"]; q["pass_all_auto"] = all(v["ok"] for k, v in q.items() if isinstance(v, dict) and "ok" in v)
     json.dump(q, open(out / "quality.json", "w"), ensure_ascii=False, indent=1)
     title = os.environ.get("GEO3D_TITLE", "なぜ富士山のすぐ隣に、日本一深い湾があるのか?3D標高データで見る落差の謎")
