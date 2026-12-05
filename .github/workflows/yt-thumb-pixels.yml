@@ -29,3 +29,4 @@ jobs:
           git init -q -b claude/youtube-thumb-pixels && git config user.name ytr-bot && git config user.email ytr-bot@users.noreply.github.com
           git remote add origin "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"
           git add -A && git commit -qm "thumb pixels $(date -u +%FT%TZ)" && git push -q --force origin HEAD:claude/youtube-thumb-pixels
+# rerun v2 (最大行の位置を追加)

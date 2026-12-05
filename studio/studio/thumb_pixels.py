@@ -137,6 +137,7 @@ def measure(img, loc):
             dk = rgb[y0:y1, x0:x1][D[y0:y1, x0:x1] & near[:, :]]
             per_line.append({"color": dom, "fill_vs_background_contrast": round(contrast(med_fill, bg), 2),
                              "fill_vs_outline_contrast": round(contrast(med_fill, np.median(dk, axis=0)), 2) if len(dk) > 10 else None,
+                             "y_center": round((y0 + y1) / 2 / h, 3), "x_center": round((x0 + x1) / 2 / w, 3), "box": [x0 / w, y0 / h, x1 / w, y1 / h],
                              "height_ratio": round((y1 - y0) / h, 3), "width_ratio": round((x1 - x0) / w, 3), "chars": len((ln.get("text") or "").replace(" ", ""))})
     res["line_colors"] = line_colors
     res["per_line"] = per_line
@@ -154,6 +155,15 @@ def measure(img, loc):
         res["outline_detected"] = bool(thick) and float(np.median(thick)) > 0.02
         res["min_contrast_fill_vs_bg"] = min((p["fill_vs_background_contrast"] for p in per_line), default=None)
         res["_tb"] = (ux0 / w, uy0 / h, ux1 / w, uy1 / h)
+        main = max(per_line, key=lambda p: p["height_ratio"]) if per_line else None
+        if main:
+            res["main_line_color"] = main["color"]
+            res["main_line_vertical"] = "top" if main["y_center"] < 0.34 else "bottom" if main["y_center"] > 0.66 else "middle"
+            res["main_line_horizontal"] = "left" if main["x_center"] < 0.4 else "right" if main["x_center"] > 0.6 else "center"
+            res["main_line_height_pct"] = round(100 * main["height_ratio"], 1)
+            res["main_line_width_pct"] = round(100 * main["width_ratio"])
+            res["main_line_chars"] = main["chars"]
+            res["two_tier"] = len(per_line) >= 2 and min(p["height_ratio"] for p in per_line) < 0.7 * main["height_ratio"]
         bgmask = np.ones((h, w), bool)
         for b in boxes:
             bgmask[b[1]:b[3], b[0]:b[2]] = False
@@ -170,9 +180,11 @@ def measure(img, loc):
         res["face_center_x_pct"] = round(100 * (x0 + x1) / 2 / w)
         res["face_height_pct"] = round(100 * (y1 - y0) / h)
         if boxes:
-            ix = max(0, min(x1, int(res["_tb"][2] * w)) - max(x0, int(res["_tb"][0] * w)))
-            iy = max(0, min(y1, int(res["_tb"][3] * h)) - max(y0, int(res["_tb"][1] * h)))
-            res["text_face_overlap_pct_of_face"] = round(100 * ix * iy / max(1, (x1 - x0) * (y1 - y0)))
+            ov = 0
+            for b in boxes:
+                ix = max(0, min(x1, b[2]) - max(x0, b[0])); iy = max(0, min(y1, b[3]) - max(y0, b[1]))
+                ov = max(ov, 100 * ix * iy / max(1, (x1 - x0) * (y1 - y0)))
+            res["text_face_overlap_pct_of_face"] = round(ov)
     else:
         res["face_area_pct"] = 0.0
     res.pop("_tb", None)
@@ -252,6 +264,16 @@ def main(argv=None):
         row(f"文字が{p}寄り", lambda r, p=p: r.get("text_horizontal") == p, "s")
     for p in ("top", "middle", "bottom"):
         row(f"文字が{p}", lambda r, p=p: r.get("text_vertical") == p, "s")
+    for p in ("top", "middle", "bottom"):
+        row(f"最大行(主見出し)の位置={p}", lambda r, p=p: r.get("main_line_vertical") == p, "s")
+    for p in ("left", "center", "right"):
+        row(f"最大行の横位置={p}", lambda r, p=p: r.get("main_line_horizontal") == p, "s")
+    row("最大行の高さ/画面 %", lambda r: r.get("main_line_height_pct"))
+    row("最大行の横幅/画面 %", lambda r: r.get("main_line_width_pct"))
+    row("最大行の文字数", lambda r: r.get("main_line_chars"))
+    row("2段構成(小さい行+大きい行)", lambda r: r.get("two_tier"), "s")
+    for col in ("white", "yellow", "red", "orange"):
+        row(f"最大行の主色={col}", lambda r, c=col: r.get("main_line_color") == c, "s")
     row("背景の平均明るさ %", lambda r: r.get("background_mean_brightness_pct"))
     row("背景の暗い画素 %", lambda r: r.get("background_dark_pixels_pct"))
     row("平均彩度 %", lambda r: r.get("mean_saturation_pct"))
@@ -262,16 +284,16 @@ def main(argv=None):
     for tf in ("gothic_bold", "gothic_regular", "mincho", "brush_or_handwritten", "rounded", "impact_latin", "mixed", "none"):
         row(f"書体={tf}", lambda r, t=tf: r.get("typeface") == t, "s")
     top = sorted(H, key=lambda r: -int(r["views"]))[:10]
-    L += ["", "## hit上位10本(1本ずつ)", "| # | 再生数 | 登録者 | 行数 | 主色(行ごと) | 縁取り厚み/行高 | 文字面積% | 位置 | 顔面積% | 書体 | Gemini記述 | video_id |", "|---|---|---|---|---|---|---|---|---|---|---|---|"]
+    L += ["", "## hit上位10本(1本ずつ)", "| # | 再生数 | 登録者 | 行数 | 主色(行ごと) | 縁取り厚み/行高 | 文字面積% | 最大行(色・位置・高さ%・幅%) | 顔面積% | 書体 | Gemini記述 | video_id |", "|---|---|---|---|---|---|---|---|---|---|---|---|"]
     for i, r in enumerate(top, 1):
-        L.append(f"| H{i:02d} | {int(r['views']):,} | {r['subs']} | {r['n_lines']} | {'/'.join(r.get('line_colors') or [])} | {r.get('outline_thickness_over_line_height')} | {r.get('text_ink_share_pct')} | {r.get('text_horizontal')}・{r.get('text_vertical')} | {r.get('face_area_pct')} | {r.get('typeface')} | {r.get('look')} | {r['video_id']} |")
+        L.append(f"| H{i:02d} | {int(r['views']):,} | {r['subs']} | {r['n_lines']} | {'/'.join(r.get('line_colors') or [])} | {r.get('outline_thickness_over_line_height')} | {r.get('text_ink_share_pct')} | {r.get('main_line_color')}・{r.get('main_line_vertical')}・{r.get('main_line_height_pct')}・{r.get('main_line_width_pct')} | {r.get('face_area_pct')} | {r.get('typeface')} | {r.get('look')} | {r['video_id']} |")
     ties = [r for r in B if r.get("line_colors") and r.get("outline_detected")]
     L += ["", "## 反例: base群で『縁取りあり+黄/白/赤の大文字』(同じ型で伸びなかった)", "| 再生数 | 主色 | 縁取り | 文字面積% | 顔面積% | Gemini記述 | video_id |", "|---|---|---|---|---|---|---|"]
     for r in sorted(ties, key=lambda r: -int(r["views"]))[:8]:
         L.append(f"| {int(r['views']):,} | {'/'.join(r['line_colors'])} | {r.get('outline_thickness_over_line_height')} | {r.get('text_ink_share_pct')} | {r.get('face_area_pct')} | {r.get('look')} | {r['video_id']} |")
     L += ["", "## 自作サムネ(同じ測定)", "| ラベル | 行数 | 主色 | 縁取り厚み/行高 | 文字面積% | 位置 | 輝度比 | 顔面積% | 重なり% |", "|---|---|---|---|---|---|---|---|---|"]
     for r in own:
-        L.append(f"| {r['video_id']} | {r.get('n_lines')} | {'/'.join(r.get('line_colors') or [])} | {r.get('outline_thickness_over_line_height')} | {r.get('text_ink_share_pct')} | {r.get('text_horizontal')}・{r.get('text_vertical')} | {r.get('min_contrast_fill_vs_bg')} | {r.get('face_area_pct')} | {r.get('text_face_overlap_pct_of_face')} |")
+        L.append(f"| {r['video_id']} | {r.get('n_lines')} | {'/'.join(r.get('line_colors') or [])} | {r.get('outline_thickness_over_line_height')} | {r.get('text_ink_share_pct')} | {r.get('main_line_color')}・{r.get('main_line_vertical')}・{r.get('main_line_height_pct')}・{r.get('main_line_width_pct')} | {r.get('min_contrast_fill_vs_bg')} | {r.get('face_area_pct')} | {r.get('text_face_overlap_pct_of_face')} |")
     (out / "pixels_summary.md").write_text("\n".join(L), encoding="utf-8")
     print("\n".join(L)); print("errors:", len(res) - len(ok))
     return 0
