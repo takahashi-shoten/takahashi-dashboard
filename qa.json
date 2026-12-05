@@ -1,0 +1,58 @@
+{
+ "decision": "needs_human",
+ "rule_findings": [
+  {
+   "id": "duration",
+   "severity": "warn",
+   "message": "total 1040s is outside 60..900"
+  }
+ ],
+ "reviews": [
+  {
+   "reviewer": "claude_web",
+   "verdict": "revise",
+   "issues": [
+    "Calendar error in section 1: 「西暦1560年の5月19日」 puts a Gregorian label on a date from the old Japanese lunar calendar. 永禄3年5月19日 is June 12, 1560 on the Julian calendar (about June 22 on the proleptic Gregorian). Change it to something like 「永禄3年5月19日（西暦1560年）」 or 「旧暦5月19日」, or give the converted date.",
+    "Section 3 states 「前夜には大高城への兵糧入れも果たしており」 as plain fact. Some scholars date Matsudaira Motoyasu's supply run to Ōtaka Castle to 永禄2年 (1559) instead. The fact-claim list says 「とされる」, so the narration should hedge the same way.",
+    "Small source mismatch on the Ōtaka supply run: 『信長公記』 records it (大高へ兵粮入) but does not say it happened the night before. That timing comes from tradition and later accounts, and the narration should not suggest otherwise.",
+    "Section 2 says 『日本戦史 桶狭間役』 was compiled in the Meiji era. That is correct, but sources give different publication years (1899 vs. 1911), so do not add a specific year without checking it.",
+    "Section 5: The script says the Shinchō Kōki describes a large camphor tree falling at 'the Kutsukake pass'. The original actually says 沓懸の到下の松の本 ('at the foot of a pine at Kutsukake's tō'). Reading 到下 as a mountain pass is a common interpretation, but it is not certain. Hedge it slightly, e.g. 沓懸の峠のあたり.",
+    "Section 7: The Shinchō Kōki says '三百騎計' (about 300 horsemen), while the narration says '三百ほどの旗本'. This is close enough, but '三百騎ほどの旗本' would match the source more exactly.",
+    "Section 6: The idea that the Oda side 'may not have been greatly outnumbered' around Yoshimoto's headquarters is not well supported. One researcher puts the headquarters guard at about 5,000–6,000 men, against Oda forces commonly estimated at about 2,000–4,000. Soften it, e.g. say the gap there was 'much smaller than the overall numbers suggest', or name the researcher.",
+    "Confirmed against sources: rain that 'struck like thrown stones and hail' hitting the enemy's faces and the Oda side's backs, and the camphor tree toppling eastward (Shinchō Kōki text); about 300 riders closing around Yoshimoto, then dwindling to about 50; Hattori Koheita striking first and being cut at the knee, then Mōri Shinsuke taking Yoshimoto's head; two traditional death sites in Midori Ward (Nagoya) and Toyoake; the Shinchō Kōki not mentioning Yanada; Matsui Munenobu's death marked by the 1771 stone (Edo period) and an 1876 gravestone (Meiji) at the Toyoake site; the frontal-attack theory being widely seen as the main theory today."
+   ],
+   "unverified_claims": [
+    "That researchers specifically describe the Shinchō Kōki rain passage as a tailwind for the Oda side. Searches confirmed the rain-from-behind wording, but found no named researcher making the tailwind claim.",
+    "That the Hoan Shinchōki itself says Yanada Dewa-no-kami was judged first in merit after the battle, and that the personal name 'Masatsuna' appears only in later books. Later sources such as the Bizen Rōjin Monogatari and Taikōki mention the reward, but I could not confirm the Hoan Shinchōki wording directly.",
+    "That some researchers argue Yoshimoto's immediate force was only part of the whole army. One source supports this (headquarters about 5,000–6,000 out of about 20,000), but it is not clearly attributed to a named scholar."
+   ],
+   "usage": {
+    "input_tokens": 173129,
+    "output_tokens": 6613,
+    "web_searches": 19
+   },
+   "model": "claude-opus-5-5"
+  },
+  {
+   "reviewer": "gemini",
+   "verdict": "pass",
+   "issues": [],
+   "unverified_claims": [],
+   "usage": {
+    "input_tokens": 7999,
+    "output_tokens": 3104
+   },
+   "model": "gemini-pro-latest"
+  }
+ ],
+ "unverified_claims": [
+  "That researchers specifically describe the Shinchō Kōki rain passage as a tailwind for the Oda side. Searches confirmed the rain-from-behind wording, but found no named researcher making the tailwind claim.",
+  "That the Hoan Shinchōki itself says Yanada Dewa-no-kami was judged first in merit after the battle, and that the personal name 'Masatsuna' appears only in later books. Later sources such as the Bizen Rōjin Monogatari and Taikōki mention the reward, but I could not confirm the Hoan Shinchōki wording directly.",
+  "That some researchers argue Yoshimoto's immediate force was only part of the whole army. One source supports this (headquarters about 5,000–6,000 out of about 20,000), but it is not clearly attributed to a named scholar."
+ ],
+ "reasons": [
+  "only 1 independent (different-vendor, non-mock) reviewer(s) passed (need 2)",
+  "claude_web asks for revision",
+  "3 unverified claim(s)"
+ ]
+}

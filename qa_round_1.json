@@ -1,0 +1,65 @@
+{
+ "decision": "needs_human",
+ "rule_findings": [
+  {
+   "id": "duration",
+   "severity": "warn",
+   "message": "total 1078s is outside 60..900"
+  }
+ ],
+ "reviews": [
+  {
+   "reviewer": "claude_web",
+   "verdict": "revise",
+   "issues": [
+    "Section 4 says the 首巻 (opening volume) of 『信長公記』 is close to Ōta Gyūichi's own handwritten copy (牛一の自筆本に近いとされる「首巻」). Sources contradict this. The handwritten 池田本 is described as a 15-volume work, and scholars see the 首巻 as separate from the main text. The 首巻 is also usually treated as the less certain part of the work. Remove the claim or reverse it.",
+    "The second title option and the description call 『信長公記』 a primary source (一次史料). Historians treat it as a high-quality secondary source written later from memory and records; the narration's own wording (一次史料に近い文献, 'close to a primary source') is more accurate. Change it to something like 『信長公記』（信頼性の高い史料）, and update the hook text built on 'primary source reveals'.",
+    "Section 3 says Yoshimoto himself sang three utai songs. The 『信長公記』 wording 「謡を三番うたはせられたる由」 can also be read as 'had three songs sung'. Use wording that allows both readings, or say it is a story recorded in 信長公記.",
+    "Section 1 gives Imagawa troop numbers as 2万〜4万. The commonly cited range is 2万5千〜4万5千 (the 4万5千 figure comes from 信長公記). Consider changing it to 2万5千〜4万5千 to match the sources.",
+    "Section 4 dates the revival of the frontal-attack theory to the 1980s–90s. The key work, Fujimoto Masayuki's 『異説・桶狭間合戦』, came out in 1982. Saying 'starting in 1982' would be more precise. This is a minor point.",
+    "The titles ask whether the surprise attack was a lie (奇襲は嘘), which reads as more certain than the narration. The narration correctly says scholars still disagree. Make the titles and thumbnail match that, for example 奇襲説は本当か.",
+    "Wrong time of day: the script calls this the 'morning' of the reversal (title option 1, 「逆転の朝」 in the closing line and the thumbnail 「大軍崩壊の朝」). Section 5 itself says the storm hit around 1 p.m., and reference sources put the attack on Yoshimoto's camp at about 2 p.m. (未の刻). The battle happened in the afternoon, so change 朝 to something like 午後 or 運命の刻.",
+    "The claim that Shincho Koki jumps straight from leaving Nakajima fort to the charge overstates the gap. The text does say the army moved to the foot of the hills (山際まで御人数寄せられ候ところ), then the hail-like storm hit, then the attack. What is actually missing is the exact route and how the Oda force got close unseen. Reword to say that.",
+    "Yanada Masatsuna's intelligence role, and the story that he was ranked first for merit, come mainly from the later and less reliable Hoan Shinchoki, not Shincho Koki. The script presents this as established fact. Label it as a later tradition.",
+    "Some invented details are stated as fact: front-line units sent no warning at all, the Imagawa matchlock fuses were soaked useless, and a short-range charge by 'several thousand' Oda troops. Hedge these as speculation or cut them. The script's own estimate is only 2,000–3,000 Oda troops in total.",
+    "Matsui Munenobu's death is presented as recorded in the sources. It is supported by memorial-site tradition and later lists (e.g. the Toyoake memorial stones) but is not clearly in Shincho Koki. Say which source it comes from."
+   ],
+   "unverified_claims": [
+    "The specific wording in 『甫庵信長記』 where Nobunaga orders his men to go around to the mountain behind the enemy, roll up their banners, creep close and attack the main camp (旗を巻いて忍び寄り): I confirmed the detour-and-surprise story comes from this book, but not this exact order text.",
+    "That the Imagawa troops took off their armor and ate lunch at the main camp: this is a dramatized detail, and I could not find a source for it.",
+    "That Ōta Gyūichi served Nobunaga as an archer (弓衆) and wrote the work while serving: one search result mentions it, but I did not find a reputable source to confirm it.",
+    "Some researchers estimate that the troops directly guarding Yoshimoto numbered only a few thousand to about 5,000 (no source found; the search limit was reached).",
+    "Imagawa troops' matchlock fuses and bowstrings were made useless by the rain."
+   ],
+   "usage": {
+    "input_tokens": 196647,
+    "output_tokens": 6976,
+    "web_searches": 18
+   },
+   "model": "claude-opus-5-5"
+  },
+  {
+   "reviewer": "gemini",
+   "verdict": "pass",
+   "issues": [],
+   "unverified_claims": [],
+   "usage": {
+    "input_tokens": 6214,
+    "output_tokens": 3155
+   },
+   "model": "gemini-pro-latest"
+  }
+ ],
+ "unverified_claims": [
+  "The specific wording in 『甫庵信長記』 where Nobunaga orders his men to go around to the mountain behind the enemy, roll up their banners, creep close and attack the main camp (旗を巻いて忍び寄り): I confirmed the detour-and-surprise story comes from this book, but not this exact order text.",
+  "That the Imagawa troops took off their armor and ate lunch at the main camp: this is a dramatized detail, and I could not find a source for it.",
+  "That Ōta Gyūichi served Nobunaga as an archer (弓衆) and wrote the work while serving: one search result mentions it, but I did not find a reputable source to confirm it.",
+  "Some researchers estimate that the troops directly guarding Yoshimoto numbered only a few thousand to about 5,000 (no source found; the search limit was reached).",
+  "Imagawa troops' matchlock fuses and bowstrings were made useless by the rain."
+ ],
+ "reasons": [
+  "only 1 independent (different-vendor, non-mock) reviewer(s) passed (need 2)",
+  "claude_web asks for revision",
+  "5 unverified claim(s)"
+ ]
+}

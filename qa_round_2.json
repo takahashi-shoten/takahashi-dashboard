@@ -1,0 +1,71 @@
+{
+ "decision": "needs_human",
+ "rule_findings": [
+  {
+   "id": "duration",
+   "severity": "warn",
+   "message": "total 1015s is outside 60..900"
+  }
+ ],
+ "reviews": [
+  {
+   "reviewer": "claude_web",
+   "verdict": "revise",
+   "issues": [
+    "I could not check every claim. My search limit ran out before I got to the force sizes, the battlefield location, Yoshimoto's titles and territory, how reliable the 首巻 is, and the theory that the camp was on a hill. Under the review rules, the script can't pass while any claim is unconfirmed.",
+    "Section 4: I confirmed that 藤本正行 published his frontal-attack reading in 1982 (昭和57年). I could not confirm that 『異説・桶狭間合戦』 is the title of that work, or whether it was a book or a magazine article. The description lists it as a source like a book. Check the title, the publication, and whether it is a book or an article before naming it.",
+    "Section 1: The script says 『信長公記』 is the source of the 45,000 figure. That is correct, because the text says 「四万五千引率し」. The figure is a contemporary claim and is widely seen as inflated. Calling it 『信長公記』's number is fine, but it would help to note that it is probably exaggerated.",
+    "Section 4: The route in 『信長公記』 also passes 丹下砦 before 善照寺砦. Leaving it out is a simplification, not an error. Wording like 「〜などを経て」 would be more accurate.",
+    "Policy: I found no problems with minors, sexual content, defamation, real-person likeness, or medical or financial claims. AI use is disclosed in the description. The approach (the losing side's view, with speculation clearly labelled) looks original. This pass covered only sections 1–4. The claims listed for sections 5–7 (the storm's timing and tailwind, 簗田政綱, the two sites where Yoshimoto was killed, 松井宗信, 服部小平太 and 毛利新介, the 300 bodyguards) were not reviewed.",
+    "Section 1, wind attribution: the script credits only 'some researchers' (研究者もいます) with the idea that the storm hit the Oda army from behind. The Shinchō Kōki itself says this: the rain struck the enemy's faces and fell on the allies' backs (身方は後の方に降かゝる). Attribute it to the source. Researchers interpret this as a tailwind, but the source never mentions wind.",
+    "Section 1, camphor tree: the Shinchō Kōki places the fallen camphor tree at Kutsukake (沓懸の到下の松の本), not at the Imagawa camp. Make sure the narration and the visual prompt don't suggest the tree fell in the camp.",
+    "Section 1 ends with 'この瞬間こそが、桶狭間の戦いの本当の分かれ目だったのです', stated as fact. This is the narrator's opinion and clashes with the careful, hedged tone elsewhere. Reword it as an opinion (e.g. 〜だったのかもしれません).",
+    "Hook: '突如として織田軍が目の前に現れました' is speculation from the Imagawa side, but it's stated as fact. Add a hedge such as '〜だったのかもしれません', or label it as a reconstruction.",
+    "Section 2, Yanada (簗田): calling him first in merit (第一の功績) comes from the Hoan Shinchōki and other later works. Historically, the solid facts are that a Yanada Dewa-no-kami was later granted Kutsukake, and that the name 政綱 itself appears only in later sources. The current hedge is adequate, but consider saying 簗田出羽守 or noting that the name is uncertain.",
+    "Section 3: Matsui Munenobu's tomb (松井宗信墓碑) is on the grounds of Kōtoku-in temple and at the Toyoake legendary-site area, beside Stone Marker No. 2 of the seven stone markers (七石表二号碑). The wording '豊明市の古戦場に残る碑' is acceptable, but it's more accurate to say these are monuments from the Edo and Meiji periods (stone markers in 1771, tomb in 1876)."
+   ],
+   "unverified_claims": [
+    "The battlefield, 桶狭間山, is placed in the area from 名古屋市緑区 to 豊明市.",
+    "Estimates of the Imagawa force range from 25,000 to 45,000. I confirmed only that the 45,000 figure appears in 『信長公記』.",
+    "The Oda force is estimated at about 2,000–3,000.",
+    "今川義元 ruled 駿河, 遠江 and 三河, and was reportedly called 「海道一の弓取り」.",
+    "Modern researchers point out that 『甫庵信長記』 contains a lot of embellishment and invention. Search results confirmed it is an early-Edo work by 小瀬甫庵, treated as a secondary source, and the basis for the outflanking surprise-attack theory, but I could not confirm the specific embellishment criticism.",
+    "Some researchers think Yoshimoto's camp was on a hill with a view, not in a valley floor.",
+    "The 首巻 is often treated separately from the main volumes, and its accuracy is viewed with more caution.",
+    "The 1982 work by 藤本正行 was titled 『異説・桶狭間合戦』. I confirmed the 1982 date and his frontal-attack argument, but not the title."
+   ],
+   "usage": {
+    "input_tokens": 111464,
+    "output_tokens": 5963,
+    "web_searches": 15
+   },
+   "model": "claude-opus-5-5"
+  },
+  {
+   "reviewer": "gemini",
+   "verdict": "pass",
+   "issues": [],
+   "unverified_claims": [],
+   "usage": {
+    "input_tokens": 7022,
+    "output_tokens": 3251
+   },
+   "model": "gemini-pro-latest"
+  }
+ ],
+ "unverified_claims": [
+  "The battlefield, 桶狭間山, is placed in the area from 名古屋市緑区 to 豊明市.",
+  "Estimates of the Imagawa force range from 25,000 to 45,000. I confirmed only that the 45,000 figure appears in 『信長公記』.",
+  "The Oda force is estimated at about 2,000–3,000.",
+  "今川義元 ruled 駿河, 遠江 and 三河, and was reportedly called 「海道一の弓取り」.",
+  "Modern researchers point out that 『甫庵信長記』 contains a lot of embellishment and invention. Search results confirmed it is an early-Edo work by 小瀬甫庵, treated as a secondary source, and the basis for the outflanking surprise-attack theory, but I could not confirm the specific embellishment criticism.",
+  "Some researchers think Yoshimoto's camp was on a hill with a view, not in a valley floor.",
+  "The 首巻 is often treated separately from the main volumes, and its accuracy is viewed with more caution.",
+  "The 1982 work by 藤本正行 was titled 『異説・桶狭間合戦』. I confirmed the 1982 date and his frontal-attack argument, but not the title."
+ ],
+ "reasons": [
+  "only 1 independent (different-vendor, non-mock) reviewer(s) passed (need 2)",
+  "claude_web asks for revision",
+  "8 unverified claim(s)"
+ ]
+}
