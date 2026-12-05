@@ -152,3 +152,6 @@ E4(桶狭間)をGemini単独で台本→QA→制作(run 47449719823)。承認パ
 
 ## 2026-12-05 YouTube: Claude QAで誤りを除去
 キー差し替え後、Claude QA成功。E4の重大な誤り・E1の未確認14件を検出(Geminiは全てpass)。2周の修正と手修正で最終版を制作(run 47460461021 ほか)。Claude費用約$2.1(実測)。承認パッケージ更新。
+
+## 2026-12-05 YouTube: E1サムネ分析と4案
+hit30/base27のサムネ特徴を実測(強い感情の表情が差、n小・相関)。信長の顔アップ4案を作り168px可読性を確認、推奨B2。サムネテストはStudio PCのみ(API未確認)。`docs/projects/youtube_quiet/THUMBNAIL_E1.md`。
