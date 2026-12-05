@@ -1,11 +1,13 @@
 {
  "project": "youtube_quiet",
- "updated_at": "2026-12-05T09:08:54+09:00",
+ "updated_at": "2026-12-05T11:08:20+09:00",
  "report_by": "session_youtube_quiet(作業ブランチ claude/youtube-quiet-work)",
- "progress": "E1(本能寺 v2)に続き、E4(桶狭間)も公開承認待ちの完成品になった(Gemini単独で台本→QA→制作。約19分・96場面)。承認パッケージ2本を親に提出可。公開0本・収益0円(実測)。Claude QAはキー所属問題で未実施。",
+ "progress": "E1・E4とも、Claude(検索つき)QAで誤りを除去した最終版の動画ができ、公開承認待ち(承認パッケージ更新済み)。Claude QAはキー差し替え後に動作(12-05)。公開0本・収益0円(実測)。",
  "achievements_since_last": [
-  "E4(桶狭間)を、Gemini単独で台本→QA→制作まで完了(run 47449719823)。台本は検索つきGeminiが生成、台割96場面・約19分、サムネ・字幕あり [実測]",
-  "E4の承認パッケージを作成(docs/projects/youtube_quiet/PUBLISH_PACKAGE_E4.md)。AI自身が挙げた要確認の主張9件を明記、Gemini QAは感度不足と注記"
+  "Claude QA成功: E1 v2=未確認14件、E4=重大な誤り(『朝』の枠組み・首巻の位置づけ等)を検出。Geminiは全台本をpass(感度不足を実測。Gemini QAだけなら誤りを含む動画が公開されていた)",
+  "Claude+Gemini QA→修正を2周し、E4は未確認0件、E1は未確認3〜4件に。明確な指摘は手修正し、Geminiで音声・画像を再生成(E1 約21分、E4 約19分)",
+  "承認パッケージ2本を最終版に更新(旧版は無効)。QA履歴・差・残る未確認を明記",
+  "Claude費用の実測: 修正・再確認2周で約$2.1(E1 約$1.1、E4 約$1.0)"
  ],
  "market_results": [],
  "finance": {
@@ -15,8 +17,7 @@
   "basis": "実測: 本日のYouTube分の追加費用0円(月5,000円の枠の使用0円)。E1の過去費用の一部は台帳に金額なし=未確認"
  },
  "technical_issues": [
-  "Anthropic API残高不足は継続(2社独立QAは未達)。Gemini QAは感度不足(旧台本の未確認10件を0件と判定)",
-  "E4・E5の台本生成は、Claude依存のscript.py。Gemini台本生成器は未実装"
+  "Claude QAは毎回新しい指摘を出し、passに到達しない(基準を『誤りなし・未確認の列挙』とした)。一次史料の原文照合は環境の制約で未達"
  ],
  "failures_and_fixes": [
   "品質確認の再実行失敗(残高不足)→ 修正はオーナーのクレジット購入が必要。再試行はしていない"
@@ -26,13 +27,11 @@
   "E5(中国大返し)の制作"
  ],
  "next_actions": [
-  "E5を同じ流れで制作(workflow複製)",
-  "承認が出たら: 非公開アップロード→サムネ設定→公開→測定登録→7日判定",
-  "Claude QAが使えたら、公開前に各動画で1回実施し、Geminiとの差を記録"
+  "承認が出たら: 非公開アップロード→サムネ設定(E4は改行修正)→公開→測定登録→7日判定",
+  "E5を同じ流れ(Gemini台本→Claude+Gemini QA→修正→Gemini制作)で制作"
  ],
  "approvals_needed": [
-  "E1の最初の公開の可否(PUBLISH_PACKAGE.md。数分)",
-  "(任意・別件)ANTHROPIC_API_KEYの所属確認とSecret差し替え(秘密情報の操作)"
+  "E1の最初の公開の可否(PUBLISH_PACKAGE.md 最終版。数分)"
  ],
  "acked_directives": [
   "D-001",

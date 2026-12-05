@@ -149,3 +149,6 @@ Claude QAは400のまま。E4をGemini単独で台本→QA→制作(workflow yt-
 
 ## 2026-12-05 YouTube: E4完成
 E4(桶狭間)をGemini単独で台本→QA→制作(run 47449719823)。承認パッケージ `PUBLISH_PACKAGE_E4.md`。
+
+## 2026-12-05 YouTube: Claude QAで誤りを除去
+キー差し替え後、Claude QA成功。E4の重大な誤り・E1の未確認14件を検出(Geminiは全てpass)。2周の修正と手修正で最終版を制作(run 47460461021 ほか)。Claude費用約$2.1(実測)。承認パッケージ更新。
