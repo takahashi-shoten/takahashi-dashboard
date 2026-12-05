@@ -45,3 +45,4 @@
 - 手順: ①`knowledge.for_task` を引き使用を記録 ②`studio/studio/thumb_bulk.py` の画素測定(無料)+上位/下位のみ Gemini ③統計(リフト・信頼区間・多変量) ④自作案も同じ測定にかける ⑤規則は知識DB(`ytr_thumb_bulk`、status=supported_multi_case、市場未検証)へ登録し、公開後の実測で worked/failed を記録。
 - 導いた規則・限界・費用: `docs/projects/youtube_quiet/THUMBNAIL_E1_v4.md`。要点: 2段構成(小さい文脈行+大きい全幅の主見出し)、暗い背景・高彩度・赤黄、文字は中央寄せ、顔は右寄りで文字と重ねない。ただし形だけでは hit/base をほとんど説明できない(疑似R2 0.08)。
 - 公開サムネを含むコンタクトシートはリポジトリ本体に入れず side ブランチ(`claude/youtube-thumb-bulk`)のみ。
+- 提出前の自動チェック(2026-12-05、オーナー指示): サムネは `python -m studio.thumb_check 画像` で、文字+縁取り占有・枠面積・インク・最大行の高さと横幅・行数が hit 全体の分布(`experiments/thumbs/hit_distribution.json`)の p25 以上であることを確認してから提出する(p25 未満=不合格、p25〜p50=注意)。分布は `studio/studio/thumb_bulk.py` の再実行で更新する。
