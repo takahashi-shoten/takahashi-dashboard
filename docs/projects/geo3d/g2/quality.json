@@ -5,16 +5,16 @@
    "h264",
    "aac"
   ],
-  "size_mb": 39.1
+  "size_mb": 40.7
  },
  "Q2": {
   "ok": true,
-  "seconds": 506.4
+  "seconds": 524.1
  },
  "Q3": {
   "ok": true,
-  "video_s": 506.33,
-  "audio_s": 506.38
+  "video_s": 524.07,
+  "audio_s": 524.14
  },
  "Q4": {
   "ok": true,
@@ -27,7 +27,7 @@
  },
  "Q6": {
   "ok": true,
-  "lufs": -16.4
+  "lufs": -16.3
  },
  "Q7": {
   "ok": true,
@@ -42,8 +42,8 @@
    "galilee_area_min_m": -216.7392578125,
    "fuji_max_m": 3776.0,
    "bay_min_m": -2500.0,
-   "deep_label_frames": 389,
-   "frames": 389
+   "deep_label_frames": 681,
+   "frames": 681
   }
  },
  "Q8b": {
@@ -55,11 +55,13 @@
  },
  "Q10": {
   "ok": true,
-  "verdict": "pass",
   "vendors": [
-   "gemini"
+   "gemini",
+   "claude"
   ],
-  "two_vendor_rule": "UNMET (Anthropic credit balance low)"
+  "two_vendor_rule": "MET (both pass, no open issues)",
+  "claude_unverified_count": 6,
+  "gemini_unverified_count": 0
  },
  "voice": "青山龍星(ノーマル)",
  "pass_all_auto": true
