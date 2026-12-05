@@ -1,0 +1,8 @@
+{
+ "input_tokens": 492362,
+ "output_tokens": 53948,
+ "calls": 377,
+ "errors": 0,
+ "thought_tokens": 134494,
+ "note": "Gemini flash の単価は台帳に未登録のため金額は未換算(トークン数・呼び出し回数・失敗数は実測)。"
+}
