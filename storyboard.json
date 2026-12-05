@@ -1,0 +1,1081 @@
+{
+  "style_bible": {
+    "look": "Painterly realistic historical illustration style, 16th-century Sengoku period Japan. Cinematic lighting with deep shadows and dramatic highlights. Muted earthy palette of mud browns, steel grays, deep forest greens, and dark crimsons. Shot with a 35mm to 50mm lens equivalent, shallow depth of field for close-ups, wide landscape vistas for environments. Accurate period details in samurai armor, weapons, and architecture.",
+    "cast": [
+      {
+        "id": "imagawa_commander",
+        "description": "A high-ranking samurai commander in his 40s, stocky build, wearing ornate aristocratic armor with gold accents and a distinctive horned helmet, carrying a commanding presence."
+      },
+      {
+        "id": "oda_commander",
+        "description": "A fierce, lean samurai commander in his late 20s, wearing dark, practical armor with a simple helmet, intense gaze, exuding aggressive energy."
+      },
+      {
+        "id": "imagawa_soldier",
+        "description": "An anonymous ashigaru (foot soldier) in his 30s, wearing a simple conical hat (jingasa) and standard-issue chest armor over a kimono, looking weary."
+      },
+      {
+        "id": "oda_soldier",
+        "description": "An anonymous ashigaru in his 20s, wearing lightweight dark armor, carrying a long spear (yari), expression focused and fierce."
+      }
+    ],
+    "locations": [
+      {
+        "id": "okehazama_hill",
+        "description": "A rolling, wooded hill area in 16th-century Japan, with tall pine trees, dirt paths, and dense underbrush."
+      },
+      {
+        "id": "imagawa_camp",
+        "description": "A sprawling military encampment with large canvas tents bearing abstract clan crests, scattered campfires, wooden stools, and stacked weapons."
+      },
+      {
+        "id": "oda_fortress",
+        "description": "A rudimentary wooden palisade fort with watchtowers, surrounded by a muddy moat and defensive stakes."
+      },
+      {
+        "id": "battlefield_rain",
+        "description": "A chaotic, muddy battlefield engulfed in a torrential downpour, with dark storm clouds, flying debris, and minimal visibility."
+      }
+    ]
+  },
+  "beats": [
+    {
+      "section": 1,
+      "beat": 1,
+      "chars": 75,
+      "narration": "豪雨が上がった直後、突如として織田軍が目の前に現れました。なぜ大軍の今川本陣は、一瞬で崩壊したのでしょうか。時は永禄3年、西暦1560年の5月19日。",
+      "shot": "environment",
+      "cast_ids": [],
+      "visual_prompt": "Muddy ground reflecting a clearing sky as rain stops, with the dark silhouettes of a massive army emerging from the distant mist.",
+      "replaced": false
+    },
+    {
+      "section": 1,
+      "beat": 2,
+      "chars": 46,
+      "narration": "場所は尾張国、現在の愛知県名古屋市緑区から豊明市にかけての周辺にあったとされる桶狭間山です。",
+      "shot": "environment",
+      "cast_ids": [],
+      "visual_prompt": "A wide, sweeping landscape of a forested hill in Japan, with dense green foliage and winding dirt paths under a slightly overcast sky.",
+      "replaced": false
+    },
+    {
+      "section": 1,
+      "beat": 3,
+      "chars": 66,
+      "narration": "日本史において最も有名な逆転劇「桶狭間の戦い」は、敗者となった今川軍の兵士たちにとって、まさに青天の霹靂とも言える凄惨な体験でした。",
+      "shot": "close_up",
+      "cast_ids": [
+        "imagawa_soldier"
+      ],
+      "visual_prompt": "Face of a shocked foot soldier, eyes wide in terror, sweat and rain mixing on his dirt-streaked cheeks.",
+      "replaced": false
+    },
+    {
+      "section": 1,
+      "beat": 4,
+      "chars": 75,
+      "narration": "当時、駿河、遠江、三河の三国を支配し、東海地方に強大な勢力を誇っていた今川義元が率いる軍勢は、2万とも4万とも言われる大軍であったと伝えられています。",
+      "shot": "environment",
+      "cast_ids": [],
+      "visual_prompt": "An impossibly vast military camp stretching across a valley, thousands of banners fluttering in the wind, conveying overwhelming numbers.",
+      "replaced": false
+    },
+    {
+      "section": 1,
+      "beat": 5,
+      "chars": 44,
+      "narration": "対する織田信長の軍勢は、全軍を集めてもわずか2千から3千程度であったと推測されています。",
+      "shot": "object",
+      "cast_ids": [],
+      "visual_prompt": "A small, tight cluster of sharp spearheads raised against the sky, appearing vastly outnumbered by the empty space around them.",
+      "replaced": false
+    },
+    {
+      "section": 1,
+      "beat": 6,
+      "chars": 55,
+      "narration": "これほどの圧倒的な兵力差がありながら、なぜ今川軍は総大将を討ち取られるという壊滅的な敗北を喫したのでしょうか。",
+      "shot": "object",
+      "cast_ids": [],
+      "visual_prompt": "A broken, ornate samurai helmet with golden horns lying half-buried in deep, bloody mud.",
+      "replaced": false
+    },
+    {
+      "section": 1,
+      "beat": 7,
+      "chars": 57,
+      "narration": "戦国時代最大のジャイアントキリングとも呼ばれるこの戦いは、勝者である織田信長の視点から語られることがほとんどです。",
+      "shot": "back_view",
+      "cast_ids": [
+        "oda_commander"
+      ],
+      "visual_prompt": "A fierce commander standing on a ridge, looking down at a vast valley, his dark cape blowing in the wind.",
+      "replaced": false
+    },
+    {
+      "section": 1,
+      "beat": 8,
+      "chars": 38,
+      "narration": "後世の私たちは「織田信長が奇跡的な戦術で勝利した」という結果を知っています。",
+      "shot": "hands_detail",
+      "cast_ids": [
+        "oda_commander"
+      ],
+      "visual_prompt": "Strong hands gripping a traditional war fan (gunbai) tightly, knuckles white with tension.",
+      "replaced": false
+    },
+    {
+      "section": 1,
+      "beat": 9,
+      "chars": 55,
+      "narration": "しかし、当時桶狭間山で休息をとっていた今川軍の無名の兵士たちの目線に立つと、まったく異なる景色が見えてきます。",
+      "shot": "over_shoulder",
+      "cast_ids": [
+        "imagawa_soldier"
+      ],
+      "visual_prompt": "Looking past the shoulder of a resting soldier towards a peaceful, sunlit camp where men are laughing and drinking.",
+      "replaced": false
+    },
+    {
+      "section": 1,
+      "beat": 10,
+      "chars": 35,
+      "narration": "彼らにとって、その日の午前中までは完全な「勝ち戦」の最中にありました。",
+      "shot": "environment",
+      "cast_ids": [],
+      "visual_prompt": "A serene, sunny samurai camp in the late morning, with smoke rising lazily from cooking fires.",
+      "replaced": false
+    },
+    {
+      "section": 1,
+      "beat": 11,
+      "chars": 54,
+      "narration": "味方の軍勢は周囲の山野に満ち溢れ、尾張の小勢など恐るるに足りないという余裕の空気が陣中に漂っていたはずです。",
+      "shot": "hands_detail",
+      "cast_ids": [],
+      "visual_prompt": "Hands carefully pouring clear sake from a ceramic flask into a shallow wooden cup.",
+      "replaced": false
+    },
+    {
+      "section": 1,
+      "beat": 12,
+      "chars": 41,
+      "narration": "彼らはまさか、数時間後に自分たちの総大将が討たれるとは夢にも思っていませんでした。",
+      "shot": "object",
+      "cast_ids": [],
+      "visual_prompt": "A long spear leaning casually against the trunk of a pine tree, dappled sunlight hitting its polished blade.",
+      "replaced": false
+    },
+    {
+      "section": 1,
+      "beat": 13,
+      "chars": 55,
+      "narration": "本動画では、この歴史的な転換点となった戦いの真実を、今川軍の陣中にいた兵士の視点を交えながら紐解いていきます。",
+      "shot": "object",
+      "cast_ids": [],
+      "visual_prompt": "An old, weathered Japanese scroll partially unrolled on a wooden table, showing faded ink brushstrokes of a battlefield map.",
+      "replaced": false
+    },
+    {
+      "section": 1,
+      "beat": 14,
+      "chars": 60,
+      "narration": "後世に作られた劇的な通説と、当時書かれた一次史料の記録を丁寧に区別し、現在も研究者の間で議論が分かれている謎に迫ります。",
+      "shot": "hands_detail",
+      "cast_ids": [],
+      "visual_prompt": "A hand holding an ink brush, pausing thoughtfully over a piece of thick, textured parchment.",
+      "replaced": false
+    },
+    {
+      "section": 1,
+      "beat": 15,
+      "chars": 66,
+      "narration": "圧倒的な優位にあった大軍が、どのようにして崩壊の危機に陥っていったのか。記録に残された事実から、その日の息遣いを再現してみましょう。",
+      "shot": "wide",
+      "cast_ids": [
+        "imagawa_soldier"
+      ],
+      "visual_prompt": "Dozens of foot soldiers relaxing under the shade of large trees, their armor loosened, completely at ease.",
+      "replaced": false
+    },
+    {
+      "section": 2,
+      "beat": 1,
+      "chars": 36,
+      "narration": "桶狭間の戦いと聞いて、多くの人が思い浮かべる劇的なストーリーがあります。",
+      "shot": "object",
+      "cast_ids": [],
+      "visual_prompt": "A traditional folding screen (byobu) painted with a highly stylized, dramatic battle scene featuring charging horses.",
+      "replaced": false
+    },
+    {
+      "section": 2,
+      "beat": 2,
+      "chars": 76,
+      "narration": "それは「織田軍が今川軍の目を欺くために山中を大きく迂回し、谷底で油断して酒盛りをしていた今川本陣の背後から、崖を駆け下りて奇襲をかけた」というものです。",
+      "shot": "environment",
+      "cast_ids": [],
+      "visual_prompt": "A steep, treacherous cliff covered in mist, plunging down into a dark, narrow valley.",
+      "replaced": false
+    },
+    {
+      "section": 2,
+      "beat": 3,
+      "chars": 79,
+      "narration": "このいわゆる「迂回奇襲説」は、少数が大軍を打ち破る痛快な物語として、長年にわたり講談や小説、大河ドラマなどで繰り返し描かれ、日本人の間に深く定着してきました。",
+      "shot": "hands_detail",
+      "cast_ids": [],
+      "visual_prompt": "Hands gently turning the worn page of an old, thread-bound Japanese book.",
+      "replaced": false
+    },
+    {
+      "section": 2,
+      "beat": 4,
+      "chars": 63,
+      "narration": "しかし、この劇的な奇襲の物語は、戦国時代が終わりを告げた江戸時代初期に書かれた書物によって広められたものだと考えられています。",
+      "shot": "object",
+      "cast_ids": [],
+      "visual_prompt": "A neat stack of antique Japanese books with woodblock-printed covers resting on a tatami mat.",
+      "replaced": false
+    },
+    {
+      "section": 2,
+      "beat": 5,
+      "chars": 34,
+      "narration": "その代表的なものが、儒学者である小瀬甫庵が著した『甫庵信長記』です。",
+      "shot": "object",
+      "cast_ids": [],
+      "visual_prompt": "A close view of an open historical book, the thick black ink of the characters standing out against the aged paper.",
+      "replaced": false
+    },
+    {
+      "section": 2,
+      "beat": 6,
+      "chars": 72,
+      "narration": "この書物は、読み物としての面白さを追求して書かれており、読者を惹きつけるための脚色や創作が多く含まれていると現代の研究者からは指摘されています。",
+      "shot": "hands_detail",
+      "cast_ids": [],
+      "visual_prompt": "A hand holding a wooden magnifying glass over a section of ancient text, highlighting the ink.",
+      "replaced": false
+    },
+    {
+      "section": 2,
+      "beat": 7,
+      "chars": 52,
+      "narration": "江戸時代の読者たちは、この痛快な奇襲劇に熱狂し、それが事実として語り継がれる土壌が作られていったのです。",
+      "shot": "object",
+      "cast_ids": [],
+      "visual_prompt": "A steaming ceramic teacup placed next to an open, dramatic adventure novel on a low wooden table.",
+      "replaced": false
+    },
+    {
+      "section": 2,
+      "beat": 8,
+      "chars": 72,
+      "narration": "実際、『甫庵信長記』には、信長が家臣に対して「敵の背後の山に回り込み、旗を巻いて忍び寄り、本陣へ攻めかかれ」と命じたという趣旨の記述があります。",
+      "shot": "over_shoulder",
+      "cast_ids": [
+        "oda_commander"
+      ],
+      "visual_prompt": "Looking past a commander's shoulder as he points a war fan decisively at a mountain on a spread-out map.",
+      "replaced": false
+    },
+    {
+      "section": 2,
+      "beat": 9,
+      "chars": 101,
+      "narration": "この物語性の高い描写が、のちの明治時代に旧日本陸軍の参謀本部が編纂した戦史研究書『日本戦史 桶狭間役』などでも採用されたことで、「迂回奇襲説」は近代に至るまで歴史の定説のように扱われることになりました。",
+      "shot": "object",
+      "cast_ids": [],
+      "visual_prompt": "A Meiji-era military map with abstract red and blue arrows drawn over topographical contour lines.",
+      "replaced": false
+    },
+    {
+      "section": 2,
+      "beat": 10,
+      "chars": 34,
+      "narration": "学校の授業でこのように習った記憶がある方も多いのではないでしょうか。",
+      "shot": "object",
+      "cast_ids": [],
+      "visual_prompt": "A worn wooden school desk with an open history textbook and a piece of white chalk.",
+      "replaced": false
+    },
+    {
+      "section": 2,
+      "beat": 11,
+      "chars": 105,
+      "narration": "今川軍の兵士の視点でこの通説を想像してみると、谷底という極めて不利な地形で不用意に休息をとり、背後の崖上という全くの死角から突然敵が降ってくるという、あまりにも無防備で愚かな姿として描かれていることになります。",
+      "shot": "wide",
+      "cast_ids": [
+        "imagawa_soldier"
+      ],
+      "visual_prompt": "Soldiers sitting idly in a deep, dark gorge, completely surrounded by high, imposing rock walls.",
+      "replaced": false
+    },
+    {
+      "section": 2,
+      "beat": 12,
+      "chars": 70,
+      "narration": "しかし、東海一の弓取りと称された名将・今川義元や、実戦経験豊富な今川軍の将兵たちが、果たしてそこまで初歩的な軍事的ミスを犯すものでしょうか。",
+      "shot": "close_up",
+      "cast_ids": [
+        "imagawa_commander"
+      ],
+      "visual_prompt": "The stern, intelligent, and deeply experienced face of a veteran commander, eyes narrowed in tactical thought.",
+      "replaced": false
+    },
+    {
+      "section": 2,
+      "beat": 13,
+      "chars": 53,
+      "narration": "次章では、合戦当日の朝からの動きを追いながら、今川軍が決して無能な集団ではなかったことを確認していきます。",
+      "shot": "environment",
+      "cast_ids": [],
+      "visual_prompt": "Golden morning sunlight breaking over the rolling hills, illuminating the dew on the grass.",
+      "replaced": false
+    },
+    {
+      "section": 3,
+      "beat": 1,
+      "chars": 37,
+      "narration": "永禄3年5月19日の朝、今川軍の陣中には確かな勝利の空気が満ちていました。",
+      "shot": "environment",
+      "cast_ids": [],
+      "visual_prompt": "Bright, optimistic morning light washing over a vast encampment, banners snapping crisply in the wind.",
+      "replaced": false
+    },
+    {
+      "section": 3,
+      "beat": 2,
+      "chars": 53,
+      "narration": "前日から動き出していた今川軍の先鋒部隊は、織田軍の最前線である鷲津砦と丸根砦に対する総攻撃を開始しました。",
+      "shot": "wide",
+      "cast_ids": [],
+      "visual_prompt": "Thick black smoke billowing from a burning wooden fortress in the distance, seen across a grassy plain.",
+      "replaced": false
+    },
+    {
+      "section": 3,
+      "beat": 3,
+      "chars": 46,
+      "narration": "この時、先鋒を務めていたのは、のちの徳川家康である若き日の松平元康らであったとされています。",
+      "shot": "back_view",
+      "cast_ids": [],
+      "visual_prompt": "A young, confident samurai in gleaming golden armor riding a warhorse away toward the horizon.",
+      "replaced": false
+    },
+    {
+      "section": 3,
+      "beat": 4,
+      "chars": 45,
+      "narration": "大高城への兵糧入れという重要な任務も成功裏に終わっており、彼らの作戦は順調そのものでした。",
+      "shot": "object",
+      "cast_ids": [],
+      "visual_prompt": "Heavy wooden crates overflowing with rice, stacked neatly near the heavy wooden gates of a castle.",
+      "replaced": false
+    },
+    {
+      "section": 3,
+      "beat": 5,
+      "chars": 84,
+      "narration": "今川軍の猛攻の前に、織田方の守将たちは奮戦空しく討ち死にし、午前中のうちに両砦は陥落しました。この吉報は、本陣で指揮を執っていた今川義元のもとにも次々と届けられました。",
+      "shot": "hands_detail",
+      "cast_ids": [
+        "imagawa_commander"
+      ],
+      "visual_prompt": "Gloved hands unrolling a small, tightly bound scroll containing a battlefield report.",
+      "replaced": false
+    },
+    {
+      "section": 3,
+      "beat": 6,
+      "chars": 66,
+      "narration": "敵の防衛線をあっさりと突破したことで、今川軍の将兵たちは「やはり織田など敵ではない」と安堵し、士気は最高潮に達していたことでしょう。",
+      "shot": "medium",
+      "cast_ids": [
+        "imagawa_soldier"
+      ],
+      "visual_prompt": "Soldiers cheering enthusiastically, raising their conical hats and spears into the air in celebration.",
+      "replaced": false
+    },
+    {
+      "section": 3,
+      "beat": 7,
+      "chars": 85,
+      "narration": "義元自身もこの戦果に大変満足し、陣中で謡曲を三番謡ったという逸話が伝えられています。この時、義元の本陣が置かれていたのは「桶狭間山」と呼ばれる場所であったとされています。",
+      "shot": "medium",
+      "cast_ids": [
+        "imagawa_commander"
+      ],
+      "visual_prompt": "A commander sitting on a camp stool, holding a folding fan gracefully, a satisfied smile on his face.",
+      "replaced": false
+    },
+    {
+      "section": 3,
+      "beat": 8,
+      "chars": 55,
+      "narration": "通説で語られるような見晴らしの悪い「谷底」ではなく、周囲を見渡せる小高い丘陵地であったと考える研究者もいます。",
+      "shot": "environment",
+      "cast_ids": [],
+      "visual_prompt": "A wide view from the top of a gentle hill, offering excellent visibility of the surrounding plains and forests.",
+      "replaced": false
+    },
+    {
+      "section": 3,
+      "beat": 9,
+      "chars": 74,
+      "narration": "兵士たちはここで武具を解き、昼食をとりながら休息に入りました。彼らにとって、ここは最前線から離れた安全な後方部隊の待機場所という認識だったはずです。",
+      "shot": "hands_detail",
+      "cast_ids": [
+        "imagawa_soldier"
+      ],
+      "visual_prompt": "Calloused hands untying the thick silk cords of a chest armor piece, preparing to rest.",
+      "replaced": false
+    },
+    {
+      "section": 3,
+      "beat": 10,
+      "chars": 61,
+      "narration": "周囲には数万とされる味方の軍勢が広範囲に展開しており、尾張の小勢が正面から向かってくることなど到底考えられない状況でした。",
+      "shot": "environment",
+      "cast_ids": [],
+      "visual_prompt": "Endless rows of tents, stacked spears, and resting horses stretching as far as the eye can see.",
+      "replaced": false
+    },
+    {
+      "section": 3,
+      "beat": 11,
+      "chars": 48,
+      "narration": "もし敵が近づいてくれば、前方に展開している味方の部隊が迎撃するか、少なくとも急報が入るはずです。",
+      "shot": "object",
+      "cast_ids": [],
+      "visual_prompt": "A large conch shell horn (horagai) resting silently on a wooden supply crate.",
+      "replaced": false
+    },
+    {
+      "section": 3,
+      "beat": 12,
+      "chars": 75,
+      "narration": "また、この日の昼頃には、佐々政次や千秋季忠といった織田方の武将が三百ほどの少数の兵で突撃してきましたが、今川軍はこれを難なく撃退し、討ち取っています。",
+      "shot": "wide",
+      "cast_ids": [
+        "oda_soldier"
+      ],
+      "visual_prompt": "A small, scattered group of attackers retreating hastily across a field, kicking up dust.",
+      "replaced": false
+    },
+    {
+      "section": 3,
+      "beat": 13,
+      "chars": 73,
+      "narration": "この時、今川軍の兵士たちが抱いていたのは、無能ゆえの「油断」というよりも、圧倒的な兵力差と事前の戦果に基づく「合理的な安心感」であったと言えます。",
+      "shot": "close_up",
+      "cast_ids": [
+        "imagawa_soldier"
+      ],
+      "visual_prompt": "A relaxed, contented face of a soldier taking a bite out of a white rice ball.",
+      "replaced": false
+    },
+    {
+      "section": 3,
+      "beat": 14,
+      "chars": 67,
+      "narration": "彼らは決して戦を甘く見ていたわけではなく、状況証拠から「今日はもう大規模な戦闘は起きないだろう」と判断するに十分な理由があったのです。",
+      "shot": "environment",
+      "cast_ids": [],
+      "visual_prompt": "A completely peaceful scene of soldiers napping in the shade of large trees, weapons laid aside.",
+      "replaced": false
+    },
+    {
+      "section": 4,
+      "beat": 1,
+      "chars": 53,
+      "narration": "では、江戸時代の創作を離れ、合戦当時に近い時代に書かれた信頼できる記録には、何が記されているのでしょうか。",
+      "shot": "object",
+      "cast_ids": [],
+      "visual_prompt": "A pristine, ancient manuscript laid flat on a polished wooden table, illuminated by a single candle.",
+      "replaced": false
+    },
+    {
+      "section": 4,
+      "beat": 2,
+      "chars": 41,
+      "narration": "ここで最も重要視されるのが、織田信長の旧臣である太田牛一が記した『信長公記』です。",
+      "shot": "hands_detail",
+      "cast_ids": [],
+      "visual_prompt": "Careful hands unrolling a long, historical scroll with precise, elegant calligraphy.",
+      "replaced": false
+    },
+    {
+      "section": 4,
+      "beat": 3,
+      "chars": 75,
+      "narration": "この書物は、実際に信長に仕えていた人物が、見聞きした事実を客観的に記録しようとした一次史料に近い文献として、現代の歴史学において高く評価されています。",
+      "shot": "object",
+      "cast_ids": [],
+      "visual_prompt": "An inkstone with freshly ground black ink, a fine brush, and a stack of blank washi paper.",
+      "replaced": false
+    },
+    {
+      "section": 4,
+      "beat": 4,
+      "chars": 66,
+      "narration": "太田牛一は信長の弓衆として仕え、合戦の記録を丹念に書き残した人物です。彼の記述は誇張が少なく、事実関係を重視しているとされています。",
+      "shot": "hands_detail",
+      "cast_ids": [],
+      "visual_prompt": "Strong hands expertly stringing a long, asymmetrical traditional Japanese bow (yumi).",
+      "replaced": false
+    },
+    {
+      "section": 4,
+      "beat": 5,
+      "chars": 49,
+      "narration": "特に、後世の編纂物ではなく、牛一の自筆本に近いとされる「首巻」の記述が研究のベースとなっています。",
+      "shot": "object",
+      "cast_ids": [],
+      "visual_prompt": "A specific, highly decorated scroll cover tied with a faded purple silk ribbon.",
+      "replaced": false
+    },
+    {
+      "section": 4,
+      "beat": 6,
+      "chars": 71,
+      "narration": "驚くべきことに、この『信長公記』の桶狭間の戦いに関する記述には、「迂回」や「奇襲」、あるいは「崖を駆け下りた」といった言葉は一切登場しません。",
+      "shot": "object",
+      "cast_ids": [],
+      "visual_prompt": "A brush drawing a thick black line through a sketch of a mountain detour on a map.",
+      "replaced": false
+    },
+    {
+      "section": 4,
+      "beat": 7,
+      "chars": 38,
+      "narration": "牛一の記録を素直に読み解くと、まったく別の戦いの構図が浮かび上がってきます。",
+      "shot": "environment",
+      "cast_ids": [],
+      "visual_prompt": "A straight, wide dirt road cutting directly through a plain, leading straight toward a distant hill.",
+      "replaced": false
+    },
+    {
+      "section": 4,
+      "beat": 8,
+      "chars": 51,
+      "narration": "『信長公記』によれば、信長は清洲城を出陣した後、熱田神宮を経て善照寺砦に入り、そこで軍勢を整えました。",
+      "shot": "object",
+      "cast_ids": [],
+      "visual_prompt": "A tactical map with a bold, straight line drawn directly between two fortress symbols.",
+      "replaced": false
+    },
+    {
+      "section": 4,
+      "beat": 9,
+      "chars": 57,
+      "narration": "そして、周囲の家老たちが「敵の数が多いから無謀だ」と必死に止めるのも聞かず、さらに前線にある中島砦へと進軍します。",
+      "shot": "over_shoulder",
+      "cast_ids": [
+        "oda_commander"
+      ],
+      "visual_prompt": "Looking past the commander as several older retainers bow deeply, their faces showing desperate pleading.",
+      "replaced": false
+    },
+    {
+      "section": 4,
+      "beat": 10,
+      "chars": 54,
+      "narration": "そこから信長は、今川義元の本陣がある桶狭間山に向けて、堂々と軍を進めたと読み取れる記述がなされているのです。",
+      "shot": "wide",
+      "cast_ids": [
+        "oda_soldier"
+      ],
+      "visual_prompt": "A tight, disciplined column of soldiers marching boldly and openly down a clear dirt path.",
+      "replaced": false
+    },
+    {
+      "section": 4,
+      "beat": 11,
+      "chars": 89,
+      "narration": "1980年代から90年代にかけて、歴史研究者の藤本正行氏らがこの『信長公記』の記述を再評価し、現代の歴史学界では「正面攻撃説」が有力な学説の一つとして支持されるようになりました。",
+      "shot": "object",
+      "cast_ids": [],
+      "visual_prompt": "Two carved wooden blocks representing armies placed head-to-head on a map, showing a direct clash.",
+      "replaced": false
+    },
+    {
+      "section": 4,
+      "beat": 12,
+      "chars": 70,
+      "narration": "つまり、信長は山中に隠れてコソコソと迂回したのではなく、今川軍の正面から真っ向勝負を挑んだという解釈です。今川軍の兵士の視点に戻りましょう。",
+      "shot": "back_view",
+      "cast_ids": [
+        "oda_commander"
+      ],
+      "visual_prompt": "A commander standing tall, looking straight ahead at an enemy camp visible on the horizon.",
+      "replaced": false
+    },
+    {
+      "section": 4,
+      "beat": 13,
+      "chars": 33,
+      "narration": "彼らは前方に味方の部隊がいると信じて疑わず、休息をとっていました。",
+      "shot": "medium",
+      "cast_ids": [
+        "imagawa_soldier"
+      ],
+      "visual_prompt": "A soldier sleeping soundly while leaning against the thick trunk of a tree.",
+      "replaced": false
+    },
+    {
+      "section": 4,
+      "beat": 14,
+      "chars": 70,
+      "narration": "しかし、信長率いる織田軍の主力部隊は、どういうわけか今川方の警戒網をすり抜け、あるいは強行突破し、本陣のすぐ目の前まで迫ってきていたのです。",
+      "shot": "wide",
+      "cast_ids": [
+        "oda_soldier"
+      ],
+      "visual_prompt": "Soldiers moving swiftly and silently through tall, swaying grass, their weapons kept low.",
+      "replaced": false
+    },
+    {
+      "section": 4,
+      "beat": 15,
+      "chars": 69,
+      "narration": "なぜそのような異常事態が起きたのか。そこには、当時の人間の力ではどうすることもできない、天候という予測不能な要素が大きく関わっていました。",
+      "shot": "environment",
+      "cast_ids": [],
+      "visual_prompt": "Ominous, pitch-black storm clouds rolling in rapidly, swallowing the sun and casting a dark shadow over the land.",
+      "replaced": false
+    },
+    {
+      "section": 5,
+      "beat": 1,
+      "chars": 70,
+      "narration": "午後1時ごろと推測される時刻、空の様子が急変します。それまで晴れ間も見えていた初夏の空が暗雲に覆われ、突如として猛烈な雷雨が降り注ぎました。",
+      "shot": "environment",
+      "cast_ids": [],
+      "visual_prompt": "A massive bolt of lightning striking near a dense forest, illuminating the torrential rain pouring down.",
+      "replaced": false
+    },
+    {
+      "section": 5,
+      "beat": 2,
+      "chars": 64,
+      "narration": "『信長公記』には、氷の塊のような大粒の雹が降り、太い楠の木が根こそぎ倒れるほどの凄まじい暴風雨であったと生々しく記されています。",
+      "shot": "environment",
+      "cast_ids": [],
+      "visual_prompt": "A massive, ancient camphor tree violently uprooted by gale-force winds, crashing into the mud amidst heavy hail.",
+      "replaced": false
+    },
+    {
+      "section": 5,
+      "beat": 3,
+      "chars": 83,
+      "narration": "この異常気象は、今川軍の兵士たちにとって最悪のタイミングで襲いかかりました。激しい雨と風によって視界は極端に遮られ、数メートル先の状況すら把握できなくなったはずです。",
+      "shot": "over_shoulder",
+      "cast_ids": [
+        "imagawa_soldier"
+      ],
+      "visual_prompt": "Looking past a huddled soldier into an impenetrable wall of gray rain and flying debris, visibility zero.",
+      "replaced": false
+    },
+    {
+      "section": 5,
+      "beat": 4,
+      "chars": 63,
+      "narration": "轟く雷鳴と風雨の轟音により、伝令の叫び声も、馬の蹄の音も、そして敵の大軍が接近する地響きさえも完全に掻き消されてしまいました。",
+      "shot": "hands_detail",
+      "cast_ids": [
+        "imagawa_soldier"
+      ],
+      "visual_prompt": "Muddy hands pressing tightly against ears to block out the deafening roar of the storm.",
+      "replaced": false
+    },
+    {
+      "section": 5,
+      "beat": 5,
+      "chars": 47,
+      "narration": "しかも、この強風は今川軍の顔に直接吹き付ける方角、つまり西から東へと吹いていたとされています。",
+      "shot": "close_up",
+      "cast_ids": [
+        "imagawa_soldier"
+      ],
+      "visual_prompt": "A face squinting painfully, battered by horizontal rain and wind, barely able to keep eyes open.",
+      "replaced": false
+    },
+    {
+      "section": 5,
+      "beat": 6,
+      "chars": 53,
+      "narration": "兵士たちは雨風を避けるために顔を伏せ、あるいは木陰に身を寄せ、整然としていた陣形は完全に崩れていきました。",
+      "shot": "wide",
+      "cast_ids": [
+        "imagawa_soldier"
+      ],
+      "visual_prompt": "A chaotic scene of soldiers abandoning their posts, huddling under trees and holding shields over their heads.",
+      "replaced": false
+    },
+    {
+      "section": 5,
+      "beat": 7,
+      "chars": 76,
+      "narration": "武器である火縄銃の火縄は濡れて使い物にならず、弓の弦も湿って威力を失います。彼らはただ、この理不尽な嵐が過ぎ去るのをじっと耐え忍ぶしかありませんでした。",
+      "shot": "hands_detail",
+      "cast_ids": [
+        "imagawa_soldier"
+      ],
+      "visual_prompt": "A hand holding a completely soaked, dripping matchlock cord, rendering the weapon utterly useless.",
+      "replaced": false
+    },
+    {
+      "section": 5,
+      "beat": 8,
+      "chars": 30,
+      "narration": "そして、雨が小降りになり、空が急に明るくなったその瞬間です。",
+      "shot": "environment",
+      "cast_ids": [],
+      "visual_prompt": "Sudden, piercing sunbeams breaking through the parting dark clouds, illuminating the muddy, rain-slicked ground.",
+      "replaced": false
+    },
+    {
+      "section": 5,
+      "beat": 9,
+      "chars": 72,
+      "narration": "顔を上げた今川軍の兵士たちの目に飛び込んできたのは、見たこともない近距離まで肉薄し、今まさに槍を構えて一斉に突撃してくる数千の織田軍の姿でした。",
+      "shot": "wide",
+      "cast_ids": [
+        "oda_soldier"
+      ],
+      "visual_prompt": "A terrifying wall of thousands of spearmen charging forward at full sprint, impossibly close.",
+      "replaced": false
+    },
+    {
+      "section": 5,
+      "beat": 10,
+      "chars": 75,
+      "narration": "「なぜ敵がここにいるのか？」という疑問を抱く暇すらありません。前方の味方部隊からの警告は一切なく、文字通り突如として敵の大軍が目の前に出現したのです。",
+      "shot": "close_up",
+      "cast_ids": [
+        "imagawa_soldier"
+      ],
+      "visual_prompt": "Eyes wide in absolute, paralyzing terror, reflecting the incoming spear points.",
+      "replaced": false
+    },
+    {
+      "section": 5,
+      "beat": 11,
+      "chars": 55,
+      "narration": "視界不良の恐怖から解放された直後に突きつけられたのは、無防備な状態の自陣が奇襲されるという恐ろしい現実でした。",
+      "shot": "medium",
+      "cast_ids": [
+        "oda_soldier"
+      ],
+      "visual_prompt": "Aggressive attackers thrusting their spears forward with brutal momentum, water splashing beneath their feet.",
+      "replaced": false
+    },
+    {
+      "section": 5,
+      "beat": 12,
+      "chars": 76,
+      "narration": "大軍であるがゆえに密集していた今川軍は、この予期せぬ正面からの強襲に対して身動きが取れず、迎撃の陣形を整える間もなく、瞬く間に大混乱に陥っていきました。",
+      "shot": "wide",
+      "cast_ids": [
+        "imagawa_soldier"
+      ],
+      "visual_prompt": "A densely packed crowd of defenders tripping over each other in the deep mud, unable to form a line.",
+      "replaced": false
+    },
+    {
+      "section": 5,
+      "beat": 13,
+      "chars": 60,
+      "narration": "泥濘に足を取られ、満足に武器を構えることもできないまま、次々と味方が倒れていく光景は、まさに地獄絵図だったことでしょう。",
+      "shot": "hands_detail",
+      "cast_ids": [
+        "imagawa_soldier"
+      ],
+      "visual_prompt": "A desperate, muddy hand reaching up from the trampled ground, fingers clawing at the air.",
+      "replaced": false
+    },
+    {
+      "section": 6,
+      "beat": 1,
+      "chars": 63,
+      "narration": "大軍を擁していたはずの今川軍が、なぜこれほど呆気なく崩壊してしまったのか。現在でも研究者の間では様々な解釈が議論されています。",
+      "shot": "object",
+      "cast_ids": [],
+      "visual_prompt": "A broken, muddy banner bearing a clan crest lying discarded in a puddle of water.",
+      "replaced": false
+    },
+    {
+      "section": 6,
+      "beat": 2,
+      "chars": 77,
+      "narration": "一つの大きな要因として指摘されるのが、今川軍の「兵力の分散」です。今川軍は数万の大軍であったとされますが、そのすべてが義元の本陣にいたわけではありません。",
+      "shot": "object",
+      "cast_ids": [],
+      "visual_prompt": "A strategic map showing many small, scattered dots spread far apart across a wide region.",
+      "replaced": false
+    },
+    {
+      "section": 6,
+      "beat": 3,
+      "chars": 61,
+      "narration": "大高城への兵糧搬入部隊、鷲津・丸根砦を攻撃した部隊、そして広範囲に展開した警戒部隊など、軍勢はあちこちに分散していました。",
+      "shot": "environment",
+      "cast_ids": [],
+      "visual_prompt": "Distant troops marching away from the main camp towards a wooden fortress on the horizon.",
+      "replaced": false
+    },
+    {
+      "section": 6,
+      "beat": 4,
+      "chars": 47,
+      "narration": "義元の周囲を守っていた直属の兵力は、実は数千から五千程度に過ぎなかったと考える研究者もいます。",
+      "shot": "wide",
+      "cast_ids": [
+        "imagawa_commander"
+      ],
+      "visual_prompt": "A relatively small cluster of elite guards standing around a large, ornate command tent.",
+      "replaced": false
+    },
+    {
+      "section": 6,
+      "beat": 5,
+      "chars": 72,
+      "narration": "そこへ、全兵力を一点に集中させた織田軍が突撃してきたため、局地的な本陣周辺の戦闘においては、織田軍の方が数的優位に立っていた可能性があるのです。",
+      "shot": "object",
+      "cast_ids": [],
+      "visual_prompt": "A map with a dense, overwhelming cluster of red arrows all converging on a single point.",
+      "replaced": false
+    },
+    {
+      "section": 6,
+      "beat": 6,
+      "chars": 75,
+      "narration": "また、情報戦における織田軍の優位性も指摘されます。信長は簗田政綱ら地元の土豪を使い、今川軍の正確な配置や義元本陣の場所を詳細に把握していたとされます。",
+      "shot": "back_view",
+      "cast_ids": [
+        "oda_commander"
+      ],
+      "visual_prompt": "A local peasant in ragged clothes pointing a bony finger toward a hidden path, guiding the commander.",
+      "replaced": false
+    },
+    {
+      "section": 6,
+      "beat": 7,
+      "chars": 59,
+      "narration": "一方で今川軍は、尾張の複雑な地形や伏兵の存在に翻弄され、最前線の情報が本陣にうまく伝達されていなかったと考えられます。",
+      "shot": "environment",
+      "cast_ids": [],
+      "visual_prompt": "A confusing, muddy maze of narrow ravines and dense brush, disorienting and claustrophobic.",
+      "replaced": false
+    },
+    {
+      "section": 6,
+      "beat": 8,
+      "chars": 71,
+      "narration": "また、今川義元が討たれた場所についても、現在では名古屋市緑区と豊明市の二つの場所が古戦場として有力視されており、明確な特定には至っていません。",
+      "shot": "object",
+      "cast_ids": [],
+      "visual_prompt": "Two ancient, weathered stone markers standing in different grassy fields, representing disputed historical sites.",
+      "replaced": false
+    },
+    {
+      "section": 6,
+      "beat": 9,
+      "chars": 53,
+      "narration": "さらに、「正面攻撃」であったとしても、悪天候を利用した事実上の「奇襲」として機能したという見方もあります。",
+      "shot": "hands_detail",
+      "cast_ids": [
+        "oda_soldier"
+      ],
+      "visual_prompt": "Hands gripping a spear shaft so tightly the knuckles are white, charging forward.",
+      "replaced": false
+    },
+    {
+      "section": 6,
+      "beat": 10,
+      "chars": 52,
+      "narration": "嵐によって視界と聴覚を奪われ、指揮系統が麻痺した状態の軍隊は、どれほど数が多くても烏合の衆に過ぎません。",
+      "shot": "object",
+      "cast_ids": [],
+      "visual_prompt": "A dropped command fan (gunbai) half-buried in the churning mud, symbolizing lost control.",
+      "replaced": false
+    },
+    {
+      "section": 6,
+      "beat": 11,
+      "chars": 93,
+      "narration": "最前線の部隊が突破されたのか、あるいは織田軍が前衛部隊の隙間を縫って進軍したのかは定かではありませんが、結果として義元の本陣は完全に孤立し、無防備な状態を晒すことになってしまったのです。",
+      "shot": "environment",
+      "cast_ids": [],
+      "visual_prompt": "The ornate main tent completely isolated, surrounded by a chaotic blur of fighting figures in the distance.",
+      "replaced": false
+    },
+    {
+      "section": 6,
+      "beat": 12,
+      "chars": 63,
+      "narration": "今川軍の兵士たちにとっては、味方の大軍が周囲にいるという安心感が、かえって事態の把握を遅らせる致命的な罠となってしまいました。",
+      "shot": "close_up",
+      "cast_ids": [
+        "imagawa_soldier"
+      ],
+      "visual_prompt": "A dazed, defeated expression on a soldier's face as he realizes the battle is already lost.",
+      "replaced": false
+    },
+    {
+      "section": 6,
+      "beat": 13,
+      "chars": 50,
+      "narration": "正面からの攻撃であっても、相手が予期せぬタイミングと状況で行われれば、それは立派な奇襲となるのです。",
+      "shot": "wide",
+      "cast_ids": [
+        "oda_soldier"
+      ],
+      "visual_prompt": "A massive wave of attackers completely overwhelming a disorganized, panicked defense line.",
+      "replaced": false
+    },
+    {
+      "section": 7,
+      "beat": 1,
+      "chars": 31,
+      "narration": "大混乱に陥った今川本陣では、凄惨な白兵戦が繰り広げられました。",
+      "shot": "environment",
+      "cast_ids": [],
+      "visual_prompt": "Tents torn down and collapsing, chaotic silhouettes locked in brutal hand-to-hand combat in the mud.",
+      "replaced": false
+    },
+    {
+      "section": 7,
+      "beat": 2,
+      "chars": 83,
+      "narration": "今川軍の将兵たちも決して無抵抗だったわけではなく、松井宗信をはじめとする有力な武将たちが義元を守るために盾となり、次々と討ち死にしていったことが記録に残されています。",
+      "shot": "wide",
+      "cast_ids": [
+        "imagawa_soldier"
+      ],
+      "visual_prompt": "Loyal samurai standing defensively in a tight circle, acting as human shields in front of a fallen banner.",
+      "replaced": false
+    },
+    {
+      "section": 7,
+      "beat": 3,
+      "chars": 41,
+      "narration": "彼らは突然の奇襲にパニックに陥りながらも、主君を守るという武士の意地を見せました。",
+      "shot": "close_up",
+      "cast_ids": [
+        "imagawa_soldier"
+      ],
+      "visual_prompt": "A fierce, determined face, bleeding from a cut but standing firm with unyielding pride.",
+      "replaced": false
+    },
+    {
+      "section": 7,
+      "beat": 4,
+      "chars": 60,
+      "narration": "義元自身も三百とも言われる旗本に守られながら退却を試みましたが、勢いに乗る織田軍の追撃を振り切ることはできませんでした。",
+      "shot": "back_view",
+      "cast_ids": [
+        "imagawa_commander"
+      ],
+      "visual_prompt": "A commander in ornate armor fleeing desperately through the mud, surrounded by a few remaining guards.",
+      "replaced": false
+    },
+    {
+      "section": 7,
+      "beat": 5,
+      "chars": 51,
+      "narration": "乱戦の最中、ついに織田方の服部小平太が義元に一番槍をつけ、続いて毛利新介によって義元は討ち取られます。",
+      "shot": "hands_detail",
+      "cast_ids": [],
+      "visual_prompt": "A sharp spear blade violently piercing through the gold-accented plates of ornate aristocratic armor.",
+      "replaced": false
+    },
+    {
+      "section": 7,
+      "beat": 6,
+      "chars": 85,
+      "narration": "東海地方に覇を唱えた大名・今川義元の最期は、泥にまみれた乱戦の中での壮絶な戦死でした。総大将を失った今川軍は完全に統制を失い、散り散りになって駿河へと敗走していきました。",
+      "shot": "environment",
+      "cast_ids": [],
+      "visual_prompt": "A tragic, muddy battlefield strewn with broken weapons and fallen banners, tiny figures fleeing in the distance.",
+      "replaced": false
+    },
+    {
+      "section": 7,
+      "beat": 7,
+      "chars": 46,
+      "narration": "こうして、日本史に名を残す「桶狭間の戦い」は、織田信長の劇的な勝利という形で幕を閉じました。",
+      "shot": "back_view",
+      "cast_ids": [
+        "oda_commander"
+      ],
+      "visual_prompt": "A victorious commander standing tall on a conquered hill, looking down at the destroyed enemy camp.",
+      "replaced": false
+    },
+    {
+      "section": 7,
+      "beat": 8,
+      "chars": 73,
+      "narration": "この戦い以降、今川家は徐々に衰退への道を歩み、一方で織田信長は天下布武への大きな一歩を踏み出すことになります。歴史の歯車が大きく回った瞬間でした。",
+      "shot": "object",
+      "cast_ids": [],
+      "visual_prompt": "A victorious clan banner flying high and proud against a clearing, bright blue sky.",
+      "replaced": false
+    },
+    {
+      "section": 7,
+      "beat": 9,
+      "chars": 98,
+      "narration": "しかし、ここまで詳細に記録を追ってきても、実は「なぜ織田軍は今川軍の前衛部隊に気づかれず、本陣の目の前まで到達できたのか」という決定的な謎については、『信長公記』にも明確な答えは記されていません。",
+      "shot": "object",
+      "cast_ids": [],
+      "visual_prompt": "A completely blank, unwritten scroll blowing gently in the wind on a wooden desk.",
+      "replaced": false
+    },
+    {
+      "section": 7,
+      "beat": 10,
+      "chars": 83,
+      "narration": "当時の一次史料の記録は、信長が中島砦を出撃した直後から、突然義元本陣への突撃の場面へと飛躍しており、その間の具体的な進軍ルートや戦術については空白となっているのです。",
+      "shot": "hands_detail",
+      "cast_ids": [],
+      "visual_prompt": "A hand holding an ink brush, hovering hesitantly over an empty space on a historical document.",
+      "replaced": false
+    },
+    {
+      "section": 7,
+      "beat": 11,
+      "chars": 61,
+      "narration": "迂回奇襲説が否定され、正面攻撃説が有力視される現代においても、この空白の時間を完全に埋める確たる証拠は発見されていません。",
+      "shot": "environment",
+      "cast_ids": [],
+      "visual_prompt": "A quiet, empty forest path shrouded in thick, mysterious mist, hiding its secrets.",
+      "replaced": false
+    },
+    {
+      "section": 7,
+      "beat": 12,
+      "chars": 67,
+      "narration": "私たちが知ることができるのは、豪雨が上がった直後、今川軍の兵士たちの目の前に、運命の死神のごとく織田の軍勢が現れたという結果だけです。",
+      "shot": "wide",
+      "cast_ids": [
+        "oda_soldier"
+      ],
+      "visual_prompt": "Dark, imposing silhouettes of soldiers emerging silently from the thick mist like grim reapers.",
+      "replaced": false
+    },
+    {
+      "section": 7,
+      "beat": 13,
+      "chars": 67,
+      "narration": "無名の兵士たちが見た逆転の朝の真実、そして信長がどのようにして最後の数十メートルを詰めたのかは、今も桶狭間の土の下に眠り続けています。",
+      "shot": "environment",
+      "cast_ids": [],
+      "visual_prompt": "An old, moss-covered stone monument standing peacefully in a quiet, sunlit forest, guarding the history beneath the soil.",
+      "replaced": false
+    }
+  ]
+}
