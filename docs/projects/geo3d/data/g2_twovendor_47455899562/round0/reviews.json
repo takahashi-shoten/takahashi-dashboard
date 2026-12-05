@@ -1,0 +1,124 @@
+{
+ "gemini": {
+  "verdict": "pass",
+  "issues": [],
+  "verified": [
+   {
+    "claim": "死海の湖面は海面より約430m低い",
+    "source": ""
+   },
+   {
+    "claim": "ヨルダン地溝（死海トランスフォーム断層系）はアフリカプレートとアラビアプレートの境界である",
+    "source": ""
+   },
+   {
+    "claim": "当該断層は横ずれ断層である",
+    "source": ""
+   },
+   {
+    "claim": "死海の窪地はプルアパート盆地（引き離し盆地）のメカニズムによって形成された",
+    "source": ""
+   },
+   {
+    "claim": "プルアパート盆地の直下で地殻が薄くなりマントルが盛り上がっているという説がある",
+    "source": ""
+   },
+   {
+    "claim": "死海は流れ出る川がない閉鎖湖である",
+    "source": ""
+   },
+   {
+    "claim": "死海の塩分濃度は海水の約10倍である",
+    "source": ""
+   },
+   {
+    "claim": "近年、死海の湖面は年間約1メートルのペースで低下している",
+    "source": ""
+   },
+   {
+    "claim": "1900年代半ばの湖面は海面下約390mであった",
+    "source": ""
+   },
+   {
+    "claim": "湖面の低下によって周辺でシンクホールが多発している",
+    "source": ""
+   },
+   {
+    "claim": "上流での取水増加や人工的な蒸発池が水位低下の主な原因とされている",
+    "source": ""
+   }
+  ],
+  "unverified_claims": [],
+  "_usage": {
+   "input_tokens": 4025,
+   "output_tokens": 506,
+   "thought_tokens": 4160
+  }
+ },
+ "claude": {
+  "verdict": "revise",
+  "issues": [
+   {
+    "claim": "1900年代半ばには海面下約390メートルだった湖面が、現在では海面下約430メートルまで下がった",
+    "problem": "二つの点が不正確です。(1) 湖面が約-390mだった年は1930年で、「1900年代半ば」ではありません。1900年代前半と書くか、「1930年ごろ」と具体的に書く必要があります。(2) -430mは約2016年の水準です。検索結果の表では2025年が約-439mで、「現在は約430m」という表現は古くなっています。",
+    "correction": "「1930年ごろに海面下約390mだった湖面は、2010年代半ばには約430m、2025年ごろには約439mまで低下した」のように、年を明示して書き直してください。",
+    "source": "https://en.wikipedia.org/wiki/Dead_Sea_sinkholes（水位表：1930年-390m、2016年-430.5m、2025年-439m）"
+   },
+   {
+    "claim": "死海の湖面は海面より約430m低い（導入・第2節・結論での現在形の表現）",
+    "problem": "-430mは約2016年の値です。他の資料には-427mという記載もあり、値は年や資料で異なります。現在形で言い切ると古い値になります。",
+    "correction": "「約430m以上低い（近年は-430m前後からさらに低下し、2025年ごろには約-439m）」のように、「約」と年を付けて書いてください。",
+    "source": "https://en.wikipedia.org/wiki/Dead_Sea_sinkholes ／ https://www.openwaterpedia.com/wiki/Dead_Sea"
+   }
+  ],
+  "verified": [
+   {
+    "claim": "死海トランスフォーム断層系はアフリカプレートとアラビアプレートの境界である",
+    "source": "https://en.wikipedia.org/wiki/Dead_Sea_Transform"
+   },
+   {
+    "claim": "当該断層は横ずれ（トランスフォーム）断層で、アラビアプレートが北へ変位している",
+    "source": "https://en.wikipedia.org/wiki/Dead_Sea_Transform"
+   },
+   {
+    "claim": "死海の窪地は、断層の左ステップ状のずれ（ヨルダン渓谷とワディ・アラバのセグメントの間）によるプルアパート盆地である",
+    "source": "https://en.wikipedia.org/wiki/Dead_Sea_Transform"
+   },
+   {
+    "claim": "死海の塩分濃度は海水の約10倍（約9.6倍）",
+    "source": "https://www.openwaterpedia.com/wiki/Dead_Sea"
+   },
+   {
+    "claim": "近年、湖岸線は年約1メートルのペースで後退・低下している",
+    "source": "https://www.spacegroup.no/dead-sea-losing-1-meter-a-year-as-6000-craters-swallow-roads-and-palm-groves/"
+   },
+   {
+    "claim": "水位低下の要因は、ヨルダン川の取水・転流と、南端の工場による塩や鉱物の採取である",
+    "source": "https://www.spacegroup.no/dead-sea-losing-1-meter-a-year-as-6000-craters-swallow-roads-and-palm-groves/、https://en.wikipedia.org/wiki/Dead_Sea_sinkholes（1964年の国家水輸送システム完成後に縮小が加速）"
+   },
+   {
+    "claim": "水位低下に伴い、周辺でシンクホールが多発している",
+    "source": "https://www.spacegroup.no/dead-sea-losing-1-meter-a-year-as-6000-craters-swallow-roads-and-palm-groves/（西岸だけで約6,000件）"
+   }
+  ],
+  "unverified_claims": [
+   "プルアパート盆地の下で地殻が薄くなり、マントルが盛り上がっているという説（今回の検索では確認できませんでした）",
+   "死海の窪地が年間数ミリメートルのペースで沈降を続けているという研究",
+   "過去に地中海の海水が流入して塩水湖を形成したという説（ソドム礁湖）。今回の検索では直接確認できませんでした。",
+   "死海は流出河川がない閉鎖湖であること（一般的な知見ですが、今回の検索では直接確認できませんでした）",
+   "湖底や周辺の岩塩層から塩分が溶け出しているという研究",
+   "塩分濃度が高まると蒸発が抑えられ、水位が均衡するという予測",
+   "地球上の陸地で、これほど広範囲に海面より低い場所は他にない、という主張",
+   "谷の両側に標高約1000m級の山地が連なる",
+   "シンクホールの発生メカニズム（岩塩層が真水の地下水で溶ける）。一般に受け入れられている説明ですが、今回の検索では確認できませんでした。"
+  ],
+  "_usage": {
+   "model": "claude-sonnet-5-5",
+   "in": 35781,
+   "out": 2195,
+   "web_searches": 4,
+   "usd_tokens_only": 0.1403,
+   "stop": "end_turn"
+  }
+ }
+}
