@@ -1,0 +1,55 @@
+{
+ "decision": "needs_human",
+ "rule_findings": [
+  {
+   "id": "duration",
+   "severity": "warn",
+   "message": "total 1186s is outside 60..900"
+  }
+ ],
+ "reviews": [
+  {
+   "reviewer": "claude_web",
+   "verdict": "revise",
+   "issues": [
+    "Section 4 says Mori Yoshinari (森可成) died 「信長がまだ天下に遠かったころ」. He died at Usayama in Ōmi in September 1570 (元亀元年), about two years after Nobunaga had entered Kyoto in 1568. That wording overstates how far Nobunaga was from power. Suggested fix: 「元亀元年(1570年)、近江・宇佐山城を守る戦いで討ち死に」.",
+    "Optional: Section 3 says Ōta Gyūichi was probably not inside the temple, and then hints that a sentence in the text explains how he knew. Make sure that later payoff (the women who escaped, 「女はくるしからず、急罷出よ」) is clearly marked as an inference. Q&A sources say the Ikeda-ke manuscript (池田家本) notes he interviewed the escaped women. I could not confirm that note in a reputable source.",
+    "My searches confirmed most of the factual claims in sections 5–8. Shinchō Kōki: the guards from the front hall joined the palace defense; Yashiro Katsusuke, Ban Tarōzaemon, Ban Shōrin and Murata Kichigo came out of the stable and were killed; servants (chūgen) are also listed; Nobunaga shot two or three arrows until the bowstrings broke, then fought with a spear, was wounded in the elbow and withdrew; he sent the women out with 「女はくるしからず、急ぎ罷り出よ」; the palace was already on fire; he went inside and cut his belly. Tokitsune Kyōki: 「卯刻」 and 「則時ニ前右府打死」. Honjō Sōemon Oboegaki: written around Kan'ei 17 (1640), about 58 years after the event, and often called the only surviving record by a soldier on Mitsuhide's side. Frois: he was in Kuchinotsu, not Kyoto; the addendum to the 1582 annual report is dated 5 November; and his account has Nobunaga washing his hands and face, hit in the back by an arrow, pulling it out, fighting on, shot in the arm, then going into a room and closing the door. I found nothing contradicted.",
+    "Minor wording point in the Frois section: the washing, arrow, gunshot and closed-door details appear both in the 1582 addendum and in Frois's later History of Japan, and the History states plainly that he then cut his belly. The script cites the two works without saying which detail comes from which. Making that clear would keep the sources distinct from each other.",
+    "The verdict is 'revise' and not 'pass' because three claims in these sections could not be confirmed before the search limit was reached (listed under unverified_claims). They need checking, or softer wording, before publishing."
+   ],
+   "unverified_claims": [
+    "That the June 2 entry of Tokitsune Kyōki also records the death of Nobunaga's heir Nobutada. The script already softens this with 「と紹介されています」, but I could not check it against the printed text.",
+    "That some recent researchers read the Ieyasu passage in Honjō Sōemon Oboegaki as 'going to help Ieyasu' rather than 'going to attack him'. A Watanabe Daimon article confirms the passage is discussed in connection with Ieyasu, but I found no source for the 'help' reading.",
+    "That Shinchō Kōki's list of those killed inside the palace includes Mori Ran, Mori Riki and Mori Bō. Your notes cite President Online for this, but my own searches did not reach the list of names."
+   ],
+   "usage": {
+    "input_tokens": 186758,
+    "output_tokens": 7768,
+    "web_searches": 21
+   },
+   "model": "claude-opus-5-5"
+  },
+  {
+   "reviewer": "gemini",
+   "verdict": "pass",
+   "issues": [],
+   "unverified_claims": [],
+   "usage": {
+    "input_tokens": 10677,
+    "output_tokens": 4978
+   },
+   "model": "gemini-pro-latest"
+  }
+ ],
+ "unverified_claims": [
+  "That the June 2 entry of Tokitsune Kyōki also records the death of Nobunaga's heir Nobutada. The script already softens this with 「と紹介されています」, but I could not check it against the printed text.",
+  "That some recent researchers read the Ieyasu passage in Honjō Sōemon Oboegaki as 'going to help Ieyasu' rather than 'going to attack him'. A Watanabe Daimon article confirms the passage is discussed in connection with Ieyasu, but I found no source for the 'help' reading.",
+  "That Shinchō Kōki's list of those killed inside the palace includes Mori Ran, Mori Riki and Mori Bō. Your notes cite President Online for this, but my own searches did not reach the list of names."
+ ],
+ "reasons": [
+  "only 1 independent (different-vendor, non-mock) reviewer(s) passed (need 2)",
+  "claude_web asks for revision",
+  "3 unverified claim(s)"
+ ]
+}

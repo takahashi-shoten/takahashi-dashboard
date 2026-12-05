@@ -1,0 +1,62 @@
+{
+ "decision": "needs_human",
+ "rule_findings": [
+  {
+   "id": "duration",
+   "severity": "warn",
+   "message": "total 1066s is outside 60..900"
+  }
+ ],
+ "reviews": [
+  {
+   "reviewer": "claude_web",
+   "verdict": "revise",
+   "issues": [
+    "Section 7 (Honjō Sōemon Oboegaki): the script states as fact that Sōemon thought his unit was going to attack Ieyasu, and builds its 'the soldiers didn't know the target' argument on that. That reading is disputed. The memoir literally says he thought it was 'Ieyasu-sama' because Ieyasu was in Kyoto. Recent researchers (Shiramine Jun and others) read it as Sōemon thinking they were being sent to reinforce Ieyasu, not to attack him. The traditional 'attack Ieyasu' reading should be presented as one interpretation, with the 'reinforce Ieyasu' reading mentioned too. The point that ordinary soldiers didn't know Nobunaga was the target still holds under either reading.",
+    "Section 8 (Frois): '1582年に書かれた書簡' is accurate but loose. The source is the supplement to the 1582 Jesuit annual report, dated 5 November 1582 and sent from Kuchinotsu. Naming it precisely would help, since the script cites it as a separate source.",
+    "Section 8 (Frois): the script says Frois 'does not decide' between seppuku and death by fire. That is true of the 1582 report, but the Historia passage reportedly says he went into his room, shut the door and cut his belly. The script lists both sources, so say which one hedges.",
+    "Section 5: the guess that the women Nobunaga sent away were Ōta Gyūichi's informants is clearly labelled as the narrator's speculation, so that is acceptable. It should not be repeated elsewhere as fact.",
+    "Wording only, nothing wrong: several quotes are still hedged as '原文では確かめていません' even though the published text confirms them (Shinchō Kōki: '女はくるしからず、急罷出よ', the bowstring breaking, the elbow spear wound, closing the storeroom (納戸) door; Tokitsune Kyōki: '卯刻…則時ニ前右府打死…下御所へ取籠'). You can drop or soften those hedges.",
+    "Sec. 9 says the Yasuda Sakubei stories (Sakubei spearing Nobunaga, Sakubei fighting Ranmaru) come from later 'war tales or stories' (軍記や物語). That is broadly right but vague. Sources: Sakubei fighting and killing Ranmaru is in the Mori family's later compilation 森家先代実録. Sakubei spearing Nobunaga through a shoji screen is in 翁草, a mid-Edo essay. No other source supports either story. Fix: name these two sources, or say 'later compilations and essays' (後世の編纂物や随筆).",
+    "Sec. 9: 'Shinchō Kōki says only that he shut the storeroom door from inside' (あくまで『納戸の口を内から閉ざした』という一文). This leaves out that the same passage then says he committed seppuku (無情に御腹めされ). As written, it suggests the text says less than it does. Fix: add 'and committed seppuku', or drop 'only' (あくまで).",
+    "Sec. 10 lists how Nobunaga died as unknowable. But Shinchō Kōki records seppuku, and Frois gives both seppuku and death in the fire. Reword to say both sources record it, but no eyewitness saw it directly.",
+    "Sec. 9: 'The recorded actions of Mori Ran are very few... that is all' (記録に残る行動は実はごくわずか…それだけです). This is only true for the morning of the attack. Shinchō Kōki mentions Mori Ran elsewhere, for example as a messenger. Fix: limit the claim to the morning of the attack (e.g., 「変の朝について」).",
+    "Sec. 10 says the Shinchō Kōki passage may be 'the memories of the women who were let go'. This is backed: Ōta Gyūichi was not in Kyoto that day, and his text says the women stayed until that point and saw what happened. Keep the hedge 'may have been' (かもしれない), and say clearly that this attribution comes from Gyūichi himself."
+   ],
+   "unverified_claims": [
+    "本城惣右衛門覚書に、寺の入り口付近が思いのほか静かだったと読める記述がある(I could not find the passage about the gate being open and nobody there in a source during this review. The script hedges it, but it is still unconfirmed.)",
+    "フロイスが主に京都の宣教師からの報告をもとに書いた(Sources confirm Frois was not in Kyoto and that Father Carrião (Carrion) was at the Kyoto church, but I did not confirm from a source exactly what information Frois relied on.)",
+    "The scene of Nobunaga calmly closing a shoji at the end is a later legend with no clear source. I found no source that names where this scene comes from. The only shoji detail I found is in 翁草, where Sakubei's spear goes through a shoji screen.",
+    "None of the four records says Nobunaga's body was found, and none gives exactly how long the fighting lasted. I confirmed this for Shinchō Kōki, Tokitsune Kyōki and Frois: Frois says not even his hair was left. I could not check the full text of the Honjō Sōemon memoir."
+   ],
+   "usage": {
+    "input_tokens": 196935,
+    "output_tokens": 8065,
+    "web_searches": 25
+   },
+   "model": "claude-opus-5-5"
+  },
+  {
+   "reviewer": "gemini",
+   "verdict": "pass",
+   "issues": [],
+   "unverified_claims": [],
+   "usage": {
+    "input_tokens": 8898,
+    "output_tokens": 3793
+   },
+   "model": "gemini-pro-latest"
+  }
+ ],
+ "unverified_claims": [
+  "本城惣右衛門覚書に、寺の入り口付近が思いのほか静かだったと読める記述がある(I could not find the passage about the gate being open and nobody there in a source during this review. The script hedges it, but it is still unconfirmed.)",
+  "フロイスが主に京都の宣教師からの報告をもとに書いた(Sources confirm Frois was not in Kyoto and that Father Carrião (Carrion) was at the Kyoto church, but I did not confirm from a source exactly what information Frois relied on.)",
+  "The scene of Nobunaga calmly closing a shoji at the end is a later legend with no clear source. I found no source that names where this scene comes from. The only shoji detail I found is in 翁草, where Sakubei's spear goes through a shoji screen.",
+  "None of the four records says Nobunaga's body was found, and none gives exactly how long the fighting lasted. I confirmed this for Shinchō Kōki, Tokitsune Kyōki and Frois: Frois says not even his hair was left. I could not check the full text of the Honjō Sōemon memoir."
+ ],
+ "reasons": [
+  "only 1 independent (different-vendor, non-mock) reviewer(s) passed (need 2)",
+  "claude_web asks for revision",
+  "4 unverified claim(s)"
+ ]
+}
