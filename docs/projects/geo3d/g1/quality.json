@@ -5,16 +5,16 @@
    "h264",
    "aac"
   ],
-  "size_mb": 51.2
+  "size_mb": 49.7
  },
  "Q2": {
   "ok": true,
-  "seconds": 526.6
+  "seconds": 505.0
  },
  "Q3": {
   "ok": true,
-  "video_s": 526.6,
-  "audio_s": 526.66
+  "video_s": 505.0,
+  "audio_s": 505.04
  },
  "Q4": {
   "ok": true,
@@ -53,11 +53,13 @@
  },
  "Q10": {
   "ok": true,
-  "verdict": "pass",
   "vendors": [
-   "gemini"
+   "gemini",
+   "claude"
   ],
-  "two_vendor_rule": "UNMET (Anthropic credit balance low)"
+  "two_vendor_rule": "MET (both pass, no open issues)",
+  "claude_unverified_count": 5,
+  "gemini_unverified_count": 0
  },
  "voice": "青山龍星(ノーマル)",
  "pass_all_auto": true
