@@ -37,6 +37,9 @@ def fetch(vid):
     return None
 
 
+USAGE = {"input_tokens": 0, "output_tokens": 0, "thought_tokens": 0}
+
+
 def locate(img):
     buf = io.BytesIO(); img.resize((640, int(640 * img.height / img.width))).save(buf, "JPEG", quality=85)
     body = {"contents": [{"role": "user", "parts": [{"text": PROMPT}, {"inlineData": {"mimeType": "image/jpeg", "data": base64.b64encode(buf.getvalue()).decode()}}]}],
@@ -44,7 +47,11 @@ def locate(img):
     err = ""
     for _ in range(3):
         try:
-            return json.loads(gemini.text_of(gemini.generate_content(MODEL, body, timeout=120)))
+            resp = gemini.generate_content(MODEL, body, timeout=120)
+            u = gemini.usage(resp)
+            for k in USAGE:
+                USAGE[k] += u.get(k, 0)
+            return json.loads(gemini.text_of(resp))
         except Exception as e:
             err = str(e)[:150]; time.sleep(4)
     return {"error": err}
