@@ -34,3 +34,4 @@ jobs:
           git init -q -b claude/youtube-thumb-bulk && git config user.name ytr-bot && git config user.email ytr-bot@users.noreply.github.com
           git remote add origin "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"
           git add -A && git commit -qm "thumb bulk $(date -u +%FT%TZ)" && git push -q --force origin HEAD:claude/youtube-thumb-bulk
+# rerun v2 (占有面積・分布)

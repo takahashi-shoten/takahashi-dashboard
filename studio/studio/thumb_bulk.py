@@ -118,7 +118,10 @@ def auto_features(im):
         ringpx = rgb[ry0:ry1][ring]
         bg = np.median(ringpx, axis=0) if len(ringpx) else np.array([0, 0, 0])
         lines.append(dict(color=col, y_center=(y0 + y1) / 2 / H, x_center=(x0 + x1) / 2 / W, h=(y1 - y0) / H, w=(x1 - x0) / W, contrast=tp.contrast(med, bg), ink=int(sub.sum())))
-    res = {"text_found": bool(lines), "n_lines": len(lines), "text_ink_pct": round(100 * float(T.sum()) / (W * H), 2)}
+    occ = ndi.binary_dilation(T, np.ones((7, 7), bool))                           # fill + ~3px outline at 320px scale
+    res = {"text_found": bool(lines), "n_lines": len(lines), "text_ink_pct": round(100 * float(T.sum()) / (W * H), 2),
+           "text_occ_pct": round(100 * float(occ.sum()) / (W * H), 2),
+           "text_bbox_pct": round(100 * sum(l["h"] * l["w"] for l in lines), 2)}
     if lines:
         mn = max(lines, key=lambda l: l["h"])
         res.update(main_color=mn["color"], main_vertical="top" if mn["y_center"] < 0.34 else "bottom" if mn["y_center"] > 0.66 else "middle",
@@ -214,7 +217,7 @@ def main(argv=None):
     feats_bin = [("text_found", "文字(縁取り)検出あり"), ("two_tier", "2段構成"), ("any_white", "白文字あり"), ("any_yellow", "黄文字あり"), ("any_red", "赤文字あり"),
                  ("haar_face", "顔検出あり(Haar)")]
     feats_cat = [("main_vertical", ["top", "middle", "bottom"]), ("main_horizontal", ["left", "center", "right"]), ("main_color", ["white", "yellow", "red", "orange"])]
-    feats_num = [("n_lines", "文字行数"), ("text_ink_pct", "文字インク面積%"), ("main_h_pct", "最大行の高さ%"), ("main_w_pct", "最大行の横幅%"), ("main_contrast", "最大行の輝度比"),
+    feats_num = [("n_lines", "文字行数"), ("text_ink_pct", "文字インク面積%"), ("text_occ_pct", "文字+縁取りの占有面積%"), ("text_bbox_pct", "文字行の枠の面積%(行ごとの外接矩形の合計)"), ("main_h_pct", "最大行の高さ%"), ("main_w_pct", "最大行の横幅%"), ("main_contrast", "最大行の輝度比"),
                  ("n_colors", "文字色の数"), ("bg_brightness_pct", "背景の明るさ%"), ("bg_dark_pct", "背景の暗い画素%"), ("saturation_pct", "彩度%"), ("warm_pct", "暖色%"),
                  ("red_pct", "赤の画素%"), ("yellow_pct", "黄の画素%"), ("haar_face_area_pct", "顔(Haar)面積%")]
     L += ["## 二値特徴(hit率・リフト)", "| 特徴 | hit | base | hit割合[95%CI] | base割合[95%CI] | 比(hit/base) |", "|---|---|---|---|---|---|"]
@@ -238,6 +241,17 @@ def main(argv=None):
         ch, cb = boot_median_ci(xh), boot_median_ci(xb)
         p = mannwhitneyu(xh, xb).pvalue
         L.append(f"| {n} | {np.median(xh):.2f} [{ch[0]:.2f},{ch[1]:.2f}] (n={len(xh)}) | {np.median(xb):.2f} [{cb[0]:.2f},{cb[1]:.2f}] (n={len(xb)}) | {p:.3g} |")
+    dist = {}
+    L += ["", "## 分布(p25 / 中央値 / p75 / p90)。サムネの提出前チェックはこの hit 分布で行う", "| 特徴 | hit上位四分位(pct>=0.9)の p25/p50/p75/p90 | hit全体 | base全体 |", "|---|---|---|---|"]
+    topq = [v for v in H_ if v["pct"] >= 0.9]
+    for k, n in [("text_ink_pct", "文字インク%"), ("text_occ_pct", "文字+縁取り占有%"), ("text_bbox_pct", "文字枠面積%"), ("main_h_pct", "最大行の高さ%"), ("main_w_pct", "最大行の横幅%"), ("n_lines", "行数")]:
+        def q(rows):
+            xs = [v[k] for v in rows if isinstance(v.get(k), (int, float))]
+            return [float(np.percentile(xs, x)) for x in (25, 50, 75, 90)] if xs else None
+        dist[k] = {"top_hit": q(topq), "hit": q(H_), "base": q(B_)}
+        f = lambda a: "/".join(f"{x:.1f}" for x in a) if a else "-"
+        L.append(f"| {n} | {f(dist[k]['top_hit'])} (n={len(topq)}) | {f(dist[k]['hit'])} | {f(dist[k]['base'])} |")
+    (out / "hit_distribution.json").write_text(json.dumps(dist, indent=1), encoding="utf-8")
     # multivariate: logistic regression hit vs base, standardised features, channel band as control
     try:
         import statsmodels.api as sm
