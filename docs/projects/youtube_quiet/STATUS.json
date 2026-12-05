@@ -1,6 +1,6 @@
 {
  "project": "youtube_quiet",
- "updated_at": "2026-12-05T15:30:00+09:00",
+ "updated_at": "2026-12-05T17:30:00+09:00",
  "report_by": "session_youtube_quiet(作業ブランチ claude/youtube-quiet-work)",
  "progress": "E1・E4とも、Claude(検索つき)QAで誤りを除去した最終版の動画ができ、公開承認待ち(承認パッケージ更新済み)。Claude QAはキー差し替え後に動作(12-05)。公開0本・収益0円(実測)。",
  "achievements_since_last": [
@@ -9,7 +9,8 @@
   "承認パッケージ2本を最終版に更新(旧版は無効)。QA履歴・差・残る未確認を明記",
   "Claude費用の実測: 修正・再確認2周で約$2.1(E1 約$1.1、E4 約$1.0)",
   "E1サムネ: 戦国系hit30本/base27本の実測比較(強い感情表情 53%対22%、決意 3%対22%。n小・相関)と、信長の顔アップ4案(B1基準/B2驚き/B3配色/B4文字)を制作、168px幅で可読性確認。推奨B2。THUMBNAIL_E1.md",
-  "E1題名・サムネを既存の知識DB(for_task記録)・title-anatomy・visual-styleに基づき作り直し(旧『一言』は抽象的で無効)。新題名『本能寺の最期、敦盛も障子も記録にない?4つの史料で確かめる』、サムネ3案(C1推奨)。THUMBNAIL_E1_v2.md。研究のやり直し0・API費用0円"
+  "E1題名・サムネを既存の知識DB(for_task記録)・title-anatomy・visual-styleに基づき作り直し(旧『一言』は抽象的で無効)。新題名『本能寺の最期、敦盛も障子も記録にない?4つの史料で確かめる』、サムネ3案(C1推奨)。THUMBNAIL_E1_v2.md。研究のやり直し0・API費用0円",
+  "E1サムネを大規模データで作り直し: 研究DBの日本語・歴史/戦国長尺1,551本(hit386/base387)を画素測定+上位/下位をGemini枠測定。2段構成・暗く高彩度・赤黄・中央寄せ・顔は右寄りが相関。形だけでは説明できない(疑似R2 0.08)。F1〜F3の3案(推奨F1)。知識DBに3件登録。THUMBNAIL_E1_v4.md、PROTOCOL 9章。Gemini 377回(約90円=単価仮定の推定)"
  ],
  "market_results": [],
  "finance": {
@@ -35,7 +36,7 @@
  ],
  "approvals_needed": [
   "E1の最初の公開の可否(PUBLISH_PACKAGE.md 最終版。数分)",
-  "E1サムネ案の選択(C1〜C3、推奨C1。旧B案は無効)"
+  "E1サムネ案の選択(F1〜F3、推奨F1。旧B・C・D案は無効)"
  ],
  "acked_directives": [
   "D-001",

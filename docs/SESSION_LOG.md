@@ -155,3 +155,6 @@ E4(桶狭間)をGemini単独で台本→QA→制作(run 47449719823)。承認パ
 
 ## 2026-12-05 YouTube: E1サムネ分析と4案
 hit30/base27のサムネ特徴を実測(強い感情の表情が差、n小・相関)。信長の顔アップ4案を作り168px可読性を確認、推奨B2。サムネテストはStudio PCのみ(API未確認)。`docs/projects/youtube_quiet/THUMBNAIL_E1.md`。
+
+## 2026-12-05 YouTube: サムネを大規模データ(1,551本)で測定し直し
+研究DBの日本語・歴史/戦国長尺1,551本を画素測定(無料)、上位/下位はGemini枠測定。規則と限界を `THUMBNAIL_E1_v4.md`、PROTOCOL 9章、知識DB(3件)に記録。E1サムネ F1〜F3。
