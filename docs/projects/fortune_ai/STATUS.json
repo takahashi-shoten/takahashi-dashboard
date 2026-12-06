@@ -2,9 +2,9 @@
  "project": "fortune_ai",
  "updated_at": "2026-12-06T08:54:43+09:00",
  "report_by": "session_015qHeRBBosA6VfVKaV6LrKq",
- "progress": "D-005(成果物の提出前に既存知識を反映)を実行: knowledge.for_task(使用を記録)で既存知識を引き、KNOWLEDGE_USED.mdに『使った知識・keep/modify/reject・反例』を作成、FIRST_PRODUCT.md・MARKET_TEST_PLAN.mdに節を追加。見落とし: 企画前に既存知識#23(人が前面に出て裏側をAI)を引いておらず、後の調査結果と整合する知識だった(正直に記録)。新知識#30(購入理由の分類)・#31(AI採点結果)を知識DBに登録。商品づくり・AI採点は12-10まで停止。売上0円。",
+ "progress": "D-005(成果物の提出前に既存知識を反映)を実行: knowledge.for_task(使用を記録)で既存知識を引き、KNOWLEDGE_USED.mdに『使った知識・keep/modify/reject・反例』を作成、FIRST_PRODUCT.md・MARKET_TEST_PLAN.mdに節を追加。見落とし: 企画前に既存知識#23(人が前面に出て裏側をAI)を引いておらず、後の調査結果と整合する知識だった(正直に記録)。新知識#33(購入理由の分類)・#34(AI採点結果)を知識DBに登録。商品づくり・AI採点は12-10まで停止。売上0円。",
  "achievements_since_last": [
-  "KNOWLEDGE_USED.md: 既存知識9件の適用判断(keep/modify/reject)と反例。知識DBに#30・#31を登録、使用5件を記録",
+  "KNOWLEDGE_USED.md: 既存知識9件の適用判断(keep/modify/reject)と反例。知識DBに#33・#34を登録、使用5件を記録",
   "MARKET_TEST_PLAN.mdに、既存知識#23の適用(実在の運営者が確認して届けると正直に明示)を次の変数候補として追加。架空の占い師経歴は禁止のまま"
  ],
  "market_results": [],

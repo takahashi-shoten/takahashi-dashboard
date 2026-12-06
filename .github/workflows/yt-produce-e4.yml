@@ -1,0 +1,40 @@
+name: yt-produce-e4
+# E4(桶狭間)を、Gemini単独で 台本→QA→制作 する(Claude残高/鍵の問題を回避)。公開しない。自ブランチへのpushで1回動く。
+on:
+  push:
+    branches: [claude/youtube-quiet-work]
+    paths: [".github/workflows/yt-produce-e4.yml"]
+permissions:
+  contents: write
+jobs:
+  produce:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    env:
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests pillow
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-ipafont-gothic
+      - name: Script (Gemini + Google Search)
+        working-directory: studio
+        run: python -m studio.script_gemini work/e4/script.json "桶狭間の戦い(1560年)で、少数の織田軍が今川軍に勝った『逆転の朝』を、今川軍の兵の目線で再現する。史料(信長公記など)で確かめられる範囲と、後世の通説(迂回奇襲説・正面攻撃説など)を区別し、原文を確認できない引用や数字は『とされる』で弱める。黒幕探しや断定は避け、記録が途切れる所を正直に示す。" 1150
+      - name: Gemini QA (single vendor, low sensitivity)
+        working-directory: studio
+        run: python -m studio.qa_gemini e4=work/e4/script.json
+      - name: Produce (Gemini only)
+        working-directory: studio
+        run: python -m studio.produce_gemini work/e4/script.json work/e4v ja history
+      - name: Publish review files to a branch
+        if: always()
+        run: |
+          mkdir -p /tmp/out && cd studio/work/e4v 2>/dev/null || { mkdir -p /tmp/out; cp studio/work/e4/script.json /tmp/out/ 2>/dev/null; cd /tmp/out; }
+          for f in preview.mp4 thumbnail.png final.srt script.json storyboard.json report.json; do [ -f "$f" ] && [ "$(stat -c %s "$f")" -lt 90000000 ] && cp "$f" /tmp/out/ 2>/dev/null || echo "skip $f"; done
+          cp "$GITHUB_WORKSPACE/studio/work/qa_gemini/e4.json" /tmp/out/qa_gemini_e4.json 2>/dev/null || true
+          cd /tmp/out && ls -la
+          git init -q -b claude/youtube-e4-out && git config user.name ytr-bot && git config user.email ytr-bot@users.noreply.github.com
+          git remote add origin "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"
+          git add -A && git commit -qm "E4 gemini-only $(date -u +%FT%TZ)" && git push -q --force origin HEAD:claude/youtube-e4-out

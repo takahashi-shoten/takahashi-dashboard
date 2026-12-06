@@ -1,0 +1,33 @@
+name: yt-produce-e1v2
+# E1台本v2を、Gemini単独(台割・音声・画像)で制作する。Claudeは使わない(残高不足の回避)。公開しない。自ブランチへのpushで1回動く。
+on:
+  push:
+    branches: [claude/youtube-quiet-work]
+    paths: [".github/workflows/yt-produce-e1v2.yml"]
+permissions:
+  contents: write
+jobs:
+  produce:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests pillow
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-ipafont-gothic
+      - name: Produce E1 v2 (Gemini only)
+        working-directory: studio
+        run: python -m studio.produce_gemini ../experiments/E1_revision/script_v2.json work/e1v2 ja history
+      - name: Publish review files to a branch (preview, thumbnail, script, storyboard, report)
+        if: always()
+        run: |
+          mkdir -p /tmp/out && cd studio/work/e1v2 2>/dev/null || exit 0
+          for f in preview.mp4 thumbnail.png final.srt script.json storyboard.json report.json; do [ -f "$f" ] && [ "$(stat -c %s "$f")" -lt 90000000 ] && cp "$f" /tmp/out/ || echo "skip $f"; done
+          cd /tmp/out && ls -la
+          git init -q -b claude/youtube-e1v2-out && git config user.name ytr-bot && git config user.email ytr-bot@users.noreply.github.com
+          git remote add origin "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"
+          git add -A && git commit -qm "E1 v2 gemini-only production $(date -u +%FT%TZ)" && git push -q --force origin HEAD:claude/youtube-e1v2-out

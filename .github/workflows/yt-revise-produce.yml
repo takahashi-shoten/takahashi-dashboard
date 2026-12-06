@@ -1,0 +1,47 @@
+name: yt-revise-produce
+# E1 v2 / E4 を、Claude(検索つき)+Gemini のQAで指摘に沿って修正→再確認(最大2回)し、Geminiで音声・画像を再生成する。公開しない。自ブランチへのpushで1回動く。
+on:
+  push:
+    branches: [claude/youtube-quiet-work]
+    paths: [".github/workflows/yt-revise-produce.yml"]
+permissions:
+  contents: write
+jobs:
+  run:
+    strategy:
+      fail-fast: false
+      matrix:
+        item: [e1, e4]
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    env:
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests pillow anthropic
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-ipafont-gothic
+      - name: Input script
+        run: |
+          mkdir -p /tmp/in
+          if [ "${{ matrix.item }}" = "e1" ]; then cp experiments/E1_revision/script_v2.json /tmp/in/script.json
+          else git fetch -q --depth=1 origin claude/youtube-e4-out && git show FETCH_HEAD:script.json > /tmp/in/script.json; fi
+      - name: QA and revise (Claude web + Gemini)
+        working-directory: studio
+        run: python -m studio.revise_qa /tmp/in/script.json work/rev_${{ matrix.item }} 2
+      - name: Produce (Gemini only)
+        working-directory: studio
+        run: python -m studio.produce_gemini work/rev_${{ matrix.item }}/script.json work/prod_${{ matrix.item }} ja history
+      - name: Publish review files
+        if: always()
+        run: |
+          mkdir -p /tmp/out
+          cp studio/work/rev_${{ matrix.item }}/*.json /tmp/out/ 2>/dev/null || true
+          cd studio/work/prod_${{ matrix.item }} 2>/dev/null && for f in preview.mp4 thumbnail.png final.srt storyboard.json report.json; do [ -f "$f" ] && [ "$(stat -c %s "$f")" -lt 90000000 ] && cp "$f" /tmp/out/ || echo "skip $f"; done
+          cd /tmp/out && ls -la
+          git init -q -b claude/youtube-${{ matrix.item }}-rev && git config user.name ytr-bot && git config user.email ytr-bot@users.noreply.github.com
+          git remote add origin "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"
+          git add -A && git commit -qm "${{ matrix.item }} revised $(date -u +%FT%TZ)" && git push -q --force origin HEAD:claude/youtube-${{ matrix.item }}-rev
