@@ -1,11 +1,10 @@
 {
  "project": "beauty_sns",
- "updated_at": "2026-12-06T08:45:51+09:00",
+ "updated_at": "2026-12-07T08:44:38+09:00",
  "report_by": "session_015qHeRAtiUF6hSmpjXFFQzD",
  "progress": "フェーズ1の素材なしの準備を完成(見本リールv2・キット・1枚資料・機械QA・別AI評価・承認パッケージ・所要時間の自動計測)。実写素材は未受領。市場検証は未実施(売上0・外部への提案0)",
  "achievements_since_last": [
-  "D-005(成果物の提出前に既存知識を反映)を実行: knowledge.for_task×3で12件を引き、keep4/modify3/reject5を判断。OUTREACH_PACKAGE・REEL_KIT・ONE_PAGER に『使った既存知識・適用/不適用・反例』の節を追加。KNOWLEDGE_USED.md、使用記録 knowledge_uses_2026-12-05.jsonl(親がimport可)、感情カード docs/research/emotion_cards/B-01_beauty_shop_owner_reels.md を新規作成。知識DB本体は未変更。知識は信頼度0.2〜0.6で市場検証済みではなく、『関連はあるが弱い』という結果",
-  "実写素材は未受領(intake/ に素材なし)。オーナーの手を借りた作業: 0分(実測)"
+  "前回(12-05、commit 9e52cbc)以降の新規成果なし。INBOX に新しい指示なし(D-001・D-002・D-003・D-005は実行済み)。実写素材は未受領(intake/ に素材なし)。12-08の判断材料(ONE_PAGER.md、REEL_KIT.md、OUTREACH_PACKAGE.md、REEL_EVAL.md、HUMAN_STEPS.md)は完成済み。オーナーの手を借りた作業: 0分(実測)"
  ],
  "market_results": [],
  "finance": {
