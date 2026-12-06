@@ -1,0 +1,31 @@
+name: yt-thumb-compare
+# 自作サムネと、信長・本能寺・光秀系のhitサムネを同じ大きさで横並びにする。自ブランチへのpushで1回動く。
+on:
+  push:
+    branches: [claude/youtube-quiet-work]
+    paths: [".github/workflows/yt-thumb-compare.yml"]
+permissions:
+  contents: write
+jobs:
+  study:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests pillow numpy scipy "opencv-python-headless==4.10.0.84"
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq fonts-noto-cjk
+      - name: Compare
+        working-directory: studio
+        run: python -m studio.thumb_compare ../experiments/thumbs/nobunaga_hits.csv work/cmp t1=../experiments/E1_thumbs7/thumb_t1.png t2=../experiments/E1_thumbs7/thumb_t2.png t3=../experiments/E1_thumbs7/thumb_t3.png
+      - name: Publish results
+        if: always()
+        run: |
+          mkdir -p /tmp/out && cp studio/work/cmp/* /tmp/out/ 2>/dev/null; cd /tmp/out && ls
+          git init -q -b claude/youtube-thumb-compare && git config user.name ytr-bot && git config user.email ytr-bot@users.noreply.github.com
+          git remote add origin "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"
+          git add -A && git commit -qm "thumb compare $(date -u +%FT%TZ)" && git push -q --force origin HEAD:claude/youtube-thumb-compare
+# rerun v6
+# rerun v7
