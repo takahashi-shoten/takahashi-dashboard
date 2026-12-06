@@ -1,0 +1,66 @@
+"""Produce a video from an EXISTING script.json using Gemini only (no Anthropic key): storyboard (Gemini text) -> voice (Gemini TTS) -> images
+(Gemini image, hybrid) -> edit -> preview/thumbnail. Used when the Claude API is unavailable (credit/ outage). QA is NOT done here (see qa_gemini.py).
+Usage: python -m studio.produce_gemini SCRIPT_JSON OUTDIR [lang] [style]"""
+import json
+import os
+import re
+import shutil
+import sys
+from pathlib import Path
+
+from . import brief, edit, gemini, ledger, storyboard, visuals, voice
+
+TEXT_MODEL = os.environ.get("STUDIO_STORYBOARD_MODEL_GEMINI", "gemini-pro-latest")
+
+
+def _gemini_call(con, client, project_id, model, payload):
+    sysmsg = storyboard.SYSTEM + "\n\nReturn ONLY a JSON object (no markdown fences) that matches this JSON schema:\n" + json.dumps(storyboard.SCHEMA)
+    body = {"systemInstruction": {"parts": [{"text": sysmsg}]},
+            "contents": [{"role": "user", "parts": [{"text": json.dumps(payload, ensure_ascii=False)}]}],
+            "generationConfig": {"responseMimeType": "application/json", "maxOutputTokens": 60000, "temperature": 0.6}}
+    resp = gemini.generate_content(TEXT_MODEL, body, timeout=600)
+    u = gemini.usage(resp)
+    ledger.record_usage(con, project_id, "storyboard", "gemini", TEXT_MODEL, u["input_tokens"], u["output_tokens"] + u["thought_tokens"])
+    txt = gemini.text_of(resp).strip()
+    txt = re.sub(r"^```(?:json)?\s*|\s*```$", "", txt)
+    return json.loads(txt)
+
+
+def main(argv=None):
+    argv = argv or sys.argv[1:]
+    src, out = Path(argv[0]), Path(argv[1])
+    lang = argv[2] if len(argv) > 2 else "ja"
+    style = argv[3] if len(argv) > 3 else "history"
+    os.environ["STUDIO_VISUAL_STYLE"] = style
+    out.mkdir(parents=True, exist_ok=True)
+    shutil.copy(src, out / "script.json")
+    data = json.loads((out / "script.json").read_text(encoding="utf-8"))
+    con = ledger.connect(":memory:")
+    pid = brief.create_project(con, {"genre": "history", "lang": lang, "platform": "youtube"}, title=data["title_options"][0])
+    storyboard._call = _gemini_call            # route the storyboard LLM call to Gemini (same prompt/schema, same validation)
+    sb = storyboard.make_storyboard(con, None, pid, out, lang)
+    print("storyboard beats:", len(sb["beats"]), flush=True)
+    vp = voice.GeminiVoice(voice="Iapetus")
+    durations = voice.render_voice(out, vp, lang)
+    for u in getattr(vp, "usage", []):
+        ledger.record_usage(con, pid, "voice", "gemini", getattr(vp, "model", "tts"), u["input_tokens"], u["output_tokens"])
+    print("narration seconds:", round(sum(durations.values()), 1), flush=True)
+    ip = visuals.HybridImage(style=style, max_share=0.3)
+    paths = storyboard.render_beats(out, ip)
+    print("images:", len(paths), flush=True)
+    from . import produce as _produce
+    tok, usd = _produce.image_cost(ip)
+    ledger.record_usage(con, pid, "images", "gemini", getattr(ip, "model", "?"), 0, tok, usd)
+    edit.assemble(out)
+    edit.make_thumbnail(out, data["title_options"][0], data.get("thumbnail_text"))
+    edit.make_preview(out)
+    rows = [dict(r) for r in con.execute("SELECT stage, provider, model, input_tokens, output_tokens, usd FROM costs WHERE project_id=?", (pid,))]
+    rep = {"script": str(src), "style": style, "narration_seconds": round(sum(durations.values()), 1), "images": len(paths),
+           "costs": rows, "qa": "NOT RUN here (Gemini x2 insensitive: see QA_GEMINI result); Claude QA pending credit"}
+    (out / "report.json").write_text(json.dumps(rep, ensure_ascii=False, indent=1), encoding="utf-8")
+    print(json.dumps(rep, ensure_ascii=False)[:2000])
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

@@ -117,17 +117,44 @@
 ## 2026-11-30 需要研究: 感情起点への切り替えと横展開
 Appleレビュー約3,100件→感情カード E-02〜E-04、売上順22か国→パターン辞書 `docs/research/emotion_payment_patterns.md`・カバレッジ表 `emotion_coverage.md`、C-15〜C-17を追加。占いは売上順アプリに不在=人との関係を売る場に金が流れる仮説。費用0円。ココナラ19カテゴリは親が取得中(未取り込み)。
 
-## 2026-12-01 geo3d: 市場照合と3D地形試作v0
-ブランチ `claude/geo3d-main`。(1) Actions `geo3d-probe` でYouTube APIから参考チャンネルを実測し、ChatGPT暫定値と照合(ヒット依存・直近低下・参入急増を確認)。`docs/research/geo3d_market_check_2026-12-01.md`。(2) AWS Terrain Tiles+numpy+FFmpegで富士山30秒の3D動画(v0)を生成、費用0円。`geo3d/terrain_render.py`、`docs/projects/geo3d/prototype/`。(3) 地形データの帰属条件を記録。未了: Blender比較、国土地理院タイル、感情カード、通常動画3本の企画。承認待ち: 予算上限(提案3,000円)。
+## 2026-12-01 YouTube「静かなる逆転劇」: 優先1(E1未確認7件)
+ブランチ `claude/youtube-quiet-work`。E1台本の未確認の引用・細部に『とされる/紹介されている』を付け、限界を冒頭・結論・説明欄に明示した `experiments/E1_revision/script_v2.json` を作成(`apply_hedges.py`、事実の追加なし)。原文確認は、この環境で史料サイトが403、Web検索も二次記事のみで未達。品質確認の再実行(Actions要)・音声画像の再生成は未実施。費用0円。承認待ち: 非公開アップロード試験、予算(月5,000円案)。次: 題材と名前の整合(感情カード)。
 
-## 2026-12-02 geo3d: v1・感情カード・実験計画
-D-002(予算3,000円)確認。3D地形v1(ラベル・端処理)。コメント実測→`docs/projects/geo3d/EMOTION_CARD.md`。通常動画3本の事前登録 `EXPERIMENT_PLAN.md`。支出0円。次: G1の台本・事実確認、高精細地形、公開承認パッケージ。
+## 2026-12-01 YouTube: 非公開アップロード試験(承認済み・公開は含まない)
+承認の根拠: 親ブランチ DECISIONS 12-01、TASKS末尾、BUDGET_LEDGER(親セッションからの連絡も同内容。記録で確認)。実施: `studio/studio/upload_test.py` + `yt-upload-test.yml`(private固定)。Actions run 46558521629 成功: 5秒の合成クリップ(E1ではない)を非公開で上げ、video_stats で `privacyStatus=private` を確認、video_id `nG0MkjCAgfg`。状態: **アップロードは実動作確認済み(非公開・1回)**。未確認: E1相当の長尺(19分)での上げ下ろし、処理完了後の挙動、測定(動画が公開されるまでAnalyticsは空)。YouTube Studioに非公開のテスト動画が1本残る(オーナーが削除可)。費用0円(Actions無料枠)。公開・PRマージは未承認のまま。
 
-## 2026-12-04 geo3d: G1台本と事実確認
-Anthropic残高不足で失敗→Geminiに切替。G1台本→検索つき確認で誤り2件検出→修正→再確認pass(単一ベンダー)。`docs/projects/geo3d/data/g1_47292875068/`。遅れの是正: 次は音声・映像。Anthropic残高追加は決済(人間必須)として親へ。
+## 2026-12-01 YouTube: 親の報告規約(D-001)に対応
+`docs/projects/youtube_quiet/STATUS.json` を共通形式で作成、`acked_directives` に D-001。以後、1日1回以上と作業の区切りごとに更新。REGISTRY.json にyoutube_quietの登録があるかは親側の管理(未登録でも自動発見される規約)。
 
-## 2026-12-04 geo3d: G1動画の完成
-台本(誤り2件修正)→VOICEVOX→3D映像6章並列→字幕→組み立て。3回生成(長さ不足・最深部ラベル欠落・rebase競合を修正)。自動品質基準Q1〜Q8b,Q10 全て合格。承認パッケージ `docs/projects/geo3d/APPROVAL_PACKAGE_G1.md`。未達: 2ベンダー規則(Anthropic残高不足)、最終ファイルの再生確認(DL遮断)。1回目の90MB動画が公開リポジトリの履歴に残った(HEADからは削除)。
+## 2026-12-02 YouTube: D-002 と残高不足
+承認(題材方針・PRマージ)をDECISIONS 12-02で確認。main の yt-measure: 12-01の定期実行 success、手動 check (run 46790302623) = scopes_missing [] / analytics ok。E1台本v2の品質確認(key-check qarerun、topic=claude/youtube-qa-v2、run 46790477191)は、Anthropic API 400『credit balance too low』で失敗。再試行せず、approvals_needed にクレジット購入を記載。費用0円。定期実行の履歴が12-01 03:11で止まっている点は原因未確認。
 
-## 2026-12-05 geo3d: 2ベンダー確認の達成とG1/G2再生成
-新鍵でClaude独立評価→Gemini passの台本に指摘(G1 4件、G2 2件)。両社passまで自動修正するループで、G1(4回)・G2(3回)通過、動画を再生成(自動品質基準 全合格)。G3は台本拡張が未了。費用 約300〜500円(推定)。
+## 2026-12-02 YouTube: D-003(人間必須ステップ)
+`HUMAN_STEPS.md` を作成。避けられないのは、API決済(クレジット)・最初の公開の承認・PRマージ・将来の収益化契約のみ。サムネ設定は実測でAI可能(run 46887318203)。バナーはAIで試す。題材方針をオーナーに確認させたのは不要だった(自己点検に記載)。費用0円。
+
+## 2026-12-03 YouTube: 日次
+新規指示なし。品質確認の再試行は残高不足のまま(run 46997805098)。長尺16.7分の非公開アップロード成功(run 46998103876、e-Vspah16pQ)=人間手順なし。バナーは『非公開で試す』が不可能と訂正(当面しない)。費用0円。
+
+## 2026-12-04 YouTube: 日次
+新規指示なし。品質確認の再試行は残高不足のまま(run 47230582658、2日継続)。承認パッケージの下書き `PUBLISH_PACKAGE_DRAFT.md` を作成(QA未合格のため未提示)。費用0円。
+
+## 2026-12-04 YouTube: 親の指示(残高を待たない)
+Gemini単独QAは旧台本でも未確認0件で合格(Claude10件)=代替にならない(事前登録どおり)。Gemini単独制作 `produce_gemini.py` を実装し、E1 v2 を実行(run 47292956966)。E4/E5の計画を作成。費用は完了後に記録。
+
+## 2026-12-04 YouTube: E1 v2 制作完了と承認パッケージ
+Gemini単独でE1 v2制作成功(run 47292956966)。承認パッケージ `PUBLISH_PACKAGE.md` を作成。Claude QAは残高$20でも400(run 47295718808)=鍵の所属が別の可能性。費用: Gemini分は金額未確定。
+
+## 2026-12-05 YouTube: 日次(D-004)
+Claude QAは400のまま。E4をGemini単独で台本→QA→制作(workflow yt-produce-e4)。STATUS更新。
+
+## 2026-12-05 YouTube: E4完成
+E4(桶狭間)をGemini単独で台本→QA→制作(run 47449719823)。承認パッケージ `PUBLISH_PACKAGE_E4.md`。
+
+## 2026-12-05 YouTube: Claude QAで誤りを除去
+キー差し替え後、Claude QA成功。E4の重大な誤り・E1の未確認14件を検出(Geminiは全てpass)。2周の修正と手修正で最終版を制作(run 47460461021 ほか)。Claude費用約$2.1(実測)。承認パッケージ更新。
+
+## 2026-12-05 YouTube: E1サムネ分析と4案
+hit30/base27のサムネ特徴を実測(強い感情の表情が差、n小・相関)。信長の顔アップ4案を作り168px可読性を確認、推奨B2。サムネテストはStudio PCのみ(API未確認)。`docs/projects/youtube_quiet/THUMBNAIL_E1.md`。
+
+## 2026-12-05 YouTube: サムネを大規模データ(1,551本)で測定し直し
+研究DBの日本語・歴史/戦国長尺1,551本を画素測定(無料)、上位/下位はGemini枠測定。規則と限界を `THUMBNAIL_E1_v4.md`、PROTOCOL 9章、知識DB(3件)に記録。E1サムネ F1〜F3。
