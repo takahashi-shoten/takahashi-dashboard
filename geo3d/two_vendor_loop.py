@@ -18,6 +18,9 @@ def claude_rev(script):
         sp, op = os.path.join(td, "s.json"), os.path.join(td, "o.json"); json.dump(script, open(sp, "w"), ensure_ascii=False); claude_review.main(sp, op); return json.load(open(op))
 def revise(script, issues):
     instr = "次の事実確認の指摘と未確認事項を全て反映して台本全体を同じスキーマで書き直す。根拠が確認できない主張・断定が強すぎる表現は削除するか、『〜とされる』『〜という説もある』に弱める。訂正値は指摘の correction に従う。文字数は元と同程度(±10%)を保ち、削った分は確認済みの事実の説明で補う。冒頭のhookは変えない。"
+    tgt = script.get("_target_chars") or 0
+    if tgt and script.get("_chars", 0) < 0.9 * tgt:
+        instr += f" 【文字数不足】現在{script['_chars']}字。目標{tgt}字(±10%)まで必ず増やす。増やす内容は、確認できる事実に基づく仕組みの説明・具体例・対策(公的機関の取り組み、個人ができる確認方法)に限り、新しい数値や出典を創作しない。"
     body = {"systemInstruction": {"parts": [{"text": SYSTEM + "\n" + instr}]}, "contents": [{"parts": [{"text": json.dumps({"script": script, "issues": issues}, ensure_ascii=False)}]}],
             "generationConfig": {"responseMimeType": "application/json", "responseSchema": _strip(SCHEMA), "maxOutputTokens": 30000}}
     r = gemini.generate_content(GM, body); new = json.loads(gemini.text_of(r)); new["_chars"] = sum(len(s["narration"]) for s in new["sections"]); new["_target_chars"] = script.get("_target_chars"); return new, gemini.usage(r)

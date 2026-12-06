@@ -13,8 +13,7 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - {id: g1, src: docs/projects/geo3d/data/g1_47292875068/script.json}
-          - {id: g2, src: docs/projects/geo3d/data/g2_47310521443/r0/script.json}
+          - {id: g3, src: docs/projects/geo3d/data/g3_47450018546/r1/script.json}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
