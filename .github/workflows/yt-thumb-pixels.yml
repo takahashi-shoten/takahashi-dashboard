@@ -1,0 +1,32 @@
+name: yt-thumb-pixels
+# 戦国系hit/baseサムネの画素レベル測定(文字色・縁取り・面積・位置・輝度比・顔・背景)とコンタクトシート作成。自ブランチへのpushで1回動く。
+on:
+  push:
+    branches: [claude/youtube-quiet-work]
+    paths: [".github/workflows/yt-thumb-pixels.yml"]
+permissions:
+  contents: write
+jobs:
+  study:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests pillow numpy
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq fonts-noto-cjk
+      - name: Measure
+        working-directory: studio
+        run: python -m studio.thumb_pixels ../experiments/thumbs/sample.csv work/px own_b2=../experiments/E1_thumbs/thumb_b2.png own_c1=../experiments/E1_thumbs2/thumb_c1.png own_c3=../experiments/E1_thumbs2/thumb_c3.png
+      - name: Publish results
+        if: always()
+        run: |
+          mkdir -p /tmp/out && cp studio/work/px/* /tmp/out/ 2>/dev/null; cd /tmp/out && ls
+          git init -q -b claude/youtube-thumb-pixels && git config user.name ytr-bot && git config user.email ytr-bot@users.noreply.github.com
+          git remote add origin "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"
+          git add -A && git commit -qm "thumb pixels $(date -u +%FT%TZ)" && git push -q --force origin HEAD:claude/youtube-thumb-pixels
+# rerun v2 (最大行の位置を追加)

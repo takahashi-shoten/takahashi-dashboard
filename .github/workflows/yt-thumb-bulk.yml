@@ -1,0 +1,37 @@
+name: yt-thumb-bulk
+# 研究DB(ytr)の日本語・歴史/戦国系の長尺動画を全件抽出し、サムネを画素で測定(無料)+上位/下位だけGeminiで枠測定。自ブランチへのpushで1回動く。
+on:
+  push:
+    branches: [claude/youtube-quiet-work]
+    paths: [".github/workflows/yt-thumb-bulk.yml"]
+permissions:
+  contents: write
+jobs:
+  study:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    env:
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests pillow numpy scipy statsmodels "opencv-python-headless==4.10.0.84"
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq fonts-noto-cjk
+      - name: Research DB
+        run: |
+          mkdir -p /tmp/ytr && git fetch -q --depth=1 origin ytr-data
+          for p in 00 01; do git show FETCH_HEAD:data/ytr.sqlite.gz.part-$p > /tmp/ytr/part-$p; done
+          cat /tmp/ytr/part-* | gunzip > /tmp/ytr/ytr.sqlite; ls -la /tmp/ytr
+      - name: Measure
+        working-directory: studio
+        run: python -m studio.thumb_bulk /tmp/ytr/ytr.sqlite work/bulk
+      - name: Publish results
+        if: always()
+        run: |
+          mkdir -p /tmp/out && cp studio/work/bulk/* /tmp/out/ 2>/dev/null; cd /tmp/out && ls -la
+          git init -q -b claude/youtube-thumb-bulk && git config user.name ytr-bot && git config user.email ytr-bot@users.noreply.github.com
+          git remote add origin "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"
+          git add -A && git commit -qm "thumb bulk $(date -u +%FT%TZ)" && git push -q --force origin HEAD:claude/youtube-thumb-bulk
+# rerun v2 (占有面積・分布)

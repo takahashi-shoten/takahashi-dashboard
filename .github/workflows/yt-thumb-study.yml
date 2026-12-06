@@ -1,0 +1,35 @@
+name: yt-thumb-study
+# 戦国系の伸びた動画(hit)と伸びなかった動画(base)のサムネの特徴を測る(Gemini画像理解)。自分のE1サムネも同じ尺度で測る。自ブランチへのpushで1回動く。
+on:
+  push:
+    branches: [claude/youtube-quiet-work]
+    paths: [".github/workflows/yt-thumb-study.yml"]
+permissions:
+  contents: write
+jobs:
+  study:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests pillow
+      - name: Own thumbnails
+        run: |
+          mkdir -p /tmp/own
+          git fetch -q --depth=1 origin claude/youtube-e1-final && git show FETCH_HEAD:thumbnail.png > /tmp/own/e1_final.png
+          git fetch -q --depth=1 origin claude/youtube-e4-final && git show FETCH_HEAD:thumbnail.png > /tmp/own/e4_final.png
+      - name: Measure
+        working-directory: studio
+        run: python -m studio.thumb_features ../experiments/thumbs/sample.csv work/thumbs e1_final=/tmp/own/e1_final.png e4_final=/tmp/own/e4_final.png
+      - name: Publish results
+        if: always()
+        run: |
+          mkdir -p /tmp/out && cp studio/work/thumbs/* /tmp/out/ 2>/dev/null; cd /tmp/out && ls
+          git init -q -b claude/youtube-thumb-study && git config user.name ytr-bot && git config user.email ytr-bot@users.noreply.github.com
+          git remote add origin "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"
+          git add -A && git commit -qm "thumb study $(date -u +%FT%TZ)" && git push -q --force origin HEAD:claude/youtube-thumb-study

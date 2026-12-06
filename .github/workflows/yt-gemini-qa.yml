@@ -1,0 +1,27 @@
+name: yt-gemini-qa
+# E1台本のGemini単独QA(事前登録: experiments/E1_revision/QA_GEMINI_PREREG.md)。自ブランチへのpushで1回動く。結果はログに出す。
+on:
+  push:
+    branches: [claude/youtube-quiet-work]
+    paths: [".github/workflows/yt-gemini-qa.yml"]
+permissions:
+  contents: read
+jobs:
+  qa:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests pillow
+      - name: Fetch the old script (v1)
+        run: |
+          git fetch -q --depth=1 origin exp-E-20261124-01
+          git show FETCH_HEAD:script.json > /tmp/v1.json
+      - name: Gemini QA on v1 and v2
+        working-directory: studio
+        run: python -m studio.qa_gemini v1=/tmp/v1.json v2=../experiments/E1_revision/script_v2.json
