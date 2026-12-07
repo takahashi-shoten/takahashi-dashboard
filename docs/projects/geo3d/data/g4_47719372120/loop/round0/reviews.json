@@ -1,0 +1,79 @@
+{
+ "gemini": {
+  "verdict": "pass",
+  "issues": [],
+  "verified": [
+   {
+    "claim": "グランドキャニオンの長さは約450km、最大深度は約1800m、最大幅は約29kmである",
+    "source": "アメリカ国立公園局(NPS)の公式データ。長さ277マイル(約446km)、最大深度6000フィート(約1828m)、最大幅18マイル(約29km)とされており、記述と一致"
+   },
+   {
+    "claim": "コロラド高原の現在の標高は約1500〜2700mである",
+    "source": "BritannicaおよびNPSのデータ。高原を構成する台地の標高は概ね約1500〜3350m(約5000〜11000フィート)であり、グランドキャニオンの南リムは約2100m、北リムは約2400mに位置し、記述は妥当な範囲である"
+   },
+   {
+    "claim": "グランドキャニオン形成の年代について、約500万〜600万年前説と、一部が数千万年前から形成されていたという説の論争が存在する",
+    "source": "Nature Geoscience (2014年のKarlstromらによる研究など)。約500〜600万年前にコロラド川が繋がり一気に削られたとする説と、数千万年前（7000万年前など）から別々の川によって部分的に削られていた（古峡谷説）とする説の論争が存在している"
+   },
+   {
+    "claim": "峡谷の最下部に露出する岩石は約18億年前、最上部の地層は約2億7000万年前のものである",
+    "source": "アメリカ国立公園局(NPS)の地質解説。最下部のヴィシュヌ基盤岩（Vishnu Basement Rocks）は約17〜18億年前、最上部のカイバブ層（Kaibab Formation）は約2億7000万年前のものである"
+   },
+   {
+    "claim": "地層の硬軟（砂岩や石灰岩は崖になり、頁岩は斜面になる）が階段状の地形を生み出している",
+    "source": "アメリカ国立公園局(NPS)の解説等。硬い砂岩や石灰岩（sandstone, limestone）は侵食に強く垂直な崖（cliff）を形成し、柔らかい頁岩（shale）は崩れやすく斜面（slope）を形成するため、階段状の地形（stair-step look）となる"
+   }
+  ],
+  "unverified_claims": [],
+  "_usage": {
+   "input_tokens": 4954,
+   "output_tokens": 688,
+   "thought_tokens": 3861
+  }
+ },
+ "claude": {
+  "verdict": "revise",
+  "issues": [
+   {
+    "claim": "コロラド高原の現在の標高は約1500〜2700mである(第3節の台本とラベル「標高: 約1500〜2700m」)",
+    "problem": "この数値に合う資料を確認できませんでした。高原の山頂部の標高は約5,000〜11,000フィート(約1,500〜3,350m)とする資料があります。NPSは平均標高を1,936m(6,352フィート)とし、谷底は750m未満、山頂は最高3,840mまであるとしています。上限の2700mは過小です。",
+    "correction": "「標高は概ね約1500〜3300m(平均は約1900m)」と直します。または「標高約2000m前後の高原」と平均値で表現します。ラベルも同じ数値に直します。グランドキャニオン周辺のリム標高(南縁約2100m、北縁約2400m)を使う方法もあります。",
+    "source": "https://gotbooks.miracosta.edu/geology/regions/colorado_plateau.html ; https://www.nps.gov/articles/the-colorado-plateau.htm ; https://en.wikipedia.org/wiki/Grand_Canyon"
+   }
+  ],
+  "verified": [
+   {
+    "claim": "長さ約450km(277マイル=446km)、最大深度約1800m(6,093フィート=1,857m)、最大幅約29km(18マイル)",
+    "source": "https://en.wikipedia.org/wiki/Grand_Canyon"
+   },
+   {
+    "claim": "年代は約500〜600万年前説と、約7000万年前など古い区間があるとする説の論争がある。決着はついていない。",
+    "source": "https://www.cbsnews.com/news/scientists-debate-real-age-of-the-grand-canyon/ ; https://news.unm.edu/news/new-research-suggests-grand-canyon-is-younger-rather-than-older-2592153"
+   },
+   {
+    "claim": "最上部のカイバブ層は約2億7000万年前",
+    "source": "https://www.nps.gov/articles/000/grcatime-geoheritage.htm"
+   },
+   {
+    "claim": "最下部のヴィシュヌ基盤岩類は約17〜18億年前(NPSは「ほぼ20億年前」と表現)。「約18億年前」は許容範囲。",
+    "source": "https://www.nps.gov/articles/000/grcatime-geoheritage.htm ; https://explorethecanyon.com/how-the-grand-canyons-rock-layers-work-a-geologists-explainer-for-curious-visitors/"
+   }
+  ],
+  "unverified_claims": [
+   "砂岩・石灰岩が崖、頁岩が斜面という地層の硬軟による階段状地形の説明。一般的な地質学の知見で、今回の検索では一次資料を確認できませんでした。",
+   "「地球の歴史の約3分の1に相当する時間が記録されている」。地球の年齢を45億年とすると、露出する岩石の年代幅は約15億年で、ほぼ3分の1になります。ただし、この表現の出典は確認できていません。",
+   "コロラド高原が水平を保ったまま隆起したという説明。高原の隆起は不均一だとする記述があります(カイバブ高原は北縁が南縁より約300m高い)。「水平を保ったまま」は概ね妥当ですが、厳密さは未確認です。",
+   "「ロッキー山脈の雪解け水」「鉄砲水の破壊力」についてのNPS解説への言及。今回の検索では該当箇所を確認していません。",
+   "AWS Terrain Tiles/SRTM/GMTED2010のデータ出典の記載。今回は検証していません。",
+   "「約500万年前から猛烈なスピードで削られた」という最終段階の説明。5〜6百万年前説に依拠した記述で、論争中の内容との整合は確認していません。"
+  ],
+  "_usage": {
+   "model": "claude-sonnet-5-5",
+   "in": 49416,
+   "out": 2372,
+   "web_searches": 5,
+   "usd_tokens_only": 0.1838,
+   "stop": "end_turn"
+  }
+ }
+}
