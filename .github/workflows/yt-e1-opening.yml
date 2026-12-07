@@ -1,0 +1,40 @@
+name: yt-e1-opening
+# E1 v4(冒頭を『語られなかった部分』に早く触れる形へ差し替え): Claude QAは残高不足(400)で実行できないため Gemini単独QA(2モデル)→Geminiで音声・画像を再生成。公開しない。自ブランチへのpushで1回動く。
+on:
+  push:
+    branches: [claude/youtube-quiet-work]
+    paths: [".github/workflows/yt-e1-opening.yml"]
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    env:
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests pillow anthropic
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-ipafont-gothic
+      - name: QA (Gemini only; Claude credit balance too low)
+        working-directory: studio
+        run: python -m studio.qa_gemini v4=../experiments/E1_revision/script_v4.json
+      - name: Produce (Gemini only)
+        working-directory: studio
+        run: python -m studio.produce_gemini ../experiments/E1_revision/script_v4.json work/prod_v4 ja history
+      - name: Publish review files
+        if: always()
+        run: |
+          mkdir -p /tmp/out
+          cp studio/work/qa_gemini/*.json /tmp/out/ 2>/dev/null || true
+          cp experiments/E1_revision/script_v4.json /tmp/out/script.json
+          cd studio/work/prod_v4 2>/dev/null && for f in preview.mp4 thumbnail.png final.srt storyboard.json report.json; do [ -f "$f" ] && [ "$(stat -c %s "$f")" -lt 90000000 ] && cp "$f" /tmp/out/ || echo "skip $f"; done
+          cd /tmp/out && ls -la
+          git init -q -b claude/youtube-e1-v4 && git config user.name ytr-bot && git config user.email ytr-bot@users.noreply.github.com
+          git remote add origin "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"
+          git add -A && git commit -qm "e1 v4 $(date -u +%FT%TZ)" && git push -q --force origin HEAD:claude/youtube-e1-v4
+# rerun gemini-only
