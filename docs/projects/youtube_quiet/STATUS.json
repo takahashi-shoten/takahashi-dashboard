@@ -1,10 +1,11 @@
 {
  "project": "youtube_quiet",
- "updated_at": "2026-12-07T08:50:00+09:00",
+ "updated_at": "2026-12-07T11:30:00+09:00",
  "report_by": "session_youtube_quiet(作業ブランチ claude/youtube-quiet-work)",
  "progress": "E1・E4の最終版動画は公開承認待ち。E1サムネ v7(T1〜T3)提出済みでオーナーの選択待ち。公開0本・収益0円(実測)。新しい指示なし(D-005まで実施済み)。",
  "achievements_since_last": [
-  "前回報告(12-06)から新規の成果なし。親ブランチ取り込み済み、新しい指示なし"
+  "前回報告(12-06)から新規の成果なし。親ブランチ取り込み済み、新しい指示なし",
+  "E1サムネv8: オーナー案A/B/Cの文言でT3構成の3案を作成(同サイズ)。台本照合: A適合、B条件付き、C不適合(『語られなかった史実』を台本は示さない)。thumb_check 3案合格、占有 44.6/50.6/49.2%。THUMBNAIL_E1_v8.md"
  ],
  "market_results": [],
  "finance": {
@@ -30,7 +31,7 @@
  ],
  "approvals_needed": [
   "E1の最初の公開の可否(PUBLISH_PACKAGE.md 最終版。数分)",
-  "E1サムネ案の選択(T1〜T3。内容との一致 T3≥T1>T2。旧案は無効)"
+  "E1サムネ案の選択(A推奨、B条件付き、C不適合=動画に『語られなかった史実』の章を足さない限り不可)"
  ],
  "acked_directives": [
   "D-001",
