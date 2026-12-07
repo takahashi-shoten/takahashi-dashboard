@@ -59,6 +59,13 @@ def record_cost(con, project_id, stage, provider, model, input_tokens, output_to
     con.execute("INSERT INTO costs(project_id,stage,provider,model,input_tokens,output_tokens,usd,created_at) VALUES(?,?,?,?,?,?,?,?)",
                 (project_id, stage, provider, model, input_tokens, output_tokens, usd, now()))
     con.commit()
+    if os.environ.get("COST_LEDGER") or (os.environ.get("GITHUB_ACTIONS") == "true" and os.environ.get("COST_LEDGER_OFF") != "1"):   # PROTOCOL 9c: also write the shared CSV ledger
+        try:
+            from . import cost_guard
+            cost_guard.record_call(provider, model, input_tokens, output_tokens, purpose=stage)
+        except Exception as e:
+            import sys
+            print(f"[cost ledger] WARNING: could not record call: {e}", file=sys.stderr)
     return usd
 
 

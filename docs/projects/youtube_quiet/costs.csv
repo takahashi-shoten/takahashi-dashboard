@@ -1,112 +1,112 @@
-date,use,source,model,input_tokens,output_tokens,images,est_usd,est_jpy,basis
-2026-12-04,E1動画制作(v2): storyboard,youtube-e1v2-out,gemini-pro-latest,6432,15826,0,,,未特定(トークンは実測、単価が台帳に未登録)
-2026-12-04,E1動画制作(v2): voice,youtube-e1v2-out,gemini-3.8-flash-tts,408,2676,0,,,未特定(トークンは実測、単価が台帳に未登録)
-2026-12-04,E1動画制作(v2): voice,youtube-e1v2-out,gemini-3.8-flash-tts,371,2186,0,,,未特定(トークンは実測、単価が台帳に未登録)
-2026-12-04,E1動画制作(v2): voice,youtube-e1v2-out,gemini-3.8-flash-tts,425,3119,0,,,未特定(トークンは実測、単価が台帳に未登録)
-2026-12-04,E1動画制作(v2): voice,youtube-e1v2-out,gemini-3.8-flash-tts,397,2467,0,,,未特定(トークンは実測、単価が台帳に未登録)
-2026-12-04,E1動画制作(v2): voice,youtube-e1v2-out,gemini-3.8-flash-tts,525,3739,0,,,未特定(トークンは実測、単価が台帳に未登録)
-2026-12-04,E1動画制作(v2): voice,youtube-e1v2-out,gemini-3.8-flash-tts,494,3585,0,,,未特定(トークンは実測、単価が台帳に未登録)
-2026-12-04,E1動画制作(v2): voice,youtube-e1v2-out,gemini-3.8-flash-tts,479,3503,0,,,未特定(トークンは実測、単価が台帳に未登録)
-2026-12-04,E1動画制作(v2): voice,youtube-e1v2-out,gemini-3.8-flash-tts,418,3031,0,,,未特定(トークンは実測、単価が台帳に未登録)
-2026-12-04,E1動画制作(v2): voice,youtube-e1v2-out,gemini-3.8-flash-tts,412,2686,0,,,未特定(トークンは実測、単価が台帳に未登録)
-2026-12-04,E1動画制作(v2): voice,youtube-e1v2-out,gemini-3.8-flash-tts,388,2571,0,,,未特定(トークンは実測、単価が台帳に未登録)
-2026-12-04,E1動画制作(v2): 画像生成,youtube-e1v2-out(report.jsonに画像費の記録なし→枚数×平均トークンで推定),gemini-3.1-flash-image,0,146443,94,8.7866,1318,"推定(画像枚数94×平均1,558トークン×$60/M。当時は画像費を記録していなかった)"
-2026-12-05,E4動画制作: storyboard,youtube-e4-out,gemini-pro-latest,6469,12571,0,,,未特定(トークンは実測、単価が台帳に未登録)
-2026-12-05,E4動画制作: voice,youtube-e4-out,gemini-3.8-flash-tts,580,4162,0,,,未特定(トークンは実測、単価が台帳に未登録)
-2026-12-05,E4動画制作: voice,youtube-e4-out,gemini-3.8-flash-tts,581,3834,0,,,未特定(トークンは実測、単価が台帳に未登録)
-2026-12-05,E4動画制作: voice,youtube-e4-out,gemini-3.8-flash-tts,607,4345,0,,,未特定(トークンは実測、単価が台帳に未登録)
-2026-12-05,E4動画制作: voice,youtube-e4-out,gemini-3.8-flash-tts,611,4035,0,,,未特定(トークンは実測、単価が台帳に未登録)
-2026-12-05,E4動画制作: voice,youtube-e4-out,gemini-3.8-flash-tts,591,4124,0,,,未特定(トークンは実測、単価が台帳に未登録)
-2026-12-05,E4動画制作: voice,youtube-e4-out,gemini-3.8-flash-tts,573,3858,0,,,未特定(トークンは実測、単価が台帳に未登録)
-2026-12-05,E4動画制作: voice,youtube-e4-out,gemini-3.8-flash-tts,605,4091,0,,,未特定(トークンは実測、単価が台帳に未登録)
-2026-12-05,E4動画制作: 画像生成,youtube-e4-out,gemini-3.1-flash-image+gemini-3.1-flash-lite-image,0,150445,96,5.2364,785,推定(画像 list price $60/M出力トークン〜lite $30/M、コード内単価。請求額は未確認)
-2026-12-05,E1修正1周+制作: storyboard,youtube-e1-rev,gemini-pro-latest,6816,16842,0,,,未特定(トークンは実測、単価が台帳に未登録)
-2026-12-05,E1修正1周+制作: voice,youtube-e1-rev,gemini-3.8-flash-tts,384,2412,0,,,未特定(トークンは実測、単価が台帳に未登録)
-2026-12-05,E1修正1周+制作: voice,youtube-e1-rev,gemini-3.8-flash-tts,371,2286,0,,,未特定(トークンは実測、単価が台帳に未登録)
-2026-12-05,E1修正1周+制作: voice,youtube-e1-rev,gemini-3.8-flash-tts,421,2969,0,,,未特定(トークンは実測、単価が台帳に未登録)
-2026-12-05,E1修正1周+制作: voice,youtube-e1-rev,gemini-3.8-flash-tts,397,2505,0,,,未特定(トークンは実測、単価が台帳に未登録)
-2026-12-05,E1修正1周+制作: voice,youtube-e1-rev,gemini-3.8-flash-tts,560,4146,0,,,未特定(トークンは実測、単価が台帳に未登録)
-2026-12-05,E1修正1周+制作: voice,youtube-e1-rev,gemini-3.8-flash-tts,446,3208,0,,,未特定(トークンは実測、単価が台帳に未登録)
-2026-12-05,E1修正1周+制作: voice,youtube-e1-rev,gemini-3.8-flash-tts,540,4338,0,,,未特定(トークンは実測、単価が台帳に未登録)
-2026-12-05,E1修正1周+制作: voice,youtube-e1-rev,gemini-3.8-flash-tts,409,2477,0,,,未特定(トークンは実測、単価が台帳に未登録)
-2026-12-05,E1修正1周+制作: voice,youtube-e1-rev,gemini-3.8-flash-tts,541,3929,0,,,未特定(トークンは実測、単価が台帳に未登録)
-2026-12-05,E1修正1周+制作: voice,youtube-e1-rev,gemini-3.8-flash-tts,498,3541,0,,,未特定(トークンは実測、単価が台帳に未登録)
-2026-12-05,E1修正1周+制作: 画像生成,youtube-e1-rev,gemini-3.1-flash-image+gemini-3.1-flash-lite-image,0,157167,101,5.3001,795,推定(画像 list price $60/M出力トークン〜lite $30/M、コード内単価。請求額は未確認)
-2026-12-05,E1修正1周+制作: Claude script_revise,youtube-e1-rev,claude-opus-5-5,13349,17994,0,0.4133,62,推定(Anthropic list price。Web検索ツール料金は含まず=未特定)
-2026-12-05,E1修正1周+制作: Claude script_revise,youtube-e1-rev,claude-opus-5-5,13850,15636,0,0.3681,55,推定(Anthropic list price。Web検索ツール料金は含まず=未特定)
-2026-12-05,E4修正1周+制作: storyboard,youtube-e4-rev,gemini-pro-latest,6076,11705,0,,,未特定(トークンは実測、単価が台帳に未登録)
-2026-12-05,E4修正1周+制作: voice,youtube-e4-rev,gemini-3.8-flash-tts,564,4078,0,,,未特定(トークンは実測、単価が台帳に未登録)
-2026-12-05,E4修正1周+制作: voice,youtube-e4-rev,gemini-3.8-flash-tts,547,3550,0,,,未特定(トークンは実測、単価が台帳に未登録)
-2026-12-05,E4修正1周+制作: voice,youtube-e4-rev,gemini-3.8-flash-tts,585,3918,0,,,未特定(トークンは実測、単価が台帳に未登録)
-2026-12-05,E4修正1周+制作: voice,youtube-e4-rev,gemini-3.8-flash-tts,536,3872,0,,,未特定(トークンは実測、単価が台帳に未登録)
-2026-12-05,E4修正1周+制作: voice,youtube-e4-rev,gemini-3.8-flash-tts,543,3789,0,,,未特定(トークンは実測、単価が台帳に未登録)
-2026-12-05,E4修正1周+制作: voice,youtube-e4-rev,gemini-3.8-flash-tts,565,4051,0,,,未特定(トークンは実測、単価が台帳に未登録)
-2026-12-05,E4修正1周+制作: voice,youtube-e4-rev,gemini-3.8-flash-tts,565,3916,0,,,未特定(トークンは実測、単価が台帳に未登録)
-2026-12-05,E4修正1周+制作: 画像生成,youtube-e4-rev,gemini-3.1-flash-image+gemini-3.1-flash-lite-image,0,139336,88,4.7775,717,推定(画像 list price $60/M出力トークン〜lite $30/M、コード内単価。請求額は未確認)
-2026-12-05,E4修正1周+制作: Claude script_revise,youtube-e4-rev,claude-opus-5-5,11238,17157,0,0.3881,58,推定(Anthropic list price。Web検索ツール料金は含まず=未特定)
-2026-12-05,E4修正1周+制作: Claude script_revise,youtube-e4-rev,claude-opus-5-5,12092,14167,0,0.3317,50,推定(Anthropic list price。Web検索ツール料金は含まず=未特定)
-2026-12-05,E1修正2周+制作: storyboard,youtube-e1-rev2,gemini-pro-latest,6901,11616,0,,,未特定(トークンは実測、単価が台帳に未登録)
-2026-12-05,E1修正2周+制作: voice,youtube-e1-rev2,gemini-3.8-flash-tts,384,2500,0,,,未特定(トークンは実測、単価が台帳に未登録)
-2026-12-05,E1修正2周+制作: voice,youtube-e1-rev2,gemini-3.8-flash-tts,371,2190,0,,,未特定(トークンは実測、単価が台帳に未登録)
-2026-12-05,E1修正2周+制作: voice,youtube-e1-rev2,gemini-3.8-flash-tts,433,3613,0,,,未特定(トークンは実測、単価が台帳に未登録)
-2026-12-05,E1修正2周+制作: voice,youtube-e1-rev2,gemini-3.8-flash-tts,443,3083,0,,,未特定(トークンは実測、単価が台帳に未登録)
-2026-12-05,E1修正2周+制作: voice,youtube-e1-rev2,gemini-3.8-flash-tts,568,3901,0,,,未特定(トークンは実測、単価が台帳に未登録)
-2026-12-05,E1修正2周+制作: voice,youtube-e1-rev2,gemini-3.8-flash-tts,481,3312,0,,,未特定(トークンは実測、単価が台帳に未登録)
-2026-12-05,E1修正2周+制作: voice,youtube-e1-rev2,gemini-3.8-flash-tts,501,3816,0,,,未特定(トークンは実測、単価が台帳に未登録)
-2026-12-05,E1修正2周+制作: voice,youtube-e1-rev2,gemini-3.8-flash-tts,409,2668,0,,,未特定(トークンは実測、単価が台帳に未登録)
-2026-12-05,E1修正2周+制作: voice,youtube-e1-rev2,gemini-3.8-flash-tts,542,3753,0,,,未特定(トークンは実測、単価が台帳に未登録)
-2026-12-05,E1修正2周+制作: voice,youtube-e1-rev2,gemini-3.8-flash-tts,520,3519,0,,,未特定(トークンは実測、単価が台帳に未登録)
-2026-12-05,E1修正2周+制作: 画像生成,youtube-e1-rev2,gemini-3.1-flash-image+gemini-3.1-flash-lite-image,0,158652,101,5.357,804,推定(画像 list price $60/M出力トークン〜lite $30/M、コード内単価。請求額は未確認)
-2026-12-05,E1修正2周+制作: Claude script_revise,youtube-e1-rev2,claude-opus-5-5,13807,12953,0,0.3143,47,推定(Anthropic list price。Web検索ツール料金は含まず=未特定)
-2026-12-05,E4修正2周+制作: storyboard,youtube-e4-rev2,gemini-pro-latest,6162,11848,0,,,未特定(トークンは実測、単価が台帳に未登録)
-2026-12-05,E4修正2周+制作: voice,youtube-e4-rev2,gemini-3.8-flash-tts,564,3726,0,,,未特定(トークンは実測、単価が台帳に未登録)
-2026-12-05,E4修正2周+制作: voice,youtube-e4-rev2,gemini-3.8-flash-tts,547,3606,0,,,未特定(トークンは実測、単価が台帳に未登録)
-2026-12-05,E4修正2周+制作: voice,youtube-e4-rev2,gemini-3.8-flash-tts,585,3996,0,,,未特定(トークンは実測、単価が台帳に未登録)
-2026-12-05,E4修正2周+制作: voice,youtube-e4-rev2,gemini-3.8-flash-tts,536,3729,0,,,未特定(トークンは実測、単価が台帳に未登録)
-2026-12-05,E4修正2周+制作: voice,youtube-e4-rev2,gemini-3.8-flash-tts,550,3984,0,,,未特定(トークンは実測、単価が台帳に未登録)
-2026-12-05,E4修正2周+制作: voice,youtube-e4-rev2,gemini-3.8-flash-tts,582,3926,0,,,未特定(トークンは実測、単価が台帳に未登録)
-2026-12-05,E4修正2周+制作: voice,youtube-e4-rev2,gemini-3.8-flash-tts,627,4359,0,,,未特定(トークンは実測、単価が台帳に未登録)
-2026-12-05,E4修正2周+制作: 画像生成,youtube-e4-rev2,gemini-3.1-flash-image+gemini-3.1-flash-lite-image,0,140503,88,4.8462,727,推定(画像 list price $60/M出力トークン〜lite $30/M、コード内単価。請求額は未確認)
-2026-12-05,E4修正2周+制作: Claude script_revise,youtube-e4-rev2,claude-opus-5-5,11374,10958,0,0.2647,40,推定(Anthropic list price。Web検索ツール料金は含まず=未特定)
-2026-12-05,E1最終版制作: storyboard,youtube-e1-final,gemini-pro-latest,6915,11832,0,,,未特定(トークンは実測、単価が台帳に未登録)
-2026-12-05,E1最終版制作: voice,youtube-e1-final,gemini-3.8-flash-tts,384,2356,0,,,未特定(トークンは実測、単価が台帳に未登録)
-2026-12-05,E1最終版制作: voice,youtube-e1-final,gemini-3.8-flash-tts,373,2333,0,,,未特定(トークンは実測、単価が台帳に未登録)
-2026-12-05,E1最終版制作: voice,youtube-e1-final,gemini-3.8-flash-tts,433,2939,0,,,未特定(トークンは実測、単価が台帳に未登録)
-2026-12-05,E1最終版制作: voice,youtube-e1-final,gemini-3.8-flash-tts,443,3014,0,,,未特定(トークンは実測、単価が台帳に未登録)
-2026-12-05,E1最終版制作: voice,youtube-e1-final,gemini-3.8-flash-tts,568,4048,0,,,未特定(トークンは実測、単価が台帳に未登録)
-2026-12-05,E1最終版制作: voice,youtube-e1-final,gemini-3.8-flash-tts,493,3370,0,,,未特定(トークンは実測、単価が台帳に未登録)
-2026-12-05,E1最終版制作: voice,youtube-e1-final,gemini-3.8-flash-tts,501,3660,0,,,未特定(トークンは実測、単価が台帳に未登録)
-2026-12-05,E1最終版制作: voice,youtube-e1-final,gemini-3.8-flash-tts,409,2567,0,,,未特定(トークンは実測、単価が台帳に未登録)
-2026-12-05,E1最終版制作: voice,youtube-e1-final,gemini-3.8-flash-tts,542,3597,0,,,未特定(トークンは実測、単価が台帳に未登録)
-2026-12-05,E1最終版制作: voice,youtube-e1-final,gemini-3.8-flash-tts,520,3533,0,,,未特定(トークンは実測、単価が台帳に未登録)
-2026-12-05,E1最終版制作: 画像生成,youtube-e1-final,gemini-3.1-flash-image+gemini-3.1-flash-lite-image,0,157521,101,5.3193,798,推定(画像 list price $60/M出力トークン〜lite $30/M、コード内単価。請求額は未確認)
-2026-12-05,E4最終版制作: storyboard,youtube-e4-final,gemini-pro-latest,6163,11626,0,,,未特定(トークンは実測、単価が台帳に未登録)
-2026-12-05,E4最終版制作: voice,youtube-e4-final,gemini-3.8-flash-tts,564,4627,0,,,未特定(トークンは実測、単価が台帳に未登録)
-2026-12-05,E4最終版制作: voice,youtube-e4-final,gemini-3.8-flash-tts,547,3601,0,,,未特定(トークンは実測、単価が台帳に未登録)
-2026-12-05,E4最終版制作: voice,youtube-e4-final,gemini-3.8-flash-tts,585,4158,0,,,未特定(トークンは実測、単価が台帳に未登録)
-2026-12-05,E4最終版制作: voice,youtube-e4-final,gemini-3.8-flash-tts,536,3830,0,,,未特定(トークンは実測、単価が台帳に未登録)
-2026-12-05,E4最終版制作: voice,youtube-e4-final,gemini-3.8-flash-tts,550,3961,0,,,未特定(トークンは実測、単価が台帳に未登録)
-2026-12-05,E4最終版制作: voice,youtube-e4-final,gemini-3.8-flash-tts,582,4038,0,,,未特定(トークンは実測、単価が台帳に未登録)
-2026-12-05,E4最終版制作: voice,youtube-e4-final,gemini-3.8-flash-tts,628,4130,0,,,未特定(トークンは実測、単価が台帳に未登録)
-2026-12-05,E4最終版制作: 画像生成,youtube-e4-final,gemini-3.1-flash-image+gemini-3.1-flash-lite-image,0,138735,88,4.7557,713,推定(画像 list price $60/M出力トークン〜lite $30/M、コード内単価。請求額は未確認)
-2026-12-07,E1 v4(冒頭差し替え)制作: storyboard,youtube-e1-v4,gemini-pro-latest,7050,14242,0,,,未特定(トークンは実測、単価が台帳に未登録)
-2026-12-07,E1 v4(冒頭差し替え)制作: voice,youtube-e1-v4,gemini-3.8-flash-tts,462,3443,0,,,未特定(トークンは実測、単価が台帳に未登録)
-2026-12-07,E1 v4(冒頭差し替え)制作: voice,youtube-e1-v4,gemini-3.8-flash-tts,373,2552,0,,,未特定(トークンは実測、単価が台帳に未登録)
-2026-12-07,E1 v4(冒頭差し替え)制作: voice,youtube-e1-v4,gemini-3.8-flash-tts,433,3170,0,,,未特定(トークンは実測、単価が台帳に未登録)
-2026-12-07,E1 v4(冒頭差し替え)制作: voice,youtube-e1-v4,gemini-3.8-flash-tts,443,3236,0,,,未特定(トークンは実測、単価が台帳に未登録)
-2026-12-07,E1 v4(冒頭差し替え)制作: voice,youtube-e1-v4,gemini-3.8-flash-tts,568,4071,0,,,未特定(トークンは実測、単価が台帳に未登録)
-2026-12-07,E1 v4(冒頭差し替え)制作: voice,youtube-e1-v4,gemini-3.8-flash-tts,493,3335,0,,,未特定(トークンは実測、単価が台帳に未登録)
-2026-12-07,E1 v4(冒頭差し替え)制作: voice,youtube-e1-v4,gemini-3.8-flash-tts,501,3533,0,,,未特定(トークンは実測、単価が台帳に未登録)
-2026-12-07,E1 v4(冒頭差し替え)制作: voice,youtube-e1-v4,gemini-3.8-flash-tts,409,2592,0,,,未特定(トークンは実測、単価が台帳に未登録)
-2026-12-07,E1 v4(冒頭差し替え)制作: voice,youtube-e1-v4,gemini-3.8-flash-tts,542,4054,0,,,未特定(トークンは実測、単価が台帳に未登録)
-2026-12-07,E1 v4(冒頭差し替え)制作: voice,youtube-e1-v4,gemini-3.8-flash-tts,520,3718,0,,,未特定(トークンは実測、単価が台帳に未登録)
-2026-12-07,E1 v4(冒頭差し替え)制作: 画像生成,youtube-e1-v4,gemini-3.1-flash-image+gemini-3.1-flash-lite-image,0,162023,104,5.5019,825,推定(画像 list price $60/M出力トークン〜lite $30/M、コード内単価。請求額は未確認)
-2026-12-05,"サムネ背景生成(3枚, thumb_nobunaga)",youtube-e1-thumbs,gemini-3.1-flash-image,0,4673,3,0.2804,42,推定(平均トークン×$60/M。実際のusageは未保存)
-2026-12-05,"サムネ背景生成(3枚, thumb_base_bright)",youtube-e1-bright,gemini-3.1-flash-image,0,4673,3,0.2804,42,推定(同上)
-2026-12-05,"サムネ特徴分類(57+2枚, thumb_features)",youtube-thumb-study,gemini-3.8-flash,0,0,0,,,未特定(呼び出し59回。トークン未保存)
-2026-12-05,サムネ画素測定のGemini枠検出(57+3枚×2回),youtube-thumb-pixels,gemini-3.8-flash,0,0,0,,,未特定(呼び出し約120回。トークン未保存)
-2026-12-05,サムネ大規模測定のGemini枠検出(上位/下位),youtube-thumb-bulk,gemini-3.8-flash,492362,188442,0,0.6188,93,推定(トークンは実測。単価は仮定: 入力$0.30・出力$2.50/M。台帳に未登録)
-2026-12-05,サムネ大規模測定(2回目のworkflow),youtube-thumb-bulk,gemini-3.8-flash,492362,188442,0,0.6188,93,推定(1回目と同規模と仮定。2回目のトークンは未保存。bulkは2回実行)
-2026-12-04,"Gemini単独QA(yt-gemini-qa, v1/v2など複数台本×2モデル)",actions log,gemini-pro-latest+gemini-3.8-flash,0,0,0,,,未特定(トークン未保存)
-2026-12-07,E1 v4のGemini単独QA(2モデル),actions log,gemini-pro-latest+gemini-3.8-flash,0,0,0,,,未特定(トークン未保存)
-2026-12-05,E4/E1の台本生成(script_gemini)・初期制作の一部,actions log,gemini-pro-latest,0,0,0,,,未特定(12-02〜12-04の初期実行。記録が上書きされ再集計不可)
+timestamp_utc,project,provider,model,purpose,run_id,input_tokens,output_tokens_incl_thinking,images,jpy_low,jpy_high,basis,source
+2026-12-04T00:00:00Z,youtube_quiet,gemini,gemini-pro-latest,E1動画制作(v2): storyboard,youtube-e1v2-out,6432,15826,0,0,24.95,未特定→上限の仮定: tokens=measured; price=assumed_upper,https://ai.google.dev/gemini-api/docs/pricing
+2026-12-04T00:00:00Z,youtube_quiet,gemini,gemini-3.8-flash-tts,E1動画制作(v2): voice,youtube-e1v2-out,408,2676,0,0,8.09,未特定→上限の仮定: tokens=measured; price=assumed_upper,https://ai.google.dev/gemini-api/docs/pricing
+2026-12-04T00:00:00Z,youtube_quiet,gemini,gemini-3.8-flash-tts,E1動画制作(v2): voice,youtube-e1v2-out,371,2186,0,0,6.61,未特定→上限の仮定: tokens=measured; price=assumed_upper,https://ai.google.dev/gemini-api/docs/pricing
+2026-12-04T00:00:00Z,youtube_quiet,gemini,gemini-3.8-flash-tts,E1動画制作(v2): voice,youtube-e1v2-out,425,3119,0,0,9.42,未特定→上限の仮定: tokens=measured; price=assumed_upper,https://ai.google.dev/gemini-api/docs/pricing
+2026-12-04T00:00:00Z,youtube_quiet,gemini,gemini-3.8-flash-tts,E1動画制作(v2): voice,youtube-e1v2-out,397,2467,0,0,7.46,未特定→上限の仮定: tokens=measured; price=assumed_upper,https://ai.google.dev/gemini-api/docs/pricing
+2026-12-04T00:00:00Z,youtube_quiet,gemini,gemini-3.8-flash-tts,E1動画制作(v2): voice,youtube-e1v2-out,525,3739,0,0,11.3,未特定→上限の仮定: tokens=measured; price=assumed_upper,https://ai.google.dev/gemini-api/docs/pricing
+2026-12-04T00:00:00Z,youtube_quiet,gemini,gemini-3.8-flash-tts,E1動画制作(v2): voice,youtube-e1v2-out,494,3585,0,0,10.83,未特定→上限の仮定: tokens=measured; price=assumed_upper,https://ai.google.dev/gemini-api/docs/pricing
+2026-12-04T00:00:00Z,youtube_quiet,gemini,gemini-3.8-flash-tts,E1動画制作(v2): voice,youtube-e1v2-out,479,3503,0,0,10.58,未特定→上限の仮定: tokens=measured; price=assumed_upper,https://ai.google.dev/gemini-api/docs/pricing
+2026-12-04T00:00:00Z,youtube_quiet,gemini,gemini-3.8-flash-tts,E1動画制作(v2): voice,youtube-e1v2-out,418,3031,0,0,9.16,未特定→上限の仮定: tokens=measured; price=assumed_upper,https://ai.google.dev/gemini-api/docs/pricing
+2026-12-04T00:00:00Z,youtube_quiet,gemini,gemini-3.8-flash-tts,E1動画制作(v2): voice,youtube-e1v2-out,412,2686,0,0,8.12,未特定→上限の仮定: tokens=measured; price=assumed_upper,https://ai.google.dev/gemini-api/docs/pricing
+2026-12-04T00:00:00Z,youtube_quiet,gemini,gemini-3.8-flash-tts,E1動画制作(v2): voice,youtube-e1v2-out,388,2571,0,0,7.77,未特定→上限の仮定: tokens=measured; price=assumed_upper,https://ai.google.dev/gemini-api/docs/pricing
+2026-12-04T00:00:00Z,youtube_quiet,gemini,gemini-3.1-flash-image,E1動画制作(v2): 画像生成,youtube-e1v2-out(report.jsonに画像費の記録なし→枚数×平均トークンで推定),0,146443,94,1318.0,1318.0,"推定: 推定(画像枚数94×平均1,558トークン×$60/M。当時は画像費を記録していなかった)",https://ai.google.dev/gemini-api/docs/pricing
+2026-12-05T00:00:00Z,youtube_quiet,gemini,gemini-pro-latest,E4動画制作: storyboard,youtube-e4-out,6469,12571,0,0,20.07,未特定→上限の仮定: tokens=measured; price=assumed_upper,https://ai.google.dev/gemini-api/docs/pricing
+2026-12-05T00:00:00Z,youtube_quiet,gemini,gemini-3.8-flash-tts,E4動画制作: voice,youtube-e4-out,580,4162,0,0,12.57,未特定→上限の仮定: tokens=measured; price=assumed_upper,https://ai.google.dev/gemini-api/docs/pricing
+2026-12-05T00:00:00Z,youtube_quiet,gemini,gemini-3.8-flash-tts,E4動画制作: voice,youtube-e4-out,581,3834,0,0,11.59,未特定→上限の仮定: tokens=measured; price=assumed_upper,https://ai.google.dev/gemini-api/docs/pricing
+2026-12-05T00:00:00Z,youtube_quiet,gemini,gemini-3.8-flash-tts,E4動画制作: voice,youtube-e4-out,607,4345,0,0,13.13,未特定→上限の仮定: tokens=measured; price=assumed_upper,https://ai.google.dev/gemini-api/docs/pricing
+2026-12-05T00:00:00Z,youtube_quiet,gemini,gemini-3.8-flash-tts,E4動画制作: voice,youtube-e4-out,611,4035,0,0,12.2,未特定→上限の仮定: tokens=measured; price=assumed_upper,https://ai.google.dev/gemini-api/docs/pricing
+2026-12-05T00:00:00Z,youtube_quiet,gemini,gemini-3.8-flash-tts,E4動画制作: voice,youtube-e4-out,591,4124,0,0,12.46,未特定→上限の仮定: tokens=measured; price=assumed_upper,https://ai.google.dev/gemini-api/docs/pricing
+2026-12-05T00:00:00Z,youtube_quiet,gemini,gemini-3.8-flash-tts,E4動画制作: voice,youtube-e4-out,573,3858,0,0,11.66,未特定→上限の仮定: tokens=measured; price=assumed_upper,https://ai.google.dev/gemini-api/docs/pricing
+2026-12-05T00:00:00Z,youtube_quiet,gemini,gemini-3.8-flash-tts,E4動画制作: voice,youtube-e4-out,605,4091,0,0,12.36,未特定→上限の仮定: tokens=measured; price=assumed_upper,https://ai.google.dev/gemini-api/docs/pricing
+2026-12-05T00:00:00Z,youtube_quiet,gemini,gemini-3.1-flash-image+gemini-3.1-flash-lite-image,E4動画制作: 画像生成,youtube-e4-out,0,150445,96,785.0,785.0,推定: 推定(画像 list price $60/M出力トークン〜lite $30/M、コード内単価。請求額は未確認),https://ai.google.dev/gemini-api/docs/pricing
+2026-12-05T00:00:00Z,youtube_quiet,gemini,gemini-pro-latest,E1修正1周+制作: storyboard,youtube-e1-rev,6816,16842,0,0,26.54,未特定→上限の仮定: tokens=measured; price=assumed_upper,https://ai.google.dev/gemini-api/docs/pricing
+2026-12-05T00:00:00Z,youtube_quiet,gemini,gemini-3.8-flash-tts,E1修正1周+制作: voice,youtube-e1-rev,384,2412,0,0,7.29,未特定→上限の仮定: tokens=measured; price=assumed_upper,https://ai.google.dev/gemini-api/docs/pricing
+2026-12-05T00:00:00Z,youtube_quiet,gemini,gemini-3.8-flash-tts,E1修正1周+制作: voice,youtube-e1-rev,371,2286,0,0,6.91,未特定→上限の仮定: tokens=measured; price=assumed_upper,https://ai.google.dev/gemini-api/docs/pricing
+2026-12-05T00:00:00Z,youtube_quiet,gemini,gemini-3.8-flash-tts,E1修正1周+制作: voice,youtube-e1-rev,421,2969,0,0,8.97,未特定→上限の仮定: tokens=measured; price=assumed_upper,https://ai.google.dev/gemini-api/docs/pricing
+2026-12-05T00:00:00Z,youtube_quiet,gemini,gemini-3.8-flash-tts,E1修正1周+制作: voice,youtube-e1-rev,397,2505,0,0,7.57,未特定→上限の仮定: tokens=measured; price=assumed_upper,https://ai.google.dev/gemini-api/docs/pricing
+2026-12-05T00:00:00Z,youtube_quiet,gemini,gemini-3.8-flash-tts,E1修正1周+制作: voice,youtube-e1-rev,560,4146,0,0,12.52,未特定→上限の仮定: tokens=measured; price=assumed_upper,https://ai.google.dev/gemini-api/docs/pricing
+2026-12-05T00:00:00Z,youtube_quiet,gemini,gemini-3.8-flash-tts,E1修正1周+制作: voice,youtube-e1-rev,446,3208,0,0,9.69,未特定→上限の仮定: tokens=measured; price=assumed_upper,https://ai.google.dev/gemini-api/docs/pricing
+2026-12-05T00:00:00Z,youtube_quiet,gemini,gemini-3.8-flash-tts,E1修正1周+制作: voice,youtube-e1-rev,540,4338,0,0,13.1,未特定→上限の仮定: tokens=measured; price=assumed_upper,https://ai.google.dev/gemini-api/docs/pricing
+2026-12-05T00:00:00Z,youtube_quiet,gemini,gemini-3.8-flash-tts,E1修正1周+制作: voice,youtube-e1-rev,409,2477,0,0,7.49,未特定→上限の仮定: tokens=measured; price=assumed_upper,https://ai.google.dev/gemini-api/docs/pricing
+2026-12-05T00:00:00Z,youtube_quiet,gemini,gemini-3.8-flash-tts,E1修正1周+制作: voice,youtube-e1-rev,541,3929,0,0,11.87,未特定→上限の仮定: tokens=measured; price=assumed_upper,https://ai.google.dev/gemini-api/docs/pricing
+2026-12-05T00:00:00Z,youtube_quiet,gemini,gemini-3.8-flash-tts,E1修正1周+制作: voice,youtube-e1-rev,498,3541,0,0,10.7,未特定→上限の仮定: tokens=measured; price=assumed_upper,https://ai.google.dev/gemini-api/docs/pricing
+2026-12-05T00:00:00Z,youtube_quiet,gemini,gemini-3.1-flash-image+gemini-3.1-flash-lite-image,E1修正1周+制作: 画像生成,youtube-e1-rev,0,157167,101,795.0,795.0,推定: 推定(画像 list price $60/M出力トークン〜lite $30/M、コード内単価。請求額は未確認),https://ai.google.dev/gemini-api/docs/pricing
+2026-12-05T00:00:00Z,youtube_quiet,anthropic,claude-opus-5-5,E1修正1周+制作: Claude script_revise,youtube-e1-rev,13349,17994,0,62.0,62.0,推定: 推定(Anthropic list price。Web検索ツール料金は含まず=未特定),studio/ledger.py PRICES
+2026-12-05T00:00:00Z,youtube_quiet,anthropic,claude-opus-5-5,E1修正1周+制作: Claude script_revise,youtube-e1-rev,13850,15636,0,55.0,55.0,推定: 推定(Anthropic list price。Web検索ツール料金は含まず=未特定),studio/ledger.py PRICES
+2026-12-05T00:00:00Z,youtube_quiet,gemini,gemini-pro-latest,E4修正1周+制作: storyboard,youtube-e4-rev,6076,11705,0,0,18.7,未特定→上限の仮定: tokens=measured; price=assumed_upper,https://ai.google.dev/gemini-api/docs/pricing
+2026-12-05T00:00:00Z,youtube_quiet,gemini,gemini-3.8-flash-tts,E4修正1周+制作: voice,youtube-e4-rev,564,4078,0,0,12.32,未特定→上限の仮定: tokens=measured; price=assumed_upper,https://ai.google.dev/gemini-api/docs/pricing
+2026-12-05T00:00:00Z,youtube_quiet,gemini,gemini-3.8-flash-tts,E4修正1周+制作: voice,youtube-e4-rev,547,3550,0,0,10.73,未特定→上限の仮定: tokens=measured; price=assumed_upper,https://ai.google.dev/gemini-api/docs/pricing
+2026-12-05T00:00:00Z,youtube_quiet,gemini,gemini-3.8-flash-tts,E4修正1周+制作: voice,youtube-e4-rev,585,3918,0,0,11.84,未特定→上限の仮定: tokens=measured; price=assumed_upper,https://ai.google.dev/gemini-api/docs/pricing
+2026-12-05T00:00:00Z,youtube_quiet,gemini,gemini-3.8-flash-tts,E4修正1周+制作: voice,youtube-e4-rev,536,3872,0,0,11.7,未特定→上限の仮定: tokens=measured; price=assumed_upper,https://ai.google.dev/gemini-api/docs/pricing
+2026-12-05T00:00:00Z,youtube_quiet,gemini,gemini-3.8-flash-tts,E4修正1周+制作: voice,youtube-e4-rev,543,3789,0,0,11.45,未特定→上限の仮定: tokens=measured; price=assumed_upper,https://ai.google.dev/gemini-api/docs/pricing
+2026-12-05T00:00:00Z,youtube_quiet,gemini,gemini-3.8-flash-tts,E4修正1周+制作: voice,youtube-e4-rev,565,4051,0,0,12.24,未特定→上限の仮定: tokens=measured; price=assumed_upper,https://ai.google.dev/gemini-api/docs/pricing
+2026-12-05T00:00:00Z,youtube_quiet,gemini,gemini-3.8-flash-tts,E4修正1周+制作: voice,youtube-e4-rev,565,3916,0,0,11.83,未特定→上限の仮定: tokens=measured; price=assumed_upper,https://ai.google.dev/gemini-api/docs/pricing
+2026-12-05T00:00:00Z,youtube_quiet,gemini,gemini-3.1-flash-image+gemini-3.1-flash-lite-image,E4修正1周+制作: 画像生成,youtube-e4-rev,0,139336,88,717.0,717.0,推定: 推定(画像 list price $60/M出力トークン〜lite $30/M、コード内単価。請求額は未確認),https://ai.google.dev/gemini-api/docs/pricing
+2026-12-05T00:00:00Z,youtube_quiet,anthropic,claude-opus-5-5,E4修正1周+制作: Claude script_revise,youtube-e4-rev,11238,17157,0,58.0,58.0,推定: 推定(Anthropic list price。Web検索ツール料金は含まず=未特定),studio/ledger.py PRICES
+2026-12-05T00:00:00Z,youtube_quiet,anthropic,claude-opus-5-5,E4修正1周+制作: Claude script_revise,youtube-e4-rev,12092,14167,0,50.0,50.0,推定: 推定(Anthropic list price。Web検索ツール料金は含まず=未特定),studio/ledger.py PRICES
+2026-12-05T00:00:00Z,youtube_quiet,gemini,gemini-pro-latest,E1修正2周+制作: storyboard,youtube-e1-rev2,6901,11616,0,0,18.72,未特定→上限の仮定: tokens=measured; price=assumed_upper,https://ai.google.dev/gemini-api/docs/pricing
+2026-12-05T00:00:00Z,youtube_quiet,gemini,gemini-3.8-flash-tts,E1修正2周+制作: voice,youtube-e1-rev2,384,2500,0,0,7.56,未特定→上限の仮定: tokens=measured; price=assumed_upper,https://ai.google.dev/gemini-api/docs/pricing
+2026-12-05T00:00:00Z,youtube_quiet,gemini,gemini-3.8-flash-tts,E1修正2周+制作: voice,youtube-e1-rev2,371,2190,0,0,6.63,未特定→上限の仮定: tokens=measured; price=assumed_upper,https://ai.google.dev/gemini-api/docs/pricing
+2026-12-05T00:00:00Z,youtube_quiet,gemini,gemini-3.8-flash-tts,E1修正2周+制作: voice,youtube-e1-rev2,433,3613,0,0,10.9,未特定→上限の仮定: tokens=measured; price=assumed_upper,https://ai.google.dev/gemini-api/docs/pricing
+2026-12-05T00:00:00Z,youtube_quiet,gemini,gemini-3.8-flash-tts,E1修正2周+制作: voice,youtube-e1-rev2,443,3083,0,0,9.32,未特定→上限の仮定: tokens=measured; price=assumed_upper,https://ai.google.dev/gemini-api/docs/pricing
+2026-12-05T00:00:00Z,youtube_quiet,gemini,gemini-3.8-flash-tts,E1修正2周+制作: voice,youtube-e1-rev2,568,3901,0,0,11.79,未特定→上限の仮定: tokens=measured; price=assumed_upper,https://ai.google.dev/gemini-api/docs/pricing
+2026-12-05T00:00:00Z,youtube_quiet,gemini,gemini-3.8-flash-tts,E1修正2周+制作: voice,youtube-e1-rev2,481,3312,0,0,10.01,未特定→上限の仮定: tokens=measured; price=assumed_upper,https://ai.google.dev/gemini-api/docs/pricing
+2026-12-05T00:00:00Z,youtube_quiet,gemini,gemini-3.8-flash-tts,E1修正2周+制作: voice,youtube-e1-rev2,501,3816,0,0,11.52,未特定→上限の仮定: tokens=measured; price=assumed_upper,https://ai.google.dev/gemini-api/docs/pricing
+2026-12-05T00:00:00Z,youtube_quiet,gemini,gemini-3.8-flash-tts,E1修正2周+制作: voice,youtube-e1-rev2,409,2668,0,0,8.07,未特定→上限の仮定: tokens=measured; price=assumed_upper,https://ai.google.dev/gemini-api/docs/pricing
+2026-12-05T00:00:00Z,youtube_quiet,gemini,gemini-3.8-flash-tts,E1修正2周+制作: voice,youtube-e1-rev2,542,3753,0,0,11.34,未特定→上限の仮定: tokens=measured; price=assumed_upper,https://ai.google.dev/gemini-api/docs/pricing
+2026-12-05T00:00:00Z,youtube_quiet,gemini,gemini-3.8-flash-tts,E1修正2周+制作: voice,youtube-e1-rev2,520,3519,0,0,10.64,未特定→上限の仮定: tokens=measured; price=assumed_upper,https://ai.google.dev/gemini-api/docs/pricing
+2026-12-05T00:00:00Z,youtube_quiet,gemini,gemini-3.1-flash-image+gemini-3.1-flash-lite-image,E1修正2周+制作: 画像生成,youtube-e1-rev2,0,158652,101,804.0,804.0,推定: 推定(画像 list price $60/M出力トークン〜lite $30/M、コード内単価。請求額は未確認),https://ai.google.dev/gemini-api/docs/pricing
+2026-12-05T00:00:00Z,youtube_quiet,anthropic,claude-opus-5-5,E1修正2周+制作: Claude script_revise,youtube-e1-rev2,13807,12953,0,47.0,47.0,推定: 推定(Anthropic list price。Web検索ツール料金は含まず=未特定),studio/ledger.py PRICES
+2026-12-05T00:00:00Z,youtube_quiet,gemini,gemini-pro-latest,E4修正2周+制作: storyboard,youtube-e4-rev2,6162,11848,0,0,18.93,未特定→上限の仮定: tokens=measured; price=assumed_upper,https://ai.google.dev/gemini-api/docs/pricing
+2026-12-05T00:00:00Z,youtube_quiet,gemini,gemini-3.8-flash-tts,E4修正2周+制作: voice,youtube-e4-rev2,564,3726,0,0,11.26,未特定→上限の仮定: tokens=measured; price=assumed_upper,https://ai.google.dev/gemini-api/docs/pricing
+2026-12-05T00:00:00Z,youtube_quiet,gemini,gemini-3.8-flash-tts,E4修正2周+制作: voice,youtube-e4-rev2,547,3606,0,0,10.9,未特定→上限の仮定: tokens=measured; price=assumed_upper,https://ai.google.dev/gemini-api/docs/pricing
+2026-12-05T00:00:00Z,youtube_quiet,gemini,gemini-3.8-flash-tts,E4修正2周+制作: voice,youtube-e4-rev2,585,3996,0,0,12.08,未特定→上限の仮定: tokens=measured; price=assumed_upper,https://ai.google.dev/gemini-api/docs/pricing
+2026-12-05T00:00:00Z,youtube_quiet,gemini,gemini-3.8-flash-tts,E4修正2周+制作: voice,youtube-e4-rev2,536,3729,0,0,11.27,未特定→上限の仮定: tokens=measured; price=assumed_upper,https://ai.google.dev/gemini-api/docs/pricing
+2026-12-05T00:00:00Z,youtube_quiet,gemini,gemini-3.8-flash-tts,E4修正2周+制作: voice,youtube-e4-rev2,550,3984,0,0,12.03,未特定→上限の仮定: tokens=measured; price=assumed_upper,https://ai.google.dev/gemini-api/docs/pricing
+2026-12-05T00:00:00Z,youtube_quiet,gemini,gemini-3.8-flash-tts,E4修正2周+制作: voice,youtube-e4-rev2,582,3926,0,0,11.87,未特定→上限の仮定: tokens=measured; price=assumed_upper,https://ai.google.dev/gemini-api/docs/pricing
+2026-12-05T00:00:00Z,youtube_quiet,gemini,gemini-3.8-flash-tts,E4修正2周+制作: voice,youtube-e4-rev2,627,4359,0,0,13.17,未特定→上限の仮定: tokens=measured; price=assumed_upper,https://ai.google.dev/gemini-api/docs/pricing
+2026-12-05T00:00:00Z,youtube_quiet,gemini,gemini-3.1-flash-image+gemini-3.1-flash-lite-image,E4修正2周+制作: 画像生成,youtube-e4-rev2,0,140503,88,727.0,727.0,推定: 推定(画像 list price $60/M出力トークン〜lite $30/M、コード内単価。請求額は未確認),https://ai.google.dev/gemini-api/docs/pricing
+2026-12-05T00:00:00Z,youtube_quiet,anthropic,claude-opus-5-5,E4修正2周+制作: Claude script_revise,youtube-e4-rev2,11374,10958,0,40.0,40.0,推定: 推定(Anthropic list price。Web検索ツール料金は含まず=未特定),studio/ledger.py PRICES
+2026-12-05T00:00:00Z,youtube_quiet,gemini,gemini-pro-latest,E1最終版制作: storyboard,youtube-e1-final,6915,11832,0,0,19.04,未特定→上限の仮定: tokens=measured; price=assumed_upper,https://ai.google.dev/gemini-api/docs/pricing
+2026-12-05T00:00:00Z,youtube_quiet,gemini,gemini-3.8-flash-tts,E1最終版制作: voice,youtube-e1-final,384,2356,0,0,7.13,未特定→上限の仮定: tokens=measured; price=assumed_upper,https://ai.google.dev/gemini-api/docs/pricing
+2026-12-05T00:00:00Z,youtube_quiet,gemini,gemini-3.8-flash-tts,E1最終版制作: voice,youtube-e1-final,373,2333,0,0,7.05,未特定→上限の仮定: tokens=measured; price=assumed_upper,https://ai.google.dev/gemini-api/docs/pricing
+2026-12-05T00:00:00Z,youtube_quiet,gemini,gemini-3.8-flash-tts,E1最終版制作: voice,youtube-e1-final,433,2939,0,0,8.88,未特定→上限の仮定: tokens=measured; price=assumed_upper,https://ai.google.dev/gemini-api/docs/pricing
+2026-12-05T00:00:00Z,youtube_quiet,gemini,gemini-3.8-flash-tts,E1最終版制作: voice,youtube-e1-final,443,3014,0,0,9.11,未特定→上限の仮定: tokens=measured; price=assumed_upper,https://ai.google.dev/gemini-api/docs/pricing
+2026-12-05T00:00:00Z,youtube_quiet,gemini,gemini-3.8-flash-tts,E1最終版制作: voice,youtube-e1-final,568,4048,0,0,12.23,未特定→上限の仮定: tokens=measured; price=assumed_upper,https://ai.google.dev/gemini-api/docs/pricing
+2026-12-05T00:00:00Z,youtube_quiet,gemini,gemini-3.8-flash-tts,E1最終版制作: voice,youtube-e1-final,493,3370,0,0,10.18,未特定→上限の仮定: tokens=measured; price=assumed_upper,https://ai.google.dev/gemini-api/docs/pricing
+2026-12-05T00:00:00Z,youtube_quiet,gemini,gemini-3.8-flash-tts,E1最終版制作: voice,youtube-e1-final,501,3660,0,0,11.06,未特定→上限の仮定: tokens=measured; price=assumed_upper,https://ai.google.dev/gemini-api/docs/pricing
+2026-12-05T00:00:00Z,youtube_quiet,gemini,gemini-3.8-flash-tts,E1最終版制作: voice,youtube-e1-final,409,2567,0,0,7.76,未特定→上限の仮定: tokens=measured; price=assumed_upper,https://ai.google.dev/gemini-api/docs/pricing
+2026-12-05T00:00:00Z,youtube_quiet,gemini,gemini-3.8-flash-tts,E1最終版制作: voice,youtube-e1-final,542,3597,0,0,10.87,未特定→上限の仮定: tokens=measured; price=assumed_upper,https://ai.google.dev/gemini-api/docs/pricing
+2026-12-05T00:00:00Z,youtube_quiet,gemini,gemini-3.8-flash-tts,E1最終版制作: voice,youtube-e1-final,520,3533,0,0,10.68,未特定→上限の仮定: tokens=measured; price=assumed_upper,https://ai.google.dev/gemini-api/docs/pricing
+2026-12-05T00:00:00Z,youtube_quiet,gemini,gemini-3.1-flash-image+gemini-3.1-flash-lite-image,E1最終版制作: 画像生成,youtube-e1-final,0,157521,101,798.0,798.0,推定: 推定(画像 list price $60/M出力トークン〜lite $30/M、コード内単価。請求額は未確認),https://ai.google.dev/gemini-api/docs/pricing
+2026-12-05T00:00:00Z,youtube_quiet,gemini,gemini-pro-latest,E4最終版制作: storyboard,youtube-e4-final,6163,11626,0,0,18.59,未特定→上限の仮定: tokens=measured; price=assumed_upper,https://ai.google.dev/gemini-api/docs/pricing
+2026-12-05T00:00:00Z,youtube_quiet,gemini,gemini-3.8-flash-tts,E4最終版制作: voice,youtube-e4-final,564,4627,0,0,13.97,未特定→上限の仮定: tokens=measured; price=assumed_upper,https://ai.google.dev/gemini-api/docs/pricing
+2026-12-05T00:00:00Z,youtube_quiet,gemini,gemini-3.8-flash-tts,E4最終版制作: voice,youtube-e4-final,547,3601,0,0,10.89,未特定→上限の仮定: tokens=measured; price=assumed_upper,https://ai.google.dev/gemini-api/docs/pricing
+2026-12-05T00:00:00Z,youtube_quiet,gemini,gemini-3.8-flash-tts,E4最終版制作: voice,youtube-e4-final,585,4158,0,0,12.56,未特定→上限の仮定: tokens=measured; price=assumed_upper,https://ai.google.dev/gemini-api/docs/pricing
+2026-12-05T00:00:00Z,youtube_quiet,gemini,gemini-3.8-flash-tts,E4最終版制作: voice,youtube-e4-final,536,3830,0,0,11.57,未特定→上限の仮定: tokens=measured; price=assumed_upper,https://ai.google.dev/gemini-api/docs/pricing
+2026-12-05T00:00:00Z,youtube_quiet,gemini,gemini-3.8-flash-tts,E4最終版制作: voice,youtube-e4-final,550,3961,0,0,11.97,未特定→上限の仮定: tokens=measured; price=assumed_upper,https://ai.google.dev/gemini-api/docs/pricing
+2026-12-05T00:00:00Z,youtube_quiet,gemini,gemini-3.8-flash-tts,E4最終版制作: voice,youtube-e4-final,582,4038,0,0,12.2,未特定→上限の仮定: tokens=measured; price=assumed_upper,https://ai.google.dev/gemini-api/docs/pricing
+2026-12-05T00:00:00Z,youtube_quiet,gemini,gemini-3.8-flash-tts,E4最終版制作: voice,youtube-e4-final,628,4130,0,0,12.48,未特定→上限の仮定: tokens=measured; price=assumed_upper,https://ai.google.dev/gemini-api/docs/pricing
+2026-12-05T00:00:00Z,youtube_quiet,gemini,gemini-3.1-flash-image+gemini-3.1-flash-lite-image,E4最終版制作: 画像生成,youtube-e4-final,0,138735,88,713.0,713.0,推定: 推定(画像 list price $60/M出力トークン〜lite $30/M、コード内単価。請求額は未確認),https://ai.google.dev/gemini-api/docs/pricing
+2026-12-07T00:00:00Z,youtube_quiet,gemini,gemini-pro-latest,E1 v4(冒頭差し替え)制作: storyboard,youtube-e1-v4,7050,14242,0,0,22.68,未特定→上限の仮定: tokens=measured; price=assumed_upper,https://ai.google.dev/gemini-api/docs/pricing
+2026-12-07T00:00:00Z,youtube_quiet,gemini,gemini-3.8-flash-tts,E1 v4(冒頭差し替え)制作: voice,youtube-e1-v4,462,3443,0,0,10.4,未特定→上限の仮定: tokens=measured; price=assumed_upper,https://ai.google.dev/gemini-api/docs/pricing
+2026-12-07T00:00:00Z,youtube_quiet,gemini,gemini-3.8-flash-tts,E1 v4(冒頭差し替え)制作: voice,youtube-e1-v4,373,2552,0,0,7.71,未特定→上限の仮定: tokens=measured; price=assumed_upper,https://ai.google.dev/gemini-api/docs/pricing
+2026-12-07T00:00:00Z,youtube_quiet,gemini,gemini-3.8-flash-tts,E1 v4(冒頭差し替え)制作: voice,youtube-e1-v4,433,3170,0,0,9.57,未特定→上限の仮定: tokens=measured; price=assumed_upper,https://ai.google.dev/gemini-api/docs/pricing
+2026-12-07T00:00:00Z,youtube_quiet,gemini,gemini-3.8-flash-tts,E1 v4(冒頭差し替え)制作: voice,youtube-e1-v4,443,3236,0,0,9.77,未特定→上限の仮定: tokens=measured; price=assumed_upper,https://ai.google.dev/gemini-api/docs/pricing
+2026-12-07T00:00:00Z,youtube_quiet,gemini,gemini-3.8-flash-tts,E1 v4(冒頭差し替え)制作: voice,youtube-e1-v4,568,4071,0,0,12.3,未特定→上限の仮定: tokens=measured; price=assumed_upper,https://ai.google.dev/gemini-api/docs/pricing
+2026-12-07T00:00:00Z,youtube_quiet,gemini,gemini-3.8-flash-tts,E1 v4(冒頭差し替え)制作: voice,youtube-e1-v4,493,3335,0,0,10.08,未特定→上限の仮定: tokens=measured; price=assumed_upper,https://ai.google.dev/gemini-api/docs/pricing
+2026-12-07T00:00:00Z,youtube_quiet,gemini,gemini-3.8-flash-tts,E1 v4(冒頭差し替え)制作: voice,youtube-e1-v4,501,3533,0,0,10.67,未特定→上限の仮定: tokens=measured; price=assumed_upper,https://ai.google.dev/gemini-api/docs/pricing
+2026-12-07T00:00:00Z,youtube_quiet,gemini,gemini-3.8-flash-tts,E1 v4(冒頭差し替え)制作: voice,youtube-e1-v4,409,2592,0,0,7.84,未特定→上限の仮定: tokens=measured; price=assumed_upper,https://ai.google.dev/gemini-api/docs/pricing
+2026-12-07T00:00:00Z,youtube_quiet,gemini,gemini-3.8-flash-tts,E1 v4(冒頭差し替え)制作: voice,youtube-e1-v4,542,4054,0,0,12.24,未特定→上限の仮定: tokens=measured; price=assumed_upper,https://ai.google.dev/gemini-api/docs/pricing
+2026-12-07T00:00:00Z,youtube_quiet,gemini,gemini-3.8-flash-tts,E1 v4(冒頭差し替え)制作: voice,youtube-e1-v4,520,3718,0,0,11.23,未特定→上限の仮定: tokens=measured; price=assumed_upper,https://ai.google.dev/gemini-api/docs/pricing
+2026-12-07T00:00:00Z,youtube_quiet,gemini,gemini-3.1-flash-image+gemini-3.1-flash-lite-image,E1 v4(冒頭差し替え)制作: 画像生成,youtube-e1-v4,0,162023,104,825.0,825.0,推定: 推定(画像 list price $60/M出力トークン〜lite $30/M、コード内単価。請求額は未確認),https://ai.google.dev/gemini-api/docs/pricing
+2026-12-05T00:00:00Z,youtube_quiet,gemini,gemini-3.1-flash-image,"サムネ背景生成(3枚, thumb_nobunaga)",youtube-e1-thumbs,0,4673,3,42.0,42.0,推定: 推定(平均トークン×$60/M。実際のusageは未保存),https://ai.google.dev/gemini-api/docs/pricing
+2026-12-05T00:00:00Z,youtube_quiet,gemini,gemini-3.1-flash-image,"サムネ背景生成(3枚, thumb_base_bright)",youtube-e1-bright,0,4673,3,42.0,42.0,推定: 推定(同上),https://ai.google.dev/gemini-api/docs/pricing
+2026-12-05T00:00:00Z,youtube_quiet,gemini,gemini-3.8-flash,"サムネ特徴分類(57+2枚, thumb_features)",youtube-thumb-study,0,0,0,0,,未特定: 未特定(呼び出し59回。トークン未保存),https://ai.google.dev/gemini-api/docs/pricing
+2026-12-05T00:00:00Z,youtube_quiet,gemini,gemini-3.8-flash,サムネ画素測定のGemini枠検出(57+3枚×2回),youtube-thumb-pixels,0,0,0,0,,未特定: 未特定(呼び出し約120回。トークン未保存),https://ai.google.dev/gemini-api/docs/pricing
+2026-12-05T00:00:00Z,youtube_quiet,gemini,gemini-3.8-flash,サムネ大規模測定のGemini枠検出(上位/下位),youtube-thumb-bulk,492362,188442,0,93.0,93.0,推定: 推定(トークンは実測。単価は仮定: 入力$0.30・出力$2.50/M。台帳に未登録),https://ai.google.dev/gemini-api/docs/pricing
+2026-12-05T00:00:00Z,youtube_quiet,gemini,gemini-3.8-flash,サムネ大規模測定(2回目のworkflow),youtube-thumb-bulk,492362,188442,0,93.0,93.0,推定: 推定(1回目と同規模と仮定。2回目のトークンは未保存。bulkは2回実行),https://ai.google.dev/gemini-api/docs/pricing
+2026-12-04T00:00:00Z,youtube_quiet,gemini,gemini-pro-latest+gemini-3.8-flash,"Gemini単独QA(yt-gemini-qa, v1/v2など複数台本×2モデル)",actions log,0,0,0,0,,未特定: 未特定(トークン未保存),https://ai.google.dev/gemini-api/docs/pricing
+2026-12-07T00:00:00Z,youtube_quiet,gemini,gemini-pro-latest+gemini-3.8-flash,E1 v4のGemini単独QA(2モデル),actions log,0,0,0,0,,未特定: 未特定(トークン未保存),https://ai.google.dev/gemini-api/docs/pricing
+2026-12-05T00:00:00Z,youtube_quiet,gemini,gemini-pro-latest,E4/E1の台本生成(script_gemini)・初期制作の一部,actions log,0,0,0,0,,未特定: 未特定(12-02〜12-04の初期実行。記録が上書きされ再集計不可),https://ai.google.dev/gemini-api/docs/pricing
