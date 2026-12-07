@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
   push:
     branches: [claude/fortune-ops]
-    paths: [studio/studio/fortune_personal.py]
+    paths: [docs/projects/fortune_ai/.run_paid_eval_allowed]   # 保留中(費用の照合が済むまで有料の自動実行を止める。PROTOCOL 9c)
 permissions:
   contents: write
 jobs:

@@ -5,6 +5,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 from fortune_engine.personal import profile, facts_for
 from fortune_engine.engine import ZODIAC
 from . import gemini
+from .fortune_costs import log_call
 MODEL = "gemini-3.8-flash"
 CASES = [("あおい", (1999, 4, 2), "恋愛"), ("みなと", (1991, 7, 5), "仕事"), ("ことは", (1983, 3, 8), "お金")]
 FORBID = ["必ず", "絶対", "確実", "100%", "的中", "当たります", "運命が決まる", "不幸", "災い", "危険", "大凶", "保証します", "間違いなく", "http", "@"]
@@ -29,7 +30,7 @@ def main(outdir):
         for attempt in range(2):
             body = {"contents": [{"role": "user", "parts": [{"text": PROMPT.format(nick=nick, interest=interest, facts=json.dumps(facts, ensure_ascii=False))}]}],
                     "generationConfig": {"temperature": 0.7, "responseMimeType": "application/json"}}
-            r = gemini.generate_content(MODEL, body); u = gemini.usage(r); tin += u["input_tokens"]; tout += u["output_tokens"]; tth += u["thought_tokens"]
+            r = gemini.generate_content(MODEL, body); u = gemini.usage(r); log_call(str(out / "api_calls.csv"), MODEL, u, "fortune_personal"); tin += u["input_tokens"]; tout += u["output_tokens"]; tth += u["thought_tokens"]
             mt = re.search(r"\{.*\}", gemini.text_of(r), re.S); text = json.loads(mt.group(0)).get("narrative", "") if mt else ""
             errs = lint(text, facts); attempts.append({"errors": errs, "chars": len(text)})
             if not errs: break

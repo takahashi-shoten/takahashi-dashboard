@@ -2,6 +2,7 @@
 import json, re, sys
 from pathlib import Path
 from . import gemini
+from .fortune_costs import log_call
 MODEL = "gemini-3.8-flash"
 ROOT = Path(__file__).resolve().parents[2] / "products" / "year2027"
 DATES = {"牡羊座":"3/21〜4/19頃","蟹座":"6/22〜7/22頃","魚座":"2/19〜3/20頃","牡牛座":"4/20〜5/20頃","双子座":"5/21〜6/21頃","獅子座":"7/23〜8/22頃","乙女座":"8/23〜9/22頃","天秤座":"9/23〜10/23頃","蠍座":"10/24〜11/22頃","射手座":"11/23〜12/21頃","山羊座":"12/22〜1/19頃","水瓶座":"1/20〜2/18頃"}
@@ -36,6 +37,7 @@ JSONのみで出力: {{"選択":"A"か"B","理由":"80字以内"}}
 def main(outdir):
     out = Path(outdir); out.mkdir(parents=True, exist_ok=True); res = {"abs": [], "pair": [], "tokens": {"in": 0, "out": 0, "thought": 0}}
     def tally(u):
+        log_call(str(out / "api_calls.csv"), MODEL, u, "fortune_eval")
         res["tokens"]["in"] += u["input_tokens"]; res["tokens"]["out"] += u["output_tokens"]; res["tokens"]["thought"] += u["thought_tokens"]
     import os
     VERS = os.environ.get("EVAL_VERSIONS", "v1,v2").split(","); PAIRS = [tuple(x.split("-")) for x in os.environ.get("EVAL_PAIRS", "v1-v2").split(",")]
