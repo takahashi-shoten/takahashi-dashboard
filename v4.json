@@ -1,0 +1,37 @@
+{
+ "label": "v4",
+ "rule_findings": [
+  {
+   "id": "duration",
+   "severity": "warn",
+   "message": "total 1206s is outside 60..900"
+  }
+ ],
+ "reviews": [
+  {
+   "reviewer": "gemini",
+   "verdict": "pass",
+   "issues": [],
+   "unverified_claims": [],
+   "usage": {
+    "input_tokens": 11207,
+    "output_tokens": 4683
+   },
+   "model": "gemini-pro-latest"
+  },
+  {
+   "reviewer": "gemini",
+   "verdict": "pass",
+   "issues": [],
+   "unverified_claims": [],
+   "usage": {
+    "input_tokens": 7660,
+    "output_tokens": 1129
+   },
+   "model": "gemini-3.8-flash"
+  }
+ ],
+ "unverified_claims": [],
+ "single_vendor_gate": "pass",
+ "note": "single vendor (Gemini x2): NOT the 2-independent-vendor standard"
+}
