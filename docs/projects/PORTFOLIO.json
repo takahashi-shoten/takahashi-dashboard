@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-06T09:24:21.145616+09:00",
+ "generated_at": "2026-12-07T09:24:02.599118+09:00",
  "rows": [
   {
    "id": "parent",
@@ -10,16 +10,17 @@
    "problems": [],
    "status": {
     "project": "parent",
-    "updated_at": "2026-12-05T09:30:00+09:00",
+    "updated_at": "2026-12-06T09:35:00+09:00",
     "report_by": "session_015qHeR9Q4m51cJjY5VjP8x1",
     "progress": "経営本部: 5つの子(需要研究・美容SNS・YouTube・3D地理・AI占い)を管理。日次の定期実行が初めて自動で動作(12-02朝、全子+親)。市場実験は0件(出品・公開はオーナーの承認待ち)",
     "achievements_since_last": [
-     "PR #22マージ→yt-research再開(ytr-dataに新スナップショット、12-04 17:05 JST)",
-     "4子に期限つき指示(12-06/12-08)→1日で: 美容=見本リール+提案パッケージ、占い=1商品+個別レポート試作+市場理由調査、3D地理=G1・G2完成、YouTube=E1・E4完成(Gemini単独)",
-     "Anthropic $20追加(オーナー)→Actionsのキーが別組織のためまだ400(未解決)"
+     "Anthropic鍵の差し替え完了(オーナー)→Claude独立QAが動作。4本(E1/E4/G1/G2)で、Gemini単独が見逃した誤りをClaudeが検出→修正→2社合格(geo3d)/Claude1社+弱め表現(YouTube)",
+     "PROTOCOL 9章: 成果物は提出前に既存知識を反映(オーナー指摘)。サムネは研究DB1,551本の画素分析→3パーツ・文字45%・含みのある文言のT1〜T3まで到達",
+     "占い: 静的/個別PDFともAI採点で『買う』0/6→商品づくり停止、購入理由170件の実データで再設計",
+     "美容: 見本リール・提案パッケージ・QA自動化(外部提案は承認待ち)"
     ],
     "market_results": {
-     "C-12": "D0〜D2(12-05): 閲覧外の販売0・評価なし・お気に入り0・受付中(公開ページの自動記録は定期実行で動作確認済み)。判定日12-17"
+     "C-12": "D0〜D3(12-05 23:42Z): 販売0・評価なし・お気に入り0・受付中。判定日12-17"
     },
     "finance": {
      "revenue_jpy": 0,
@@ -37,14 +38,16 @@
      "C-12の測定(D0=12-03、判定日12-17)"
     ],
     "next_actions": [
-     "12-06に4子の成果物の有無を確認(約束分は大半が前倒しで提出済み)",
-     "12-10にC-12 D7の判定とSNS追加の要否",
-     "キー差し替え後: Claude QAをE1/E4/G1/G2で1回ずつ実行→公開承認パッケージをオーナーへ1件ずつ"
+     "オーナーのサムネ選択→E1公開承認パッケージ確定(Claude QA済み、残る未確認4件は弱め表現で明記)",
+     "12-10: C-12 D7判定とSNS追加の要否",
+     "12-08: 美容の継続/縮小(素材の有無)",
+     "G3/E5/E4の2社QA付き制作の継続"
     ],
     "approvals_needed": [
-     "【最優先・1件ずつ】Anthropic APIの新規キーを作成しGitHub Secret ANTHROPIC_API_KEYを差し替え(秘密情報のため避けられない。これが済むまで、E1・E4・G1・G2の公開承認はClaude独立QA未達で出せない)",
-     "(順次)G1/G2の視聴とH1-H4、E1/E4の公開可否(上のキー差し替え後に1件ずつ)",
-     "12-08 美容の継続/縮小判断(外部提案の承認を含む)"
+     "【現在の1件】E1のサムネ T1/T2/T3 の選択(推奨T3)→選択後に E1 の公開の可否(最初の公開=オーナー承認必須)",
+     "(順次)G1/G2の視聴とH1-H4(新チャンネル作成・本人確認・OAuth・公開承認、約20分)",
+     "12-08 美容の継続/縮小判断(外部提案の承認を含む)",
+     "(任意)D7(12-10)前後: ココナラ管理画面のスクショ"
     ],
     "acked_directives": []
    },
@@ -62,7 +65,7 @@
    "problems": [],
    "status": {
     "project": "global_demand",
-    "updated_at": "2026-12-06T08:50:00+09:00",
+    "updated_at": "2026-12-07T08:50:00+09:00",
     "report_by": "session_015qHeRB2rcPoj1DvZaowMEq",
     "progress": "C-12: 出品文・サンプル・サムネ・貼り付けガイド完成(オーナー確認待ち、出品は未実施=市場結果なし)。C-25: 需要実測・A/B・感情カード・設計案まで(条件付き)。セルフ版の法務確認は一部未確認。",
     "achievements_since_last": [
@@ -82,10 +85,10 @@
      "c12_service_id": 4553440,
      "d0": "2026-12-03",
      "judgement_date": "2026-12-17",
-     "observations": "公開ページ(実測・公開表示)D0〜D3 08:42 JST(6点): いずれも 販売実績0・評価なし・お気に入り0・受付中・¥1,500",
+     "observations": "公開ページ(実測・公開表示)D0〜D4 08:42 JST(8点): いずれも 販売実績0・評価なし・お気に入り0・受付中・¥1,500",
      "sales": 0,
      "views": "未取得(管理画面のみ。オーナーのスクショ D1/D3/D7/D10/D14)",
-     "basis": "公開ページ。出品後約3日で販売0・お気に入り0。閲覧数が不明のため、需要の否定の根拠にはならない"
+     "basis": "公開ページ。出品後約4日で販売0・お気に入り0。閲覧数が不明のため、需要の否定の根拠にはならない。12-10(D7)にSNS追加の要否を判断"
     },
     "finance": {
      "revenue_jpy": 0,
@@ -130,8 +133,8 @@
      "D-003"
     ]
    },
-   "branch_last_commit": "2026-12-05T23:43:06+00:00",
-   "branch_last_subject": "Daily STATUS (HQ scheduled): C-12 observation through D3",
+   "branch_last_commit": "2026-12-06T23:43:33+00:00",
+   "branch_last_subject": "Daily STATUS (HQ scheduled): C-12 observation through D4",
    "unacked_directives": [],
    "monthly_cap_jpy": null
   },
@@ -144,12 +147,11 @@
    "problems": [],
    "status": {
     "project": "beauty_sns",
-    "updated_at": "2026-12-06T08:45:51+09:00",
+    "updated_at": "2026-12-07T08:44:38+09:00",
     "report_by": "session_015qHeRAtiUF6hSmpjXFFQzD",
     "progress": "フェーズ1の素材なしの準備を完成(見本リールv2・キット・1枚資料・機械QA・別AI評価・承認パッケージ・所要時間の自動計測)。実写素材は未受領。市場検証は未実施(売上0・外部への提案0)",
     "achievements_since_last": [
-     "D-005(成果物の提出前に既存知識を反映)を実行: knowledge.for_task×3で12件を引き、keep4/modify3/reject5を判断。OUTREACH_PACKAGE・REEL_KIT・ONE_PAGER に『使った既存知識・適用/不適用・反例』の節を追加。KNOWLEDGE_USED.md、使用記録 knowledge_uses_2026-12-05.jsonl(親がimport可)、感情カード docs/research/emotion_cards/B-01_beauty_shop_owner_reels.md を新規作成。知識DB本体は未変更。知識は信頼度0.2〜0.6で市場検証済みではなく、『関連はあるが弱い』という結果",
-     "実写素材は未受領(intake/ に素材なし)。オーナーの手を借りた作業: 0分(実測)"
+     "前回(12-05、commit 9e52cbc)以降の新規成果なし。INBOX に新しい指示なし(D-001・D-002・D-003・D-005は実行済み)。実写素材は未受領(intake/ に素材なし)。12-08の判断材料(ONE_PAGER.md、REEL_KIT.md、OUTREACH_PACKAGE.md、REEL_EVAL.md、HUMAN_STEPS.md)は完成済み。オーナーの手を借りた作業: 0分(実測)"
     ],
     "market_results": [],
     "finance": {
@@ -186,8 +188,8 @@
      "D-005"
     ]
    },
-   "branch_last_commit": "2026-12-05T23:45:51+00:00",
-   "branch_last_subject": "beauty_sns: apply D-005 (existing knowledge before deliverables): KNOWLEDGE_USED",
+   "branch_last_commit": "2026-12-06T23:44:38+00:00",
+   "branch_last_subject": "beauty_sns: daily STATUS update",
    "unacked_directives": [],
    "monthly_cap_jpy": null
   },
@@ -200,21 +202,11 @@
    "problems": [],
    "status": {
     "project": "youtube_quiet",
-    "updated_at": "2026-12-06T08:50:00+09:00",
+    "updated_at": "2026-12-07T08:50:00+09:00",
     "report_by": "session_youtube_quiet(作業ブランチ claude/youtube-quiet-work)",
-    "progress": "E1・E4とも、Claude(検索つき)QAで誤りを除去した最終版の動画ができ、公開承認待ち(承認パッケージ更新済み)。Claude QAはキー差し替え後に動作(12-05)。公開0本・収益0円(実測)。",
+    "progress": "E1・E4の最終版動画は公開承認待ち。E1サムネ v7(T1〜T3)提出済みでオーナーの選択待ち。公開0本・収益0円(実測)。新しい指示なし(D-005まで実施済み)。",
     "achievements_since_last": [
-     "Claude QA成功: E1 v2=未確認14件、E4=重大な誤り(『朝』の枠組み・首巻の位置づけ等)を検出。Geminiは全台本をpass(感度不足を実測。Gemini QAだけなら誤りを含む動画が公開されていた)",
-     "Claude+Gemini QA→修正を2周し、E4は未確認0件、E1は未確認3〜4件に。明確な指摘は手修正し、Geminiで音声・画像を再生成(E1 約21分、E4 約19分)",
-     "承認パッケージ2本を最終版に更新(旧版は無効)。QA履歴・差・残る未確認を明記",
-     "Claude費用の実測: 修正・再確認2周で約$2.1(E1 約$1.1、E4 約$1.0)",
-     "E1サムネ: 戦国系hit30本/base27本の実測比較(強い感情表情 53%対22%、決意 3%対22%。n小・相関)と、信長の顔アップ4案(B1基準/B2驚き/B3配色/B4文字)を制作、168px幅で可読性確認。推奨B2。THUMBNAIL_E1.md",
-     "E1題名・サムネを既存の知識DB(for_task記録)・title-anatomy・visual-styleに基づき作り直し(旧『一言』は抽象的で無効)。新題名『本能寺の最期、敦盛も障子も記録にない?4つの史料で確かめる』、サムネ3案(C1推奨)。THUMBNAIL_E1_v2.md。研究のやり直し0・API費用0円",
-     "E1サムネを大規模データで作り直し: 研究DBの日本語・歴史/戦国長尺1,551本(hit386/base387)を画素測定+上位/下位をGemini枠測定。2段構成・暗く高彩度・赤黄・中央寄せ・顔は右寄りが相関。形だけでは説明できない(疑似R2 0.08)。F1〜F3の3案(推奨F1)。知識DBに3件登録。THUMBNAIL_E1_v4.md、PROTOCOL 9章。Gemini 377回(約90円=単価仮定の推定)",
-     "E1サムネv5: 文字を大きく3段(小/中/特大)に。hit分布(研究DB 386本)に照らす自動チェック thumb_check を作成。G1推奨: 枠面積50%(hit p50 40%・p75 52%)、文字+縁取り占有37%(hit中央値37%、上位四分位48%には届かず)。THUMBNAIL_E1_v5.md",
-     "E1サムネv6: 信長・本能寺・光秀系hit13本と同じ大きさで横並び比較し、目視の差(暗さ・彩度・文字の質感・ラベル/帯・画風)を言語化。差を埋めた3案(K1〜K3、推奨K2)。THUMBNAIL_E1_v6.md。G1/G3はオーナーが却下(理由は親が確認中)",
-     "E1サムネv7: オーナーの参考4枚の特徴(3パーツ・文字約45%・白黄赤・光彩・二重縁・明朝+ゴシック・顔は右端)を反映し、含みを持たせた3パーツの文言3案(T1〜T3)を作成。文字占有42〜45%(画素実測)。THUMBNAIL_E1_v7.md",
-     "D-005実施: 成果物(E1サムネ・題名)の資料に『使った既存知識・適用/不適用・反例』の節あり(THUMBNAIL_E1_v4〜v7)。以後も作る前に knowledge.for_task を引く(PROTOCOL 9章・9b章)"
+     "前回報告(12-06)から新規の成果なし。親ブランチ取り込み済み、新しい指示なし"
     ],
     "market_results": [],
     "finance": {
@@ -250,8 +242,8 @@
      "D-005"
     ]
    },
-   "branch_last_commit": "2026-12-05T23:47:39+00:00",
-   "branch_last_subject": "youtube_quiet: 親ブランチ取り込み(PROTOCOL 9章を併記)、D-005確認、STATUS更新",
+   "branch_last_commit": "2026-12-06T23:47:42+00:00",
+   "branch_last_subject": "youtube_quiet: 定期STATUS更新(新規指示なし)",
    "unacked_directives": [],
    "monthly_cap_jpy": 5000
   },
@@ -264,11 +256,13 @@
    "problems": [],
    "status": {
     "project": "geo3d",
-    "updated_at": "2026-12-06T00:10:00+00:00",
+    "updated_at": "2026-12-07T00:30:00+00:00",
     "report_by": "session_015qHeR7M1QQ3dRZu39NygGy",
-    "progress": "G1・G2は、Gemini+Claudeの2ベンダー確認を通した台本で動画を再生成済み(約8.4〜8.7分、自動品質基準 全て合格)。G3は台本拡張が未了。公開・チャンネル作成は未承認で未実行。",
+    "progress": "G1・G2は2ベンダー確認済みの動画が完成。G3(東京の低地)は台本が2ベンダーpass(2,824字)だが、低標高の描画に必要なデータの精度・権利が未確定のため映像は保留。代替のG4(グランドキャニオン)の台本を生成中。公開・チャンネル作成は未承認で未実行。",
     "achievements_since_last": [
-     "D-005実行: 既存知識を引き(knowledge.for_task、使用記録済み)、『使った既存知識・適用/不適用・反例』を EXISTING_KNOWLEDGE_USED.md とG1/G2承認パッケージに追記。結果: 地理系の知識は薄い(自己啓発系が中心)。#1 keep、#9 警戒として適用、#12 比較枠、#4 modify、自己啓発系は reject。サムネは既存研究が無く未反映と明記(競合サムネの実測は次の課題)"
+     "G3台本を拡張し2ベンダーループで通過(3回目、2,824字)。docs/projects/geo3d/data/g3_twovendor_*/",
+     "G3の映像は保留と判断(実測): 東京の低地(海面下〜数m)は、AWS Terrain Tiles(SRTM系、建物を含む地表モデル)では精度が足りず、『海面より低い』の色分けを正確に描けない。国土地理院のDEM(5m)が適するが、公式のタイル一覧ページで『基本測量成果』の可能性があり、取得して加工・保存する利用には測量法に基づく申請が必要な場合がある(人間の法的手続=避けたい)。Copernicus GLO-30も地表モデルで同じ問題",
+     "代替としてG4(グランドキャニオン、大きな高低差で今のデータ精度で正確)の台本生成を開始(Gemini+Claude 2ベンダー)"
     ],
     "market_results": [
      "実測なし(自チャンネル未開設・動画0本・公開0本)。競合の公開データの実測のみ"
@@ -280,12 +274,8 @@
      "basis": "実測(API・計算とも無償)。月間上限3,000円(承認済み)に対し使用0円"
     },
     "technical_issues": [
-     "このセッションから成果物の動画をダウンロードできない(プロキシ遮断)ため、私は最終ファイルを再生して見ていない。品質は自動計測と同コードの再描画フレームで確認",
-     "映像の欠点: 近景のブロック状の粗さ、地図端の霞の板、水面・植生なし。競合との品質比較は未実施",
-     "公開リポジトリの履歴に、12-04の1回目の動画(90MB)が一時コミットされていた(後でHEADから削除。履歴に残る)。未公開の教育的AI動画で個人情報なしだが、履歴の削除はforce-pushが必要で未実施",
-     "G3台本は2,291字(目標2,970字の77%)。読み上げ0.88倍速で約6.6分の見込みで、事前登録の長さ基準(8〜10.5分)に届かない",
-     "Claude評価に『確認できなかった』事項が残る(G1 5件、G2 6件)。誤り指摘ではなくhedge表現の記述(reviews.jsonに全文)",
-     "G3台本は2,291字で短い(約6.6分)。拡張→2ベンダー通過→映像が未了"
+     "G3の映像化には、低地の正確な標高データ(国土地理院DEM5A等)が必要。『基本測量成果』の扱いは、公式一覧の記述(リアルタイム読み込みは出典のみで可。取得・加工は申請が必要な場合がある)までを確認。個別のDEMの区分は未確認",
+     "映像品質の改善(近景の解像度、地図端)は未着手"
     ],
     "failures_and_fixes": [
      "ここ3日は調査寄りで制作が遅れた → 12-04に制作を最優先に切替え、同日に完成",
@@ -299,9 +289,9 @@
      "G2(死海と大地溝帯)・G3(東京の低地)の企画・台本(同じパイプラインを再利用)"
     ],
     "next_actions": [
-     "競合サムネ・題名の実測(YouTube API、既存DBに地理ジャンル無し)→サムネ案に反映",
-     "G3: 台本拡張→2ベンダー→映像",
-     "承認時に親が1回で依頼(H1〜H4)"
+     "G4: 台本→場面(シーン設定: 範囲・カメラ・ラベル)→音声・映像→品質基準→承認パッケージ",
+     "G3: 国土地理院DEMの区分と申請要否の確認、または別データの調査(東京都のオープンデータ等)。確認できるまで保留",
+     "競合サムネ・題名の実測(YouTube API)"
     ],
     "approvals_needed": [
      "【初回公開の承認とチャンネル作成(1回で約20分、推定)】H1新チャンネル作成/H2電話確認/H3 OAuth同意/H4動画を見て可否。詳細: APPROVAL_PACKAGE_G1.md / _G2.md。動画の閲覧手段(Actions成果物をPCでDL)は親が承認時に1回で依頼"
@@ -314,8 +304,8 @@
      "D-005"
     ]
    },
-   "branch_last_commit": "2026-12-05T23:52:13+00:00",
-   "branch_last_subject": "geo3d: D-005 acked; existing-knowledge section (knowledge.for_task uses recorded",
+   "branch_last_commit": "2026-12-07T00:05:01+00:00",
+   "branch_last_subject": "geo3d-script-g4: script + two-vendor loop (run 47719372120)",
    "unacked_directives": [],
    "monthly_cap_jpy": null
   },
@@ -328,13 +318,10 @@
    "problems": [],
    "status": {
     "project": "fortune_ai",
-    "updated_at": "2026-12-06T08:54:43+09:00",
+    "updated_at": "2026-12-07T08:54:09+09:00",
     "report_by": "session_015qHeRBBosA6VfVKaV6LrKq",
-    "progress": "D-005(成果物の提出前に既存知識を反映)を実行: knowledge.for_task(使用を記録)で既存知識を引き、KNOWLEDGE_USED.mdに『使った知識・keep/modify/reject・反例』を作成、FIRST_PRODUCT.md・MARKET_TEST_PLAN.mdに節を追加。見落とし: 企画前に既存知識#23(人が前面に出て裏側をAI)を引いておらず、後の調査結果と整合する知識だった(正直に記録)。新知識#30(購入理由の分類)・#31(AI採点結果)を知識DBに登録。商品づくり・AI採点は12-10まで停止。売上0円。",
-    "achievements_since_last": [
-     "KNOWLEDGE_USED.md: 既存知識9件の適用判断(keep/modify/reject)と反例。知識DBに#30・#31を登録、使用5件を記録",
-     "MARKET_TEST_PLAN.mdに、既存知識#23の適用(実在の運営者が確認して届けると正直に明示)を次の変数候補として追加。架空の占い師経歴は禁止のまま"
-    ],
+    "progress": "定期連絡のみ。前回(12-05)以降の新しい成果なし、新しい指示なし(D-001〜D-005確認済み)。親の指示どおり、商品づくり・AI採点は12-10まで停止中。親ブランチとのマージで知識DBが衝突したため、親側の版を採用し、当方の知識2件を#33・#34として入れ直した(親は#30〜32をサムネ関連に使用)。実測済み: 個別レポート試作(内部評価・購入意向0/6)、購入理由の分類(レビュー170件)。未確認: 無料AIとの比較の直接証拠、Gemini APIキーの枠、ココナラの最低価格・手数料・占い/生成AIの扱い。売上0円。",
+    "achievements_since_last": [],
     "market_results": [],
     "finance": {
      "revenue_jpy": 0,
@@ -345,7 +332,8 @@
     "technical_issues": [
      "九星(kyusei_honmei)の単体テストは、私が式から導いた値の自己参照で、独立した既知値による検算は未確認(商品v1〜v4は九星を使っていない)",
      "四柱推命の日柱は23時台の扱いに流派差。水星逆行の日付は1〜2日ずれ得る",
-     "ココナラのガイド本文はJavaScript描画で取得できない(最低価格・出品手数料は画面での確認が必要)"
+     "ココナラのガイド本文はJavaScript描画で取得できない(最低価格・出品手数料は画面での確認が必要)",
+     "知識DB(バイナリ)は親と当方が同時に更新すると衝突する。今回は親側を採用し、当方の追加を入れ直して解決(再発しうる: 知識の追加は親ブランチ側に集約するか、追加後すぐpushするのが安全)"
     ],
     "failures_and_fixes": [
      "個別レポートの不具合(評価者の指摘で発見): 月別提案が関心テーマに沿わない/お金の読みに金星の愛情文/太陽の読みが断片→テーマ別の提案・お金用の金星文・文の完結に修正",
@@ -358,8 +346,8 @@
      "12-10のC-12 D7結果待ち(市場テストの実施可否の判断材料)"
     ],
     "next_actions": [
-     "12-10: C-12 D7を見て、市場テストの実施可否を判断(依頼は1回にまとめる)",
-     "以後のすべての成果物は、作る前に knowledge.for_task と既存調査を引き、『使った既存知識』節を付ける"
+     "12-10: C-12 D7を見て、MARKET_TEST_PLANの実施可否を判断。実施する場合の依頼は1回(承認・ココナラ投稿・画面で最低価格/手数料/PDF納品可否/生成AI注意書き確認・Gemini APIキーの枠・オーナーを前面に出すか)",
+     "H4(AIによる継続的な傾聴)の販売経路の規約を公式原文で確認(調査のみ。成果物の前に既存知識を引く=D-005)"
     ],
     "approvals_needed": [],
     "acked_directives": [
@@ -370,8 +358,8 @@
      "D-005"
     ]
    },
-   "branch_last_commit": "2026-12-05T23:54:44+00:00",
-   "branch_last_subject": "fortune: D-005 knowledge-used gate (KNOWLEDGE_USED.md, knowledge DB #30/#31, use",
+   "branch_last_commit": "2026-12-06T23:54:09+00:00",
+   "branch_last_subject": "fortune: daily status (no new directives; knowledge DB merge resolved)",
    "unacked_directives": [],
    "monthly_cap_jpy": null
   }
@@ -380,15 +368,19 @@
  "approvals": [
   [
    "parent",
-   "【最優先・1件ずつ】Anthropic APIの新規キーを作成しGitHub Secret ANTHROPIC_API_KEYを差し替え(秘密情報のため避けられない。これが済むまで、E1・E4・G1・G2の公開承認はClaude独立QA未達で出せない)"
+   "【現在の1件】E1のサムネ T1/T2/T3 の選択(推奨T3)→選択後に E1 の公開の可否(最初の公開=オーナー承認必須)"
   ],
   [
    "parent",
-   "(順次)G1/G2の視聴とH1-H4、E1/E4の公開可否(上のキー差し替え後に1件ずつ)"
+   "(順次)G1/G2の視聴とH1-H4(新チャンネル作成・本人確認・OAuth・公開承認、約20分)"
   ],
   [
    "parent",
    "12-08 美容の継続/縮小判断(外部提案の承認を含む)"
+  ],
+  [
+   "parent",
+   "(任意)D7(12-10)前後: ココナラ管理画面のスクショ"
   ],
   [
    "beauty_sns",
