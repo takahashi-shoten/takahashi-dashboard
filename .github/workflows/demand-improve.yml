@@ -1,0 +1,30 @@
+name: demand-improve
+on:
+  workflow_dispatch:
+  push:
+    branches: [claude/demand-research]
+    paths: [commerce_research/improve_probe.py]
+permissions:
+  contents: write
+jobs:
+  terms:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Deps (Pillow, tesseract-jpn)
+        continue-on-error: true
+        run: pip install pillow && sudo apt-get update -qq && sudo apt-get install -y -qq tesseract-ocr tesseract-ocr-jpn
+      - name: Improve probe
+        run: mkdir -p docs/projects/global_demand/data/improve_${{ github.run_id }} && python3 commerce_research/improve_probe.py docs/projects/global_demand/data/improve_${{ github.run_id }} 4553440
+      - name: Commit results
+        if: always()
+        run: |
+          git config user.name "demand-probe"; git config user.email "actions@users.noreply.github.com"
+          git add docs/projects/global_demand/data
+          git commit -m "demand-improve: public terms snippets (run ${{ github.run_id }})" || exit 0
+          git pull --rebase origin ${{ github.ref_name }} || true
+          git push origin HEAD:${{ github.ref_name }}
