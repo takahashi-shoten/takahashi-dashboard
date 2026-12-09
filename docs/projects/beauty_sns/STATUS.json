@@ -1,11 +1,10 @@
 {
  "project": "beauty_sns",
- "updated_at": "2026-12-07T17:22:45+09:00",
+ "updated_at": "2026-12-10T08:45:00+09:00",
  "report_by": "session_015qHeRAtiUF6hSmpjXFFQzD",
  "progress": "フェーズ1の素材なしの準備を完成(見本リールv2・キット・1枚資料・機械QA・別AI評価・承認パッケージ・所要時間の自動計測)。実写素材は未受領。市場検証は未実施(売上0・外部への提案0)",
  "achievements_since_last": [
-  "PROTOCOL 9c対応: Actionsのログ(21実行)から全API呼び出しを再集計し costs.csv(46行)と COSTS.md を作成。合計 約985円[推定](従来申告 約820〜920円より増)、動画単価が未確認のため最大約3,100円。未特定3件を別欄に分離。集計スクリプト cost_backfill.py と記録ヘルパ costlog.py(テスト合格)を追加",
-  "発見・回収: 別ブランチ(festive-thompson)にあった美容の資産 reel_moments.py(見どころ選択、verify)と reel_snap.py(終了位置の調整)を回収(テスト7件合格)。HANDOVER に要旨を追記。reel_moments の費用約88円が台帳未計上だった"
+  "前回(12-07、commit c2ab0ed)以降の新規成果: 親ブランチ取り込み時に、別の子が同名の共有ヘルパ studio/studio/costlog.py を追加していて衝突 → 親側の版を残し、美容の版を costledger.py に改名して解決(テスト合格)。親での記録形式の統一を提案(COSTS.md)。INBOX に新しい指示なし。実写素材は未受領(intake/ に素材なし)。有料APIの呼び出し: なし(費用の追加 0円)。オーナーの手を借りた作業: 0分(実測)"
  ],
  "market_results": [],
  "finance": {
@@ -24,7 +23,8 @@
   "別AI評価の限界: n=2、欠陥3種、事後に追加した基準あり。AI同士の評価は予備評価",
   "CTAに店の連絡先が必要(別AIが指摘)。店の情報は非公開で差し込む設計が未実装",
   "動画生成(gemini-omni)の公式単価が未確認(合計の最大のずれ要因)。公式原文を取得できる環境で確認が必要",
-  "Actionsの`reelmoments`タスクは未回収(key-check.yml への追加が要る)"
+  "Actionsの`reelmoments`タスクは未回収(key-check.yml への追加が要る)",
+  "費用の記録ヘルパが2系統(共有 costlog.py と美容の costledger.py)。親での統一が望ましい"
  ],
  "failures_and_fixes": [
   "失敗: 見本のテロップがシーン切り替わりに食い込んでいた(自分の作成ミス、機械チェックにも規則がなかった)→別AIが発見→修正し機械チェックに追加",
@@ -38,7 +38,7 @@
  "next_actions": [
   "costs.csv を親の請求側の記録と突き合わせ(親が12-08朝に照合)",
   "公式単価(gemini-omni動画・3.1-flash-image・3.8-flash)の確認",
-  "有料API呼び出しの全スクリプトに costlog.append を組み込む(reel_eval から)",
+  "有料API呼び出しの全スクリプトに costledger.append を組み込む(reel_eval から)",
   "素材が来たら run_job で所要時間を自動計測し、確認分・手戻りを実測ログに記入",
   "12-08の判断は ONE_PAGER.md の条件に沿う",
   "別AI評価を、他の欠陥種・他の素材で、事前登録した基準で再実施"

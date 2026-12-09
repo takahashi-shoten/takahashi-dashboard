@@ -1,9 +1,9 @@
 name: yt-revise-produce
-# E1 v2 / E4 を、Claude(検索つき)+Gemini のQAで指摘に沿って修正→再確認(最大2回)し、Geminiで音声・画像を再生成する。公開しない。自ブランチへのpushで1回動く。
+# E1 v2 / E4 を、Claude(検索つき)+Gemini のQAで指摘に沿って修正→再確認(最大2回)し、Geminiで音声・画像を再生成する。公開しない。トリガーファイル `.github/triggers/yt-revise-produce` を変更してpushすると1回動く(2026-12-07〜: ワークフロー自体の編集では動かない=費用の事故防止)。
 on:
   push:
     branches: [claude/youtube-quiet-work]
-    paths: [".github/workflows/yt-revise-produce.yml"]
+    paths: [".github/triggers/yt-revise-produce"]
 permissions:
   contents: write
 jobs:
@@ -19,6 +19,8 @@ jobs:
       GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
     steps:
       - uses: actions/checkout@v4
+      - name: Ledger baseline (PROTOCOL 9c)
+        run: echo "LEDGER_N=$(wc -l < docs/projects/youtube_quiet/costs.csv)" >> "$GITHUB_ENV"
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -45,3 +47,18 @@ jobs:
           git init -q -b claude/youtube-${{ matrix.item }}-rev && git config user.name ytr-bot && git config user.email ytr-bot@users.noreply.github.com
           git remote add origin "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"
           git add -A && git commit -qm "${{ matrix.item }} revised $(date -u +%FT%TZ)" && git push -q --force origin HEAD:claude/youtube-${{ matrix.item }}-rev
+      - name: Push cost ledger rows (PROTOCOL 9c)
+        if: always()
+        run: |
+          f=docs/projects/youtube_quiet/costs.csv
+          tail -n +$(( LEDGER_N + 1 )) "$f" > /tmp/newrows.csv || true
+          if [ -s /tmp/newrows.csv ]; then
+            git config user.name ytr-bot; git config user.email ytr-bot@users.noreply.github.com
+            for i in 1 2 3 4; do
+              git fetch -q origin claude/youtube-quiet-work
+              git checkout -q -f -B ledger FETCH_HEAD
+              cat /tmp/newrows.csv >> "$f"
+              git add "$f" && git commit -q -m "cost ledger rows (${{ github.workflow }} run ${{ github.run_id }})"
+              git push -q origin ledger:claude/youtube-quiet-work && break || sleep 6
+            done
+          fi

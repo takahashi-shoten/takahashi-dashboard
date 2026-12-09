@@ -1,19 +1,22 @@
 {
  "project": "youtube_quiet",
- "updated_at": "2026-12-07T15:00:00+09:00",
+ "updated_at": "2026-12-07T19:00:00+09:00",
  "report_by": "session_youtube_quiet(作業ブランチ claude/youtube-quiet-work)",
  "progress": "E1・E4の最終版動画は公開承認待ち。E1サムネ v7(T1〜T3)提出済みでオーナーの選択待ち。公開0本・収益0円(実測)。新しい指示なし(D-005まで実施済み)。",
  "achievements_since_last": [
   "前回報告(12-06)から新規の成果なし。親ブランチ取り込み済み、新しい指示なし",
   "E1サムネv8: オーナー案A/B/Cの文言でT3構成の3案を作成(同サイズ)。台本照合: A適合、B条件付き、C不適合(『語られなかった史実』を台本は示さない)。thumb_check 3案合格、占有 44.6/50.6/49.2%。THUMBNAIL_E1_v8.md",
-  "E1台本v4: 冒頭を『語られなかった部分』に早く触れる形へ差し替え→Geminiで音声・画像を再生成(約22.5分、画像104枚)。Claude QAは残高不足で未実施、Gemini単独QAはpass(感度不足のため独立確認ではない)。サムネは案C。PUBLISH_PACKAGE.md更新。推定費用 約$5.5(約830円)"
+  "E1台本v4: 冒頭を『語られなかった部分』に早く触れる形へ差し替え→Geminiで音声・画像を再生成(約22.5分、画像104枚)。Claude QAは残高不足で未実施、Gemini単独QAはpass(感度不足のため独立確認ではない)。サムネは案C。PUBLISH_PACKAGE.md更新。推定費用 約$5.5(約830円)",
+  "費用台帳を再集計(PROTOCOL 9c): costs.csv 111行、推定約8,060円+未特定(最大約1,200円・仮定)。自動追記の仕組みは未実装。新規生成は凍結",
+  "PROTOCOL 9c実装: 呼び出しごとの台帳追記(全Gemini/Claude)、単価の根拠URL・日付付き登録、生成前見積もり(>200円は先に台帳へ)、日次/月次上限の強制、Actionsの行の持ち帰り、実行トリガーの分離。模擬テスト通過(187件)。実動作は未確認。新規生成なし・費用0円"
  ],
  "market_results": [],
  "finance": {
   "revenue_jpy": 0,
-  "cost_jpy": null,
-  "profit_jpy": 0,
-  "basis": "推定(各report.jsonの画像usd合計 約$41〜46 + Claude QA約$2.1、150円/ドル)で約6,200〜7,400円。YouTube月5,000円上限を超えている可能性。実際の請求額は未確認。以前の『追加費用0円』の記載は誤り(画像生成費を含めていなかった)"
+  "cost_jpy": 8064,
+  "cost_jpy_upper_with_unidentified": 9069,
+  "profit_jpy": -8064,
+  "basis": "台帳(docs/projects/youtube_quiet/costs.csv, 111行)の jpy_low 合計=8,064円(確かな分+推定)、jpy_high 合計=9,069円(未特定を上限の仮定で加算)。単価は pricing.py(公式は検索結果で一部確認、他は上限の仮定)。実請求とは未照合。月5,000円上限を超過"
  },
  "technical_issues": [
   "Claude QAは毎回新しい指摘を出し、passに到達しない(基準を『誤りなし・未確認の列挙』とした)。一次史料の原文照合は環境の制約で未達",

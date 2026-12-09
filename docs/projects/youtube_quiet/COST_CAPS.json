@@ -1,0 +1,5 @@
+{
+ "monthly_jpy": 5000,
+ "daily_jpy": 1000,
+ "note": "月5,000円=オーナー承認(12-01)。日次=月上限の1/5(PROTOCOL 9c)。超過時は COST_OVERRIDE_APPROVED=1(オーナー承認時のみ)"
+}

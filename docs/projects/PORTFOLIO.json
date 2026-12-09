@@ -1,12 +1,12 @@
 {
- "generated_at": "2026-12-07T17:13:46.946217+09:00",
+ "generated_at": "2026-12-09T17:35:47.842298+09:00",
  "rows": [
   {
    "id": "parent",
    "name": "親(経営本部)",
    "branch": "claude/epic-albattani-qohzgb",
    "session_id": "session_015qHeR9Q4m51cJjY5VjP8x1",
-   "state": "OK",
+   "state": "STALE",
    "problems": [],
    "status": {
     "project": "parent",
@@ -61,11 +61,11 @@
    "name": "需要研究(世界の購買需要×AI)",
    "branch": "claude/demand-research",
    "session_id": "session_015qHeRB2rcPoj1DvZaowMEq",
-   "state": "OK",
+   "state": "STALE",
    "problems": [],
    "status": {
     "project": "global_demand",
-    "updated_at": "2026-12-07T09:30:00+09:00",
+    "updated_at": "2026-12-07T17:40:00+09:00",
     "report_by": "session_015qHeRB2rcPoj1DvZaowMEq",
     "progress": "C-12: ココナラに公開済み(service_id 4553440。公開ページを D0=2026-12-03 18:25 JST 以降、8回取得して存在を確認=実測。公開時刻18:19はオーナー・親の画面確認で、当方は未確認)。D4時点 販売0・お気に入り0・評価なし。判定日 12-17。C-25: 需要実測・A/B・感情カード・設計案(条件付き)。C-12 SNS集客設計は承認前。セルフ版の法務確認は一部未確認。",
     "achievements_since_last": [
@@ -79,7 +79,9 @@
      "C-12 公開(D0=12-03)。公開ページ定期取得(c12_listing_watch.py・workflow)と記録方法(オーナーはスクショ5回のみ、購入時の分/件は当方が推定)を準備",
      "C-12 公開ページ取得の開始(D0・D1の2点。c12_listing_series.csv)。お気に入り列の取得を修正",
      "C-12 集客設計(C12_acquisition_design.md): 競合(志望理由書添削)12出品の実測(上位487件¥8,500〜・434件¥3,000〜)、各SNS規約の取得(X自動化=403、ココナラ=ボット確認で取得不可→未確認、TikTok=非商用の記載、YouTube=AI開示)、投稿案・計測・オーナー作業・12-10の判断基準案",
-     "C-12 サムネv2(中央の安全領域)、集客設計(SNS。C12_acquisition_design.md)を作成。規約はココナラ・X自動化が取得不可で未確認"
+     "C-12 サムネv2(中央の安全領域)、集客設計(SNS。C12_acquisition_design.md)を作成。規約はココナラ・X自動化が取得不可で未確認",
+     "費用の再集計(PROTOCOL 9c): Gemini API呼び出しは3回のみと実行履歴で確認、costs.csv・COSTS.md・costlog.py を作成、STATUSの費用を台帳合計(推定上限93円)に訂正",
+     "C-12 受注手順 C12_ORDER_RUNBOOK.md(1ページ: 手順・分・確認事項チェックリスト・個人情報の扱い)、listing watch に販売・評価・お気に入り増加の印(c12_ALERT.json)を追加(動作は無変化の取得で正常終了を確認、増加時の発火は未観測)"
     ],
     "market_results": {
      "c12_service_id": 4553440,
@@ -92,9 +94,10 @@
     },
     "finance": {
      "revenue_jpy": 0,
-     "cost_jpy": 50,
-     "profit_jpy": -50,
-     "basis": "推定(上限)。API費は C-12 の測定のみ。以後の取得は Actions・公開ページで0円。実請求は未確認。研究API上限2,000円の内数"
+     "cost_jpy": 94,
+     "profit_jpy": -94,
+     "basis": "推定(上限)。台帳 costs.csv の合計: Gemini API 3回(トークン数は実測、単価は未確認の仮定範囲 → 下限約24円〜上限約93円)。画像・音声・動画生成は当方0回。Actions実行時間の課金は未確認。親が見つけた差(約12,021円)は当方では説明できず『未特定』(COSTS.md参照)",
+     "unidentified_note": "全体の差分は当方外の可能性。当方の3回の特定はGemini明細で可能"
     },
     "technical_issues": [
      "ワークフローはmain未登録のためworkflow_dispatchが404。自ブランチへのpush(paths指定)で起動する方式で回避",
@@ -106,7 +109,8 @@
      "Stripe公式ページのサンプル鍵文字列でGitHub push保護に遮断→取得時に鍵様文字列を伏せ字化して解決",
      "Stripe禁止業種の全文・特商法の開示条文は抜粋内に確認できず(未確認)",
      "ココナラの画像推奨サイズは公式ページが取得できず(404/403。ボット確認は回避しない)=未確認。1280×670は暫定",
-     "ココナラ購入者レビュー抜粋(スピーチ上位10出品)は取得0件(ページ形式の違い)=未取得"
+     "ココナラ購入者レビュー抜粋(スピーチ上位10出品)は取得0件(ページ形式の違い)=未取得",
+     "c12_sample.py は固定の架空例文専用で購入者の文章を入れる入口がない。購入者の文章は公開リポジトリにpushできないため、実運用の下書きはスクリプトでなくこのセッションのClaudeが書く(費用0)。2社目の確認は send_message で行い、ファイルpushはしない(親指示からの変更・理由は RUNBOOK)"
     ],
     "failures_and_fixes": [
      "候補IDの衝突(親のC-17〜C-21と当方の旧C-17)→ 当方を C-22 に改番",
@@ -123,6 +127,7 @@
      "C-24: AI正確性測定の事前登録を準備(未実行)"
     ],
     "next_actions": [
+     "オーナー(10秒、親経由): Geminiの利用明細で 11-30 07:42 UTC と 12-02 13:11〜13:21 UTC の当方3回が数十円以内かを確認(照合)",
      "オーナー(不可避・短く): ココナラの『SNSでのPR・外部誘導』の公式規則の原文を送る(または親の要約で確定)。管理画面のスクショ(D3=12-06)任意",
      "AI: 12-10(D7)に判断基準でSNS追加の要否を提示。毎日の公開ページ取得",
      "AI: 高校生のSNS統計・上位出品者プロフィール・各SNS規約の別URLを取得",
@@ -135,7 +140,7 @@
      "D-003"
     ]
    },
-   "branch_last_commit": "2026-12-07T02:36:11+00:00",
+   "branch_last_commit": "2026-12-09T05:51:30+00:00",
    "branch_last_subject": "demand-c12-watch: daily public-page observation",
    "unacked_directives": [],
    "monthly_cap_jpy": null
@@ -149,33 +154,45 @@
    "problems": [],
    "status": {
     "project": "beauty_sns",
-    "updated_at": "2026-12-07T08:44:38+09:00",
+    "updated_at": "2026-12-07T17:22:45+09:00",
     "report_by": "session_015qHeRAtiUF6hSmpjXFFQzD",
     "progress": "フェーズ1の素材なしの準備を完成(見本リールv2・キット・1枚資料・機械QA・別AI評価・承認パッケージ・所要時間の自動計測)。実写素材は未受領。市場検証は未実施(売上0・外部への提案0)",
     "achievements_since_last": [
-     "前回(12-05、commit 9e52cbc)以降の新規成果なし。INBOX に新しい指示なし(D-001・D-002・D-003・D-005は実行済み)。実写素材は未受領(intake/ に素材なし)。12-08の判断材料(ONE_PAGER.md、REEL_KIT.md、OUTREACH_PACKAGE.md、REEL_EVAL.md、HUMAN_STEPS.md)は完成済み。オーナーの手を借りた作業: 0分(実測)"
+     "PROTOCOL 9c対応: Actionsのログ(21実行)から全API呼び出しを再集計し costs.csv(46行)と COSTS.md を作成。合計 約985円[推定](従来申告 約820〜920円より増)、動画単価が未確認のため最大約3,100円。未特定3件を別欄に分離。集計スクリプト cost_backfill.py と記録ヘルパ costlog.py(テスト合格)を追加",
+     "発見・回収: 別ブランチ(festive-thompson)にあった美容の資産 reel_moments.py(見どころ選択、verify)と reel_snap.py(終了位置の調整)を回収(テスト7件合格)。HANDOVER に要旨を追記。reel_moments の費用約88円が台帳未計上だった"
     ],
     "market_results": [],
     "finance": {
      "revenue_jpy": 0,
-     "cost_jpy": 0,
-     "profit_jpy": 0,
-     "basis": "売上は実測0。今回(11-28〜12-01)の追加費用は0(読み取り・既存コードのテストのみ)。累計の美容側費用は約820〜920円[推定、docs/BUDGET_LEDGER.md、実請求は未確認]"
+     "cost_jpy": 985,
+     "profit_jpy": -985,
+     "basis": "推定(台帳 costs.csv の合計。トークン・枚数・本数は実測、円換算の単価は請求と未照合。動画の単価が未確認で、高側の感度では約3,100円)",
+     "cost_high_sensitivity_jpy": 3097,
+     "cost_unidentified": "未特定3件(キャンセルされた画像生成2回、失敗した分析1回=費用0見込み)と、Actions以外の過去の手元実行(確認不能)。親の請求差約12,021円のうち、美容子で追跡できたのは約985円(最大約3,100円)",
+     "ledger": "docs/projects/beauty_sns/costs.csv",
+     "note": "従来の申告約820〜920円は reel_moments・reel_eval の未計上で過小(+約95円)。新規の有料生成は保留中(12-07以降、有料APIの呼び出しなし)"
     },
     "technical_issues": [
      "studio 全体のpytestは収集時エラー(studio/live_test.py)と実行時間超過で全件の結果は未確認。footage_short のテスト3件のみ確認済み",
      "Instagram公式API・ココナラ規約の公式原文を、この環境から取得できない(接続不可、HTTP 000)。規約・API可否は『未確認』。取得経路の決定が必要",
      "別AI評価の限界: n=2、欠陥3種、事後に追加した基準あり。AI同士の評価は予備評価",
-     "CTAに店の連絡先が必要(別AIが指摘)。店の情報は非公開で差し込む設計が未実装"
+     "CTAに店の連絡先が必要(別AIが指摘)。店の情報は非公開で差し込む設計が未実装",
+     "動画生成(gemini-omni)の公式単価が未確認(合計の最大のずれ要因)。公式原文を取得できる環境で確認が必要",
+     "Actionsの`reelmoments`タスクは未回収(key-check.yml への追加が要る)"
     ],
     "failures_and_fixes": [
      "失敗: 見本のテロップがシーン切り替わりに食い込んでいた(自分の作成ミス、機械チェックにも規則がなかった)→別AIが発見→修正し機械チェックに追加",
-     "失敗: 事前登録したD4の検出基準が判別力なし(CTAの予約文言も陽性)→事後基準を併記し、次回は事前登録し直す"
+     "失敗: 事前登録したD4の検出基準が判別力なし(CTAの予約文言も陽性)→事後基準を併記し、次回は事前登録し直す",
+     "失敗: 費用の過小申告(従来約820〜920円。reel_moments等が未計上、動画の単価は未検証のまま)→再集計し、未確認の単価と感度を明記",
+     "失敗: 前任の美容セッションの資産(別ブランチ)を引き継げていなかった→回収"
     ],
     "in_progress": [
      "最初の実写素材の到着待ち"
     ],
     "next_actions": [
+     "costs.csv を親の請求側の記録と突き合わせ(親が12-08朝に照合)",
+     "公式単価(gemini-omni動画・3.1-flash-image・3.8-flash)の確認",
+     "有料API呼び出しの全スクリプトに costlog.append を組み込む(reel_eval から)",
      "素材が来たら run_job で所要時間を自動計測し、確認分・手戻りを実測ログに記入",
      "12-08の判断は ONE_PAGER.md の条件に沿う",
      "別AI評価を、他の欠陥種・他の素材で、事前登録した基準で再実施"
@@ -187,11 +204,12 @@
      "D-001",
      "D-002",
      "D-003",
-     "D-005"
+     "D-005",
+     "PROTOCOL-9c"
     ]
    },
-   "branch_last_commit": "2026-12-06T23:44:38+00:00",
-   "branch_last_subject": "beauty_sns: daily STATUS update",
+   "branch_last_commit": "2026-12-07T08:22:48+00:00",
+   "branch_last_subject": "beauty_sns: re-aggregated API costs from Actions logs (costs.csv, COSTS.md), cos",
    "unacked_directives": [],
    "monthly_cap_jpy": null
   },
@@ -200,24 +218,27 @@
    "name": "YouTube『静かなる逆転劇』",
    "branch": "claude/youtube-quiet-work",
    "session_id": "session_015qHeRAhEQ9wmBBdQBeqZRq",
-   "state": "OK",
+   "state": "STALE",
    "problems": [],
    "status": {
     "project": "youtube_quiet",
-    "updated_at": "2026-12-07T15:00:00+09:00",
+    "updated_at": "2026-12-07T19:00:00+09:00",
     "report_by": "session_youtube_quiet(作業ブランチ claude/youtube-quiet-work)",
     "progress": "E1・E4の最終版動画は公開承認待ち。E1サムネ v7(T1〜T3)提出済みでオーナーの選択待ち。公開0本・収益0円(実測)。新しい指示なし(D-005まで実施済み)。",
     "achievements_since_last": [
      "前回報告(12-06)から新規の成果なし。親ブランチ取り込み済み、新しい指示なし",
      "E1サムネv8: オーナー案A/B/Cの文言でT3構成の3案を作成(同サイズ)。台本照合: A適合、B条件付き、C不適合(『語られなかった史実』を台本は示さない)。thumb_check 3案合格、占有 44.6/50.6/49.2%。THUMBNAIL_E1_v8.md",
-     "E1台本v4: 冒頭を『語られなかった部分』に早く触れる形へ差し替え→Geminiで音声・画像を再生成(約22.5分、画像104枚)。Claude QAは残高不足で未実施、Gemini単独QAはpass(感度不足のため独立確認ではない)。サムネは案C。PUBLISH_PACKAGE.md更新。推定費用 約$5.5(約830円)"
+     "E1台本v4: 冒頭を『語られなかった部分』に早く触れる形へ差し替え→Geminiで音声・画像を再生成(約22.5分、画像104枚)。Claude QAは残高不足で未実施、Gemini単独QAはpass(感度不足のため独立確認ではない)。サムネは案C。PUBLISH_PACKAGE.md更新。推定費用 約$5.5(約830円)",
+     "費用台帳を再集計(PROTOCOL 9c): costs.csv 111行、推定約8,060円+未特定(最大約1,200円・仮定)。自動追記の仕組みは未実装。新規生成は凍結",
+     "PROTOCOL 9c実装: 呼び出しごとの台帳追記(全Gemini/Claude)、単価の根拠URL・日付付き登録、生成前見積もり(>200円は先に台帳へ)、日次/月次上限の強制、Actionsの行の持ち帰り、実行トリガーの分離。模擬テスト通過(187件)。実動作は未確認。新規生成なし・費用0円"
     ],
     "market_results": [],
     "finance": {
      "revenue_jpy": 0,
-     "cost_jpy": null,
-     "profit_jpy": 0,
-     "basis": "推定(各report.jsonの画像usd合計 約$41〜46 + Claude QA約$2.1、150円/ドル)で約6,200〜7,400円。YouTube月5,000円上限を超えている可能性。実際の請求額は未確認。以前の『追加費用0円』の記載は誤り(画像生成費を含めていなかった)"
+     "cost_jpy": 8064,
+     "cost_jpy_upper_with_unidentified": 9069,
+     "profit_jpy": -8064,
+     "basis": "台帳(docs/projects/youtube_quiet/costs.csv, 111行)の jpy_low 合計=8,064円(確かな分+推定)、jpy_high 合計=9,069円(未特定を上限の仮定で加算)。単価は pricing.py(公式は検索結果で一部確認、他は上限の仮定)。実請求とは未照合。月5,000円上限を超過"
     },
     "technical_issues": [
      "Claude QAは毎回新しい指摘を出し、passに到達しない(基準を『誤りなし・未確認の列挙』とした)。一次史料の原文照合は環境の制約で未達",
@@ -248,8 +269,8 @@
      "D-005"
     ]
    },
-   "branch_last_commit": "2026-12-07T01:57:46+00:00",
-   "branch_last_subject": "youtube_quiet: E1 v4(冒頭差し替え)の承認パッケージ更新と費用の警告",
+   "branch_last_commit": "2026-12-07T08:26:24+00:00",
+   "branch_last_subject": "youtube_quiet: 承認パッケージ・STATUSの費用を台帳値に更新",
    "unacked_directives": [],
    "monthly_cap_jpy": 5000
   },
@@ -258,7 +279,7 @@
    "name": "3D地理・データ可視化事業(仮)",
    "branch": "claude/geo3d-main",
    "session_id": "session_015qHeR7M1QQ3dRZu39NygGy",
-   "state": "OK",
+   "state": "STALE",
    "problems": [],
    "status": {
     "project": "geo3d",
@@ -319,40 +340,47 @@
    "name": "AI占い収益化事業",
    "branch": "claude/fortune-ops",
    "session_id": "session_015qHeRBBosA6VfVKaV6LrKq",
-   "state": "OK",
+   "state": "STALE",
    "problems": [],
    "status": {
     "project": "fortune_ai",
-    "updated_at": "2026-12-07T08:54:09+09:00",
+    "updated_at": "2026-12-07T17:21:05+09:00",
     "report_by": "session_015qHeRBBosA6VfVKaV6LrKq",
-    "progress": "定期連絡のみ。前回(12-05)以降の新しい成果なし、新しい指示なし(D-001〜D-005確認済み)。親の指示どおり、商品づくり・AI採点は12-10まで停止中。親ブランチとのマージで知識DBが衝突したため、親側の版を採用し、当方の知識2件を#33・#34として入れ直した(親は#30〜32をサムネ関連に使用)。実測済み: 個別レポート試作(内部評価・購入意向0/6)、購入理由の分類(レビュー170件)。未確認: 無料AIとの比較の直接証拠、Gemini APIキーの枠、ココナラの最低価格・手数料・占い/生成AIの扱い。売上0円。",
-    "achievements_since_last": [],
+    "progress": "親の指示(12-07・PROTOCOL 9c)に従い、全API呼び出しを再集計し、費用台帳 costs.csv を作成。Gemini 7実行(Actions。実行一覧と記録フォルダが7対7で一致)、入力458,347/出力18,671/思考92,041トークン(実測)、円は単価未確認のため推定の区間: 低62/中84/高337円。画像・音声・動画の生成なし。当方の呼び出しでは、全体の約12,021円と申告150円の差は説明できない(高い仮定でも337円)。新規の有料生成は保留(ワークフローの自動起動を停止)。以後、呼び出しごとに台帳へ追記する。売上0円。",
+    "achievements_since_last": [
+     "費用台帳 docs/projects/fortune_ai/costs.csv(7実行、トークン=実測、円=推定の低/中/高)と、再集計スクリプト fortune_research/costs_rollup.py",
+     "呼び出しごとの台帳追記を実装(studio/studio/fortune_costs.py → eval/personalスクリプトが api_calls.csv に追記)。有料の2ワークフローの自動起動を停止(保留)",
+     "親ブランチの取り込みで衝突した知識DB・台帳・PROTOCOL・PORTFOLIOを解決(親の版を採用し、当方の知識#33/#34と台帳行を入れ直し)"
+    ],
     "market_results": [],
     "finance": {
      "revenue_jpy": 0,
-     "cost_jpy": 100,
-     "profit_jpy": -100,
-     "basis": "推定: 累計のGemini利用が数十円〜100円程度(トークン実測、単価は仮定。実請求は未確認)。売上なし。月3,000円の内数"
+     "cost_jpy": 84,
+     "profit_jpy": -84,
+     "basis": "台帳(costs.csv)の合計。トークンは実測、円は推定(単価の仮定の区間: 低62〜高337円、中84円)。未特定の費用: 当方のログにない呼び出しは確認されていない(0件)。実請求との照合は未実施(親がGemini残高と照合)。売上なし"
     },
     "technical_issues": [
      "九星(kyusei_honmei)の単体テストは、私が式から導いた値の自己参照で、独立した既知値による検算は未確認(商品v1〜v4は九星を使っていない)",
      "四柱推命の日柱は23時台の扱いに流派差。水星逆行の日付は1〜2日ずれ得る",
      "ココナラのガイド本文はJavaScript描画で取得できない(最低価格・出品手数料は画面での確認が必要)",
-     "知識DB(バイナリ)は親と当方が同時に更新すると衝突する。今回は親側を採用し、当方の追加を入れ直して解決(再発しうる: 知識の追加は親ブランチ側に集約するか、追加後すぐpushするのが安全)"
+     "知識DB(バイナリ)は親と当方が同時に更新すると衝突する。今回は親側を採用し、当方の追加を入れ直して解決(再発しうる: 知識の追加は親ブランチ側に集約するか、追加後すぐpushするのが安全)",
+     "親ブランチ取り込み時に、知識DB(バイナリ)・台帳・PROTOCOL・PORTFOLIOが衝突。親の版を採用して解決。親のPROTOCOL.md(取り込み前の版)に衝突マーカー行が含まれていた形跡(現在の親ブランチは清浄)"
     ],
     "failures_and_fixes": [
      "個別レポートの不具合(評価者の指摘で発見): 月別提案が関心テーマに沿わない/お金の読みに金星の愛情文/太陽の読みが断片→テーマ別の提案・お金用の金星文・文の完結に修正",
      "月星座が出生時刻不明で当日中に変わる場合の断定→候補を併記し、解説文も確定させない入力に修正",
      "自動点検が『太陽星座を1番目』の数字1を誤検出→許可",
      "最初のコミットに誤ってpyswisseph(AGPL)のtarballを含めていた→リポジトリから削除(履歴には残る。使用はしていない)",
-     "評価で『最適化→過学習』の恐れ: 同じ評価者・人物像を再利用していることを事前登録に明記"
+     "評価で『最適化→過学習』の恐れ: 同じ評価者・人物像を再利用していることを事前登録に明記",
+     "費用の過少申告の恐れ: 台帳なしに『数十円』と推定で申告していた→全呼び出しをトークン実測から再集計し、台帳と区間表示に置換(PROTOCOL 9c)"
     ],
     "in_progress": [
-     "12-10のC-12 D7結果待ち(市場テストの実施可否の判断材料)"
+     "12-10のC-12 D7結果待ち。費用の照合が済むまで、新規の有料生成は保留"
     ],
     "next_actions": [
-     "12-10: C-12 D7を見て、MARKET_TEST_PLANの実施可否を判断。実施する場合の依頼は1回(承認・ココナラ投稿・画面で最低価格/手数料/PDF納品可否/生成AI注意書き確認・Gemini APIキーの枠・オーナーを前面に出すか)",
-     "H4(AIによる継続的な傾聴)の販売経路の規約を公式原文で確認(調査のみ。成果物の前に既存知識を引く=D-005)"
+     "親がGemini残高と当方の台帳(中84円)を照合した結果を受け取る。差が10%超なら原因が分かるまで新規生成を止める(9c⑤)",
+     "12-10: C-12 D7を見て、市場テストの実施可否を判断(依頼は1回)",
+     "有料生成を再開する場合は、実行前に見積もり(枚数/トークン×単価)を台帳に書く"
     ],
     "approvals_needed": [],
     "acked_directives": [
@@ -363,13 +391,20 @@
      "D-005"
     ]
    },
-   "branch_last_commit": "2026-12-06T23:54:09+00:00",
-   "branch_last_subject": "fortune: daily status (no new directives; knowledge DB merge resolved)",
+   "branch_last_commit": "2026-12-07T08:21:06+00:00",
+   "branch_last_subject": "fortune: cost ledger (costs.csv), per-call logging, paid auto-runs on hold, stat",
    "unacked_directives": [],
    "monthly_cap_jpy": null
   }
  ],
- "alerts": [],
+ "alerts": [
+  "parent: STALE ",
+  "global_demand: STALE ",
+  "youtube_quiet: STALE ",
+  "geo3d: STALE ",
+  "fortune_ai: STALE ",
+  "youtube_quiet: cost 8064 exceeds its cap 5000"
+ ],
  "approvals": [
   [
    "parent",
@@ -408,5 +443,5 @@
    "【初回公開の承認とチャンネル作成(1回で約20分、推定)】H1新チャンネル作成/H2電話確認/H3 OAuth同意/H4動画を見て可否。詳細: APPROVAL_PACKAGE_G1.md / _G2.md。動画の閲覧手段(Actions成果物をPCでDL)は親が承認時に1回で依頼"
   ]
  ],
- "total_cost_jpy": 1059
+ "total_cost_jpy": 10136
 }

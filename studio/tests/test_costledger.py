@@ -1,4 +1,4 @@
-from studio import costlog
+from studio import costledger as costlog
 
 
 def test_append_and_totals(tmp_path):

@@ -12,7 +12,7 @@ import sys
 import zipfile
 from pathlib import Path
 
-from .costlog import COLUMNS, USD_JPY
+from .costledger import COLUMNS, USD_JPY
 
 RUNS = {  # run_id -> (date, module, model)
     "45810199498": ("2026-11-26T11:23", "kitsuke_scene", "gemini-3.1-flash-image"), "45812746214": ("2026-11-26T11:40", "kitsuke_scene", "gemini-3.1-flash-image"),
