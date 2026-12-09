@@ -1,4 +1,4 @@
-"""C-12 improvement diagnosis: top search results (same keywords buyers use) vs our listing. PUBLIC pages only, 3s spacing, no logins.
+"""(v2: also records our position within the first search page) C-12 improvement diagnosis: top search results (same keywords buyers use) vs our listing. PUBLIC pages only, 3s spacing, no logins.
 Stores facts + short text snippets (not full copies) and image stats (no third-party images are committed).
 Usage: python3 improve_probe.py OUTDIR OWN_ID"""
 import html, io, json, os, re, subprocess, sys, time, urllib.parse, urllib.request
@@ -14,9 +14,14 @@ def text(b): return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", re
 def n(s): return int(s.replace(",", "")) if s else None
 KW = ["志望理由書 添削", "面接 添削", "ES 添削"]
 ranked = {}
+own_pos = {}
+n_found = {}
 for kw in KW:
     st, b = get("https://coconala.com/search?keyword=" + urllib.parse.quote(kw)); time.sleep(3)
-    ids = list(dict.fromkeys(re.findall(r"/services/(\d{5,9})", b)))[:10]
+    full = list(dict.fromkeys(re.findall(r"/services/(\d{5,9})", b)))
+    own_pos[kw] = (full.index(OWN) + 1) if OWN in full else None
+    n_found[kw] = len(full)
+    ids = full[:10]
     ranked[kw] = ids
 ids_all = list(dict.fromkeys([OWN] + [i for v in ranked.values() for i in v]))
 try:
@@ -60,5 +65,5 @@ for i in ids_all:
             except Exception as e:
                 d["img_err"] = str(e)[:80]
     res.append(d)
-json.dump({"ranked": ranked, "own": OWN, "ocr": ocr_ok, "listings": res}, open(f"{OUT}/improve.json", "w"), ensure_ascii=False, indent=1)
+json.dump({"own_rank_in_first_page": own_pos, "ids_found_per_keyword": n_found, "ranked": ranked, "own": OWN, "ocr": ocr_ok, "listings": res}, open(f"{OUT}/improve.json", "w"), ensure_ascii=False, indent=1)
 print(len(res), ocr_ok)
