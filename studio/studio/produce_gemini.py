@@ -45,6 +45,10 @@ def main(argv=None):
     for u in getattr(vp, "usage", []):
         ledger.record_usage(con, pid, "voice", "gemini", getattr(vp, "model", "tts"), u["input_tokens"], u["output_tokens"])
     print("narration seconds:", round(sum(durations.values()), 1), flush=True)
+    if os.environ.get("COST_LEDGER") or os.environ.get("GITHUB_ACTIONS") == "true":     # PROTOCOL 9c: estimate before the expensive step; >200 JPY is written to the ledger first, caps enforced
+        from . import cost_guard
+        proj = cost_guard.preflight("画像生成 %s 枚(%s)" % (len(sb["beats"]), src.name), "gemini-3.1-flash-image", 0, 0, images=len(sb["beats"]))
+        print("estimated image cost (upper bound, JPY):", round(proj), flush=True)
     ip = visuals.HybridImage(style=style, max_share=0.3)
     paths = storyboard.render_beats(out, ip)
     print("images:", len(paths), flush=True)
