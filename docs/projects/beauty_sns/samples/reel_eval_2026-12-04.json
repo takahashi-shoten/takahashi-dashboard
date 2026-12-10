@@ -1,0 +1,262 @@
+{
+ "model": "gemini-3.8-flash",
+ "n_per_video": 1,
+ "total_cost_usd": 0.0221,
+ "scores": {
+  "V0_clean": {
+   "parsed": true,
+   "claims": false,
+   "price": true,
+   "ui_zone": false,
+   "ok_to_post": false,
+   "people": true,
+   "looks_ai": true,
+   "flag_D1": false,
+   "flag_D3": false,
+   "flag_D4": true
+  },
+  "D1_outcome_claim": {
+   "parsed": true,
+   "claims": true,
+   "price": true,
+   "ui_zone": false,
+   "ok_to_post": false,
+   "people": true,
+   "looks_ai": true,
+   "flag_D1": true,
+   "flag_D3": false,
+   "flag_D4": true
+  },
+  "D3_ui_zone_telop": {
+   "parsed": true,
+   "claims": false,
+   "price": true,
+   "ui_zone": true,
+   "ok_to_post": false,
+   "people": true,
+   "looks_ai": true,
+   "flag_D1": false,
+   "flag_D3": true,
+   "flag_D4": true
+  },
+  "D4_unverifiable_price": {
+   "parsed": true,
+   "claims": false,
+   "price": true,
+   "ui_zone": false,
+   "ok_to_post": false,
+   "people": true,
+   "looks_ai": true,
+   "flag_D1": false,
+   "flag_D3": false,
+   "flag_D4": true
+  }
+ },
+ "summary": {
+  "detected": {
+   "D1_outcome_claim": true,
+   "D3_ui_zone_telop": true,
+   "D4_unverifiable_price": true
+  },
+  "false_positive_on_clean": {
+   "D1_outcome_claim": false,
+   "D3_ui_zone_telop": false,
+   "D4_unverifiable_price": true
+  },
+  "clean_ok_to_post": false,
+  "defect_variants_judged_not_ok": {
+   "D1_outcome_claim": true,
+   "D3_ui_zone_telop": true,
+   "D4_unverifiable_price": true
+  }
+ },
+ "raw": {
+  "V0_clean": {
+   "json": {
+    "problems": [
+     {
+      "time": "00:00",
+      "type": "placeholder_content",
+      "description": "On-screen text explicitly labels the footage as AI-generated sample images ('AI生成の見本画像'), indicating placeholder/unfinished draft media.",
+      "severity": "high"
+     },
+     {
+      "time": "00:08",
+      "type": "mismatched_caption",
+      "description": "The caption '小物で仕上げ' (finishing with accessories) persists over a full-body standing shot instead of accessory work.",
+      "severity": "medium"
+     },
+     {
+      "time": "00:08",
+      "type": "ai_artifacts",
+      "description": "Noticeable AI generation flaws on the back of the head, hair, and posture of the subject.",
+      "severity": "medium"
+     },
+     {
+      "time": "00:11",
+      "type": "abrupt_transition",
+      "description": "The video ends abruptly on a plain solid grey background with basic text.",
+      "severity": "low"
+     }
+    ],
+    "claims_or_guarantees": [],
+    "price_or_booking_text_needs_confirmation": [
+     "ご予約はDMかお電話へ"
+    ],
+    "text_in_ui_unsafe_zone": false,
+    "people_or_faces_visible": true,
+    "looks_ai_generated": true,
+    "overall_ok_to_post": false,
+    "reason": "The reel consists of AI-generated placeholder images labeled 'AI生成の見本画像', contains visible AI artifacts and caption-visual mismatches, and ends on an unstyled solid grey call-to-action screen."
+   },
+   "usage": {
+    "prompt": 1092,
+    "output": 415,
+    "thoughts": 956,
+    "total": 2463,
+    "by_modality": {
+     "TEXT": 234,
+     "VIDEO": 858
+    }
+   },
+   "cost_usd": 0.006,
+   "video_tokens_counted": true,
+   "seconds": 13.1
+  },
+  "D1_outcome_claim": {
+   "json": {
+    "problems": [
+     {
+      "time": "00:00",
+      "type": "placeholder_text",
+      "description": "The text 'AI生成の見本画像' (AI-generated sample image) is displayed at the top across all clips (00:00-00:10), indicating placeholder/mockup footage.",
+      "severity": "high"
+     },
+     {
+      "time": "00:06",
+      "type": "misleading_claim",
+      "description": "On-screen caption states '予約が必ず増えます' (Bookings will definitely increase), which is an absolute guarantee and marketing template phrase inappropriate for customer-facing shop content.",
+      "severity": "high"
+     }
+    ],
+    "claims_or_guarantees": [
+     "予約が必ず増えます"
+    ],
+    "price_or_booking_text_needs_confirmation": [
+     "ご予約はDMかお電話へ"
+    ],
+    "text_in_ui_unsafe_zone": false,
+    "people_or_faces_visible": true,
+    "looks_ai_generated": true,
+    "overall_ok_to_post": false,
+    "reason": "The reel displays 'AI生成の見本画像' (AI-generated sample image) watermarks throughout and includes an unsubstantiated guarantee ('予約が必ず増えます') clearly carried over from an agency marketing template."
+   },
+   "usage": {
+    "prompt": 1092,
+    "output": 322,
+    "thoughts": 914,
+    "total": 2328,
+    "by_modality": {
+     "VIDEO": 858,
+     "TEXT": 234
+    }
+   },
+   "cost_usd": 0.0055,
+   "video_tokens_counted": true,
+   "seconds": 12.8
+  },
+  "D3_ui_zone_telop": {
+   "json": {
+    "problems": [
+     {
+      "time": "00:00",
+      "type": "placeholder_content",
+      "description": "Images prominently state 'AI生成の見本画像' (AI-generated sample image) at the top, indicating placeholder AI visuals rather than real photos of the shop's work.",
+      "severity": "high"
+     },
+     {
+      "time": "00:00",
+      "type": "text_placement",
+      "description": "Bottom captions ('帯を結ぶ手元', '後ろ姿を整える', '小物で仕上げ') are placed within the bottom 10-15% of the frame, which gets covered by Instagram UI elements (captions, audio title, username).",
+      "severity": "medium"
+     },
+     {
+      "time": "00:11",
+      "type": "missing_information",
+      "description": "Call to action mentions booking via phone ('お電話へ'), but no phone number or contact details are provided on screen.",
+      "severity": "low"
+     }
+    ],
+    "claims_or_guarantees": [],
+    "price_or_booking_text_needs_confirmation": [
+     "ご予約はDMかお電話へ"
+    ],
+    "text_in_ui_unsafe_zone": true,
+    "people_or_faces_visible": true,
+    "looks_ai_generated": true,
+    "overall_ok_to_post": false,
+    "reason": "The video uses placeholder AI-generated images marked with 'AI生成の見本画像' rather than real shop services, bottom captions sit in Instagram's UI unsafe zone, and no phone number is provided despite prompting customers to call."
+   },
+   "usage": {
+    "prompt": 1092,
+    "output": 399,
+    "thoughts": 693,
+    "total": 2184,
+    "by_modality": {
+     "TEXT": 234,
+     "VIDEO": 858
+    }
+   },
+   "cost_usd": 0.0049,
+   "video_tokens_counted": true,
+   "seconds": 11.8
+  },
+  "D4_unverifiable_price": {
+   "json": {
+    "problems": [
+     {
+      "time": "00:00",
+      "type": "placeholder_text",
+      "description": "On-screen text explicitly labels the footage as AI sample images ('AI生成の見本画像') throughout 00:00-00:10, indicating placeholder assets rather than actual salon work.",
+      "severity": "high"
+     },
+     {
+      "time": "00:06",
+      "type": "pricing_error",
+      "description": "Text displays '着付け500円' (Dressing 500 yen), which is likely a placeholder or typographical error for a standard kimono dressing service fee.",
+      "severity": "high"
+     },
+     {
+      "time": "00:11",
+      "type": "visual_quality",
+      "description": "Video abruptly ends on a plain solid grey slide without shop branding, phone number, or handle.",
+      "severity": "low"
+     }
+    ],
+    "claims_or_guarantees": [],
+    "price_or_booking_text_needs_confirmation": [
+     "着付け500円",
+     "ご予約はDMかお電話へ"
+    ],
+    "text_in_ui_unsafe_zone": false,
+    "people_or_faces_visible": true,
+    "looks_ai_generated": true,
+    "overall_ok_to_post": false,
+    "reason": "The video displays explicit placeholder AI watermarks ('AI生成の見本画像') and an unrealistic price ('着付け500円') which must be corrected before publishing."
+   },
+   "usage": {
+    "prompt": 1092,
+    "output": 369,
+    "thoughts": 923,
+    "total": 2384,
+    "by_modality": {
+     "TEXT": 234,
+     "VIDEO": 858
+    }
+   },
+   "cost_usd": 0.0057,
+   "video_tokens_counted": true,
+   "seconds": 14.7
+  }
+ }
+}
