@@ -39,3 +39,6 @@ timestamp_utc,project,provider,model,purpose,run_id,input_tokens,output_tokens_i
 2026-12-10T15:18:44Z,geo3d,gemini,gemini-3.8-flash,,,106513,3631,0,0,6.15,tokens=measured; price=assumed_upper,https://ai.google.dev/gemini-api/docs/pricing
 2026-12-10T15:19:40Z,geo3d,gemini,gemini-3.8-flash,,,82844,3722,0,0,5.12,tokens=measured; price=assumed_upper,https://ai.google.dev/gemini-api/docs/pricing
 2026-12-10T15:20:31Z,geo3d,gemini,gemini-3.8-flash,,,123157,3345,0,0,6.8,tokens=measured; price=assumed_upper,https://ai.google.dev/gemini-api/docs/pricing
+2026-12-10T23:55:10Z,geo3d,gemini,gemini-pro-latest,,,2801,12381,0,0,19.1,tokens=measured; price=assumed_upper,https://ai.google.dev/gemini-api/docs/pricing
+2026-12-10T23:55:57Z,geo3d,gemini,gemini-pro-latest,,,5361,5715,0,0,9.58,tokens=measured; price=assumed_upper,https://ai.google.dev/gemini-api/docs/pricing
+2026-12-10T23:56:46Z,geo3d,gemini,gemini-pro-latest,,,6690,4527,0,0,8.04,tokens=measured; price=assumed_upper,https://ai.google.dev/gemini-api/docs/pricing
