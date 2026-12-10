@@ -1,6 +1,6 @@
 {
  "model": "gemini-3.8-flash",
- "total_usd_est": 1.109,
+ "total_usd_est": 1.107,
  "total_jpy_est": 166,
  "log": [
   {
@@ -8,169 +8,169 @@
    "role": "hit",
    "analysed": false,
    "usage": {
-    "prompt": 63970,
-    "output": 2190,
-    "thoughts": 501,
-    "total": 66661,
+    "prompt": 64098,
+    "output": 2323,
+    "thoughts": 734,
+    "total": 67155,
     "by_modality": {
-     "TEXT": 549,
-     "VIDEO": 63421
+     "VIDEO": 63421,
+     "TEXT": 677
     }
    },
-   "cost_usd": 0.0581,
-   "seconds": 36.5
+   "cost_usd": 0.0595,
+   "seconds": 36.2
   },
   {
    "video_id": "n1XuwlQwczY",
    "role": "hit",
    "analysed": false,
    "usage": {
-    "prompt": 59625,
-    "output": 2188,
-    "thoughts": 227,
-    "total": 62040,
+    "prompt": 59753,
+    "output": 2342,
+    "thoughts": 721,
+    "total": 62816,
     "by_modality": {
      "VIDEO": 59076,
-     "TEXT": 549
+     "TEXT": 677
     }
    },
-   "cost_usd": 0.0538,
-   "seconds": 31.1
+   "cost_usd": 0.0563,
+   "seconds": 37.8
   },
   {
    "video_id": "RL8l3MidHxw",
    "role": "hit",
    "analysed": false,
    "usage": {
-    "prompt": 68540,
-    "output": 2360,
-    "thoughts": 836,
-    "total": 71736,
+    "prompt": 68668,
+    "output": 2322,
+    "thoughts": 568,
+    "total": 71558,
     "by_modality": {
-     "TEXT": 549,
-     "VIDEO": 67991
+     "VIDEO": 67991,
+     "TEXT": 677
     }
    },
-   "cost_usd": 0.0634,
-   "seconds": 35.5
+   "cost_usd": 0.0623,
+   "seconds": 36.6
   },
   {
    "video_id": "IPt9sq2MbYk",
    "role": "hit",
    "analysed": false,
    "usage": {
-    "prompt": 81183,
-    "output": 2547,
-    "thoughts": 871,
-    "total": 84601,
+    "prompt": 81311,
+    "output": 2588,
+    "thoughts": 62,
+    "total": 83961,
     "by_modality": {
-     "VIDEO": 80634,
-     "TEXT": 549
+     "TEXT": 677,
+     "VIDEO": 80634
     }
    },
-   "cost_usd": 0.0737,
-   "seconds": 41.2
+   "cost_usd": 0.0709,
+   "seconds": 37.4
   },
   {
    "video_id": "3Y5fizKYdvs",
    "role": "hit",
    "analysed": false,
    "usage": {
-    "prompt": 67985,
-    "output": 2106,
-    "thoughts": 327,
-    "total": 70418,
+    "prompt": 68113,
+    "output": 2584,
+    "thoughts": 639,
+    "total": 71336,
     "by_modality": {
-     "VIDEO": 67436,
-     "TEXT": 549
+     "TEXT": 677,
+     "VIDEO": 67436
     }
    },
-   "cost_usd": 0.0601,
-   "seconds": 28.2
+   "cost_usd": 0.0632,
+   "seconds": 33.3
   },
   {
    "video_id": "rTywOKJAeqc",
    "role": "hit-short",
    "analysed": false,
    "usage": {
-    "prompt": 10471,
-    "output": 2151,
-    "thoughts": 112,
-    "total": 12734,
+    "prompt": 10599,
+    "output": 2298,
+    "thoughts": null,
+    "total": 12897,
     "by_modality": {
-     "TEXT": 549,
+     "TEXT": 677,
      "VIDEO": 9922
     }
    },
-   "cost_usd": 0.0163,
-   "seconds": 23.3
+   "cost_usd": 0.0166,
+   "seconds": 34.1
   },
   {
    "video_id": "Lxuoftv_oCs",
    "role": "counter",
    "analysed": false,
    "usage": {
-    "prompt": 68432,
-    "output": 2860,
-    "thoughts": 371,
-    "total": 71663,
+    "prompt": 68560,
+    "output": 2070,
+    "thoughts": 1320,
+    "total": 71950,
     "by_modality": {
-     "TEXT": 549,
-     "VIDEO": 67883
+     "VIDEO": 67883,
+     "TEXT": 677
     }
    },
-   "cost_usd": 0.0634,
-   "seconds": 38.0
+   "cost_usd": 0.0641,
+   "seconds": 44.0
   },
   {
    "video_id": "aEifz87BiPc",
    "role": "counter",
    "analysed": false,
    "usage": {
-    "prompt": 61249,
-    "output": 2575,
-    "thoughts": 443,
-    "total": 64267,
+    "prompt": 61377,
+    "output": 2335,
+    "thoughts": 421,
+    "total": 64133,
     "by_modality": {
-     "VIDEO": 60700,
-     "TEXT": 549
+     "TEXT": 677,
+     "VIDEO": 60700
     }
    },
-   "cost_usd": 0.0573,
-   "seconds": 36.2
+   "cost_usd": 0.0564,
+   "seconds": 37.2
   },
   {
    "video_id": "7ybDXbLGSWM",
    "role": "hit",
    "analysed": false,
    "usage": {
-    "prompt": 108844,
-    "output": 2649,
-    "thoughts": 387,
-    "total": 111880,
+    "prompt": 108972,
+    "output": 2929,
+    "thoughts": 196,
+    "total": 112097,
     "by_modality": {
-     "TEXT": 549,
+     "TEXT": 677,
      "VIDEO": 108295
     }
    },
-   "cost_usd": 0.093,
-   "seconds": 42.6
+   "cost_usd": 0.0934,
+   "seconds": 44.3
   },
   {
    "video_id": "Aqllda7I62A",
    "role": "hit",
    "analysed": false,
    "usage": {
-    "prompt": 109757,
-    "output": 3028,
-    "thoughts": 376,
-    "total": 113161,
+    "prompt": 109885,
+    "output": 2778,
+    "thoughts": null,
+    "total": 112663,
     "by_modality": {
-     "TEXT": 549,
-     "VIDEO": 109208
+     "VIDEO": 109208,
+     "TEXT": 677
     }
    },
-   "cost_usd": 0.0951,
+   "cost_usd": 0.0928,
    "seconds": 41.1
   },
   {
@@ -178,85 +178,85 @@
    "role": "hit",
    "analysed": false,
    "usage": {
-    "prompt": 100097,
-    "output": 2853,
-    "thoughts": 297,
-    "total": 103247,
+    "prompt": 100225,
+    "output": 2725,
+    "thoughts": 525,
+    "total": 103475,
     "by_modality": {
      "VIDEO": 99548,
-     "TEXT": 549
+     "TEXT": 677
     }
    },
-   "cost_usd": 0.0869,
-   "seconds": 44.3
+   "cost_usd": 0.0874,
+   "seconds": 44.8
   },
   {
    "video_id": "leXAXezwdGs",
    "role": "hit",
    "analysed": false,
    "usage": {
-    "prompt": 129590,
-    "output": 3173,
-    "thoughts": 1758,
-    "total": 134521,
+    "prompt": 129718,
+    "output": 2974,
+    "thoughts": 279,
+    "total": 132971,
     "by_modality": {
-     "VIDEO": 129041,
-     "TEXT": 549
+     "TEXT": 677,
+     "VIDEO": 129041
     }
    },
-   "cost_usd": 0.1157,
-   "seconds": 56.6
+   "cost_usd": 0.1095,
+   "seconds": 46.2
   },
   {
    "video_id": "Fkx364FHUOc",
    "role": "hit",
    "analysed": false,
    "usage": {
-    "prompt": 106385,
-    "output": 2857,
-    "thoughts": 677,
-    "total": 109919,
+    "prompt": 106513,
+    "output": 2855,
+    "thoughts": 776,
+    "total": 110144,
     "by_modality": {
      "VIDEO": 105836,
-     "TEXT": 549
+     "TEXT": 677
     }
    },
-   "cost_usd": 0.093,
-   "seconds": 40.8
+   "cost_usd": 0.0935,
+   "seconds": 46.3
   },
   {
    "video_id": "fVf-c0oGNls",
    "role": "counter(same channel, low views)",
    "analysed": false,
    "usage": {
-    "prompt": 82716,
-    "output": 2727,
-    "thoughts": 39,
-    "total": 85482,
+    "prompt": 82844,
+    "output": 3345,
+    "thoughts": 377,
+    "total": 86566,
     "by_modality": {
-     "TEXT": 549,
+     "TEXT": 677,
      "VIDEO": 82167
     }
    },
-   "cost_usd": 0.0724,
-   "seconds": 52.2
+   "cost_usd": 0.0761,
+   "seconds": 56.0
   },
   {
    "video_id": "CfobFwn67M4",
    "role": "counter(same channel, low views)",
    "analysed": false,
    "usage": {
-    "prompt": 123029,
-    "output": 3282,
-    "thoughts": 458,
-    "total": 126769,
+    "prompt": 123157,
+    "output": 2857,
+    "thoughts": 488,
+    "total": 126502,
     "by_modality": {
-     "TEXT": 549,
+     "TEXT": 677,
      "VIDEO": 122480
     }
    },
-   "cost_usd": 0.1063,
-   "seconds": 42.1
+   "cost_usd": 0.1049,
+   "seconds": 50.8
   }
  ]
 }

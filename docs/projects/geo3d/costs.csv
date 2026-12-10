@@ -23,5 +23,19 @@ timestamp_utc,project,provider,model,purpose,run_id,input_tokens,output_tokens_i
 2026-12-10T03:42:52Z,geo3d,gemini,gemini-3.8-flash,,,108105,3619,0,0,6.22,tokens=measured; price=assumed_upper,https://ai.google.dev/gemini-api/docs/pricing
 2026-12-10T03:43:47Z,geo3d,gemini,gemini-3.8-flash,,,156072,3594,0,0,8.37,tokens=measured; price=assumed_upper,https://ai.google.dev/gemini-api/docs/pricing
 2026-12-10T03:44:29Z,geo3d,gemini,gemini-3.8-flash,,,132141,3181,0,0,7.14,tokens=measured; price=assumed_upper,https://ai.google.dev/gemini-api/docs/pricing
-2026-12-10T15:09:54Z,geo3d,gemini,gemini-3.8-flash,見積(実行前): 動画解析(geo3dとyoutube_quiet共通): 3D地理+日本語歴史 1本,48576754455,156000,6000,0,0,9.27,estimate_before_run; price=assumed_upper,https://ai.google.dev/gemini-api/docs/pricing
-2026-12-10T15:10:22Z,geo3d,gemini,gemini-3.8-flash,,,7221,1984,0,0,1.07,tokens=measured; price=assumed_upper,https://ai.google.dev/gemini-api/docs/pricing
+2026-12-10T15:10:04Z,geo3d,gemini,gemini-3.8-flash,見積(実行前): 動画解析(geo3dとyoutube_quiet共通): 3D地理+日本語歴史 15本,48576754120,2340000,90000,0,0,139.05,estimate_before_run; price=assumed_upper,https://ai.google.dev/gemini-api/docs/pricing
+2026-12-10T15:10:40Z,geo3d,gemini,gemini-3.8-flash,,,64098,3057,0,0,4.03,tokens=measured; price=assumed_upper,https://ai.google.dev/gemini-api/docs/pricing
+2026-12-10T15:11:19Z,geo3d,gemini,gemini-3.8-flash,,,59753,3063,0,0,3.84,tokens=measured; price=assumed_upper,https://ai.google.dev/gemini-api/docs/pricing
+2026-12-10T15:11:55Z,geo3d,gemini,gemini-3.8-flash,,,68668,2890,0,0,4.17,tokens=measured; price=assumed_upper,https://ai.google.dev/gemini-api/docs/pricing
+2026-12-10T15:12:33Z,geo3d,gemini,gemini-3.8-flash,,,81311,2650,0,0,4.65,tokens=measured; price=assumed_upper,https://ai.google.dev/gemini-api/docs/pricing
+2026-12-10T15:13:06Z,geo3d,gemini,gemini-3.8-flash,,,68113,3223,0,0,4.27,tokens=measured; price=assumed_upper,https://ai.google.dev/gemini-api/docs/pricing
+2026-12-10T15:13:40Z,geo3d,gemini,gemini-3.8-flash,,,10599,2298,0,0,1.34,tokens=measured; price=assumed_upper,https://ai.google.dev/gemini-api/docs/pricing
+2026-12-10T15:14:24Z,geo3d,gemini,gemini-3.8-flash,,,68560,3390,0,0,4.36,tokens=measured; price=assumed_upper,https://ai.google.dev/gemini-api/docs/pricing
+2026-12-10T15:15:01Z,geo3d,gemini,gemini-3.8-flash,,,61377,2756,0,0,3.8,tokens=measured; price=assumed_upper,https://ai.google.dev/gemini-api/docs/pricing
+2026-12-10T15:15:46Z,geo3d,gemini,gemini-3.8-flash,,,108972,3125,0,0,6.08,tokens=measured; price=assumed_upper,https://ai.google.dev/gemini-api/docs/pricing
+2026-12-10T15:16:27Z,geo3d,gemini,gemini-3.8-flash,,,109885,2778,0,0,5.99,tokens=measured; price=assumed_upper,https://ai.google.dev/gemini-api/docs/pricing
+2026-12-10T15:17:11Z,geo3d,gemini,gemini-3.8-flash,,,100225,3250,0,0,5.73,tokens=measured; price=assumed_upper,https://ai.google.dev/gemini-api/docs/pricing
+2026-12-10T15:17:58Z,geo3d,gemini,gemini-3.8-flash,,,129718,3253,0,0,7.06,tokens=measured; price=assumed_upper,https://ai.google.dev/gemini-api/docs/pricing
+2026-12-10T15:18:44Z,geo3d,gemini,gemini-3.8-flash,,,106513,3631,0,0,6.15,tokens=measured; price=assumed_upper,https://ai.google.dev/gemini-api/docs/pricing
+2026-12-10T15:19:40Z,geo3d,gemini,gemini-3.8-flash,,,82844,3722,0,0,5.12,tokens=measured; price=assumed_upper,https://ai.google.dev/gemini-api/docs/pricing
+2026-12-10T15:20:31Z,geo3d,gemini,gemini-3.8-flash,,,123157,3345,0,0,6.8,tokens=measured; price=assumed_upper,https://ai.google.dev/gemini-api/docs/pricing
