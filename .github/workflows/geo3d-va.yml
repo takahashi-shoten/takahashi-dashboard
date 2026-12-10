@@ -21,7 +21,7 @@ jobs:
         run: |
           git fetch origin ytr-data:ytr-data
           mkdir -p /tmp/ytr && git archive ytr-data | tar -x -C /tmp/ytr
-          gunzip -c /tmp/ytr/data/ytr.sqlite.gz > /tmp/ytr.sqlite
+          cat /tmp/ytr/data/ytr.sqlite.gz.part-* | gunzip -c > /tmp/ytr.sqlite
           mkdir -p $OUT
           python3 geo3d/va/select_videos.py /tmp/ytr.sqlite $OUT/history_selection.json
           python3 - <<'PY'
