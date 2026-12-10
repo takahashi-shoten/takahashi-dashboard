@@ -38,13 +38,32 @@ def main(argv=None):
     con = ledger.connect(":memory:")
     pid = brief.create_project(con, {"genre": "history", "lang": lang, "platform": "youtube"}, title=data["title_options"][0])
     storyboard._call = _gemini_call            # route the storyboard LLM call to Gemini (same prompt/schema, same validation)
-    sb = storyboard.make_storyboard(con, None, pid, out, lang)
+    reuse = os.environ.get("REUSE_STORYBOARD")  # path of an existing storyboard.json (same script beats/prompts): no storyboard LLM call, 0 cost
+    if reuse and Path(reuse).exists():
+        shutil.copy(reuse, out / "storyboard.json")
+        sb = json.loads((out / "storyboard.json").read_text(encoding="utf-8"))
+    else:
+        sb = storyboard.make_storyboard(con, None, pid, out, lang)
     print("storyboard beats:", len(sb["beats"]), flush=True)
     vp = voice.GeminiVoice(voice="Iapetus")
     durations = voice.render_voice(out, vp, lang)
     for u in getattr(vp, "usage", []):
         ledger.record_usage(con, pid, "voice", "gemini", getattr(vp, "model", "tts"), u["input_tokens"], u["output_tokens"])
     print("narration seconds:", round(sum(durations.values()), 1), flush=True)
+    if os.environ.get("VOICE_ASR_CHECK") == "1":            # PROTOCOL 9d: language / skipped-text check of every section (paid, small; preflight inside)
+        from . import audio_check
+
+        def regen(i):
+            key = f"{i:02d}"
+            sec = data["sections"][i - 1]
+            cp = vp._cache_path(vp.model, sec["narration"], vp._style(lang))
+            cp.unlink(missing_ok=True)
+            durations[key] = vp.synthesize(sec["narration"], lang, out / "voice" / f"section_{key}.wav")
+        bad = audio_check.run_asr(out, data, durations, regenerate=regen)
+        (out / "audio_check.json").write_text(json.dumps({"failing_sections": bad}, ensure_ascii=False, indent=1), encoding="utf-8")
+        print("audio check failing sections:", [b["section"] for b in bad], flush=True)
+        if bad:
+            raise SystemExit("audio check failed for sections %s: not producing the video" % [b["section"] for b in bad])
     if os.environ.get("COST_LEDGER") or os.environ.get("GITHUB_ACTIONS") == "true":     # PROTOCOL 9c: estimate before the expensive step; >200 JPY is written to the ledger first, caps enforced
         from . import cost_guard
         proj = cost_guard.preflight("画像生成 %s 枚(%s)" % (len(sb["beats"]), src.name), "gemini-3.1-flash-image", 0, 0, images=len(sb["beats"]))
@@ -55,7 +74,8 @@ def main(argv=None):
     from . import produce as _produce
     tok, usd = _produce.image_cost(ip)
     ledger.record_usage(con, pid, "images", "gemini", getattr(ip, "model", "?"), 0, tok, usd)
-    edit.assemble(out)
+    cut = float(os.environ.get("CUT_SECONDS", "0") or 0)      # >0: split each image into sub-cuts with different framings (free, ffmpeg)
+    edit.assemble(out, cut_seconds=cut or None)
     edit.make_thumbnail(out, data["title_options"][0], data.get("thumbnail_text"))
     edit.make_preview(out)
     rows = [dict(r) for r in con.execute("SELECT stage, provider, model, input_tokens, output_tokens, usd FROM costs WHERE project_id=?", (pid,))]

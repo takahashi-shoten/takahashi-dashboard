@@ -64,6 +64,43 @@ def asr_check(script, wavs, transcribe, min_sim=0.6, max_latin=0.05):
     return bad
 
 
+ASR_MODEL = "gemini-3.8-flash"
+ASR_PROMPT = "Transcribe this audio exactly as spoken, in the language actually spoken. Output only the transcript text, no comments. If the speech is not Japanese, still transcribe it in the language you hear."
+
+
+def gemini_transcribe(wav_path, model=ASR_MODEL, max_seconds=None):
+    """Transcribe one wav with Gemini audio understanding (paid, small: ~25 audio tokens/s). Every call is recorded by the gemini.generate_content ledger hook."""
+    import base64
+    from . import gemini
+    data = Path(wav_path).read_bytes()
+    body = {"contents": [{"role": "user", "parts": [{"text": ASR_PROMPT}, {"inlineData": {"mimeType": "audio/wav", "data": base64.b64encode(data).decode()}}]}],
+            "generationConfig": {"temperature": 0}}
+    return gemini.text_of(gemini.generate_content(model, body, timeout=300))
+
+
+def estimate_asr(durations):
+    """(input tokens, output tokens) for transcribing all sections: 25 audio tokens/s in; ~9 text tokens per second of Japanese speech out (assumed)."""
+    secs = sum(durations.values())
+    return int(secs * 25), int(secs * 9)
+
+
+def run_asr(project_dir, script, durations, transcribe=gemini_transcribe, regenerate=None, max_regen=2, model=ASR_MODEL):
+    """Check every section's audio against the script. preflight (ledger + caps) first. regenerate(i) re-synthesises section i (fresh, no cache); failing sections are retried up to max_regen times."""
+    from . import cost_guard
+    tin, tout = estimate_asr(durations)
+    cost_guard.preflight("音声のASR検査(全節)", model, tin, tout)
+    wavs = sorted((Path(project_dir) / "voice").glob("section_*.wav"))
+    bad = asr_check(script, wavs, transcribe)
+    tries = 0
+    while bad and regenerate and tries < max_regen:
+        tries += 1
+        for b in bad:
+            regenerate(b["section"])
+        wavs = sorted((Path(project_dir) / "voice").glob("section_*.wav"))
+        bad = asr_check(script, wavs, transcribe)
+    return bad
+
+
 def main(argv=None):
     argv = argv or sys.argv[1:]
     d = Path(argv[0]); script = json.loads((d / "script.json").read_text(encoding="utf-8"))
