@@ -13,7 +13,11 @@ jobs:
     timeout-minutes: 180
     env:
       GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-      CUT_SECONDS: "6"
+      CUT_SECONDS: "4.5"
+      PEAK_CUT_SECONDS: "3"
+      BGM_PROCEDURAL: "tense"
+      BGM_DB: "-26"
+      BGM_RISE_DB: "6"
       REUSE_STORYBOARD: ${{ github.workspace }}/experiments/E1_revision/storyboard_v4.json
       VOICE_MAX_CHARS: "200"
       VOICE_ASR_CHECK: "1"

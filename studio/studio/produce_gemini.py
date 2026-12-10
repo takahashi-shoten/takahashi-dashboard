@@ -75,7 +75,16 @@ def main(argv=None):
     tok, usd = _produce.image_cost(ip)
     ledger.record_usage(con, pid, "images", "gemini", getattr(ip, "model", "?"), 0, tok, usd)
     cut = float(os.environ.get("CUT_SECONDS", "0") or 0)      # >0: split each image into sub-cuts with different framings (free, ffmpeg)
-    edit.assemble(out, cut_seconds=cut or None)
+    peak_cut = float(os.environ.get("PEAK_CUT_SECONDS", "0") or 0)   # faster cuts in the climax window (0.78-0.90 of the length)
+    edit.assemble(out, cut_seconds=cut or None, peak_cut_seconds=peak_cut or None)
+    bgm_file, bgm_proc = os.environ.get("BGM_FILE"), os.environ.get("BGM_PROCEDURAL")
+    if bgm_file or bgm_proc:                                  # BGM under the narration, building up before the climax (2026-12-10 pacing study). BGM_FILE = a track whose licence was checked; BGM_PROCEDURAL = free generated bed
+        from . import music
+        shutil.copy(out / "final.mp4", out / "final_narration.mp4")
+        if not bgm_file:
+            bgm_file = str(music.ProceduralBed(bgm_proc if bgm_proc not in ("1", "true") else "calm").render(music.probe_duration(out / "final.mp4"), out / "bgm_bed.wav"))
+        music.mix_bgm(out / "final_narration.mp4", bgm_file, out / "final.mp4", bgm_db=float(os.environ.get("BGM_DB", "-26")),
+                      rise_db=float(os.environ.get("BGM_RISE_DB", "6")))
     edit.make_thumbnail(out, data["title_options"][0], data.get("thumbnail_text"))
     edit.make_preview(out)
     rows = [dict(r) for r in con.execute("SELECT stage, provider, model, input_tokens, output_tokens, usd FROM costs WHERE project_id=?", (pid,))]

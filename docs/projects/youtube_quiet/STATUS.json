@@ -1,11 +1,12 @@
 {
  "project": "youtube_quiet",
- "updated_at": "2026-12-10T13:00:00+09:00",
+ "updated_at": "2026-12-10T16:00:00+09:00",
  "report_by": "session_youtube_quiet(作業ブランチ claude/youtube-quiet-work)",
  "progress": "E1 v4はオーナー視聴で『冒頭が英語・カットが長い』を指摘。v5計画(E1_V5_PLAN.md)を提出、無料の実装(cut_seconds・台割再利用・ASR検査・分割・キャッシュ)は完了(実API未実行)。有料の診断・v5本番はオーナーの例外承認待ち。公開0本・収益0円(実測)。",
  "achievements_since_last": [
   "E1 v4の不具合を調査: 原因の一つ(カットが長い=cut_seconds未指定、13秒/枚)を特定。音声の英語冒頭は原因未特定(診断は有料・承認待ち)。最終節の話速が毎回速い(7.3字/秒)=読み飛ばしの疑い(未確認)",
-  "無料の実装: cut_seconds・台割再利用・ASR検査・音声分割・Actionsキャッシュ・音声の自動検査(話速/ラウドネス)。テスト全通過、実API未実行。費用0円"
+  "無料の実装: cut_seconds・台割再利用・ASR検査・音声分割・Actionsキャッシュ・音声の自動検査(話速/ラウドネス)。テスト全通過、実API未実行。費用0円",
+  "共通分析(geo3d 15本)を反映してE1 v5計画を更新: カット標準4.5秒・山場3秒・BGM常時+山場前に上げる。peak_cut・mix_bgm(rise)を実装(無料・模擬テスト済み、実API未実行)。BGMの規約確認の条件を整理"
  ],
  "market_results": [],
  "finance": {

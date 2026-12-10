@@ -211,7 +211,7 @@ def _mux_audio(vid, wav, frames, fps, clip):
           "-t", f"{frames / fps:.4f}", "-c:a", "aac", "-b:a", "192k", str(clip)])
 
 
-def assemble(project_dir: Path, fps=30, cut_seconds=None) -> Path:
+def assemble(project_dir: Path, fps=30, cut_seconds=None, peak_cut_seconds=None, peak_range=(0.78, 0.90)) -> Path:
     project_dir = Path(project_dir)
     sections, wavs, pngs, durs = _load(project_dir)
     final = project_dir / "final.mp4"
@@ -219,7 +219,11 @@ def assemble(project_dir: Path, fps=30, cut_seconds=None) -> Path:
     with tempfile.TemporaryDirectory(dir=project_dir) as tmp:
         tmp = Path(tmp)
         clips, k = [], 0                       # k: global image counter for Ken Burns alternation
+        tot_d = sum(durs) or 1.0
+        starts = [sum(durs[:i]) / tot_d for i in range(len(durs))]
+        base_cut = cut_seconds
         for i, (wav, png, d) in enumerate(zip(wavs, pngs, durs)):
+            cut_seconds = peak_cut_seconds if (peak_cut_seconds and peak_range[0] <= starts[i] <= peak_range[1]) else base_cut   # faster cuts in the climax window
             frames = round((d + PAUSE) * fps)
             clip = tmp / f"clip_{i:02d}.mp4"
             beats = find_beats(project_dir, png.stem)
