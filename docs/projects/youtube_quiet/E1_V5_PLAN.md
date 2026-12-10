@@ -45,3 +45,11 @@
 
 ## 6. 使った知識・適用/不適用・反例(PROTOCOL 9章)
 - #6(高頻度切替)=modify(上記)。#1(冒頭で言い切る)=keep(冒頭差し替えに既に適用。冒頭が英語になった問題は別原因)。title-anatomy / visual-style=不適用(サムネ・題名のみでカット長のデータなし)。反例: 切替を増やしても離脱が減らない/同一画像の別フレーミングが単調に見える可能性。
+
+## 7. 進捗と親の決定(2026-12-10)
+- 親の決定: ①無料作業は進める ②カット長の追加分析(長尺6本)は geo3d の共通分析(10本・歴史解説5本含む・上限800円)に統合=youtube_quiet は実行しない。結果が知識DB・docs/research/ に入ったら引いて目標値を確定 ③診断(約1円)+第1節TTS再生成(約10円)は上限超過中のためオーナーの例外承認待ち(親が依頼) ④v5本番(約950円〜)は共通分析の後に別承認。
+- 実装済み(無料・模擬テスト済み。**実API・実Actions実行は未実施=未確認**。全テスト通過):
+  - `produce_gemini.py`: `CUT_SECONDS`(画像を別フレーミングで分割)、`REUSE_STORYBOARD`(v4の台割を再利用: `experiments/E1_revision/storyboard_v4.json`)、`VOICE_ASR_CHECK=1`(全節のASR検査→失敗節を最大2回再生成→なお失敗なら動画を作らず停止、`audio_check.json`)。
+  - `voice.py`: `VOICE_MAX_CHARS`(文末で分割して節の音声を作る)、`VOICE_STYLE_JA`(`none`=演出指示なし/`jp`=日本語の演出指示。未設定=従来どおり=診断の結果で選ぶ)。
+  - `audio_check.py`: 話速・ラウドネス(無料)+ASR(`gemini_transcribe`/`run_asr`。実行前に台帳と上限を確認)。
+  - `.github/workflows/yt-e1-v5.yml`: v5用(台割再利用・cut 6秒・分割200字・ASR検査・作業フォルダのキャッシュ・台帳の持ち帰り)。トリガー `.github/triggers/yt-e1-v5` は**作成していない**=承認まで動かない。
