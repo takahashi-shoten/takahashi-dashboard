@@ -1,0 +1,67 @@
+{
+ "model": "gemini-3.8-flash",
+ "total_usd_est": 0.0,
+ "total_jpy_est": 0,
+ "log": [
+  {
+   "video_id": "vYb7WBUuvec",
+   "error": "monthly cap 5000 JPY: ledger 9068.5 + projected 0"
+  },
+  {
+   "video_id": "n1XuwlQwczY",
+   "error": "monthly cap 5000 JPY: ledger 9068.5 + projected 0"
+  },
+  {
+   "video_id": "RL8l3MidHxw",
+   "error": "monthly cap 5000 JPY: ledger 9068.5 + projected 0"
+  },
+  {
+   "video_id": "IPt9sq2MbYk",
+   "error": "monthly cap 5000 JPY: ledger 9068.5 + projected 0"
+  },
+  {
+   "video_id": "3Y5fizKYdvs",
+   "error": "monthly cap 5000 JPY: ledger 9068.5 + projected 0"
+  },
+  {
+   "video_id": "rTywOKJAeqc",
+   "error": "monthly cap 5000 JPY: ledger 9068.5 + projected 0"
+  },
+  {
+   "video_id": "Lxuoftv_oCs",
+   "error": "monthly cap 5000 JPY: ledger 9068.5 + projected 0"
+  },
+  {
+   "video_id": "aEifz87BiPc",
+   "error": "monthly cap 5000 JPY: ledger 9068.5 + projected 0"
+  },
+  {
+   "video_id": "7ybDXbLGSWM",
+   "error": "monthly cap 5000 JPY: ledger 9068.5 + projected 0"
+  },
+  {
+   "video_id": "Aqllda7I62A",
+   "error": "monthly cap 5000 JPY: ledger 9068.5 + projected 0"
+  },
+  {
+   "video_id": "SogoWgs9AaA",
+   "error": "monthly cap 5000 JPY: ledger 9068.5 + projected 0"
+  },
+  {
+   "video_id": "leXAXezwdGs",
+   "error": "monthly cap 5000 JPY: ledger 9068.5 + projected 0"
+  },
+  {
+   "video_id": "Fkx364FHUOc",
+   "error": "monthly cap 5000 JPY: ledger 9068.5 + projected 0"
+  },
+  {
+   "video_id": "fVf-c0oGNls",
+   "error": "monthly cap 5000 JPY: ledger 9068.5 + projected 0"
+  },
+  {
+   "video_id": "CfobFwn67M4",
+   "error": "monthly cap 5000 JPY: ledger 9068.5 + projected 0"
+  }
+ ]
+}
