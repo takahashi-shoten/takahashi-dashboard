@@ -1,0 +1,3 @@
+timestamp_utc,project,provider,model,purpose,run_id,input_tokens,output_tokens_incl_thinking,images,jpy_low,jpy_high,basis,source
+2026-12-07T00:00:00Z,geo3d,gemini,gemini-pro-latest,G1-G4 台本生成・事実確認・修正ループ・主張確認(12-04〜12-07、集計 COST_TALLY.md),backfill-12-07,135379,216762,0,351,351,backfill; tokens=measured(各artifact); price=assumed(low=$1.25/$10)/upper=pricing.py,docs/projects/geo3d/COST_TALLY.md
+2026-12-07T00:00:00Z,geo3d,anthropic,claude-sonnet-5-5,Claude独立評価(検索つき)・2ベンダーループ(12-05〜12-07、web検索85回込み),backfill-12-07,750191,41604,0,559,798.3,backfill; tokens=measured; price=assumed; web_search=85×$0.01 assumed,docs/projects/geo3d/COST_TALLY.md

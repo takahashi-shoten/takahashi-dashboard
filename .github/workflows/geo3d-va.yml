@@ -2,7 +2,7 @@ name: geo3d-va
 on:
   push:
     branches: ['claude/geo3d-**']
-    paths: [.github/workflows/geo3d-va.yml, geo3d/va/geo_list.json]
+    paths: [.github/workflows/geo3d-va.yml, geo3d/va/geo_list.json, geo3d/va/run_analysis.py]
 permissions:
   contents: write
 jobs:
@@ -12,6 +12,7 @@ jobs:
     env:
       GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
       OUT: docs/research/video_analysis_geo_history_2026-12-10
+      COST_PROJECT: geo3d
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -35,6 +36,6 @@ jobs:
       - if: always()
         run: |
           git config user.name "geo3d-va"; git config user.email "actions@users.noreply.github.com"
-          git add -f $OUT
+          git add -f $OUT docs/projects/geo3d/costs.csv
           git commit -m "geo3d-va: video analysis (geo + JP history) run ${{ github.run_id }}" || exit 0
           for i in 1 2 3; do git pull --rebase -X theirs origin ${{ github.ref_name }} && git push origin HEAD:${{ github.ref_name }} && break; sleep 5; done

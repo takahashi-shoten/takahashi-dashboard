@@ -16,6 +16,10 @@ PROMPT = """この動画の実際の映像と音声を分析し、JSONのみで�
 全体で簡潔に(3,000字程度)。"""
 def main(lst, out, model, max_usd):
     os.makedirs(out, exist_ok=True); L = json.load(open(lst)); total = 0.0; log = []
+    from studio import cost_guard   # PROTOCOL 9c: estimate before the run (writes an estimate row) and enforce caps (COST_PROJECT=geo3d)
+    est_in = 130 * 1200 * len(L); est_out = 6000 * len(L)   # ~130 tokens/s video+audio at low resolution, ~20 min average; ~6k output/video (assumption)
+    proj = cost_guard.preflight("動画解析(geo3dとyoutube_quiet共通): 3D地理+日本語歴史 %d本" % len(L), model, est_in, est_out, run_id=os.environ.get("GITHUB_RUN_ID", ""), threshold_jpy=0)
+    print("preflight projected JPY (upper bound)", proj, flush=True)
     for it in L:
         vid = it["video_id"]
         if total >= float(max_usd): log.append({"video_id": vid, "skipped": "cost guard"}); continue
