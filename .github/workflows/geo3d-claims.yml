@@ -14,6 +14,7 @@ jobs:
       - run: pip install requests
       - env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      COST_PROJECT: geo3d
         run: python3 geo3d/claim_check.py docs/projects/geo3d/g1/claims_check.json
       - run: |
           git config user.name "geo3d-claims"; git config user.email "actions@users.noreply.github.com"

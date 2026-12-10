@@ -11,6 +11,7 @@ jobs:
     timeout-minutes: 60
     env:
       GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      COST_PROJECT: geo3d
       ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
       GEO3D_PROVIDER: gemini
     steps:
@@ -26,6 +27,6 @@ jobs:
       - if: always()
         run: |
           git config user.name "geo3d-script"; git config user.email "actions@users.noreply.github.com"
-          git add docs/projects/geo3d/data
+          git add docs/projects/geo3d/data docs/projects/geo3d/costs.csv
           git commit -m "geo3d-script-g1v2: G1v2 script + two-vendor loop (run ${{ github.run_id }})" || exit 0
           for i in 1 2 3; do git pull --rebase -X theirs origin ${{ github.ref_name }} && git push origin HEAD:${{ github.ref_name }} && break; sleep 5; done

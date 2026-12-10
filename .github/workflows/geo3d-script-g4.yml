@@ -11,6 +11,7 @@ jobs:
     timeout-minutes: 60
     env:
       GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      COST_PROJECT: geo3d
       ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
       GEO3D_PROVIDER: gemini
     steps:

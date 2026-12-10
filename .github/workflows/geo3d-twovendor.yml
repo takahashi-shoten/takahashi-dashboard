@@ -22,6 +22,7 @@ jobs:
       - env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      COST_PROJECT: geo3d
         run: python3 geo3d/two_vendor_loop.py ${{ matrix.src }} docs/projects/geo3d/data/${{ matrix.id }}_twovendor_${{ github.run_id }} 3
       - if: always()
         run: |
