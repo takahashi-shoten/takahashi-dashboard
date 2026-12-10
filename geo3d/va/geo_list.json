@@ -1,0 +1,50 @@
+[
+ {
+  "video_id": "vYb7WBUuvec",
+  "role": "hit",
+  "note": "geo 3D long: ジオレンズ 2.95M",
+  "domain": "geo3d"
+ },
+ {
+  "video_id": "n1XuwlQwczY",
+  "role": "hit",
+  "note": "geo: ジオレンズ 598k",
+  "domain": "geo3d"
+ },
+ {
+  "video_id": "RL8l3MidHxw",
+  "role": "hit",
+  "note": "geo: ジオマニア 1.37M",
+  "domain": "geo3d"
+ },
+ {
+  "video_id": "IPt9sq2MbYk",
+  "role": "hit",
+  "note": "geo: ジオマニア 904k",
+  "domain": "geo3d"
+ },
+ {
+  "video_id": "3Y5fizKYdvs",
+  "role": "hit",
+  "note": "geo: 3Dで地球を解く 64k",
+  "domain": "geo3d"
+ },
+ {
+  "video_id": "rTywOKJAeqc",
+  "role": "hit-short",
+  "note": "透視日本列島 short 480k",
+  "domain": "geo3d"
+ },
+ {
+  "video_id": "Lxuoftv_oCs",
+  "role": "counter",
+  "note": "ジオレンズ 622",
+  "domain": "geo3d"
+ },
+ {
+  "video_id": "aEifz87BiPc",
+  "role": "counter",
+  "note": "ジオレンズ 1,089",
+  "domain": "geo3d"
+ }
+]

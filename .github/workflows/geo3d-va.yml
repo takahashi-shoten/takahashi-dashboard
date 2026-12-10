@@ -1,0 +1,40 @@
+name: geo3d-va
+on:
+  push:
+    branches: ['claude/geo3d-**']
+    paths: [.github/workflows/geo3d-va.yml, geo3d/va/geo_list.json]
+permissions:
+  contents: write
+jobs:
+  va:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      OUT: docs/research/video_analysis_geo_history_2026-12-10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install requests
+      - name: Restore research DB and select history videos
+        run: |
+          git fetch origin ytr-data:ytr-data
+          mkdir -p /tmp/ytr && git archive ytr-data | tar -x -C /tmp/ytr
+          gunzip -c /tmp/ytr/data/ytr.sqlite.gz > /tmp/ytr.sqlite
+          mkdir -p $OUT
+          python3 geo3d/va/select_videos.py /tmp/ytr.sqlite $OUT/history_selection.json
+          python3 - <<'PY'
+          import json,os
+          g=json.load(open('geo3d/va/geo_list.json')); h=json.load(open(os.environ['OUT']+'/history_selection.json'))
+          L=g+[{"video_id":r["video_id"],"role":r["role"],"note":r["channel"],"domain":"history_ja"} for r in h["hits"]+h["counters"]]
+          json.dump(L,open('/tmp/all_list.json','w'),ensure_ascii=False,indent=1); print(len(L),'videos')
+          PY
+      - name: Analyse (cost-guarded, max 5 USD = 750 JPY)
+        run: python3 geo3d/va/run_analysis.py /tmp/all_list.json $OUT gemini-3.8-flash 5.0
+      - if: always()
+        run: |
+          git config user.name "geo3d-va"; git config user.email "actions@users.noreply.github.com"
+          git add -f $OUT
+          git commit -m "geo3d-va: video analysis (geo + JP history) run ${{ github.run_id }}" || exit 0
+          for i in 1 2 3; do git pull --rebase -X theirs origin ${{ github.ref_name }} && git push origin HEAD:${{ github.ref_name }} && break; sleep 5; done
