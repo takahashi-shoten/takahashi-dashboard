@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
   push:
     branches: ['claude/geo3d-**']
-    paths: [geo3d/license_probe.py]
+    paths: [geo3d/bgm_probe.py, geo3d/bgm_ids.txt]
 permissions:
   contents: write
 jobs:
@@ -12,8 +12,10 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
-      - name: License probe (DEM terms pages)
-        run: python3 geo3d/license_probe.py docs/projects/geo3d/data/probe_${{ github.run_id }}
+      - name: BGM probe (descriptions + music terms pages)
+        env:
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+        run: python3 geo3d/bgm_probe.py docs/projects/geo3d/data/probe_${{ github.run_id }}
       - name: Commit results
         run: |
           git config user.name "geo3d-probe"; git config user.email "actions@users.noreply.github.com"
