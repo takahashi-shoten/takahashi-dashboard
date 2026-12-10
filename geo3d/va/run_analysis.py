@@ -12,6 +12,7 @@ PROMPT = """この動画の実際の映像と音声を分析し、JSONのみで�
  "sfx": {"present": bool, "types_and_timing": [str]},
  "narration": {"speed_est_chars_per_sec": number|null, "speed_label": str, "pauses_style": str, "voice_type": str(人間/合成等)},
  "on_screen": {"subtitles_style": str, "diagrams_maps_how_introduced": str, "numbers_or_counters": str},
+ "visual_style": {"rendering_look": str(3D/2D/実写/CG等、質感・色調・照明・被写界深度)、"camera_moves": [str], "color_palette": str, "typography_and_text_animation": str, "transitions_and_effects": [str], "what_makes_it_high_quality": [str](観察できた具体的要因), "likely_tools_or_methods_guess": str(推測、confidence付き), "reproducible_with_code_or_free_tools": str},
  "structure": [{"t": "MM:SS", "section": str}], "retention_devices": [str], "not_observable": [str]}
 全体で簡潔に(3,000字程度)。"""
 def main(lst, out, model, max_usd):
