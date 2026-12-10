@@ -23,3 +23,5 @@ timestamp_utc,project,provider,model,purpose,run_id,input_tokens,output_tokens_i
 2026-12-10T03:42:52Z,geo3d,gemini,gemini-3.8-flash,,,108105,3619,0,0,6.22,tokens=measured; price=assumed_upper,https://ai.google.dev/gemini-api/docs/pricing
 2026-12-10T03:43:47Z,geo3d,gemini,gemini-3.8-flash,,,156072,3594,0,0,8.37,tokens=measured; price=assumed_upper,https://ai.google.dev/gemini-api/docs/pricing
 2026-12-10T03:44:29Z,geo3d,gemini,gemini-3.8-flash,,,132141,3181,0,0,7.14,tokens=measured; price=assumed_upper,https://ai.google.dev/gemini-api/docs/pricing
+2026-12-10T15:09:54Z,geo3d,gemini,gemini-3.8-flash,見積(実行前): 動画解析(geo3dとyoutube_quiet共通): 3D地理+日本語歴史 1本,48576754455,156000,6000,0,0,9.27,estimate_before_run; price=assumed_upper,https://ai.google.dev/gemini-api/docs/pricing
+2026-12-10T15:10:22Z,geo3d,gemini,gemini-3.8-flash,,,7221,1984,0,0,1.07,tokens=measured; price=assumed_upper,https://ai.google.dev/gemini-api/docs/pricing
