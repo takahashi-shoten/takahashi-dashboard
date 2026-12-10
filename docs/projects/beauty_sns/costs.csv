@@ -1,0 +1,47 @@
+date_utc,run_id,project,module,model,input_tokens,output_tokens,units,unit_kind,est_yen,token_basis,price_basis,status,note
+2026-11-26T11:23,45810199498,beauty_sns,kitsuke_scene,gemini-3.1-flash-image,168,1617,1,image,14.55,実測(ログのusage),USD60/1M出力トークン(produce.pyの定価コメント。請求未照合),推定,kitsuke_1_obi_hands.png
+2026-11-26T11:23,45810199498,beauty_sns,kitsuke_scene,gemini-3.1-flash-image,150,1610,1,image,14.49,実測(ログのusage),USD60/1M出力トークン(produce.pyの定価コメント。請求未照合),推定,kitsuke_2_back_view.png
+2026-11-26T11:23,45810199498,beauty_sns,kitsuke_scene,gemini-3.1-flash-image,174,1564,1,image,14.08,実測(ログのusage),USD60/1M出力トークン(produce.pyの定価コメント。請求未照合),推定,kitsuke_3_accessories.png
+2026-11-26T11:23,45810199498,beauty_sns,kitsuke_scene,gemini-3.1-flash-image,149,1574,1,image,14.17,実測(ログのusage),USD60/1M出力トークン(produce.pyの定価コメント。請求未照合),推定,kitsuke_4_finished_back.png
+2026-11-26T11:40,45812746214,beauty_sns,kitsuke_scene,gemini-3.1-flash-image,172,1629,1,image,14.66,実測(ログのusage),USD60/1M出力トークン(produce.pyの定価コメント。請求未照合),推定,kitsuke_f1_obi_hands.png
+2026-11-26T11:40,45812746214,beauty_sns,kitsuke_scene,gemini-3.1-flash-image,161,1564,1,image,14.08,実測(ログのusage),USD60/1M出力トークン(produce.pyの定価コメント。請求未照合),推定,kitsuke_f2_back_view.png
+2026-11-26T11:40,45812746214,beauty_sns,kitsuke_scene,gemini-3.1-flash-image,153,1594,1,image,14.35,実測(ログのusage),USD60/1M出力トークン(produce.pyの定価コメント。請求未照合),推定,kitsuke_f4_finished_back.png
+2026-11-26T12:15,45817932850,beauty_sns,kitsuke_scene,gemini-3.1-flash-image,288,1573,1,image,14.16,実測(ログのusage),USD60/1M出力トークン(produce.pyの定価コメント。請求未照合),推定,kitsuke_r_h1a.png
+2026-11-26T12:15,45817932850,beauty_sns,kitsuke_scene,gemini-3.1-flash-image,288,1613,1,image,14.52,実測(ログのusage),USD60/1M出力トークン(produce.pyの定価コメント。請求未照合),推定,kitsuke_r_h1b.png
+2026-11-26T12:15,45817932850,beauty_sns,kitsuke_scene,gemini-3.1-flash-image,282,1562,1,image,14.06,実測(ログのusage),USD60/1M出力トークン(produce.pyの定価コメント。請求未照合),推定,kitsuke_r_h2a.png
+2026-11-26T12:15,45817932850,beauty_sns,kitsuke_scene,gemini-3.1-flash-image,282,1644,1,image,14.8,実測(ログのusage),USD60/1M出力トークン(produce.pyの定価コメント。請求未照合),推定,kitsuke_r_h2b.png
+2026-11-26T12:15,45817932850,beauty_sns,kitsuke_scene,gemini-3.1-flash-image,224,1636,1,image,14.72,実測(ログのusage),USD60/1M出力トークン(produce.pyの定価コメント。請求未照合),推定,kitsuke_r_f1a.png
+2026-11-26T12:15,45817932850,beauty_sns,kitsuke_scene,gemini-3.1-flash-image,224,1664,1,image,14.98,実測(ログのusage),USD60/1M出力トークン(produce.pyの定価コメント。請求未照合),推定,kitsuke_r_f1b.png
+2026-11-26T12:15,45817932850,beauty_sns,kitsuke_scene,gemini-3.1-flash-image,212,1608,1,image,14.47,実測(ログのusage),USD60/1M出力トークン(produce.pyの定価コメント。請求未照合),推定,kitsuke_r_f2a.png
+2026-11-26T12:15,45817932850,beauty_sns,kitsuke_scene,gemini-3.1-flash-image,212,1617,1,image,14.55,実測(ログのusage),USD60/1M出力トークン(produce.pyの定価コメント。請求未照合),推定,kitsuke_r_f2b.png
+2026-11-26T13:03,45825403128,beauty_sns,kitsuke_scene,gemini-3.1-flash-image,288,1583,1,image,14.25,実測(ログのusage),USD60/1M出力トークン(produce.pyの定価コメント。請求未照合),推定,kitsuke_b_f1a.png
+2026-11-26T13:03,45825403128,beauty_sns,kitsuke_scene,gemini-3.1-flash-image,288,1575,1,image,14.18,実測(ログのusage),USD60/1M出力トークン(produce.pyの定価コメント。請求未照合),推定,kitsuke_b_f1b.png
+2026-11-26T13:03,45825403128,beauty_sns,kitsuke_scene,gemini-3.1-flash-image,273,1609,1,image,14.48,実測(ログのusage),USD60/1M出力トークン(produce.pyの定価コメント。請求未照合),推定,kitsuke_b_f2a.png
+2026-11-26T13:03,45825403128,beauty_sns,kitsuke_scene,gemini-3.1-flash-image,273,1650,1,image,14.85,実測(ログのusage),USD60/1M出力トークン(produce.pyの定価コメント。請求未照合),推定,kitsuke_b_f2b.png
+2026-11-26T11:28,45810899930,beauty_sns,kitsuke_motion,gemini-omni-1.1-flash,1167,29394,1,video_5s,52.5,実測(ログのusage),基準USD0.07/秒x5秒(kitsuke_motion.pyのコメント。**単価は未確認**)。高側の感度: 出力トークンを画像並みUSD60/1Mで計算すると1本約USD1.76,推定,
+2026-11-26T11:31,45811415880,beauty_sns,kitsuke_motion,gemini-omni-1.1-flash,1229,29370,1,video_5s,52.5,実測(ログのusage),基準USD0.07/秒x5秒(kitsuke_motion.pyのコメント。**単価は未確認**)。高側の感度: 出力トークンを画像並みUSD60/1Mで計算すると1本約USD1.76,推定,
+2026-11-26T11:31,45811415880,beauty_sns,kitsuke_motion,gemini-omni-1.1-flash,,,18,rejected_calls,0.0,実測(HTTP400の回数),拒否・形式エラー(HTTP400)は課金なしと仮定(**未確認**),推定,input blocked / invalid_request
+2026-11-26T11:33,45811737445,beauty_sns,kitsuke_motion,gemini-omni-1.1-flash,1141,29231,1,video_5s,52.5,実測(ログのusage),基準USD0.07/秒x5秒(kitsuke_motion.pyのコメント。**単価は未確認**)。高側の感度: 出力トークンを画像並みUSD60/1Mで計算すると1本約USD1.76,推定,
+2026-11-26T11:33,45811737445,beauty_sns,kitsuke_motion,gemini-omni-1.1-flash,1131,29282,1,video_5s,52.5,実測(ログのusage),基準USD0.07/秒x5秒(kitsuke_motion.pyのコメント。**単価は未確認**)。高側の感度: 出力トークンを画像並みUSD60/1Mで計算すると1本約USD1.76,推定,
+2026-11-26T11:33,45811737445,beauty_sns,kitsuke_motion,gemini-omni-1.1-flash,1132,29170,1,video_5s,52.5,実測(ログのusage),基準USD0.07/秒x5秒(kitsuke_motion.pyのコメント。**単価は未確認**)。高側の感度: 出力トークンを画像並みUSD60/1Mで計算すると1本約USD1.76,推定,
+2026-11-26T11:33,45811737445,beauty_sns,kitsuke_motion,gemini-omni-1.1-flash,,,3,rejected_calls,0.0,実測(HTTP400の回数),拒否・形式エラー(HTTP400)は課金なしと仮定(**未確認**),推定,input blocked / invalid_request
+2026-11-26T11:42,45812930842,beauty_sns,kitsuke_motion,gemini-omni-1.1-flash,1142,29168,1,video_5s,52.5,実測(ログのusage),基準USD0.07/秒x5秒(kitsuke_motion.pyのコメント。**単価は未確認**)。高側の感度: 出力トークンを画像並みUSD60/1Mで計算すると1本約USD1.76,推定,
+2026-11-26T11:42,45812930842,beauty_sns,kitsuke_motion,gemini-omni-1.1-flash,1141,29160,1,video_5s,52.5,実測(ログのusage),基準USD0.07/秒x5秒(kitsuke_motion.pyのコメント。**単価は未確認**)。高側の感度: 出力トークンを画像並みUSD60/1Mで計算すると1本約USD1.76,推定,
+2026-11-26T13:32,45830062506,beauty_sns,kitsuke_motion,gemini-omni-1.1-flash,1139,29363,1,video_5s,52.5,実測(ログのusage),基準USD0.07/秒x5秒(kitsuke_motion.pyのコメント。**単価は未確認**)。高側の感度: 出力トークンを画像並みUSD60/1Mで計算すると1本約USD1.76,推定,
+2026-11-26T13:32,45830062506,beauty_sns,kitsuke_motion,gemini-omni-1.1-flash,,,3,rejected_calls,0.0,実測(HTTP400の回数),拒否・形式エラー(HTTP400)は課金なしと仮定(**未確認**),推定,input blocked / invalid_request
+2026-11-26T13:37,45830877373,beauty_sns,kitsuke_motion,gemini-omni-1.1-flash,1130,29310,1,video_5s,52.5,実測(ログのusage),基準USD0.07/秒x5秒(kitsuke_motion.pyのコメント。**単価は未確認**)。高側の感度: 出力トークンを画像並みUSD60/1Mで計算すると1本約USD1.76,推定,
+2026-11-26T13:37,45830877373,beauty_sns,kitsuke_motion,gemini-omni-1.1-flash,1130,29321,1,video_5s,52.5,実測(ログのusage),基準USD0.07/秒x5秒(kitsuke_motion.pyのコメント。**単価は未確認**)。高側の感度: 出力トークンを画像並みUSD60/1Mで計算すると1本約USD1.76,推定,
+2026-11-26T13:37,45830877373,beauty_sns,kitsuke_motion,gemini-omni-1.1-flash,,,6,rejected_calls,0.0,実測(HTTP400の回数),拒否・形式エラー(HTTP400)は課金なしと仮定(**未確認**),推定,input blocked / invalid_request
+2026-11-26T12:21,45818963185,beauty_sns,kimono_refs,gemini-3.8-flash,92237,27933,,tokens,26.3,実測(ログのUSAGE),入力USD0.75/1M・出力USD3.8/1M(reel_momentsのログの費用行から逆算),推定,着物写真の分類
+2026-11-26T12:25,45819486624,beauty_sns,kimono_refs,gemini-3.8-flash,33645,4878,,tokens,6.57,実測(ログのUSAGE),入力USD0.75/1M・出力USD3.8/1M(reel_momentsのログの費用行から逆算),推定,着物写真の分類
+2026-11-26T12:31,45820427431,beauty_sns,kimono_refs,gemini-3.8-flash,297783,43320,,tokens,58.19,実測(ログのUSAGE),入力USD0.75/1M・出力USD3.8/1M(reel_momentsのログの費用行から逆算),推定,着物写真の分類
+2026-11-27T01:12,45921231625,beauty_sns,reel_moments,gemini-3.8-flash,8481,1518,,video_analysis,2.16,実測(ログのusage),ツール自身の費用行(価格表)。請求未照合,推定,
+2026-11-27T11:59,45994890556,beauty_sns,reel_moments,gemini-3.8-flash,164911,2356,,video_analysis,20.45,実測(ログのusage),ツール自身の費用行(価格表)。請求未照合,推定,
+2026-11-27T11:59,45994894245,beauty_sns,reel_moments,gemini-3.8-flash,153618,1916,,video_analysis,18.36,実測(ログのusage),ツール自身の費用行(価格表)。請求未照合,推定,
+2026-11-28T00:19,46087232692,beauty_sns,reel_moments verify,gemini-3.8-flash,,,,video_analysis,24.51,ログに費用行のみ,ツール自身の費用行(価格表)。請求未照合,推定,
+2026-11-28T00:19,46087235053,beauty_sns,reel_moments verify,gemini-3.8-flash,,,,video_analysis,22.56,ログに費用行のみ,ツール自身の費用行(価格表)。請求未照合,推定,
+2026-12-04T07:56,47293301972,beauty_sns,reel_eval,gemini-3.8-flash,,,4,videos(2回分は別run),3.32,実測(ツールの費用行),ツール自身の費用行(価格表)。請求未照合,推定,
+2026-12-04T08:01,47293910238,beauty_sns,reel_eval,gemini-3.8-flash,,,4,videos(2回分は別run),3.27,実測(ツールの費用行),ツール自身の費用行(価格表)。請求未照合,推定,
+2026-11-26T11:23,45810134485,beauty_sns,kitsuke_scene,gemini-3.1-flash-image,,,,,,,,未特定,run cancelled: images may have been generated and billed before cancel; no OK lines in log
+2026-11-26T13:02,45825294883,beauty_sns,kitsuke_scene,gemini-3.1-flash-image,,,,,,,,未特定,run cancelled: same as above
+2026-11-27T11:58,45994834986,beauty_sns,reel_moments,gemini-3.8-flash,,,,,,,,未特定,run failed before any API call (git error); cost expected 0
