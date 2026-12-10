@@ -1,3 +1,9 @@
 __pycache__/
 *.pyc
-docs/projects/geo3d/g1/*.mp4
+
+# beauty_sns: customer/shop footage is never committed (public repo)
+intake/
+*.mov
+*.MOV
+*.heic
+*.HEIC
