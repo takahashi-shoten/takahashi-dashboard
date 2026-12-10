@@ -1,0 +1,31 @@
+name: geo3d-script-g1v2
+on:
+  push:
+    branches: ['claude/geo3d-**']
+    paths: [geo3d/briefs/G1V2.json, .github/workflows/geo3d-script-g1v2.yml]
+permissions:
+  contents: write
+jobs:
+  script:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      GEO3D_PROVIDER: gemini
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install "anthropic>=2.10" requests
+      - name: Generate, then two-vendor loop (Gemini+Claude must both pass)
+        run: |
+          D=docs/projects/geo3d/data/g1v2_${{ github.run_id }}
+          python3 geo3d/script_gen.py geo3d/briefs/G1V2.json $D/gen
+          python3 geo3d/two_vendor_loop.py $D/gen/script.json $D/loop 3
+      - if: always()
+        run: |
+          git config user.name "geo3d-script"; git config user.email "actions@users.noreply.github.com"
+          git add docs/projects/geo3d/data
+          git commit -m "geo3d-script-g1v2: G1v2 script + two-vendor loop (run ${{ github.run_id }})" || exit 0
+          for i in 1 2 3; do git pull --rebase -X theirs origin ${{ github.ref_name }} && git push origin HEAD:${{ github.ref_name }} && break; sleep 5; done
