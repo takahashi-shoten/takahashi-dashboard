@@ -59,7 +59,10 @@ jobs:
         with: {name: audio, path: audio}
       - run: python3 geo3d/v2/scene2.py chunk audio/timing.json $SCRIPT_DIR/script.json ${{ matrix.chunk }} 20 chunk${{ matrix.chunk }}.mp4
       - uses: actions/upload-artifact@v4
-        with: {name: chunk${{ matrix.chunk }}, path: chunk${{ matrix.chunk }}.mp4, retention-days: 7}
+        with:
+          name: chunk${{ matrix.chunk }}
+          path: chunk${{ matrix.chunk }}.mp4
+          retention-days: 7
   assemble:
     needs: render
     runs-on: ubuntu-latest
