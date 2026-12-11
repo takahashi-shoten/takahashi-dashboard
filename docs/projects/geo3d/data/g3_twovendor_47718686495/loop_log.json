@@ -1,0 +1,42 @@
+[
+ {
+  "round": 0,
+  "gemini": "revise",
+  "claude": "revise",
+  "g_issues": 1,
+  "c_issues": 3,
+  "c_unverified": 4,
+  "chars": 2291,
+  "both_pass": false,
+  "revise_usage": {
+   "input_tokens": 3942,
+   "output_tokens": 2926,
+   "thought_tokens": 8661
+  }
+ },
+ {
+  "round": 1,
+  "gemini": "pass",
+  "claude": "revise",
+  "g_issues": 0,
+  "c_issues": 1,
+  "c_unverified": 4,
+  "chars": 2838,
+  "both_pass": false,
+  "revise_usage": {
+   "input_tokens": 3687,
+   "output_tokens": 2970,
+   "thought_tokens": 3188
+  }
+ },
+ {
+  "round": 2,
+  "gemini": "pass",
+  "claude": "pass",
+  "g_issues": 0,
+  "c_issues": 0,
+  "c_unverified": 6,
+  "chars": 2824,
+  "both_pass": true
+ }
+]

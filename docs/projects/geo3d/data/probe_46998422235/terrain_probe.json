@@ -1,0 +1,39 @@
+[
+ {
+  "name": "gsi_dem_png_z14_fuji",
+  "url": "https://cyberjapandata.gsi.go.jp/xyz/dem_png/14/14505/6468.png",
+  "status": 200,
+  "bytes": 102428,
+  "ctype": "image/png",
+  "at": "2026-12-02T23:52:06Z"
+ },
+ {
+  "name": "gsi_dem5a_z15",
+  "url": "https://cyberjapandata.gsi.go.jp/xyz/dem5a_png/15/29010/12937.png",
+  "status": 200,
+  "bytes": 94829,
+  "ctype": "image/png",
+  "at": "2026-12-02T23:52:06Z"
+ },
+ {
+  "name": "gsi_terms",
+  "url": "https://www.gsi.go.jp/ENGLISH/page_e30286.html",
+  "error": "<urlopen error [SSL: UNSAFE_LEGACY_RENEGOTIATION_DISABLED] unsafe legacy renegotiation disabled (_ssl.c:1081)>"
+ },
+ {
+  "name": "aws_terrarium_z13",
+  "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/7253/3234.png",
+  "status": 200,
+  "bytes": 37154,
+  "ctype": "image/png",
+  "at": "2026-12-02T23:52:07Z"
+ },
+ {
+  "name": "copernicus_glo30_listing",
+  "url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N35_00_E138_00_DEM/Copernicus_DSM_COG_10_N35_00_E138_00_DEM.tif",
+  "status": 200,
+  "bytes": 43412544,
+  "ctype": "image/tiff",
+  "at": "2026-12-02T23:52:10Z"
+ }
+]
