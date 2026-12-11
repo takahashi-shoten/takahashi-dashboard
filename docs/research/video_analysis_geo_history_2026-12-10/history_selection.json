@@ -1,0 +1,91 @@
+{
+ "candidates_considered": 519,
+ "hits": [
+  {
+   "video_id": "7ybDXbLGSWM",
+   "title": "犬鳴村を探しに行きます。江戸時代の資料まで遡って【都市伝説検証】",
+   "channel_id": "UCkKSN65IGZBlWqMuc9P2Q5w",
+   "published_at": "2026-09-25T12:00:18Z",
+   "duration_s": 1191,
+   "view_count": 3676014,
+   "subs": 54200,
+   "channel": "仮説です",
+   "role": "hit",
+   "views_per_sub": 67.82
+  },
+  {
+   "video_id": "Aqllda7I62A",
+   "title": "【１本で全てわかる】AIの歴史！誕生から未来まで！人類はAIにブレーキをかけれるのか？",
+   "channel_id": "UCYhXmcP7xSyGd5RFe15YJOg",
+   "published_at": "2026-10-09T10:00:29Z",
+   "duration_s": 1201,
+   "view_count": 1924539,
+   "subs": 1880000,
+   "channel": "パソコン博士TAIKI",
+   "role": "hit",
+   "views_per_sub": 1.02
+  },
+  {
+   "video_id": "SogoWgs9AaA",
+   "title": "歴史から抹消された日本語「カタカムナ」をご存知ですか？",
+   "channel_id": "UCkkxn2ldlFUMupTlXU8meAw",
+   "published_at": "2026-10-14T12:00:08Z",
+   "duration_s": 1094,
+   "view_count": 1651301,
+   "subs": 3310000,
+   "channel": "たっくーTVれいでぃお",
+   "role": "hit",
+   "views_per_sub": 0.5
+  },
+  {
+   "video_id": "leXAXezwdGs",
+   "title": "豊臣秀次｜残酷すぎる最期。28歳で処刑された豊臣秀吉の後継者【豊臣兄弟！】",
+   "channel_id": "UCKC10UinjwEAWETffLnKLkg",
+   "published_at": "2026-08-30T09:00:27Z",
+   "duration_s": 1418,
+   "view_count": 1506232,
+   "subs": 86500,
+   "channel": "拙者の出番じゃ!",
+   "role": "hit",
+   "views_per_sub": 17.41
+  },
+  {
+   "video_id": "Fkx364FHUOc",
+   "title": "【日本史】学校ですら教えてくれない「壇ノ浦のその後...平家一族の末路」",
+   "channel_id": "UCX3c1Q8Z0n7YmehB80TXDCg",
+   "published_at": "2026-09-25T09:00:34Z",
+   "duration_s": 1164,
+   "view_count": 1333050,
+   "subs": 4830,
+   "channel": "日本史を学べるチャンネル",
+   "role": "hit",
+   "views_per_sub": 275.99
+  }
+ ],
+ "counters": [
+  {
+   "video_id": "fVf-c0oGNls",
+   "title": "家康の前に現れた謎の物体は、宇宙人だったのか【都市伝説】",
+   "channel_id": "UCkKSN65IGZBlWqMuc9P2Q5w",
+   "published_at": "2026-11-06T11:00:17Z",
+   "duration_s": 903,
+   "view_count": 158069,
+   "subs": 54200,
+   "channel": "仮説です",
+   "role": "counter(same channel, low views)",
+   "views_per_sub": 2.916
+  },
+  {
+   "video_id": "CfobFwn67M4",
+   "title": "文禄・慶長の役｜豊臣秀吉の最期！62歳で死去した朝鮮出兵の真実【豊臣兄弟！】",
+   "channel_id": "UCKC10UinjwEAWETffLnKLkg",
+   "published_at": "2026-10-25T09:00:35Z",
+   "duration_s": 1346,
+   "view_count": 22389,
+   "subs": 86500,
+   "channel": "拙者の出番じゃ!",
+   "role": "counter(same channel, low views)",
+   "views_per_sub": 0.259
+  }
+ ]
+}

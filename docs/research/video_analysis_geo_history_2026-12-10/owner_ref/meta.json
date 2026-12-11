@@ -1,0 +1,83 @@
+{
+  "kind": "youtube#videoListResponse",
+  "etag": "OCBWNz7RCyrIF_5LdFD4Bbi6kfs",
+  "items": [
+    {
+      "kind": "youtube#video",
+      "etag": "sA-rg6754VEacFSzKQPQ4385Fz0",
+      "id": "xQNLeIXXaX4",
+      "snippet": {
+        "publishedAt": "2026-12-09T09:00:04Z",
+        "channelId": "UCUx_Wft2ORxLBxcOGBjXq0Q",
+        "title": "なぜ琵琶湖から出ていく川は、1本だけなのか #地理 #雑学",
+        "description": "琵琶湖には約450本の川が流れこんでいますが、自然に流れ出る川は瀬田川だけです。湖のまわりは比良山地や鈴鹿山脈などの山にかこまれ、低く開いているのは南の端だけ。集まった水はそこから瀬田川となって流れ出ます。瀬田川は京都府で宇治川と名前を変え、桂川・木津川と合流して淀川となり、大阪湾へ注ぎます。出口が1つなので、流す水の量は瀬田川洗堰で調整されています。明治には山にトンネルを掘った琵琶湖疏水が京都へ水を運び、1891年には蹴上に日本初の事業用水力発電所が生まれました。琵琶湖は約400万年の歴史をもつ古代湖で、面積は滋賀県の約6分の1です。\n\n出典: 国土交通省 近畿地方整備局 琵琶湖河川事務所、滋賀県「琵琶湖の概要」、京都市上下水道局「琵琶湖疏水」、関西電力「蹴上発電所」\n地形: 国土地理院「標高タイル（基盤地図情報数値標高モデル）」を加工して作成\n輪郭: OpenStreetMap（© OpenStreetMap contributors, ODbL）をもとに作成\n写真: Aerial view of the Lake Biwa.jpg Oita trip (CC BY-SA 3.0) https://commons.wikimedia.org/wiki/File:Aerial_view_of_the_Lake_Biwa.jpg\n写真: Setagawa weir 1.jpg 運動会プロテインパワー (CC BY-SA 4.0) https://commons.wikimedia.org/wiki/File:Setagawa_weir_1.jpg\n写真: The Lake Biwa Canal Keage-hatudensho-honkan Building2.jpg 鵜飼 実幸 (CC0) https://commons.wikimedia.org/wiki/File:The_Lake_Biwa_Canal_Keage-hatudensho-honkan_Building2.jpg\n空中写真: 国土地理院「シームレス空中写真」を加工して作成\n流入河川・桂川・木津川の川筋は標高データから計算した模式、琵琶湖疏水の経路は模式です。地形の高さは3倍に強調しています。\n#Shorts #地理 #地図 #雑学\n\n※地図・データ出典：Natural Earth・NASA・Copernicus Sentinel・国土地理院等の公開資料をもとに、当チャンネルが独自に制作しています。",
+        "thumbnails": {
+          "default": {
+            "url": "https://i.ytimg.com/vi/xQNLeIXXaX4/default.jpg",
+            "width": 120,
+            "height": 90
+          },
+          "medium": {
+            "url": "https://i.ytimg.com/vi/xQNLeIXXaX4/mqdefault.jpg",
+            "width": 320,
+            "height": 180
+          },
+          "high": {
+            "url": "https://i.ytimg.com/vi/xQNLeIXXaX4/hqdefault.jpg",
+            "width": 480,
+            "height": 360
+          },
+          "standard": {
+            "url": "https://i.ytimg.com/vi/xQNLeIXXaX4/sddefault.jpg",
+            "width": 640,
+            "height": 480
+          },
+          "maxres": {
+            "url": "https://i.ytimg.com/vi/xQNLeIXXaX4/maxresdefault.jpg",
+            "width": 1280,
+            "height": 720
+          }
+        },
+        "channelTitle": "地図で読む世界",
+        "tags": [
+          "地図",
+          "地理",
+          "淀川",
+          "滋賀県",
+          "瀬田川",
+          "琵琶湖",
+          "琵琶湖疏水",
+          "近畿",
+          "雑学"
+        ],
+        "categoryId": "27",
+        "liveBroadcastContent": "none",
+        "defaultLanguage": "ja",
+        "localized": {
+          "title": "なぜ琵琶湖から出ていく川は、1本だけなのか #地理 #雑学",
+          "description": "琵琶湖には約450本の川が流れこんでいますが、自然に流れ出る川は瀬田川だけです。湖のまわりは比良山地や鈴鹿山脈などの山にかこまれ、低く開いているのは南の端だけ。集まった水はそこから瀬田川となって流れ出ます。瀬田川は京都府で宇治川と名前を変え、桂川・木津川と合流して淀川となり、大阪湾へ注ぎます。出口が1つなので、流す水の量は瀬田川洗堰で調整されています。明治には山にトンネルを掘った琵琶湖疏水が京都へ水を運び、1891年には蹴上に日本初の事業用水力発電所が生まれました。琵琶湖は約400万年の歴史をもつ古代湖で、面積は滋賀県の約6分の1です。\n\n出典: 国土交通省 近畿地方整備局 琵琶湖河川事務所、滋賀県「琵琶湖の概要」、京都市上下水道局「琵琶湖疏水」、関西電力「蹴上発電所」\n地形: 国土地理院「標高タイル（基盤地図情報数値標高モデル）」を加工して作成\n輪郭: OpenStreetMap（© OpenStreetMap contributors, ODbL）をもとに作成\n写真: Aerial view of the Lake Biwa.jpg Oita trip (CC BY-SA 3.0) https://commons.wikimedia.org/wiki/File:Aerial_view_of_the_Lake_Biwa.jpg\n写真: Setagawa weir 1.jpg 運動会プロテインパワー (CC BY-SA 4.0) https://commons.wikimedia.org/wiki/File:Setagawa_weir_1.jpg\n写真: The Lake Biwa Canal Keage-hatudensho-honkan Building2.jpg 鵜飼 実幸 (CC0) https://commons.wikimedia.org/wiki/File:The_Lake_Biwa_Canal_Keage-hatudensho-honkan_Building2.jpg\n空中写真: 国土地理院「シームレス空中写真」を加工して作成\n流入河川・桂川・木津川の川筋は標高データから計算した模式、琵琶湖疏水の経路は模式です。地形の高さは3倍に強調しています。\n#Shorts #地理 #地図 #雑学\n\n※地図・データ出典：Natural Earth・NASA・Copernicus Sentinel・国土地理院等の公開資料をもとに、当チャンネルが独自に制作しています。"
+        },
+        "defaultAudioLanguage": "ja"
+      },
+      "contentDetails": {
+        "duration": "PT1M12S",
+        "dimension": "2d",
+        "definition": "hd",
+        "caption": "false",
+        "licensedContent": false,
+        "contentRating": {},
+        "projection": "rectangular"
+      },
+      "statistics": {
+        "viewCount": "23453",
+        "likeCount": "241",
+        "favoriteCount": "0",
+        "commentCount": "9"
+      }
+    }
+  ],
+  "pageInfo": {
+    "totalResults": 1,
+    "resultsPerPage": 1
+  }
+}
