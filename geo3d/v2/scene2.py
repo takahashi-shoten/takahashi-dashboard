@@ -182,11 +182,11 @@ def overlays(sc, img, z, t, seg, cam, f, r, up, foc, p_climb):
         t0, t1 = sc.climb; p = p_climb if p_climb is not None else 0.0
         hs = sc.prof; hq = np.interp(p, np.linspace(0, 1, len(hs)), hs); frac = (hq - hs.min()) / (hs.max() - hs.min()); val = OFF_MIN + frac * (OFF_MAX - OFF_MIN)
         if t >= t0 - 0.5:
-            s = f"{val:+,.0f} m".replace("+", "+") ; d.rectangle([W // 2 - 260 * S, H - 330 * S, W // 2 + 260 * S, H - 230 * S], fill=(0, 0, 0, 130))
-            d.text((W // 2 - 220 * S, H - 322 * S), s, font=ImageFont.truetype(FONT, int(78 * S)), fill=(255, 235, 120, 255), stroke_width=4, stroke_fill=(0, 0, 0, 255))
-        if t < t0: d.text((60 * S, H - 330 * S), "この地図データ上で最も深い地点\n水深 約2,500m", font=sc.f_l, fill=(255, 255, 255, 255), stroke_width=4, stroke_fill=(0, 0, 0, 255))
+            s = f"{val:+,.0f} m".replace("+", "+") ; d.rectangle([W - 640 * S, 110 * S, W - 60 * S, 230 * S], fill=(0, 0, 0, 130))
+            d.text((W - 600 * S, 124 * S), s, font=ImageFont.truetype(FONT, int(78 * S)), fill=(255, 235, 120, 255), stroke_width=4, stroke_fill=(0, 0, 0, 255))
+        if t < t0: d.text((60 * S, 120 * S), "この地図データ上で最も深い地点\n水深 約2,500m", font=sc.f_l, fill=(255, 255, 255, 255), stroke_width=4, stroke_fill=(0, 0, 0, 255))
         if t > t1 - 0.2:
-            d.text((60 * S, H - 340 * S), "約6,000mの落差", font=ImageFont.truetype(FONT, int(90 * S)), fill=(255, 235, 120, 255), stroke_width=5, stroke_fill=(0, 0, 0, 255))
+            d.text((W - 700 * S, 250 * S), "約6,000mの落差", font=ImageFont.truetype(FONT, int(90 * S)), fill=(255, 235, 120, 255), stroke_width=5, stroke_fill=(0, 0, 0, 255))
         label(*FUJI, w.fuji_h, "富士山", "標高 3,776m")
     if t < 6.5: d.text((60 * S, 50 * S), "富士山と駿河湾 ― 約6,000mの落差", font=ImageFont.truetype(FONT, int(54 * S)), fill=(255, 255, 255, int(255 * fade)), stroke_width=4, stroke_fill=(0, 0, 0, int(255 * fade)))
     d.text((18 * S, H - 30 * S), "標高データ: USGS SRTM/GMTED2010, NOAA ETOPO1 (AWS Terrain Tiles) ・ 地形を縦に1.8倍強調 ・ 海は水を抜いた表現", font=sc.f_xs, fill=(255, 255, 255, 200), stroke_width=2, stroke_fill=(0, 0, 0, 200))

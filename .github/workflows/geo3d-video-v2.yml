@@ -38,6 +38,7 @@ jobs:
           open('audio/climb.txt','w').write(f"{t['total_seconds']} {c0} {c1}")
           PY
           python3 geo3d/v2/bgm_ambient.py audio/bgm.wav $(cat audio/climb.txt)
+          python3 geo3d/v2/sfx.py audio/timing.json audio/sfx.wav
       - uses: actions/upload-artifact@v4
         with: {name: audio, path: audio, retention-days: 14}
   render:
