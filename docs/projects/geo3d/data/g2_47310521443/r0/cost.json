@@ -1,0 +1,15 @@
+{
+ "provider": "gemini",
+ "model": "gemini-pro-latest",
+ "script": {
+  "input_tokens": 815,
+  "output_tokens": 2928,
+  "thought_tokens": 6384
+ },
+ "review": {
+  "input_tokens": 5966,
+  "output_tokens": 584,
+  "thought_tokens": 6546
+ },
+ "note": "cost: token counts only; Gemini price table not held, USD unknown"
+}

@@ -1,0 +1,38 @@
+name: geo3d-script-g2
+on:
+  push:
+    branches: ['claude/geo3d-**']
+    paths: [geo3d/briefs/G2.json, .github/workflows/geo3d-script-g2.yml]
+permissions:
+  contents: write
+jobs:
+  script:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      COST_PROJECT: geo3d
+      GEO3D_PROVIDER: gemini
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install "anthropic>=2.10" requests
+      - name: Generate + fact-check, revise until pass (max 3 rounds)
+        run: |
+          D=docs/projects/geo3d/data/g2_${{ github.run_id }}
+          python3 geo3d/script_gen.py geo3d/briefs/G2.json $D/r0
+          for i in 1 2 3; do
+            V=$(python3 -c "import json;print(json.load(open('$D/r$((i-1))/review.json')).get('verdict'))")
+            echo "round $((i-1)) verdict $V"
+            [ "$V" = pass ] && break
+            GEO3D_REVISE_SRC=$D/r$((i-1)) python3 geo3d/script_gen.py geo3d/briefs/G2.json $D/r$i
+          done
+      - name: Commit results
+        if: always()
+        run: |
+          git config user.name "geo3d-script"; git config user.email "actions@users.noreply.github.com"
+          git add docs/projects/geo3d/data
+          git commit -m "geo3d-script-g2: script + fact check rounds (run ${{ github.run_id }})" || exit 0
+          git pull --rebase -X theirs origin ${{ github.ref_name }}
+          git push origin HEAD:${{ github.ref_name }}

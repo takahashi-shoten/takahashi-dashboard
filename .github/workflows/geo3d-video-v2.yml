@@ -1,0 +1,94 @@
+name: geo3d-video-v2
+on:
+  workflow_dispatch:
+  push:
+    branches: ['claude/geo3d-**']
+    paths: [.github/workflows/geo3d-video-v2.yml, geo3d/v2/**]
+permissions:
+  contents: write
+env:
+  SCRIPT_DIR: docs/projects/geo3d/data/g1v2_rev3
+jobs:
+  tts:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    services:
+      voicevox:
+        image: voicevox/voicevox_engine:cpu-latest
+        ports: ["50021:50021"]
+    env:
+      VOICEVOX_URL: http://127.0.0.1:50021
+      VOICEVOX_SPEAKER: "13"
+      VOICEVOX_SPEED: "0.95"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: |
+          pip install requests numpy
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - run: for i in $(seq 1 60); do curl -fsS $VOICEVOX_URL/version && break; sleep 3; done
+      - run: python3 geo3d/tts.py $SCRIPT_DIR/script.json audio
+      - name: BGM
+        run: |
+          python3 - <<'PY'
+          import json,re
+          t=json.load(open('audio/timing.json')); s=t['sections'][5]['sentences']
+          c0=[x['start'] for x in s if '上昇を開始' in x['text']][0]; c1=[x['end'] for x in s if '日本最高峰' in x['text']][-1]
+          open('audio/climb.txt','w').write(f"{t['total_seconds']} {c0} {c1}")
+          PY
+          python3 geo3d/v2/bgm_ambient.py audio/bgm.wav $(cat audio/climb.txt)
+          python3 geo3d/v2/sfx.py audio/timing.json audio/sfx.wav
+      - uses: actions/upload-artifact@v4
+        with: {name: audio, path: audio, retention-days: 14}
+  render:
+    needs: tts
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        chunk: [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: |
+          pip install numpy pillow
+          sudo apt-get update -qq && sudo apt-get install -y -qq fonts-ipafont-gothic ffmpeg
+      - uses: actions/download-artifact@v4
+        with: {name: audio, path: audio}
+      - run: python3 geo3d/v2/scene2.py chunk audio/timing.json $SCRIPT_DIR/script.json ${{ matrix.chunk }} 20 chunk${{ matrix.chunk }}.mp4
+      - uses: actions/upload-artifact@v4
+        with:
+          name: chunk${{ matrix.chunk }}
+          path: chunk${{ matrix.chunk }}.mp4
+          retention-days: 7
+  assemble:
+    needs: render
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: |
+          pip install numpy pillow
+          sudo apt-get update -qq && sudo apt-get install -y -qq fonts-ipafont-gothic ffmpeg
+      - uses: actions/download-artifact@v4
+        with: {name: audio, path: work}
+      - uses: actions/download-artifact@v4
+        with: {pattern: "chunk*", path: work, merge-multiple: true}
+      - run: python3 geo3d/v2/assemble2.py work $SCRIPT_DIR/script.json $SCRIPT_DIR/script.json out
+      - name: Review frames (every 20 s + number checkpoints)
+        run: |
+          mkdir -p out/frames
+          for t in 3 25 60 100 150 200 240 280 300 320 340 355 365 375 390; do ffmpeg -v error -ss $t -i out/G1v2_final.mp4 -frames:v 1 -vf scale=960:-1 out/frames/f_$t.jpg || true; done
+      - uses: actions/upload-artifact@v4
+        with: {name: g1v2_package, path: out, retention-days: 30}
+      - name: Commit quality + frames (small, no video)
+        run: |
+          mkdir -p docs/projects/geo3d/g1v2 && cp out/quality.json out/title.txt out/description.txt docs/projects/geo3d/g1v2/ && cp work/timing.json work/subs.srt docs/projects/geo3d/g1v2/ && cp -r out/frames docs/projects/geo3d/g1v2/
+          git config user.name "geo3d-video"; git config user.email "actions@users.noreply.github.com"
+          git add docs/projects/geo3d/g1v2; git commit -m "geo3d-video-v2: G1v2 quality+frames (run ${{ github.run_id }})" || exit 0
+          for i in 1 2 3; do git pull --rebase -X theirs origin ${{ github.ref_name }} && git push origin HEAD:${{ github.ref_name }} && break; sleep 5; done

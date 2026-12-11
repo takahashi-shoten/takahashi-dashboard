@@ -1,0 +1,35 @@
+[
+ {
+  "url": "https://registry.opendata.aws/copernicus-dem/",
+  "ctype": "text/html",
+  "bytes": 10002,
+  "facts": [
+   " License GLO-30 Public and GLO-90 are available on a free basis for the general public under the terms and conditions of the Licence found on here ."
+  ],
+  "at": "2026-12-03T23:51:25Z"
+ },
+ {
+  "url": "https://registry.opendata.aws/terrain-tiles/",
+  "ctype": "text/html",
+  "bytes": 14183,
+  "facts": [
+   " Update Frequency New data is added based on community feedback License https://github.",
+   "com/tilezen/joerd/blob/master/docs/attribution."
+  ],
+  "at": "2026-12-03T23:51:25Z"
+ },
+ {
+  "url": "https://spacedata.copernicus.eu/documents/20123/121286/Copernicus+DEM+Licence+(ESA).pdf",
+  "error": "<urlopen error timed out>"
+ },
+ {
+  "url": "https://portal.opentopography.org/datasetMetadata?otCollectionID=OT.032021.4326.1",
+  "ctype": "text/html;charset=ISO-8859-1",
+  "bytes": 36221,
+  "facts": [
+   " The GLO-30 and GLO-90 datasets are available on a free basis for the general public under the terms and conditions of the Copernicus license found here.",
+   " Accessed 2026-12-03 &nbsp; &nbsp; &nbsp; Copied to Clipboard Use License : � DLR e."
+  ],
+  "at": "2026-12-03T23:51:56Z"
+ }
+]

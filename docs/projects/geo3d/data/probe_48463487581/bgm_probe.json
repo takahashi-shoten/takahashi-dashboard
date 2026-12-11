@@ -1,0 +1,363 @@
+{
+ "observed_at": "2026-12-10T03:19:47Z",
+ "videos": [
+  {
+   "id": "vYb7WBUuvec",
+   "channel": "ジオレンズ【データで見る地理】",
+   "title": "深さ6000mの溝は、なぜ地図に見えないのか？標高データで見る日本列島の割れ目【フォッサマグナと中央構造線】",
+   "views": "2956015",
+   "dur": "PT11M37S",
+   "desc_len": 1481,
+   "music_lines": [],
+   "has_synthetic_flag": null
+  },
+  {
+   "id": "n1XuwlQwczY",
+   "channel": "ジオレンズ【データで見る地理】",
+   "title": "日本に111ある活火山が、四国と近畿には1つもない。地下100kmで決まる火山の並び方を3Dで見る【火山フロント】",
+   "views": "615365",
+   "dur": "PT10M50S",
+   "desc_len": 2056,
+   "music_lines": [],
+   "has_synthetic_flag": null
+  },
+  {
+   "id": "rVgZlUqAXZk",
+   "channel": "ジオレンズ【データで見る地理】",
+   "title": "日本列島と大陸の海岸線は、なぜぴったり合わないのか？海底の標高データで見る日本海のでき方【日本海の成り立ち】",
+   "views": "257017",
+   "dur": "PT12M5S",
+   "desc_len": 1695,
+   "music_lines": [],
+   "has_synthetic_flag": null
+  },
+  {
+   "id": "l43a1rFpynk",
+   "channel": "ジオレンズ【データで見る地理】",
+   "title": "北海道の東と西は、もとは別の場所にあった。ぶつかってできた日高山脈を3Dで見る【北海道の成り立ち】",
+   "views": "247958",
+   "dur": "PT11M10S",
+   "desc_len": 1991,
+   "music_lines": [],
+   "has_synthetic_flag": null
+  },
+  {
+   "id": "vWVqh2oNhOU",
+   "channel": "ジオレンズ【データで見る地理】",
+   "title": "なぜ大きな川がないサンゴの島に、5,800人も暮らせるのか？海から持ち上がり続ける喜界島を3Dで見る【喜界島】",
+   "views": "78859",
+   "dur": "PT11M38S",
+   "desc_len": 1867,
+   "music_lines": [],
+   "has_synthetic_flag": null
+  },
+  {
+   "id": "YKX6VEIrI9A",
+   "channel": "ジオレンズ【データで見る地理】",
+   "title": "なぜ7000年前の東京湾は、60kmも奥まで広がっていたのか？海面上昇だけではない理由【縄文海進】",
+   "views": "73153",
+   "dur": "PT11M43S",
+   "desc_len": 1325,
+   "music_lines": [],
+   "has_synthetic_flag": null
+  },
+  {
+   "id": "wKsopHHKFzQ",
+   "channel": "ジオレンズ【データで見る地理】",
+   "title": "【睡眠用】寝ながら聴ける日本列島のなぜ11話｜四国に火山がない理由・北海道の成り立ち・日本アルプス【総集編・作業用】",
+   "views": "80355",
+   "dur": "PT2H6M",
+   "desc_len": 2722,
+   "music_lines": [],
+   "has_synthetic_flag": null
+  },
+  {
+   "id": "JNmf_bsMc9Q",
+   "channel": "ジオレンズ【データで見る地理】",
+   "title": "なぜ琵琶湖は400万年前、三重県にあったのか？湖を北へ動かした断層の跡を標高データで追う【古琵琶湖】",
+   "views": "59475",
+   "dur": "PT10M47S",
+   "desc_len": 1354,
+   "music_lines": [],
+   "has_synthetic_flag": null
+  },
+  {
+   "id": "RL8l3MidHxw",
+   "channel": "ジオマニア【3D地理雑学】",
+   "title": "【地理】なぜ北米と南米は陸続きなのに、車で行けない？道路が途切れる理由",
+   "views": "1409714",
+   "dur": "PT12M28S",
+   "desc_len": 901,
+   "music_lines": [
+    "効果音: OtoLogic"
+   ],
+   "has_synthetic_flag": null
+  },
+  {
+   "id": "IPt9sq2MbYk",
+   "channel": "ジオマニア【3D地理雑学】",
+   "title": "【地理】なぜ中東は大量の石油が取れるのか？水を抜いて調べてみた【３D解説】",
+   "views": "917335",
+   "dur": "PT14M47S",
+   "desc_len": 1175,
+   "music_lines": [
+    "効果音：OtoLogic、効果音ラボ",
+    "BGM：OpenTracks「Insight」Sakuttipanda、「電子インフォメーション」shimtone、「Logical Thinking」「Surviving Cyber」Make a field Music、「Random Number」Anonyment"
+   ],
+   "has_synthetic_flag": null
+  },
+  {
+   "id": "6KQebv6DhKk",
+   "channel": "ジオマニア【3D地理雑学】",
+   "title": "【地理】なぜ日付変更線はこんな形になったのか？",
+   "views": "586653",
+   "dur": "PT9M12S",
+   "desc_len": 985,
+   "music_lines": [
+    "効果音：OtoLogic、効果音ラボ",
+    "BGM：OpenTracks「Insight」Sakuttipanda、「電子インフォメーション」shimtone、「Logical Thinking」「Surviving Cyber」Make a field Music、「Random Number」Anonyment"
+   ],
+   "has_synthetic_flag": null
+  },
+  {
+   "id": "N4AMFwKbe0Q",
+   "channel": "ジオマニア【3D地理雑学】",
+   "title": "世界中の川を光らせると見える世界　夜の明かりと重ねる【地理】",
+   "views": "545792",
+   "dur": "PT16M19S",
+   "desc_len": 692,
+   "music_lines": [
+    "BGM：OpenTracks「静かな夜に」のる"
+   ],
+   "has_synthetic_flag": null
+  },
+  {
+   "id": "WMiWlXfDSP0",
+   "channel": "ジオマニア【3D地理雑学】",
+   "title": "【日本地理】なぜ伊豆半島だけ別プレートに乗っているのか？南の海から来た島の旅",
+   "views": "160883",
+   "dur": "PT9M56S",
+   "desc_len": 713,
+   "music_lines": [
+    "効果音: OtoLogic",
+    "BGM: OpenTracks（Sakuttipanda・shimtone・Make a field Music）"
+   ],
+   "has_synthetic_flag": null
+  },
+  {
+   "id": "5V9aw8kW6YE",
+   "channel": "ジオマニア【3D地理雑学】",
+   "title": "【地理】なぜアメリカは原油を買い続けるのか？",
+   "views": "142731",
+   "dur": "PT18M49S",
+   "desc_len": 555,
+   "music_lines": [
+    "BGM：YouTube オーディオ ライブラリ「Crazy」Patrick Patrikios"
+   ],
+   "has_synthetic_flag": null
+  },
+  {
+   "id": "vjzVNUsfX-8",
+   "channel": "ジオマニア【3D地理雑学】",
+   "title": "【地理】なぜアメリカからヨーロッパへ向かう飛行機は夜に飛ぶのか？【大西洋】",
+   "views": "87430",
+   "dur": "PT10M52S",
+   "desc_len": 812,
+   "music_lines": [
+    "効果音: OtoLogic",
+    "BGM: OpenTracks（Sakuttipanda、shimtone、Make a field Music、Anonyment）"
+   ],
+   "has_synthetic_flag": null
+  },
+  {
+   "id": "3Y5fizKYdvs",
+   "channel": "3Dで地球を解く",
+   "title": "箱根は、なぜ山が輪のように囲んでいるのか？標高データの3Dでたどる",
+   "views": "64092",
+   "dur": "PT12M22S",
+   "desc_len": 1821,
+   "music_lines": [],
+   "has_synthetic_flag": null
+  },
+  {
+   "id": "rTywOKJAeqc",
+   "channel": "透視日本列島",
+   "title": "横浜のビルや街を全部消して3D地形だけで見たら、衝撃の正体が浮かび上がった… #shorts #横浜 #3D地形",
+   "views": "491031",
+   "dur": "PT1M49S",
+   "desc_len": 836,
+   "music_lines": [],
+   "has_synthetic_flag": null
+  },
+  {
+   "id": "Z6sAmCgOVSs",
+   "channel": "透視日本列島",
+   "title": "【3D地形】なぜ山奥に高さ100mの垂直な崖が7kmも続くのか？40km先の阿蘇山から押し寄せた火砕流の記憶 #Shorts #地理 #阿蘇山",
+   "views": "242492",
+   "dur": "PT1M48S",
+   "desc_len": 592,
+   "music_lines": [],
+   "has_synthetic_flag": null
+  },
+  {
+   "id": "DFrHmfa4jdY",
+   "channel": "透視日本列島",
+   "title": "【地形の謎】若狭湾の「水」をすべて抜くと何が現れる？海底80mの絶壁と7万年の年縞 #地理 #3DCG",
+   "views": "132780",
+   "dur": "PT1M50S",
+   "desc_len": 1477,
+   "music_lines": [],
+   "has_synthetic_flag": null
+  },
+  {
+   "id": "SfejHsqhuEk",
+   "channel": "透視日本列島",
+   "title": "なぜ鳥取の大山は「見る角度」で別の山に豹変するのか？3D地形で裏側を丸裸にしてみた #Shorts",
+   "views": "95907",
+   "dur": "PT1M47S",
+   "desc_len": 1125,
+   "music_lines": [],
+   "has_synthetic_flag": null
+  }
+ ],
+ "sites": [
+  {
+   "url": "https://pixabay.com/service/license-summary/",
+   "error": "HTTP Error 403: Forbidden"
+  },
+  {
+   "url": "https://dova-s.jp/_contents/license/",
+   "bytes": 50392,
+   "title": "音源利用ライセンス｜フリーBGM OpenTracks（旧DOVA-SYNDROME）",
+   "facts": [
+    " 当ライセンスによる限り、営利（商用）・非営利、また、個人・法人を問わず、ユーザーは、あらゆる制作物に対して音源を以下の態様により無償で利用することができます。",
+    " ① カバー、アレンジ、歌を乗せる、サンプリングして楽曲を制作するなど、音源および当該音源に係る楽曲に何らかの音楽としての創作性を追加すること ②当該音楽作品を、ユーザー投稿型の無償視聴可能なインターネットサービス（YouTube, TikTokなどを含み、以下「UGCサービス」といいます。",
+    "なお、UGCサービス以外の媒体での配信・販売・上演等の利用は禁止しております（Apple Musicや Spotify等での配信やShazam等音楽認識サービスへの登録、BGM素材としての配信、CDやオルゴールなど有体物の販売などを含みますがこれに限られません。",
+    " ユーザーによる音源のご利用にあたり、著作権・クレジット・提供等の表示は原則不要です。",
+    " ※一部の利用形態においてクレジット表示が必須となっております。",
+    "（①を満たさない例）音源および当該音源に係る楽曲に音楽としての創作性を追加していない、ミックス調整版やループ版、作業用 BGM集などとしての配信その他の利用 （②を満たさない例）UGCサービス以外の媒体での配信・販売・上演等の利用（Apple Musicや Spotify等での配信や Shazam等音楽認識サービスへの登録、BGM素材としての配信、CDやオルゴールなど有体物の販売などを含みますがこれに限られません。",
+    " 音源および当該音源に係る楽曲並びに音楽作品その他の制作物（当ライセンスの範囲内であるか範囲外であるかを問いません）を JASRAC等の著作権管理団体に登録すること 14.",
+    " 音源および当該音源に係る楽曲並びに音楽作品その他の制作物（当ライセンスの範囲内であるか範囲外であるかを問いません）を、音楽として UGCサービスその他のプラットフォームにおけるフィンガープリント（YouTubeにおいては Content IDをいうがこれに限られません）に登録すること 当ライセンスに違反していると判断される音源利用に対し、著作権者（または代理人）から著作権侵害の申し立てが行われることがあります。",
+    " YouTubeでのご利用に際し「著作権侵害の申し立て」が行われた場合は YouTubeでの利用 をご確認ください。",
+    " 氏名 ※必須 メールアドレス ※必須 お問合せ内容 ※必須 お問合せを送信 BGM検索 効果音検索 作家検索 コンテンツメニュー Contents Menu 音楽素材検索 フリーワード検索 YouTube動画内BGM検索 歌もの（ボーカル曲） 各種検索タグ 一覧 タグ・キーワードから詳細検索 ランダムで音楽素材を表示 音楽素材試聴履歴 効果音素材検索 各種検索タグ 一覧 タグ・キーワードから詳細検索 ランダムで効果音素材を表示 効果音素材試聴履歴 作曲者検索 作曲者 一覧 各種検索タグ 一覧 タグ・キーワードから詳細検",
+    "索 BGM・ジングル 効果音 作曲者 ライセンス 利用規約 プライバシーポリシー パートナー 当サイトについて 特定商取引法に基づく表記 ヘルプ 日本語 English 한국어 繁體中文 Bahasa Indonesia Tiếng Việt ไทย Português Español COPYRIGHT © 2026, OpenTracks（旧DOVA-SYNDROME）."
+   ]
+  },
+  {
+   "url": "https://maou.audio/rule/",
+   "bytes": 45594,
+   "title": "音楽利用のルール - 魔王魂",
+   "facts": [
+    " 今日のダウンロードは、上限です ログインで1日10曲 ログインで10曲 Plus なら無制限 ホーム ／ 音楽利用のルール 音楽利用のルール 魔王魂の楽曲は 商用・非商用問わず無料 。",
+    " 商用利用OK TVも 18禁も OK。",
+    " 制限なし 改変・加工OK キーも テンポも アレンジも 自由 報告・登録不要 今すぐ DLして 今すぐ 使える 禁止は3つだけ 「ワシが作った」 詐称、 再配布・ 販売、 AIによる アレンジや 学習。",
+    " ダメ絶対！ よくある質問 Q クレジット表記は 絶対に 必要ですか？ 必須ではありません。",
+    "商用利用でも1円もかかりません。",
+    " Q YouTubeで 収益化しても 大丈夫？ 大丈夫です。",
+    "収益化済みチャンネルでガンガン使ってください。",
+    "Content IDで著作権侵害と誤検知された場合は、魔王魂側で対応しますのでご連絡を。",
+    " Q クレジットは どこに 書けばいい？ どこでもOKです。",
+    "YouTubeなら概要欄、ゲームならスタッフロール、動画なら映像の隅など。",
+    "①曲を「自分が作った」と偽ること（JASRAC等への登録含む）。",
+    "②曲そのものを素材として再配布・販売すること。",
+    " 解決しなかったら： お問い合わせ ぜんぶOK 商用利用 YouTube収益化・企業案件・TV・ゲーム販売・CD収録。",
+    " 動画・配信 YouTube・TikTok・ニコニコ・Twitch・インスタ。",
+    "魔王魂の曲を自作と偽って登録・販売・申請するのはダメ。",
+    "JASRAC等への登録も絶対にやめてください。",
+    " そのまま 再配布・ 販売する 曲そのものを素材として再配布したり、音源単体で販売するのはダメ。",
+    "人の手でのアレンジはもちろんOK！ クレジット表記 書いてくれると森田が喜びます（義務ではないけど嬉しい）。",
+    "YouTube概要欄・動画エンドロール・ゲームクレジットなど、どこでも◎ 作曲依頼 ぴったりの曲が なければ、 作って もらうことも できます。",
+    " 作曲を依頼する © 魔王魂 / 森田交一 — 表記は「音楽：魔王魂」でOK 魔王軍（ファンクラブ）↗ グッズ・CD ↗ 作曲依頼 ↗ 森田交一とは 音楽素材利用規約 プライバシーポリシー お問い合わせ 作曲依頼 ↗ X (Twitter) 曲を選んでください 再生待機中 — 曲を選んでください 0:00 0:00 この曲をDL YouTube 広告なしで聴く 魔王魂チ"
+   ]
+  },
+  {
+   "url": "https://support.google.com/youtube/answer/3376882?hl=en",
+   "bytes": 1654310,
+   "title": "Use music and sound effects from the Audio Library - YouTube Help",
+   "facts": [
+    " Use music and sound effects from the Audio Library - YouTube Help Skip to main content YouTube Help Sign in Google Help Help Center Fix a problem Watch videos Manage your account &amp; settings Supervised experiences on YouTube YouTube Premium Create &am",
+    "p; grow your channel Monetize your content Policy, safety, &amp; copyright Community YouTube Privacy Policy YouTube Terms of Service Submit feedback Send feedback on.",
+    " This help content &amp; information General Help Center experience Close Next Help Center Community Creator Tips YouTube Fix a problem Troubleshoot problems playing videos Troubleshoot account issues Fix upload problems Get help with the YouTube Partner Program Learn about recent",
+    " updates on YouTube Get help with YouTube Watch videos Find videos to watch Change video settings Watch videos on different devices Comment, subscribe, &amp; connect with creators Save or share videos ",
+    "&amp; playlists Troubleshoot problems playing videos Purchase &amp; manage movies, TV shows &amp; products on YouTube Manage your account &amp; settings Sign up and manage your account Manage account settings Manage privacy settings Manage ad settings Manage accessibility sett",
+    "ings Troubleshoot account issues YouTube updates Supervised experiences on YouTube Supervised accounts for kids Supervised accounts for teens YouTube Premium Join YouTube Premium YouTube Premium benefits Manage your Premium membership Manage Premium billing &amp; payments Fix YouTube Premium issues Create &a",
+    "mp; grow your channel Upload videos Edit videos &amp; video settings Create Shorts Edit videos with YouTube Create Customize &amp; manage your channel Analyze performance with analytics Translate videos, subtitles, &amp; captions Manage your posts &amp; comments Live",
+    " stream on YouTube YouTube Creator Community Become a podcast creator on YouTube Creator and Studio App updates Monetize your content YouTube Partner Program Make money on YouTube Get paid Understand ads and related policies Get help with the YouTube Partner Program YouTube for Content Managers Polic",
+    "y, safety, &amp; copyright YouTube policies Reporting and enforcement Privacy and safety center Copyright and rights management Edit videos &amp; video settings Use music and sound effects from ",
+    "the Audio Library Use music and sound effects from the Audio Library In the Audio Library in YouTube Studio, you can find royalty-free production music and sound effects to use in your videos.",
+    " Music and sound effects from the YouTube Audio Library&nbsp;are copyright-safe.",
+    " The Audio Library is found exclusively in YouTube Studio.",
+    " Open the Audio Library Sign in to YouTube Studio .",
+    " You can also access the Audio Library directly at youtube.",
+    " You can also use filters to find music by the genre, mood, vocals, BPM, duration (length in seconds) and attribution.",
+    " Give attribution If you’re using a track with a Creative Commons license, you must credit the artist in your video’s description.",
+    " To generate attribution info you can use: Sign in to YouTube Studio .",
+    " Note: To browse all music with a Creative Commons license, click the filter bar Attribution required.",
+    " In the pop-up window, click Copy to copy the attribution text.",
+    " If you want to find music that has a standard YouTube Audio Library license that doesn’t require attribution, click the filter bar Attribution not required ."
+   ]
+  },
+  {
+   "url": "https://incompetech.com/music/royalty-free/faq.html",
+   "bytes": 11804,
+   "title": "Music FAQ - incompetech",
+   "facts": [
+    " Music FAQ - incompetech INC MPETECH Royalty-Free Music Music FAQ Music Licenses Graph Paper Calendars and More Contact Donate 🌙 Frequently Asked Questions Can I use your music.",
+    " for YouTube videos? Yes, AND you can monetize the videos.",
+    " Be sure to credit me.",
+    " [More about YouTube] on streaming sites? Yes.",
+    " Be sure to credit me.",
+    " Be sure to credit me.",
+    " Be sure to credit me or purchase a license .",
+    " Crediting How do I place a credit for this music in my project? Title Kevin MacLeod (incompetech.",
+    "com) Licensed under Creative Commons: By Attribution 4.",
+    "Title with the Actual Title of the piece that you are using! The Licenses page has a quick copy-paste feature that makes it all very easy! Do I have to put the credit where people can see it? Yes.",
+    " Credits change from media to media - but in general a credit needs to be placed such that a person who wants to know where the music came from should have no difficulty in finding it.",
+    " clicking on a credits option) but the credit should not be obscured.",
+    " Videos — YouTube and Vimeo credits should be placed in the video description.",
+    " Streaming — On your profile page, add a \"Music\" section to place the credits.",
+    " [More Info] Video Games — Most commonly, credits are placed on a \"Credits\" screen found in the settings menu.",
+    " Live Production — Credits should be placed in the program for the production.",
+    " Films — Credits should be placed in the credits portion of the film, either before or after the main film section.",
+    " Podcast/Audio Production — Credits should be voiced – usually at the end of the production.",
+    " TV/Radio Ads — It is more common to purchase a Standard License , but credits may be shown visually in the production, or done as a voice-over in audio-only media.",
+    " What if I cannot credit you? If you are interested in using a piece in a television broadcast or radio commercial, or some other format where credits are impossible, obtain a Standard License ."
+   ]
+  },
+  {
+   "url": "https://support.google.com/youtube/answer/2797370?hl=en",
+   "bytes": 1652531,
+   "title": "How Content ID works - YouTube Help",
+   "facts": [
+    " How Content ID works - YouTube Help Skip to main content YouTube Help Sign in Google Help Help Center Fix a problem Watch videos Manage your account &amp; settings Supervised experiences on YouTube YouTube Premium Create &am",
+    "p; grow your channel Monetize your content Policy, safety, &amp; copyright Community YouTube Privacy Policy YouTube Terms of Service Submit feedback Send feedback on.",
+    " This help content &amp; information General Help Center experience Close Next Help Center Community Creator Tips YouTube Fix a problem Troubleshoot problems playing videos Troubleshoot account issues Fix upload problems Get help with the YouTube Partner Program Learn about recent",
+    " updates on YouTube Get help with YouTube Watch videos Find videos to watch Change video settings Watch videos on different devices Comment, subscribe, &amp; connect with creators Save or share videos ",
+    "&amp; playlists Troubleshoot problems playing videos Purchase &amp; manage movies, TV shows &amp; products on YouTube Manage your account &amp; settings Sign up and manage your account Manage account settings Manage privacy settings Manage ad settings Manage accessibility sett",
+    "ings Troubleshoot account issues YouTube updates Supervised experiences on YouTube Supervised accounts for kids Supervised accounts for teens YouTube Premium Join YouTube Premium YouTube Premium benefits Manage your Premium membership Manage Premium billing &amp; payments Fix YouTube Premium issues Create &a",
+    "mp; grow your channel Upload videos Edit videos &amp; video settings Create Shorts Edit videos with YouTube Create Customize &amp; manage your channel Analyze performance with analytics Translate videos, subtitles, &amp; captions Manage your posts &amp; comments Live",
+    " stream on YouTube YouTube Creator Community Become a podcast creator on YouTube Creator and Studio App updates Monetize your content YouTube Partner Program Make money on YouTube Get paid Understand ads and related policies Get help with the YouTube Partner Program YouTube for Content Managers Polic",
+    "y, safety, &amp; copyright YouTube policies Reporting and enforcement Privacy and safety center Copyright and rights management Copyright and rights management Copyright management tools How Con",
+    "tent ID works How Content ID works Some copyright owners use Content ID, YouTube's automated content identification system, to easily identify and manage their copyright-protected content on YouTube.",
+    " YouTube Content ID Subscribe to the YouTube Creators channel &nbsp;for the latest news, updates, and tips.",
+    " What does Content ID do? Using a database of audio and visual files submitted by copyright owners, Content ID identifies matches of copyright-protected content.",
+    " When a video is uploaded to YouTube, it's automatically scanned by Content ID.",
+    " If Content ID finds a match, the matching video will get a Content ID claim .",
+    " Depending on the copyright owner's Content ID settings, a Content ID claim results in one of the following actions: Blocks a video from being viewed Monetizes the video by running ads against it and sometimes sharing revenue with the uploader Tracks the video’s viewership statistics Keep in mind that any of these a",
+    " For example, a video can be monetized in one country/region and blocked or tracked in a different country/region.",
+    " Who uses Content ID? Content ID is available to copyright owners who meet specific criteria .",
+    " To be approved, they must own exclusive rights to a substantial body of original material that is frequently uploaded to YouTube.",
+    " YouTube also sets explicit guidelines on how Content ID can be used.",
+    " Content ID use and disputes ;are monitored on an ongoing basis to make sure these guidelines are followed."
+   ]
+  },
+  {
+   "url": "https://musopen.org/about/",
+   "error": "HTTP Error 403: Forbidden"
+  },
+  {
+   "url": "https://freemusicarchive.org/legal/Terms_of_Use",
+   "error": "HTTP Error 404: Not Found"
+  }
+ ]
+}
