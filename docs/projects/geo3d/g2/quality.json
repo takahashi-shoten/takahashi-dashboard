@@ -1,0 +1,68 @@
+{
+ "Q1": {
+  "ok": true,
+  "codecs": [
+   "h264",
+   "aac"
+  ],
+  "size_mb": 40.7
+ },
+ "Q2": {
+  "ok": true,
+  "seconds": 524.1
+ },
+ "Q3": {
+  "ok": true,
+  "video_s": 524.07,
+  "audio_s": 524.14
+ },
+ "Q4": {
+  "ok": true,
+  "ratio": 1.0
+ },
+ "Q5": {
+  "ok": true,
+  "black_starts": [],
+  "freeze": false
+ },
+ "Q6": {
+  "ok": true,
+  "lufs": -16.3
+ },
+ "Q7": {
+  "ok": true,
+  "hook": "陸上で最も低い場所、死海。海面より約430メートルも深い場所にあるこの窪地は、なぜ生まれたのでしょうか。"
+ },
+ "Q8": {
+  "ok": true,
+  "dem": {
+   "deadsea_min_m": -455.4755859375,
+   "deadsea_lat": 31.538749033860967,
+   "deadsea_lon": 35.40618896484375,
+   "galilee_area_min_m": -216.7392578125,
+   "fuji_max_m": 3776.0,
+   "bay_min_m": -2500.0,
+   "deep_label_frames": 681,
+   "frames": 681
+  }
+ },
+ "Q8b": {
+  "ok": true,
+  "main_label_visible_ratio": {
+   "sec1": 1.0,
+   "sec3": 1.0
+  }
+ },
+ "Q10": {
+  "ok": true,
+  "vendors": [
+   "gemini",
+   "claude"
+  ],
+  "two_vendor_rule": "MET (both pass, no open issues)",
+  "claude_unverified_count": 6,
+  "gemini_unverified_count": 0
+ },
+ "voice": "青山龍星(ノーマル)",
+ "pass_all_auto": true
+}

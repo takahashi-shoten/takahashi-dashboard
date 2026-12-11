@@ -1,0 +1,51 @@
+{
+ "verdict": "pass",
+ "issues": [],
+ "verified": [
+  {
+   "claim": "死海の湖面は海面より約430m低い",
+   "source": "Britannica"
+  },
+  {
+   "claim": "ヨルダン地溝（死海トランスフォーム断層系）はアフリカプレートとアラビアプレートの境界である",
+   "source": "Wikipedia"
+  },
+  {
+   "claim": "当該断層は横ずれ断層である",
+   "source": "Wikipedia"
+  },
+  {
+   "claim": "死海の窪地はプルアパート盆地（引き離し盆地）のメカニズムによって形成された",
+   "source": "Britannica, Wikipedia"
+  },
+  {
+   "claim": "プルアパート盆地の直下で地殻が薄くなりマントルが盛り上がっているという説がある",
+   "source": "Rifting-Driven Magmatism Along the Dead Sea Continental Transform Fault"
+  },
+  {
+   "claim": "死海は流れ出る川がない閉鎖湖である",
+   "source": "Wikipedia, NOAA"
+  },
+  {
+   "claim": "死海の塩分濃度は海水の約10倍である",
+   "source": "BBC Science Focus Magazine"
+  },
+  {
+   "claim": "近年、死海の湖面は年間約1メートルのペースで低下している",
+   "source": "USGS EROS Center"
+  },
+  {
+   "claim": "1900年代半ばの湖面は海面下約390mであった",
+   "source": "Samuel Neaman Institute"
+  },
+  {
+   "claim": "湖面の低下によって周辺でシンクホールが多発している",
+   "source": "The Jerusalem Post"
+  },
+  {
+   "claim": "上流での取水増加や人工的な蒸発池が水位低下の主な原因とされている",
+   "source": "The Jerusalem Post, Hoshen Tours"
+  }
+ ],
+ "unverified_claims": []
+}

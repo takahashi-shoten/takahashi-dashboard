@@ -1,0 +1,66 @@
+{
+ "Q1": {
+  "ok": true,
+  "codecs": [
+   "h264",
+   "aac"
+  ],
+  "size_mb": 49.7
+ },
+ "Q2": {
+  "ok": true,
+  "seconds": 505.0
+ },
+ "Q3": {
+  "ok": true,
+  "video_s": 505.0,
+  "audio_s": 505.04
+ },
+ "Q4": {
+  "ok": true,
+  "ratio": 1.0
+ },
+ "Q5": {
+  "ok": true,
+  "black_starts": [],
+  "freeze": false
+ },
+ "Q6": {
+  "ok": true,
+  "lufs": -16.2
+ },
+ "Q7": {
+  "ok": true,
+  "hook": "日本の最高峰3,776メートルと、最深約2,500メートルの海底。なぜこれらは、すぐ隣り合っているのでしょうか。"
+ },
+ "Q8": {
+  "ok": true,
+  "dem": {
+   "fuji_max_m": 3719.0,
+   "bay_min_m": -2685.390625,
+   "bay_min_lat": 34.550680300239804,
+   "bay_min_lon": 138.60763549804688,
+   "deep_label_frames": 0,
+   "frames": 177
+  }
+ },
+ "Q8b": {
+  "ok": true,
+  "main_label_visible_ratio": {
+   "sec2": 0.9,
+   "sec3": 1.0
+  }
+ },
+ "Q10": {
+  "ok": true,
+  "vendors": [
+   "gemini",
+   "claude"
+  ],
+  "two_vendor_rule": "MET (both pass, no open issues)",
+  "claude_unverified_count": 5,
+  "gemini_unverified_count": 0
+ },
+ "voice": "青山龍星(ノーマル)",
+ "pass_all_auto": true
+}

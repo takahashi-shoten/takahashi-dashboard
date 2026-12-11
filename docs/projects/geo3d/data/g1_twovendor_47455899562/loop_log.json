@@ -1,0 +1,57 @@
+[
+ {
+  "round": 0,
+  "gemini": "pass",
+  "claude": "revise",
+  "g_issues": 0,
+  "c_issues": 5,
+  "c_unverified": 8,
+  "chars": 2948,
+  "both_pass": false,
+  "revise_usage": {
+   "input_tokens": 4712,
+   "output_tokens": 2879,
+   "thought_tokens": 3804
+  }
+ },
+ {
+  "round": 1,
+  "gemini": "revise",
+  "claude": "revise",
+  "g_issues": 1,
+  "c_issues": 2,
+  "c_unverified": 5,
+  "chars": 2732,
+  "both_pass": false,
+  "revise_usage": {
+   "input_tokens": 3938,
+   "output_tokens": 2943,
+   "thought_tokens": 4023
+  }
+ },
+ {
+  "round": 2,
+  "gemini": "pass",
+  "claude": "revise",
+  "g_issues": 0,
+  "c_issues": 1,
+  "c_unverified": 6,
+  "chars": 2806,
+  "both_pass": false,
+  "revise_usage": {
+   "input_tokens": 3829,
+   "output_tokens": 2985,
+   "thought_tokens": 4029
+  }
+ },
+ {
+  "round": 3,
+  "gemini": "pass",
+  "claude": "pass",
+  "g_issues": 0,
+  "c_issues": 0,
+  "c_unverified": 5,
+  "chars": 2847,
+  "both_pass": true
+ }
+]
