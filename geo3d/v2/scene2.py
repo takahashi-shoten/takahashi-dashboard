@@ -4,7 +4,7 @@ Env: GEO3D_W/GEO3D_H (test override), TILE_CACHE, FPS(24)."""
 import json, math, os, subprocess, sys, time, urllib.request
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
-Z, X0, Y0, NX, NY = 11, 1809, 807, 7, 8
+Z, X0, Y0, NX, NY = 11, 1809, 807, 7, 9
 W, H = int(os.environ.get("GEO3D_W", 1920)), int(os.environ.get("GEO3D_H", 1080)); FPS = int(os.environ.get("FPS", 24))
 S = W / 1920.0
 CACHE = os.environ.get("TILE_CACHE", "/tmp/geo3d_tiles"); FONT = "/usr/share/fonts/opentype/ipafont-gothic/ipag.ttf"
@@ -16,6 +16,12 @@ def tile(x, y):
     if not os.path.exists(p):
         os.makedirs(CACHE, exist_ok=True)
         with urllib.request.urlopen(f"https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{Z}/{x}/{y}.png", timeout=30) as r: open(p, "wb").write(r.read())
+    a = np.asarray(Image.open(p).convert("RGB")).astype(np.float64); return a[..., 0] * 256 + a[..., 1] + a[..., 2] / 256 - 32768
+def tile10(x, y):
+    p = f"{CACHE}/10_{x}_{y}.png"
+    if not os.path.exists(p):
+        os.makedirs(CACHE, exist_ok=True)
+        with urllib.request.urlopen(f"https://s3.amazonaws.com/elevation-tiles-prod/terrarium/10/{x}/{y}.png", timeout=30) as r: open(p, "wb").write(r.read())
     a = np.asarray(Image.open(p).convert("RGB")).astype(np.float64); return a[..., 0] * 256 + a[..., 1] + a[..., 2] / 256 - 32768
 MPP = 156543.03392 * math.cos(math.radians(35.1)) / 2 ** Z
 def ll_px(lat, lon):
@@ -33,7 +39,12 @@ def shade(h, az=315, alt=38):
     return np.clip(np.sin(l) * np.sin(slope) + np.cos(l) * np.cos(slope) * np.cos(a - asp), 0, 1)
 class World:
     def __init__(self):
-        h = np.vstack([np.hstack([tile(X0 + i, Y0 + j) for i in range(NX)]) for j in range(NY)]); self.hraw = h
+        h = np.vstack([np.hstack([tile(X0 + i, Y0 + j) for i in range(NX)]) for j in range(NY)])
+        # z11 tiles hold bathymetry only near coasts (open sea = 0): take sea depth from z10 (upsampled 2x, bilinear) wherever z11 is not land
+        bx, by = (X0 // 2), (Y0 // 2); nx10, ny10 = (X0 + NX - 1) // 2 - bx + 1, (Y0 + NY - 1) // 2 - by + 1
+        h10 = np.vstack([np.hstack([tile10(bx + i, by + j) for i in range(nx10)]) for j in range(ny10)])
+        up = np.asarray(Image.fromarray(h10.astype(np.float32), mode="F").resize((h10.shape[1] * 2, h10.shape[0] * 2), Image.BILINEAR)); ox, oy = (X0 - 2 * bx) * 256, (Y0 - 2 * by) * 256
+        up = up[oy:oy + h.shape[0], ox:ox + h.shape[1]]; h = np.where(h > 0.5, h, np.minimum(h, up)); self.hraw = h
         col = colour(h) * (0.45 + 0.75 * shade(h))[..., None]; n0, n1 = h.shape
         d = np.minimum.reduce(np.meshgrid(np.minimum(np.arange(n1), n1 - 1 - np.arange(n1)), np.minimum(np.arange(n0), n0 - 1 - np.arange(n0)))); w = np.clip(d / 160, 0, 1); w = w * w * (3 - 2 * w)
         self.h = h * w; self.col = col * w[..., None] + np.array([200, 215, 235]) * (1 - w[..., None]); self.hh, self.ww = h.shape
@@ -50,7 +61,7 @@ SETUPS = {
  "fuji_east": ((35.22, 139.30, 9500, 35.36, 138.73, 1800), (35.26, 139.18, 7500, 35.36, 138.73, 2000)),
  "fuji_west": ((35.36, 138.12, 9000, 35.36, 138.73, 1800), (35.30, 138.22, 7000, 35.36, 138.73, 2000)),
  "izu_oblique": ((34.35, 139.30, 20000, 34.92, 138.95, 0), (34.45, 139.20, 16000, 34.95, 138.90, 0)),
- "trough_top": ((34.55, 138.62, 46000, 34.55, 138.60, -1000), (34.60, 138.62, 36000, 34.60, 138.60, -1000)),
+ "trough_top": ((34.16, 138.66, 12000, 34.70, 138.62, -1500), (34.26, 138.68, 10000, 34.75, 138.62, -1500)),
  "plates_wide": ((33.95, 138.35, 40000, 34.85, 138.70, 0), (34.05, 138.90, 38000, 34.90, 138.72, 0)),
  "coast_west": ((34.72, 138.12, 9500, 34.90, 138.60, -1500), (34.80, 138.18, 8500, 34.95, 138.62, -1200)),
  "hakone_izu": ((35.10, 139.38, 12500, 35.28, 138.92, 1000), (35.05, 139.30, 11000, 35.28, 138.95, 1200)),
@@ -60,6 +71,7 @@ ORDER = {0: ["bay_to_fuji", "fuji_west"], 1: ["fuji_east", "fuji_west", "bay_to_
 def sm(x): return x * x * (3 - 2 * x)
 def basis(cam, tgt):
     f = tgt - cam; f /= np.linalg.norm(f); r = np.cross(f, [0, 0, 1.0]); r /= np.linalg.norm(r); return f, r, np.cross(r, f)
+def basis_cam(cam, f): return (cam, f, np.cross(f, [0, 0, 1.0]) / np.linalg.norm(np.cross(f, [0, 0, 1.0])), np.cross(np.cross(f, [0, 0, 1.0]) / np.linalg.norm(np.cross(f, [0, 0, 1.0])), f))
 def cam_from_setup(world, name, u):
     a, b = SETUPS[name]; k = [a[i] + (b[i] - a[i]) * sm(u) for i in range(6)]
     cx, cy = ll_xy(k[0], k[1], world.hh, world.ww); tx, ty = ll_xy(k[3], k[4], world.hh, world.ww)
@@ -101,17 +113,17 @@ class Scene:
         return self.segs[-1]
     def climax_cam(self, t):
         t0, t1 = self.climb; p = ease((t - t0) / max(1, t1 - t0)); p = p * p * (3 - 2 * p)
-        L = self.line_fd; n = len(L); i = int(p * (n - 1)); j = min(n - 1, i + 22)
+        L = self.line_fd; n = len(L); i = int(p * (n - 1)); j = min(n - 1, i + 70)
         hs = np.convolve(np.pad(self.prof, (12, 12), mode="edge"), np.ones(25) / 25, mode="valid")
-        alt = max(hs[i], hs[j] if j else hs[i]) * EXAG + 1500 + 900 * math.sin(math.pi * p)
-        cx, cy = ll_xy(*L[max(0, i - 14)], self.w.hh, self.w.ww); tx, ty = ll_xy(*L[j], self.w.hh, self.w.ww); tz = hs[j] * EXAG + (200 if p < 0.9 else 900)
+        alt = max(hs[max(0,i-60):j+1].max(), 0) * EXAG + 5000 + 1500 * math.sin(math.pi * p) + (9000 * ease((t - self.climb[1]) / 6.0) if t > self.climb[1] else 0)
+        cx, cy = ll_xy(*L[max(0, i - 45)], self.w.hh, self.w.ww); tx, ty = ll_xy(*L[j], self.w.hh, self.w.ww); tz = hs[j] * EXAG + (200 if p < 0.9 else 900)
         cam = np.array([cx, cy, alt]); return (cam,) + basis(cam, np.array([tx, ty, tz])), p
     def camera(self, t):
         s = self.seg_at(t)
         if s["setup"] == "climax":
             if t < self.climb[0]:   # hold at the deepest point looking north (before the ascent starts)
-                self_t = self.climb[0]; return self.climax_cam(self_t)[0], 0.0
-            return self.climax_cam(min(t, self.climb[1]))
+                cam, f, r, up = self.climax_cam(self.climb[0])[0]; u = ease((t - self.seg_at(t)['t0']) / max(1.0, self.climb[0] - self.seg_at(t)['t0'])); cam = cam - f * 9000 * (1 - sm(u)) + np.array([0, 0, 1500 * (1 - u)]); return basis_cam(cam, f), 0.0
+            c = self.climax_cam(min(t, self.climb[1])); return (self.climax_cam(t)[0] if t > self.climb[1] else c[0]), c[1]
         return cam_from_setup(self.w, s["setup"], (t - s["t0"]) / max(0.1, s["t1"] - s["t0"])), None
 def render_points(w, col, cam, f, r, up):
     hh, ww = w.hh, w.ww; foc = 0.9 * W / (2 * math.tan(math.radians(25)))
