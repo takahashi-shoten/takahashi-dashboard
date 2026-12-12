@@ -1,0 +1,32 @@
+name: geo3d-mobile-preview
+on:
+  workflow_dispatch:
+  push:
+    branches: ['claude/geo3d-**']
+    paths: [.github/workflows/geo3d-mobile-preview.yml]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  encode:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - uses: actions/download-artifact@v4
+        with:
+          name: g1v2_package
+          run-id: 48686670910
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: src
+      - name: Re-encode for phone (720p/24fps, <=50MB)
+        run: |
+          mkdir -p out
+          ffmpeg -y -v error -i src/G1v2_final.mp4 -vf scale=1280:720:flags=lanczos -r 24 -c:v libx264 -preset slow -crf 27 -maxrate 900k -bufsize 1800k -pix_fmt yuv420p -profile:v high -movflags +faststart -c:a copy out/G1v2_mobile_720p.mp4
+          ls -l out; ffprobe -v error -show_entries format=duration,size,bit_rate -of default=nw=1 out/G1v2_mobile_720p.mp4
+      - uses: actions/upload-artifact@v4
+        with:
+          name: g1v2_mobile_preview
+          path: out/G1v2_mobile_720p.mp4
+          retention-days: 14
+          compression-level: 0
