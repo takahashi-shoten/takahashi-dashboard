@@ -170,14 +170,19 @@ class LyriaMusic:
 
 
 # ---------------------------------------------------------------- mixing
-def mix_bgm(video_in, bgm_wav, video_out, bgm_db=-20, duck=True) -> Path:
+def mix_bgm(video_in, bgm_wav, video_out, bgm_db=-20, duck=True, rise_db=0.0, rise_start=0.70, rise_end=0.83) -> Path:
     """Mix BGM under the video's narration. `bgm_db` = integrated loudness (LUFS) of the BGM before ducking.
-    Ducking: sidechaincompress keyed by the narration (about -12 dB while speech is present, ~0.6 s release)."""
+    Ducking: sidechaincompress keyed by the narration (about -12 dB while speech is present, ~0.6 s release).
+    rise_db>0: the BGM gets louder by rise_db dB, ramping linearly between rise_start and rise_end (fractions of the video length) and staying there
+    (reference videos build the sound up before the climax at ~0.8 of the length, 2026-12-10 pacing study)."""
     video_in, video_out = Path(video_in), Path(video_out)
     dur = probe_duration(video_in)
     fo = max(0.0, dur - 2.0)
     bgm = (f"[1:a]aformat=channel_layouts=stereo,aresample={RATE},loudnorm=I={bgm_db}:TP=-3:LRA=7,aresample={RATE},"
            f"atrim=0:{dur:.3f},afade=t=in:d=1.5,afade=t=out:st={fo:.3f}:d=2.0[bg]")
+    if rise_db:
+        t0, t1 = dur * rise_start, dur * rise_end
+        bgm = bgm.replace("[bg]", f",volume='pow(10,{rise_db}*min(1,max(0,(t-{t0:.3f})/{max(t1 - t0, 0.1):.3f}))/20)':eval=frame[bg]")
     if duck:
         graph = [bgm, f"[0:a]aformat=channel_layouts=stereo,aresample={RATE},asplit=2[sp][sc]",
                  "[bg][sc]sidechaincompress=threshold=0.01:ratio=10:attack=20:release=600:makeup=1[bd]",
