@@ -3,7 +3,7 @@ Usage: scene2.py chunk TIMING.json SCRIPT.json CHUNK_INDEX N_CHUNKS OUT.mp4     
 Env: GEO3D_W/GEO3D_H (test override), TILE_CACHE, FPS(24)."""
 import json, math, os, subprocess, sys, time, urllib.request
 import numpy as np
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image, ImageDraw, ImageFilter, ImageFont
 Z, X0, Y0, NX, NY = 11, 1809, 807, 7, 9
 W, H = int(os.environ.get("GEO3D_W", 1920)), int(os.environ.get("GEO3D_H", 1080)); FPS = int(os.environ.get("FPS", 24))
 S = W / 1920.0
@@ -72,22 +72,33 @@ def sm(x): return x * x * (3 - 2 * x)
 def basis(cam, tgt):
     f = tgt - cam; f /= np.linalg.norm(f); r = np.cross(f, [0, 0, 1.0]); r /= np.linalg.norm(r); return f, r, np.cross(r, f)
 def basis_cam(cam, f): return (cam, f, np.cross(f, [0, 0, 1.0]) / np.linalg.norm(np.cross(f, [0, 0, 1.0])), np.cross(np.cross(f, [0, 0, 1.0]) / np.linalg.norm(np.cross(f, [0, 0, 1.0])), f))
-def cam_from_setup(world, name, u):
-    a, b = SETUPS[name]; k = [a[i] + (b[i] - a[i]) * sm(u) for i in range(6)]
+def cam_from_setup(world, name, u, var=(0, 1.0)):
+    a, b = SETUPS[name]
+    if var != (0, 1.0):   # variant: rotate camera around its target by var[0] deg and scale the distance by var[1]
+        def mv(q):
+            dl, dn = q[0] - q[3], q[1] - q[4]; r_, z_ = math.radians(var[0]), var[1]; c_, s_ = math.cos(r_), math.sin(r_)
+            return (q[3] + z_ * (dl * c_ - dn * s_), q[4] + z_ * (dl * s_ + dn * c_), q[2] * z_) + tuple(q[3:])
+        a, b = mv(a), mv(b)
+    k = [a[i] + (b[i] - a[i]) * sm(u) for i in range(6)]
     cx, cy = ll_xy(k[0], k[1], world.hh, world.ww); tx, ty = ll_xy(k[3], k[4], world.hh, world.ww)
-    gy_, gx_ = int(np.clip(world.hh / 2 - cy / MPP, 0, world.hh - 1)), int(np.clip(cx / MPP + world.ww / 2, 0, world.ww - 1)); alt = max(k[2], float(world.h[gy_, gx_]) * EXAG + 3500)
+    gy_, gx_ = int(np.clip(world.hh / 2 - cy / MPP, 0, world.hh - 1)), int(np.clip(cx / MPP + world.ww / 2, 0, world.ww - 1)); alt = max(k[2], float(world.h[gy_, gx_]) * EXAG + 5000)
     cam = np.array([cx, cy, alt]); tgt = np.array([tx, ty, k[5]]); return (cam,) + basis(cam, tgt)
+RHYTHM = {0: [1.5] * 6 + [3.2], 1: [2.4] * 3 + [3.6], 2: [1.6] * 5 + [3.4], 3: [1.5] * 7 + [3.2] + [1.6] * 4 + [3.5], 4: [2.4] * 3 + [3.6], 6: [1.5] * 6 + [3.2] + [1.6] * 3 + [4.5]}
+VARIANTS = [(0, 1.0), (35, 0.8), (-35, 1.2), (70, 1.0), (-70, 0.85)]
 def timeline(timing, script):
     secs = timing["sections"]; segs = []; rng = np.random.default_rng(11)
     for si, sec in enumerate(secs):
         t0, t1 = sec["start"], sec["start"] + sec["duration"]
         if si == 5:
             segs.append(dict(t0=t0, t1=t1, sec=5, setup="climax")); continue
-        t = t0; k = 0
-        while t < t1 - 0.5:
-            d = float(rng.uniform(4.0, 6.5)); d = min(d, t1 - t)
-            if t1 - (t + d) < 2.5: d = t1 - t
-            segs.append(dict(t0=t, t1=t + d, sec=si, setup=ORDER[si][k % len(ORDER[si])])); t += d; k += 1
+        starts = [x["start"] for x in sec["sentences"]]; pat = RHYTHM[si]; t = t0; k = 0
+        while t < t1 - 0.4:
+            d = pat[k % len(pat)] * float(rng.uniform(0.9, 1.1)); te = t + d
+            near = [x for x in starts if abs(x - te) < 0.7 and x > t + 1.0]
+            if near: te = near[0]   # cut at the start of a sentence when close
+            if t1 - te < 1.2: te = t1
+            te = min(te, t1); name = ORDER[si][k % len(ORDER[si])]; var = VARIANTS[(k // len(ORDER[si])) % len(VARIANTS)]
+            segs.append(dict(t0=t, t1=te, sec=si, setup=name, var=var)); t = te; k += 1
     return segs
 def find_sentence(timing, sec, key):
     for s in timing["sections"][sec]["sentences"]:
@@ -105,6 +116,9 @@ class Scene:
         pts = []
         for lat in np.linspace(34.98, 34.55, 36):
             row = int(round(ll_px(lat, 138.5)[1])); x0, x1 = int(ll_px(lat, 138.15)[0]), int(ll_px(lat, 138.85)[0]); seg = self.w.hraw[row, x0:x1]; pts.append((lat, px_ll(x0 + int(np.argmin(seg)), row)[1]))
+        n_ = len(self.prof); coast = float(np.argmax(self.prof > 0)) / (n_ - 1)
+        tc = (find_sentence(timing, 5, "海岸線") or (self.climb[0] + 8, self.climb[0] + 8))[1]; tk = (find_sentence(timing, 5, "雲を突き抜け") or (self.climb[1] - 6, self.climb[1] - 6))[1]
+        self.keyt = [self.climb[0], tc, tk, self.climb[1]]; self.keyp = [0.0, coast, 0.5 * (1 + coast) + 0.05, 1.0]
         self.trough = pts; self.sec3 = (timing["sections"][3]["start"], timing["sections"][3]["start"] + timing["sections"][3]["duration"])
         self.f_l, self.f_s, self.f_xs = (ImageFont.truetype(FONT, int(sz * S)) for sz in (44, 28, 22))
     def seg_at(self, t):
@@ -112,7 +126,7 @@ class Scene:
             if s["t0"] <= t < s["t1"]: return s
         return self.segs[-1]
     def climax_cam(self, t):
-        t0, t1 = self.climb; p = ease((t - t0) / max(1, t1 - t0)); p = p * p * (3 - 2 * p)
+        t0, t1 = self.climb; p = float(np.interp(t, self.keyt, self.keyp))
         L = self.line_fd; n = len(L); i = int(p * (n - 1)); j = min(n - 1, i + 70)
         hs = np.convolve(np.pad(self.prof, (12, 12), mode="edge"), np.ones(25) / 25, mode="valid")
         alt = max(hs[max(0,i-60):j+1].max(), 0) * EXAG + 5000 + 1500 * math.sin(math.pi * p) + (9000 * ease((t - self.climb[1]) / 6.0) if t > self.climb[1] else 0)
@@ -124,7 +138,7 @@ class Scene:
             if t < self.climb[0]:   # hold at the deepest point looking north (before the ascent starts)
                 cam, f, r, up = self.climax_cam(self.climb[0])[0]; u = ease((t - self.seg_at(t)['t0']) / max(1.0, self.climb[0] - self.seg_at(t)['t0'])); cam = cam - f * 9000 * (1 - sm(u)) + np.array([0, 0, 1500 * (1 - u)]); return basis_cam(cam, f), 0.0
             c = self.climax_cam(min(t, self.climb[1])); return (self.climax_cam(t)[0] if t > self.climb[1] else c[0]), c[1]
-        return cam_from_setup(self.w, s["setup"], (t - s["t0"]) / max(0.1, s["t1"] - s["t0"])), None
+        return cam_from_setup(self.w, s["setup"], (t - s["t0"]) / max(0.1, s["t1"] - s["t0"]), s.get("var", (0, 1.0))), None
 def render_points(w, col, cam, f, r, up):
     hh, ww = w.hh, w.ww; foc = 0.9 * W / (2 * math.tan(math.radians(25)))
     gx = (np.arange(ww) - ww / 2) * MPP; gy = (hh / 2 - np.arange(hh)) * MPP; X, Y = np.meshgrid(gx, gy)
@@ -132,10 +146,18 @@ def render_points(w, col, cam, f, r, up):
     sx = (W / 2 + foc * (P @ r) / z1).astype(np.int32); sy = (H / 2 - foc * (P @ up) / z1).astype(np.int32)
     sel = ok & (sx >= 0) & (sx < W - 1) & (sy >= 0) & (sy < H - 1); zc, sx, sy = zc[sel], sx[sel], sy[sel]; c = col.reshape(-1, 3)[sel]
     fog = np.clip((zc - 45000) / 150000, 0, 0.85)[:, None]; c = c * (1 - fog) + np.array([200, 215, 235]) * fog
-    k = np.clip(np.ceil(MPP * foc / zc * 1.1).astype(np.int32), 1, 20); idx = np.repeat(np.arange(len(zc)), k * k); start = np.cumsum(k * k) - k * k
+    k = np.clip(np.ceil(MPP * foc / zc * 1.5).astype(np.int32), 1, 24); idx = np.repeat(np.arange(len(zc)), k * k); start = np.cumsum(k * k) - k * k
     loc = np.arange(len(idx)) - np.repeat(start, k * k); kk = k[idx]; px, py = np.clip(sx[idx] + loc % kk - kk // 2, 0, W - 1), np.clip(sy[idx] + loc // kk - kk // 2, 0, H - 1)
     order = np.argsort(-zc[idx], kind="stable"); img = np.empty((H, W, 3)); g = np.linspace(0, 1, H)[:, None, None]
     img[:] = np.array([120, 160, 215]) * (1 - g) + np.array([215, 228, 240]) * g; z = np.full((H, W), 1e12); img[py[order], px[order]] = c[idx[order]]; z[py[order], px[order]] = zc[idx[order]]
+    hole = z > 1e11
+    for _ in range(3):   # fill remaining pinholes from neighbours (removes sky-coloured dots inside terrain)
+        pad = np.pad(~hole, 1); cnt = sum(pad[1 + dy:1 + dy + H, 1 + dx:1 + dx + W].astype(np.int32) for dy in (-1, 0, 1) for dx in (-1, 0, 1) if (dx, dy) != (0, 0))
+        fill = hole & (cnt >= 5)
+        if not fill.any(): break
+        pi = np.pad(img, ((1, 1), (1, 1), (0, 0))); acc = sum(pi[1 + dy:1 + dy + H, 1 + dx:1 + dx + W] * pad[1 + dy:1 + dy + H, 1 + dx:1 + dx + W, None] for dy in (-1, 0, 1) for dx in (-1, 0, 1) if (dx, dy) != (0, 0))
+        img[fill] = acc[fill] / cnt[fill][:, None]; z[fill] = 1e9; hole = hole & ~fill
+    im = Image.fromarray(np.clip(img, 0, 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(0.7 * S)); img = np.asarray(im).astype(np.float64)
     return img, z, foc
 def project(w, cam, f, r, up, foc, lat, lon, hgt):
     x, y = ll_xy(lat, lon, w.hh, w.ww); p = np.array([x, y, hgt * EXAG]) - cam; zc = p @ f
@@ -174,10 +196,9 @@ def overlays(sc, img, z, t, seg, cam, f, r, up, foc, p_climb):
         if len(pts) > 1: d.line(pts, fill=(255, 214, 90, 255), width=max(2, int(4 * S)))
         d.text((bx + 8 * S, by + 4 * S), "標高の断面(この地図データ上)", font=sc.f_xs, fill=(255, 255, 255, 255)); d.text((bx + 8 * S, by + bh - 28 * S), "海底", font=sc.f_xs, fill=(180, 220, 255, 255)); d.text((bx + bw - 60 * S, by + 4 * S), "山頂", font=sc.f_xs, fill=(255, 255, 255, 255))
     ta, tb = sc.sec3
-    if sec == 3:
-        ft = find_sentence(sc.timing, 3, "駿河トラフ")
-        if ft is None: ft = (ta + 5, ta + 20)
-        draw_line(sc, d, cam, f, r, up, foc, z, sc.trough, ease((t - ft[0]) / 4.0) if t >= ft[0] else 0.0, 1.2, (120, 220, 255))
+    if sec in (2, 3):   # trough axis (data-derived), thick neon line: from section 2 start through section 3
+        st = sc.timing["sections"][sec]["start"] + (1.0 if sec == 2 else 0.0)
+        draw_line(sc, d, cam, f, r, up, foc, z, sc.trough, ease((t - st) / 3.0), 1.7, (90, 230, 255))
     if sec == 5:
         t0, t1 = sc.climb; p = p_climb if p_climb is not None else 0.0
         hs = sc.prof; hq = np.interp(p, np.linspace(0, 1, len(hs)), hs); frac = (hq - hs.min()) / (hs.max() - hs.min()); val = OFF_MIN + frac * (OFF_MAX - OFF_MIN)
@@ -189,7 +210,8 @@ def overlays(sc, img, z, t, seg, cam, f, r, up, foc, p_climb):
             d.text((W - 700 * S, 250 * S), "約6,000mの落差", font=ImageFont.truetype(FONT, int(90 * S)), fill=(255, 235, 120, 255), stroke_width=5, stroke_fill=(0, 0, 0, 255))
         label(*FUJI, w.fuji_h, "富士山", "標高 3,776m")
     if t < 6.5: d.text((60 * S, 50 * S), "富士山と駿河湾 ― 約6,000mの落差", font=ImageFont.truetype(FONT, int(54 * S)), fill=(255, 255, 255, int(255 * fade)), stroke_width=4, stroke_fill=(0, 0, 0, int(255 * fade)))
-    d.text((18 * S, H - 30 * S), "標高データ: USGS SRTM/GMTED2010, NOAA ETOPO1 (AWS Terrain Tiles) ・ 地形を縦に1.8倍強調 ・ 海は水を抜いた表現", font=sc.f_xs, fill=(255, 255, 255, 200), stroke_width=2, stroke_fill=(0, 0, 0, 200))
+    cr = "標高データ: SRTM/GMTED2010・ETOPO1 (AWS Terrain Tiles)  地形は縦に1.8倍強調"; bw = d.textlength(cr, font=sc.f_xs)
+    d.rectangle([12 * S, H - 46 * S, 12 * S + bw + 24 * S, H - 14 * S], fill=(0, 0, 0, 120)); d.text((24 * S, H - 42 * S), cr, font=sc.f_xs, fill=(255, 255, 255, 235))
     im = Image.alpha_composite(im, lay); return np.asarray(im.convert("RGB"))
 def frame(sc, t):
     cam, f, r, up, p = sc.camera(t)[0] + (None,) if False else None, None, None, None, None
