@@ -1,0 +1,35 @@
+name: geo3d-noise-probe
+on:
+  workflow_dispatch:
+  push:
+    branches: ['claude/geo3d-**']
+    paths: [.github/workflows/geo3d-noise-probe.yml, geo3d/noise_probe.py]
+permissions:
+  contents: write
+  actions: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install numpy && sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - uses: actions/download-artifact@v4
+        with:
+          name: g1v2_package
+          run-id: 48686670910
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: src
+      - uses: actions/download-artifact@v4
+        with:
+          name: g1v2_mobile_preview
+          run-id: 48918201941
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: mob
+      - run: python3 geo3d/noise_probe.py src/G1v2_final.mp4 mob/G1v2_mobile_720p.mp4 noise.json
+      - name: Commit result
+        run: |
+          mkdir -p docs/projects/geo3d/g1v2 && cp noise.json docs/projects/geo3d/g1v2/noise_probe.json
+          git config user.name "geo3d-probe"; git config user.email "actions@users.noreply.github.com"
+          git add docs/projects/geo3d/g1v2/noise_probe.json; git commit -m "geo3d: noise probe result" || exit 0
+          for i in 1 2 3; do git pull --rebase -X theirs origin ${{ github.ref_name }} && git push origin HEAD:${{ github.ref_name }} && break; sleep 5; done
