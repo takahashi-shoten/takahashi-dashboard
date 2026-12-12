@@ -140,3 +140,22 @@ def test_bgm_prompt():
     p = music.bgm_prompt("history documentary", "en", "calm")
     assert "INSTRUMENTAL" in p and "not imitating any existing song or artist" in p and "strings" in p
     assert "piano" in music.bgm_prompt("calm advice", "ja", "warm")
+
+
+def test_mix_bgm_rise_makes_the_climax_louder(tmp_path):
+    import re
+    import subprocess
+    from studio import music
+    subprocess.run(["ffmpeg", "-y", "-v", "error", "-f", "lavfi", "-i", "color=c=black:s=160x90:d=20", "-f", "lavfi", "-i", "sine=f=300:d=20,volume=0.05", "-t", "20",
+                    "-c:v", "libx264", "-c:a", "aac", str(tmp_path / "v.mp4")], check=True)
+    music.ProceduralBed("calm").render(20, tmp_path / "b.wav")
+    music.mix_bgm(tmp_path / "v.mp4", tmp_path / "b.wav", tmp_path / "flat.mp4", duck=False)
+    music.mix_bgm(tmp_path / "v.mp4", tmp_path / "b.wav", tmp_path / "rise.mp4", duck=False, rise_db=10, rise_start=0.4, rise_end=0.6)
+
+    def mean_db(f, ss):
+        r = subprocess.run(["ffmpeg", "-ss", str(ss), "-t", "4", "-i", str(f), "-af", "volumedetect", "-vn", "-f", "null", "-"], capture_output=True, text=True).stderr
+        return float(re.search(r"mean_volume: (-?[\d.]+) dB", r).group(1))
+    flat = mean_db(tmp_path / "flat.mp4", 14) - mean_db(tmp_path / "flat.mp4", 2)
+    rise = mean_db(tmp_path / "rise.mp4", 14) - mean_db(tmp_path / "rise.mp4", 2)
+    print("flat", flat, "rise", rise)
+    assert rise - flat > 1.0         # the late part gets louder relative to the early part only when a rise is requested
