@@ -1,9 +1,11 @@
-date,views,source,note
-2026-12-03,8,owner admin graph (read by parent),includes owner's own views possibly
-2026-12-04,6,owner admin graph,
-2026-12-05,5,owner admin graph,
-2026-12-06,7,owner admin graph,
-2026-12-07,8,owner admin graph,
-2026-12-08,2,owner admin graph,partial day possible
-2026-12-09,4,owner admin graph tooltip (screenshot 2026-12-10 11:37 JST; range 2026/11/10-12/09; total 40),mostly before/just after the changes -> NOT usable to judge effect
-2026-12-10,2,owner admin graph (screenshot 2026-12-11 09:54 JST; range 11/11-12/10; headline total 44 vs graph-day sum 42: diff 2 unverified),first full day after changes; may include 1 owner view
+date,views,owner_own_views_reported,source,note
+2026-12-03,8,unknown,owner admin graph,
+2026-12-04,6,unknown,owner admin graph,
+2026-12-05,5,unknown,owner admin graph,
+2026-12-06,7,unknown,owner admin graph,
+2026-12-07,8,unknown,owner admin graph,
+2026-12-08,2,unknown,owner admin graph,
+2026-12-09,4,unknown,owner admin graph,changes applied the evening of 12-09 (CH-1/2/4)
+2026-12-10,4,~1,owner admin graph (screenshot 2026-12-12 11:15 JST),corrected from 2 (the earlier value was an in-progress partial); owner views reported by owner the day before
+2026-12-11,7,1,owner admin graph (screenshot 2026-12-12 11:15 JST),owner opened the listing page once (owner's report) -> others ~6
+# total 51 for 2026/11/12-12/11 (matches the sum of daily values); sales 0; favorites 0
