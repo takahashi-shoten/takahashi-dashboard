@@ -5,3 +5,5 @@ date,views,source,note
 2026-12-06,7,owner admin graph,
 2026-12-07,8,owner admin graph,
 2026-12-08,2,owner admin graph,partial day possible
+2026-12-09,4,owner admin graph tooltip (screenshot 2026-12-10 11:37 JST; range 2026/11/10-12/09; total 40),mostly before/just after the changes -> NOT usable to judge effect
+2026-12-10,2,owner admin graph (screenshot 2026-12-11 09:54 JST; range 11/11-12/10; headline total 44 vs graph-day sum 42: diff 2 unverified),first full day after changes; may include 1 owner view
