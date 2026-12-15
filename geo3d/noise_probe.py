@@ -15,7 +15,7 @@ def main(a, b, out):
         rows = []
         for ss in [float(x) for x in os.environ.get('TIMES', '30,100,150,200,280').split(',')]:
             f = frames(p, ss); d = np.abs(np.diff(f, axis=0)); cut = int(H * 0.8); m = iso(f[0])
-            rows.append({"t": ss, "tdiff_bottom20": round(float(d[:, cut:].mean()), 3), "tdiff_rest": round(float(d[:, :cut].mean()), 3), "tdiff_bottom_last3rows_text": round(float(d[:, H - 40:].mean()), 3),
+            rows.append({"t": ss, "tdiff_bottom20": round(float(d[:, cut:].mean()), 3), "tdiff_rest": round(float(d[:, :cut].mean()), 3), "tdiff_median_bottom20": round(float(np.median(d[:, cut:].mean(axis=(1, 2)))), 3), "tdiff_median_rest": round(float(np.median(d[:, :cut].mean(axis=(1, 2)))), 3), "tdiff_bottom_last3rows_text": round(float(d[:, H - 40:].mean()), 3),
                          "hf_bottom20": round(float(np.abs(np.diff(f[0], 2, axis=0))[cut:].mean()), 3), "hf_rest": round(float(np.abs(np.diff(f[0], 2, axis=0))[:cut].mean()), 3),
                          "isolated_bright_total": int(m.sum()), "isolated_bright_bottom20": int(m[cut - 1:].sum())})
         res[name] = rows

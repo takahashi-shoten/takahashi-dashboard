@@ -83,7 +83,8 @@ def cam_from_setup(world, name, u, var=(0, 1.0)):
     cx, cy = ll_xy(k[0], k[1], world.hh, world.ww); tx, ty = ll_xy(k[3], k[4], world.hh, world.ww)
     gy_, gx_ = int(np.clip(world.hh / 2 - cy / MPP, 0, world.hh - 1)), int(np.clip(cx / MPP + world.ww / 2, 0, world.ww - 1)); alt = max(k[2], float(world.h[gy_, gx_]) * EXAG + 5000)
     cam = np.array([cx, cy, alt]); tgt = np.array([tx, ty, k[5]]); return (cam,) + basis(cam, tgt)
-RHYTHM = {0: [1.5] * 6 + [3.2], 1: [2.4] * 3 + [3.6], 2: [1.6] * 5 + [3.4], 3: [1.5] * 7 + [3.2] + [1.6] * 4 + [3.5], 4: [2.4] * 3 + [3.6], 6: [1.5] * 6 + [3.2] + [1.6] * 3 + [4.5]}
+# Tempo curve (seconds per cut) by section: slow open -> faster middle with a short burst -> slow for the key part -> slow close. 'ki-sho-ten-ketsu' pacing.
+RHYTHM = {0: [3.2], 1: [3.2, 3.0, 3.4], 2: [2.8, 2.6, 2.2, 1.8, 1.8, 1.8, 2.6, 3.0], 3: [2.6, 2.4, 2.0, 1.7, 1.7, 1.7, 2.4, 2.8, 3.0], 4: [3.2, 3.0, 3.4], 6: [3.6, 4.0, 4.4]}
 VARIANTS = [(0, 1.0), (35, 0.8), (-35, 1.2), (70, 1.0), (-70, 0.85)]
 def timeline(timing, script):
     secs = timing["sections"]; segs = []; rng = np.random.default_rng(11)
@@ -157,7 +158,9 @@ def render_points(w, col, cam, f, r, up):
         if not fill.any(): break
         pi = np.pad(img, ((1, 1), (1, 1), (0, 0))); acc = sum(pi[1 + dy:1 + dy + H, 1 + dx:1 + dx + W] * pad[1 + dy:1 + dy + H, 1 + dx:1 + dx + W, None] for dy in (-1, 0, 1) for dx in (-1, 0, 1) if (dx, dy) != (0, 0))
         img[fill] = acc[fill] / cnt[fill][:, None]; z[fill] = 1e9; hole = hole & ~fill
-    im = Image.fromarray(np.clip(img, 0, 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(0.7 * S)); img = np.asarray(im).astype(np.float64)
+    im = Image.fromarray(np.clip(img, 0, 255).astype(np.uint8)); sharp = np.asarray(im.filter(ImageFilter.GaussianBlur(0.7 * S))).astype(np.float64)
+    soft = np.asarray(im.filter(ImageFilter.GaussianBlur(3.0 * S))).astype(np.float64)   # bottom band: near terrain is the flicker source -> blend to a soft version toward the bottom edge
+    ramp = np.clip((np.arange(H) / H - 0.68) / 0.22, 0, 1)[:, None, None] ** 1.3; img = sharp * (1 - ramp) + soft * ramp
     return img, z, foc
 def project(w, cam, f, r, up, foc, lat, lon, hgt):
     x, y = ll_xy(lat, lon, w.hh, w.ww); p = np.array([x, y, hgt * EXAG]) - cam; zc = p @ f
