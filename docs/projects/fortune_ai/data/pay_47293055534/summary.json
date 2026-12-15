@@ -1,0 +1,64 @@
+{
+ "coconala_news_237": {
+  "url": "https://coconala.com/news/237",
+  "status": 200,
+  "chars": 5334,
+  "hits": 4
+ },
+ "coconala_news_917": {
+  "url": "https://coconala.com/news/917",
+  "status": 200,
+  "chars": 6913,
+  "hits": 3
+ },
+ "coconala_news_1340": {
+  "url": "https://coconala.com/news/1340",
+  "status": 200,
+  "chars": 5696,
+  "hits": 3
+ },
+ "coconala_news_1354": {
+  "url": "https://coconala.com/news/1354",
+  "status": 200,
+  "chars": 5620,
+  "hits": 3
+ },
+ "coconala_guide_rule": {
+  "url": "https://coconala.com/pages/guide_rule",
+  "status": 200,
+  "chars": 6349,
+  "hits": 3
+ },
+ "coconala_terms_user": {
+  "url": "https://coconala.com/pages/terms_user",
+  "status": 200,
+  "chars": 52890,
+  "hits": 3
+ },
+ "coconala_fee": {
+  "url": "https://coconala.com/pages/fee",
+  "status": 404,
+  "error": "HTTP Error 404: Not Found"
+ },
+ "coconala_guide_seller": {
+  "url": "https://coconala.com/pages/guide_seller",
+  "status": 404,
+  "error": "HTTP Error 404: Not Found"
+ },
+ "coconala_help_top": {
+  "url": "https://coconala.zendesk.com/hc/ja",
+  "status": 403,
+  "error": "HTTP Error 403: Forbidden"
+ },
+ "coconala_guide_digital": {
+  "url": "https://coconala.com/pages/guide_digital",
+  "status": 404,
+  "error": "HTTP Error 404: Not Found"
+ },
+ "coconala_guide_price": {
+  "url": "https://coconala.com/pages/guide_price",
+  "status": 404,
+  "error": "HTTP Error 404: Not Found"
+ },
+ "observed_at": "2026-12-04T07:55:45.764553Z"
+}

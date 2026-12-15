@@ -1,0 +1,27 @@
+{
+ "wikidata": {
+  "actor": {
+   "status": 200,
+   "raw_rows": 2500,
+   "rows": 1000,
+   "distinct_people": 933,
+   "license": "CC0"
+  },
+  "athlete": {
+   "status": 200,
+   "raw_rows": 474,
+   "rows": 427,
+   "distinct_people": 418,
+   "license": "CC0"
+  },
+  "scientist": {
+   "status": 200,
+   "raw_rows": 542,
+   "rows": 218,
+   "distinct_people": 210,
+   "license": "CC0"
+  }
+ },
+ "terms": {},
+ "observed_at": "2026-12-02T02:02:11.878183Z"
+}

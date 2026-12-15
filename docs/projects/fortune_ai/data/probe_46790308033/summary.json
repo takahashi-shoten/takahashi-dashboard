@@ -1,0 +1,18 @@
+{
+ "wikidata": {
+  "actor": {
+   "error": "HTTP Error 429: Aggressively rate-limiting to 1 req / min - this rule was created during active wdqs outage (797a132)",
+   "status": 429
+  },
+  "athlete": {
+   "error": "HTTP Error 429: Aggressively rate-limiting to 1 req / min - this rule was created during active wdqs outage (797a132)",
+   "status": 429
+  },
+  "scientist": {
+   "error": "HTTP Error 429: Aggressively rate-limiting to 1 req / min - this rule was created during active wdqs outage (797a132)",
+   "status": 429
+  }
+ },
+ "terms": {},
+ "observed_at": "2026-12-02T01:50:09.321265Z"
+}
