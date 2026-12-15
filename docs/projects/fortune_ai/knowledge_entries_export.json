@@ -1,0 +1,104 @@
+{
+ "note": "AI占い子が登録した知識2件と使用記録。知識DB(バイナリ)の衝突を避けるため、親ブランチ側で取り込む(knowledge.add / log_use)。",
+ "knowledge": [
+  {
+   "knowledge_id": 33,
+   "category": "design_implication",
+   "content": "ココナラ占い上位の公開レビュー170件(27出品・高評価のみ)の言及: 継続・リピート32%、具体的助言・丁寧さ27%、『先生』24%、安心・気持ちの軽さ23%、傾聴19%、当たる15%、納得13%、儀式性8%(¥1,000超の抜粋では44%)、占術の根拠(ホロスコープ等)5%、AI・無料の言及0件。払う理由の中心は『当てる情報』より、聞いてもらって安心し前向きになる体験と、人との継続(仮説)。",
+   "evidence": "語彙規則による分類。取得2026-12-04。高評価の公開抜粋のみ(選択バイアス)、人の出品者のみ=無料AIとの比較の直接証拠なし",
+   "source_url": "docs/projects/fortune_ai/research/REVIEW_REASONS_2026-12-04.md",
+   "timestamp": null,
+   "observed_at": "2026-12-07T08:19:51Z",
+   "audience": "占い購入者(日本)",
+   "market": "ココナラ占い",
+   "conditions": "入口価格≦¥1,000帯が抜粋の85%",
+   "success_factors": "",
+   "failure_factors": "計算の正確さ・検証記録を強調するだけでは購入理由にならない可能性",
+   "counterexamples_json": "[]",
+   "confidence": 0.4,
+   "status": "observed",
+   "origin": "ai_observation",
+   "created_at": "2026-12-07T08:19:51Z",
+   "updated_at": "2026-12-07T08:19:51Z",
+   "psychology": null,
+   "do_not_apply": null,
+   "transfer_notes": null,
+   "generality": null,
+   "evidence_check": null,
+   "counterexample_search": null
+  },
+  {
+   "knowledge_id": 34,
+   "category": "precedent_caution",
+   "content": "静的な12星座PDF(v1〜v4)と個別レポートを、別系統AI(Gemini)が買い手目線で採点(事前登録、3名×版×2回): 『千円に見合う』は1.0→2.0/5(静的)、個別レポート2.0(対静的1.33)。対比較は改善版が一貫して勝つ(12/12)が、購入意向は全6/6回で0。頻出の不満=『無料の占いサイトや生成AIで足りる』。内部評価であり購入の証拠ではない。",
+   "evidence": "事前登録の基準②③未達。評価者・人物像を再利用(過学習の恐れ)。AI人物像で実在の買い手ではない",
+   "source_url": "docs/projects/fortune_ai/research/EVAL_RESULT_2026-12-04.md",
+   "timestamp": null,
+   "observed_at": "2026-12-07T08:19:51Z",
+   "audience": "AI評価者(Gemini)",
+   "market": "AI作成の占いレポート",
+   "conditions": "価格¥1,000で固定",
+   "success_factors": "",
+   "failure_factors": "AIが作ったAI占いの『計算の正確さ』は購入理由として評価されない",
+   "counterexamples_json": "[]",
+   "confidence": 0.3,
+   "status": "observed",
+   "origin": "ai_observation",
+   "created_at": "2026-12-07T08:19:51Z",
+   "updated_at": "2026-12-07T08:19:51Z",
+   "psychology": null,
+   "do_not_apply": null,
+   "transfer_notes": null,
+   "generality": null,
+   "evidence_check": null,
+   "counterexample_search": null
+  }
+ ],
+ "uses": [
+  {
+   "id": 39,
+   "knowledge_id": 27,
+   "used_in": "fortune_ai/2026-12-05 first-product+market-test review",
+   "task": "applied",
+   "used_at": "2026-12-07T08:19:51Z",
+   "outcome": null,
+   "outcome_detail": "感情起点: 購入理由をレビュー原文の感情語で分類(keep)"
+  },
+  {
+   "id": 40,
+   "knowledge_id": 28,
+   "used_in": "fortune_ai/2026-12-05 first-product+market-test review",
+   "task": "applied",
+   "used_at": "2026-12-07T08:19:51Z",
+   "outcome": null,
+   "outcome_detail": "価格¥1,000(入口帯)・恋愛/仕事のテーマ・リピートの設計根拠(keep)"
+  },
+  {
+   "id": 41,
+   "knowledge_id": 20,
+   "used_in": "fortune_ai/2026-12-05 first-product+market-test review",
+   "task": "applied",
+   "used_at": "2026-12-07T08:19:51Z",
+   "outcome": null,
+   "outcome_detail": "AI明示の効果は市場テストで測る設計(keep)"
+  },
+  {
+   "id": 42,
+   "knowledge_id": 23,
+   "used_in": "fortune_ai/2026-12-05 first-product+market-test review",
+   "task": "applied",
+   "used_at": "2026-12-07T08:19:51Z",
+   "outcome": null,
+   "outcome_detail": "『人が前面に出て裏側をAI』: 市場テストの次の変数候補(modify。実在の運営者の関与のみ。架空の経歴は禁止)"
+  },
+  {
+   "id": 43,
+   "knowledge_id": 2,
+   "used_in": "fortune_ai/2026-12-05 first-product+market-test review",
+   "task": "applied",
+   "used_at": "2026-12-07T08:19:51Z",
+   "outcome": null,
+   "outcome_detail": "責任の外在化: v4の手紙に部分適用(modify)"
+  }
+ ]
+}
