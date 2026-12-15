@@ -8,4 +8,8 @@ date,views,owner_own_views_reported,source,note
 2026-12-09,4,unknown,owner admin graph,changes applied the evening of 12-09 (CH-1/2/4)
 2026-12-10,4,~1,owner admin graph (screenshot 2026-12-12 11:15 JST),corrected from 2 (the earlier value was an in-progress partial); owner views reported by owner the day before
 2026-12-11,7,1,owner admin graph (screenshot 2026-12-12 11:15 JST),owner opened the listing page once (owner's report) -> others ~6
-# total 51 for 2026/11/12-12/11 (matches the sum of daily values); sales 0; favorites 0
+2026-12-12,5,unknown,owner admin graph (screenshot 2026-12-15 12:32 JST; range 11/15-12/14; total 64),
+2026-12-13,4,unknown,owner admin graph,
+2026-12-14,4,1,owner admin graph,others ~3 (owner's report: opened once)
+2026-12-15,,2,owner report only (day not aggregated yet),views not yet available
+# total 64 for 12/3-12/14 (matches sum of daily values); sales 0; favorites 0
