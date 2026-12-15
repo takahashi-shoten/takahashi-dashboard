@@ -1,0 +1,33 @@
+{
+ "gemini_api_terms": {
+  "url": "https://ai.google.dev/gemini-api/terms",
+  "status": 200,
+  "chars": 22250,
+  "hits": 22
+ },
+ "gemini_api_pricing": {
+  "url": "https://ai.google.dev/gemini-api/docs/pricing",
+  "status": 200,
+  "chars": 103207,
+  "hits": 26
+ },
+ "gemini_api_billing": {
+  "url": "https://ai.google.dev/gemini-api/docs/billing",
+  "status": 200,
+  "chars": 41565,
+  "hits": 30
+ },
+ "gemini_api_faq": {
+  "url": "https://ai.google.dev/gemini-api/docs/available-regions",
+  "status": 200,
+  "chars": 4429,
+  "hits": 3
+ },
+ "gemini_privacy": {
+  "url": "https://ai.google.dev/gemini-api/docs/data-usage",
+  "status": 200,
+  "chars": 38,
+  "hits": 1
+ },
+ "observed_at": "2026-12-04T08:42:01.345600Z"
+}
