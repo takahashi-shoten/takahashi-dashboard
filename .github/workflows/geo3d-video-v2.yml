@@ -83,14 +83,14 @@ jobs:
       - name: Review frames (every 20 s + number checkpoints)
         run: |
           mkdir -p out/frames
-          for t in 3 25 60 100 150 200 240 270 277 281 285 291 300 320 340 355 365; do ffmpeg -v error -ss $t -i out/G1v22_final.mp4 -frames:v 1 -vf scale=960:-1 out/frames/f_$t.jpg || true; done
+          for t in 3 25 60 100 150 200 240 270 277 281 285 291 300 320 340 355 365; do ffmpeg -v error -ss $t -i out/G1v23_final.mp4 -frames:v 1 -vf scale=960:-1 out/frames/f_$t.jpg || true; done
       - uses: actions/upload-artifact@v4
-        with: {name: g1v22_package, path: out, retention-days: 30}
+        with: {name: g1v23_package, path: out, retention-days: 30}
       - name: Commit quality + frames (small, no video)
         run: |
-          mkdir -p docs/projects/geo3d/g1v22 && cp out/quality.json out/title.txt out/description.txt docs/projects/geo3d/g1v22/ && cp work/timing.json work/subs.srt docs/projects/geo3d/g1v22/ && cp -r out/frames docs/projects/geo3d/g1v22/
+          mkdir -p docs/projects/geo3d/g1v23 && cp out/quality.json out/title.txt out/description.txt docs/projects/geo3d/g1v23/ && cp work/timing.json work/subs.srt docs/projects/geo3d/g1v23/ && cp -r out/frames docs/projects/geo3d/g1v23/
           git config user.name "geo3d-video"; git config user.email "actions@users.noreply.github.com"
-          git add docs/projects/geo3d/g1v22; git commit -m "geo3d-video-v2: G1v22 quality+frames (run ${{ github.run_id }})" || exit 0
+          git add docs/projects/geo3d/g1v23; git commit -m "geo3d-video-v2: G1v23 quality+frames (run ${{ github.run_id }})" || exit 0
           for i in 1 2 3; do git pull --rebase -X theirs origin ${{ github.ref_name }} && git push origin HEAD:${{ github.ref_name }} && break; sleep 5; done
   mobile:
     needs: assemble
@@ -99,14 +99,14 @@ jobs:
     steps:
       - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
       - uses: actions/download-artifact@v4
-        with: {name: g1v22_package, path: src}
+        with: {name: g1v23_package, path: src}
       - run: |
           mkdir -p out
-          ffmpeg -y -v error -i src/G1v22_final.mp4 -vf scale=1280:720:flags=lanczos -r 24 -c:v libx264 -preset slow -crf 22 -maxrate 2000k -bufsize 4000k -x264-params aq-mode=3:deblock=-1,-1 -pix_fmt yuv420p -profile:v high -movflags +faststart -c:a copy out/G1v22_mobile_720p.mp4
+          ffmpeg -y -v error -i src/G1v23_final.mp4 -vf scale=1280:720:flags=lanczos -r 24 -c:v libx264 -preset slow -crf 22 -maxrate 2000k -bufsize 4000k -x264-params aq-mode=3:deblock=-1,-1 -pix_fmt yuv420p -profile:v high -movflags +faststart -c:a copy out/G1v23_mobile_720p.mp4
           ls -l out
       - uses: actions/upload-artifact@v4
         with:
-          name: g1v22_mobile
-          path: out/G1v22_mobile_720p.mp4
+          name: g1v23_mobile
+          path: out/G1v23_mobile_720p.mp4
           retention-days: 14
           compression-level: 0

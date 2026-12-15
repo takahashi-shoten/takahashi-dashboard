@@ -81,11 +81,11 @@ def cam_from_setup(world, name, u, var=(0, 1.0)):
         a, b = mv(a), mv(b)
     k = [a[i] + (b[i] - a[i]) * sm(u) for i in range(6)]
     cx, cy = ll_xy(k[0], k[1], world.hh, world.ww); tx, ty = ll_xy(k[3], k[4], world.hh, world.ww)
-    gy_, gx_ = int(np.clip(world.hh / 2 - cy / MPP, 0, world.hh - 1)), int(np.clip(cx / MPP + world.ww / 2, 0, world.ww - 1)); alt = max(k[2], float(world.h[gy_, gx_]) * EXAG + 5000)
+    gy_, gx_ = int(np.clip(world.hh / 2 - cy / MPP, 0, world.hh - 1)), int(np.clip(cx / MPP + world.ww / 2, 0, world.ww - 1)); alt = max(k[2], float(world.h[gy_, gx_]) * EXAG + 7500)
     cam = np.array([cx, cy, alt]); tgt = np.array([tx, ty, k[5]]); return (cam,) + basis(cam, tgt)
 # Tempo curve (seconds per cut) by section: slow open -> faster middle with a short burst -> slow for the key part -> slow close. 'ki-sho-ten-ketsu' pacing.
 RHYTHM = {0: [3.2], 1: [3.2, 3.0, 3.4], 2: [2.8, 2.6, 2.2, 1.8, 1.8, 1.8, 2.6, 3.0], 3: [2.6, 2.4, 2.0, 1.7, 1.7, 1.7, 2.4, 2.8, 3.0], 4: [3.2, 3.0, 3.4], 6: [3.6, 4.0, 4.4]}
-VARIANTS = [(0, 1.0), (35, 0.8), (-35, 1.2), (70, 1.0), (-70, 0.85)]
+VARIANTS = [(0, 1.0), (25, 0.85), (-25, 0.9), (40, 0.8), (-40, 0.8)]
 def timeline(timing, script):
     secs = timing["sections"]; segs = []; rng = np.random.default_rng(11)
     for si, sec in enumerate(secs):
@@ -139,7 +139,7 @@ class Scene:
             if t < self.climb[0]:   # hold at the deepest point looking north (before the ascent starts)
                 cam, f, r, up = self.climax_cam(self.climb[0])[0]; u = ease((t - self.seg_at(t)['t0']) / max(1.0, self.climb[0] - self.seg_at(t)['t0'])); cam = cam - f * 9000 * (1 - sm(u)) + np.array([0, 0, 1500 * (1 - u)]); return basis_cam(cam, f), 0.0
             c = self.climax_cam(min(t, self.climb[1])); return (self.climax_cam(t)[0] if t > self.climb[1] else c[0]), c[1]
-        return cam_from_setup(self.w, s["setup"], (t - s["t0"]) / max(0.1, s["t1"] - s["t0"]), s.get("var", (0, 1.0))), None
+        return cam_from_setup(self.w, s["setup"], ((t - s["t0"]) / max(0.1, s["t1"] - s["t0"])) * min(1.0, (s["t1"] - s["t0"]) / 9.0), s.get("var", (0, 1.0))), None
 def render_points(w, col, cam, f, r, up):
     hh, ww = w.hh, w.ww; foc = 0.9 * W / (2 * math.tan(math.radians(25)))
     gx = (np.arange(ww) - ww / 2) * MPP; gy = (hh / 2 - np.arange(hh)) * MPP; X, Y = np.meshgrid(gx, gy)
