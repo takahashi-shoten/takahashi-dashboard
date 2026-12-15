@@ -1,0 +1,15 @@
+{
+ "provider": "gemini",
+ "model": "gemini-pro-latest",
+ "from": "docs/projects/geo3d/data/g3_47450018546/r0",
+ "revise": {
+  "input_tokens": 3450,
+  "output_tokens": 2533,
+  "thought_tokens": 2990
+ },
+ "review": {
+  "input_tokens": 3347,
+  "output_tokens": 417,
+  "thought_tokens": 2987
+ }
+}

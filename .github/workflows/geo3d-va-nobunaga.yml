@@ -1,0 +1,28 @@
+name: geo3d-va-nobunaga
+on:
+  push:
+    branches: ['claude/geo3d-**']
+    paths: [geo3d/va/nobunaga_list.json, .github/workflows/geo3d-va-nobunaga.yml]
+permissions:
+  contents: write
+jobs:
+  va:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      OUT: docs/research/video_analysis_geo_history_2026-12-10/nobunaga
+      COST_PROJECT: geo3d
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install requests
+      - name: Analyse nobunaga long-form hits (cost-guarded)
+        run: python3 geo3d/va/run_analysis.py geo3d/va/nobunaga_list.json $OUT gemini-3.8-flash 2.0
+      - if: always()
+        run: |
+          git config user.name "geo3d-va"; git config user.email "actions@users.noreply.github.com"
+          git add -f $OUT docs/projects/geo3d/costs.csv
+          git commit -m "geo3d-va: nobunaga long-form hits analysis (run ${{ github.run_id }})" || exit 0
+          for i in 1 2 3; do git pull --rebase -X theirs origin ${{ github.ref_name }} && git push origin HEAD:${{ github.ref_name }} && break; sleep 5; done

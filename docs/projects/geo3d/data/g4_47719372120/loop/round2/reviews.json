@@ -1,0 +1,107 @@
+{
+ "gemini": {
+  "verdict": "pass",
+  "issues": [],
+  "verified": [
+   {
+    "claim": "グランドキャニオンの長さは約450km、最大深度は約1800m、最大幅は約29kmであるとされる",
+    "source": ""
+   },
+   {
+    "claim": "コロラド高原の標高は概ね約1500〜3300mであるとされる",
+    "source": ""
+   },
+   {
+    "claim": "コロラド高原は地層を概ね水平に保ったまま隆起したとされる",
+    "source": ""
+   },
+   {
+    "claim": "隆起の原因はプレート運動に関連した造山運動などが背景にあるとされる",
+    "source": ""
+   },
+   {
+    "claim": "硬い砂岩や石灰岩が垂直な崖となり、柔らかい頁岩が斜面になることで階段状の地形が生み出されたと考えられる",
+    "source": ""
+   },
+   {
+    "claim": "春の雪解け水や大雨による鉄砲水が岩石を押し流し下刻を促進したと考えられる",
+    "source": ""
+   },
+   {
+    "claim": "グランドキャニオン形成の年代について、約500万〜600万年前説と、一部が数千万年前から形成されていたという説の論争が存在する",
+    "source": ""
+   },
+   {
+    "claim": "最終段階の約500万年前からの期間に急速に大地が削り取られたと考えられる",
+    "source": ""
+   },
+   {
+    "claim": "峡谷の最下部に露出する岩石は約18億年前、最上部の地層は約2億7000万年前のものとされ、地層に不整合がありつつも地球の歴史の約4割にあたる時間の痕跡が残ると言われる",
+    "source": ""
+   }
+  ],
+  "unverified_claims": [],
+  "_usage": {
+   "input_tokens": 5566,
+   "output_tokens": 528,
+   "thought_tokens": 5346
+  }
+ },
+ "claude": {
+  "verdict": "pass",
+  "issues": [],
+  "verified": [
+   {
+    "claim": "長さ約450km(277マイル=446km)、最大幅約29km(18マイル)",
+    "source": "https://national-parks.org/united-states/grand-canyon/"
+   },
+   {
+    "claim": "最大深度約1800m(6,000フィート超、1マイル以上)",
+    "source": "https://national-parks.org/united-states/grand-canyon/"
+   },
+   {
+    "claim": "コロラド高原の標高は約1500〜3300m(5,000〜11,000フィート=約1520〜3350m)",
+    "source": "https://waterknowledge.colostate.edu/geology/ ; https://gotbooks.miracosta.edu/geology/regions/colorado_plateau.html"
+   },
+   {
+    "claim": "コロラド高原は概ね水平な堆積岩層からなる",
+    "source": "https://www.mindat.org/loc-46653.html"
+   },
+   {
+    "claim": "最古の岩石は約18億年前(ヴィシュヌ基盤岩類)",
+    "source": "https://www.nps.gov/grca/learn/nature/grca-geology.htm"
+   },
+   {
+    "claim": "峡谷の縁の地層は約2億7000万年前",
+    "source": "https://explorethecanyon.com/grand-canyon-geology-and-cultural-history-the-deep-story-behind-one-of-earths-greatest-wonders/"
+   },
+   {
+    "claim": "年代論争:約500〜600万年前説と、約7000万年前など古い峡谷が存在したとする説",
+    "source": "https://www.cbsnews.com/news/scientists-debate-real-age-of-the-grand-canyon/ ; https://www.nbcnews.com/science/science-news/how-old-grand-canyon-scientific-debate-rages-flna2d11999537"
+   },
+   {
+    "claim": "古い峡谷区間をコロラド川が再利用してつなげたというシナリオ",
+    "source": "https://www.nbcnews.com/science/science-news/how-old-grand-canyon-scientific-debate-rages-flna2d11999537"
+   },
+   {
+    "claim": "約4割という数字は、18億年÷約45.4億年≒40%という計算と整合する(「言われる」と留保付き)",
+    "source": "https://www.nps.gov/grca/learn/nature/grca-geology.htm(18億年の根拠)"
+   }
+  ],
+  "unverified_claims": [
+   "隆起の原因がプレート運動に関連した造山運動などだという記述。今回の検索では一次資料で確認できませんでした。「諸説あり」と留保が付いているので許容範囲です。",
+   "硬い砂岩・石灰岩が崖、柔らかい頁岩が斜面になるという差別侵食の説明。一般的な地質学の知見ですが、今回は直接の出典を取得していません。",
+   "春の雪解け水や鉄砲水が下刻を促進したという記述。出典は取得していません。「見方もある」と留保されています。",
+   "『地球史の約4割』という表現を、NPSなどが同じ形で述べているかどうか。",
+   "乾燥気候が階段状地形の維持と拡幅に寄与したという説明。出典は取得していません。"
+  ],
+  "_usage": {
+   "model": "claude-sonnet-5-5",
+   "in": 50161,
+   "out": 2046,
+   "web_searches": 5,
+   "usd_tokens_only": 0.1812,
+   "stop": "end_turn"
+  }
+ }
+}

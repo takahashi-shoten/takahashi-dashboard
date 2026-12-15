@@ -20,7 +20,14 @@ def api_key() -> str:
     return k
 
 
+def _ledger_on():
+    return os.environ.get("COST_LEDGER_OFF") != "1" and os.environ.get("GITHUB_ACTIONS") == "true" or os.environ.get("COST_LEDGER")
+
+
 def generate_content(model, body, session=None, timeout=180):
+    if _ledger_on():                                   # PROTOCOL 9c: refuse a call when the daily/monthly cap is already exceeded
+        from . import cost_guard
+        cost_guard.check(0)
     r = (session or requests).post(f"{BASE}{model}:generateContent", json=body, timeout=timeout,
                                    headers={"x-goog-api-key": api_key(), "Content-Type": "application/json"})
     if r.status_code != 200:
@@ -29,7 +36,17 @@ def generate_content(model, body, session=None, timeout=180):
         except ValueError:
             msg = ""
         raise GeminiError(f"HTTP {r.status_code}: {msg[:1200]}")
-    return r.json()
+    resp = r.json()
+    if _ledger_on():                                   # one ledger row per call (tokens measured)
+        try:
+            from . import cost_guard
+            m = resp.get("usageMetadata", {}) or {}
+            n_img = sum(1 for c in (resp.get("candidates") or []) for p in ((c.get("content") or {}).get("parts") or []) if p.get("inlineData") or p.get("inline_data")) if "image" in model else 0
+            cost_guard.record_call("gemini", model, int(m.get("promptTokenCount", 0)), int(m.get("candidatesTokenCount", 0)) + int(m.get("thoughtsTokenCount", 0)), images=n_img)
+        except Exception as e:                          # never hide a ledger failure
+            import sys
+            print(f"[cost ledger] WARNING: could not record call: {e}", file=sys.stderr)
+    return resp
 
 
 def usage(resp) -> dict:

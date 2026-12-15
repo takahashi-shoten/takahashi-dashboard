@@ -1,0 +1,194 @@
+{
+ "meta": {
+  "video_id": "Lxuoftv_oCs",
+  "role": "counter",
+  "note": "ジオレンズ 622",
+  "domain": "geo3d"
+ },
+ "model": "gemini-3.8-flash",
+ "usage": {
+  "prompt": 68560,
+  "output": 2070,
+  "thoughts": 1320,
+  "total": 71950,
+  "by_modality": {
+   "VIDEO": 67883,
+   "TEXT": 677
+  }
+ },
+ "cost_usd_est": 0.0641,
+ "cost_basis": "price table",
+ "video_tokens_counted": true,
+ "audio_tokens_counted": false,
+ "analysed": false,
+ "result": {
+  "video": {
+   "duration_mmss": "12:26",
+   "format": "横型（16:9）、地学・科学解説動画（実写・3D地形CG・2Dインフォグラフィック融合）"
+  },
+  "cuts": {
+   "estimated_total_visual_changes": 95,
+   "per_minute_counts": [
+    8,
+    9,
+    8,
+    7,
+    7,
+    6,
+    8,
+    8,
+    7,
+    8,
+    9,
+    8,
+    4
+   ],
+   "typical_interval_sec_median_est": 6.5,
+   "longest_static_or_same_scene_sec_est": 18.0,
+   "change_types_observed": [
+    "実写カット切替",
+    "3D地形カメラのパン/チルト/ズーム",
+    "断面図アニメーションの遷移",
+    "グラフ・数値カウンターの出現",
+    "章タイトル画面の挿入"
+   ],
+   "confidence": 0.85
+  },
+  "hook_first_30s": [
+   {
+    "t": "00:00",
+    "observed": "有馬温泉の茶色い湯が湧き出る実写映像。有馬・道後・白浜が日本三古湯と紹介される。",
+    "interpretation": "身近で有名な温泉地を導入として提示し、親しみを持たせる。"
+   },
+   {
+    "t": "00:13",
+    "observed": "日本列島の3Dマップ上で3古湯周辺に活火山が皆無（最寄りで300km離隔）であることを図示。",
+    "interpretation": "「火山がないのに100℃近い温泉が湧く」という直感に反する矛盾を提示し、疑問を惹起する。"
+   }
+  ],
+  "bgm": {
+   "present": true,
+   "genre": "アンビエント／ドキュメンタリー・エレクトロニカ",
+   "tempo_bpm_est": 85,
+   "instrumentation": "ピアノ、アコースティックギター、シンセパッド、ミニマルパーカッション",
+   "volume_vs_narration": "ナレーションよりかなり小さい（背景に徹した音量）",
+   "volume_ratio_db_est": -18.0,
+   "confidence": 0.8,
+   "dynamics_timeline": [
+    {
+     "t": "00:00",
+     "intensity_0_10": 3,
+     "note": "静かな導入"
+    },
+    {
+     "t": "01:03",
+     "intensity_0_10": 4,
+     "note": "第1章タイトルで低域が加わる"
+    },
+    {
+     "t": "03:38",
+     "intensity_0_10": 3,
+     "note": "第2章移行、穏やかなトーン維持"
+    },
+    {
+     "t": "06:11",
+     "intensity_0_10": 4,
+     "note": "第3章、同位体比の解説で繊細なシーケンス"
+    },
+    {
+     "t": "08:58",
+     "intensity_0_10": 5,
+     "note": "第4章、プレート比較でやや推進力向上"
+    },
+    {
+     "t": "10:39",
+     "intensity_0_10": 4,
+     "note": "まとめパート、穏やかに収束"
+    }
+   ],
+   "climax_time": "10:20",
+   "climax_description": "プレートから水が放出され断層を通って有馬へ上昇する全体図の提示箇所",
+   "buildup_style": "急激な盛り上がりを作らず、解説の展開に合わせてコード進行と高域のレイヤーを徐々に厚くする",
+   "ends_how": "アウトロでピアノ残響がフェードアウト"
+  },
+  "sfx": {
+   "present": true,
+   "types_and_timing": [
+    "章切り替え時の低音ウーシュ音（01:02, 03:37, 06:11, 08:57）",
+    "グラフ・ピン出現時のポン/チッというUI音（01:15, 02:24, 05:05）",
+    "図解ライン延伸時の微細なスイープ音"
+   ]
+  },
+  "narration": {
+   "speed_est_chars_per_sec": 5.8,
+   "speed_label": "普通〜やや落ち着いたペース",
+   "pauses_style": "句読点ごとに明確なポーズを取り、図解アニメーションの動きとタイミングを同期",
+   "voice_type": "合成音声（自然なイントネーションの女性アナウンス声）"
+  },
+  "on_screen": {
+   "subtitles_style": "画面下部中央、白文字＋細い黒縁取りのゴシック体、発話単位で表示",
+   "diagrams_maps_how_introduced": "ダークトーンの3D日本列島モデル、プレート沈み込み断面図、水粒子アニメーション、フラットな比較棒グラフ",
+   "numbers_or_counters": "活火山数（111）、源泉数（27,899）、深度（70km, 200m）、湯温（100.5℃, 78℃等）のボールド表示"
+  },
+  "visual_style": {
+   "rendering_look": "ダークスレート調の背景に高精度な3D地形DEMデータ、すっきりとしたフラットベクターとパーティクル効果の組み合わせ",
+   "camera_moves": [
+    "斜め上空からのドローン風3Dオービット・パン",
+    "地下断面への滑らかなドリーイン",
+    "広域マップから特定地点へのスムーズズーム"
+   ],
+   "color_palette": "ダークネイビー・スレートグレー基調、アクセントにシアン（水/通常データ）、オレンジ・黄（火山/高温）",
+   "typography_and_text_animation": "モダンな角ゴシック体、章タイトルは英語＋日本語のフェードイン",
+   "transitions_and_effects": [
+    "ディゾルブ",
+    "3Dカメラトランジション",
+    "水滴・プレート境界のグロー表現"
+   ],
+   "what_makes_it_high_quality": [
+    "情報密度を抑えたミニマルなUI/配色設計",
+    "複雑な地質構造（スラブ脱水と深部流体の上昇）を明快に単純化した3D断面モデル",
+    "実写・歴史エピソード・科学データが過不足なく連動するレイアウト"
+   ],
+   "likely_tools_or_methods_guess": "Blender（3D地形・断面CG）、After Effects（インフォグラフィック合成・モーショングラフィックス）[confidence: 0.85]",
+   "reproducible_with_code_or_free_tools": "QGIS（地形データ抽出）+ Blender（3D可視化）+ DaVinci Resolve / Python (Manim)"
+  },
+  "structure": [
+   {
+    "t": "00:00",
+    "section": "イントロダクション：火山のない有馬・道後・白浜の謎"
+   },
+   {
+    "t": "01:03",
+    "section": "第1章：火山の地図に、温泉を重ねる（全国の活火山と源泉温度の比較）"
+   },
+   {
+    "t": "03:38",
+    "section": "第2章：地下は、深いほど熱い（地温勾配と道後温泉の断層の仕組み）"
+   },
+   {
+    "t": "06:11",
+    "section": "第3章：海の2倍しょっぱい湯（同位体比から判明した有馬温泉の起源）"
+   },
+   {
+    "t": "08:58",
+    "section": "第4章：九州は火山、近畿は温泉（プレート年齢とスラブ脱水深の違い）"
+   },
+   {
+    "t": "10:39",
+    "section": "総括・エンディング：3つの理由のまとめ"
+   }
+  ],
+  "retention_devices": [
+   "「火山がないのになぜ熱いか」という中心的な謎の牽引",
+   "章立てによる論理的な段階的解説",
+   "同位体比を「水の指紋」と呼ぶ直感的な比喩表現",
+   "有間皇子の歴史エピソードを挟んだ展開の緩急付け"
+  ],
+  "not_observable": [
+   "ナレーション収録環境および正確な合成音声ソフト名（推測のみ可）",
+   "BGMトラックの正確なマスタリングdB値および楽曲タイトル",
+   "動画制作者が実際に使用した内部プロジェクトファイル・制作ツール"
+  ]
+ },
+ "raw_text": null
+}

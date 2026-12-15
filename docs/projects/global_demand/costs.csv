@@ -1,0 +1,4 @@
+timestamp_utc,project,provider,model,purpose,run_id,input_tokens,output_tokens_incl_thinking,images,jpy_low,jpy_high,basis,source
+2026-11-30T07:42:00Z,global_demand,google,gemini-3.8-flash,C-12 detection test (AI proofreading vs injected defects; incl. judge calls),46375736284,31540,52352,0,21.1,83.3,tokens=measured (API usageMetadata saved in repo); price=assumed range (unconfirmed),data/c12_46375736284/c12_results.json tokens
+2026-12-02T13:11:11Z,global_demand,google,gemini-3.8-flash,C-12 listing sample (entry output + standard questions),46888794440,582,3057,0,1.2,4.7,tokens=measured (API usageMetadata saved in repo); price=assumed range (unconfirmed),data/c12sample_46888794440/sample.json usage
+2026-12-02T13:20:37Z,global_demand,google,gemini-3.8-flash,C-25 speech A/B sample,46890453676,763,3581,0,1.4,5.5,tokens=measured (API usageMetadata saved in repo); price=assumed range (unconfirmed),data/c25sample_46890453676/c25_sample.json usage

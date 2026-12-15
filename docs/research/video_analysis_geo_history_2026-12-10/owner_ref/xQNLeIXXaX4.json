@@ -1,0 +1,182 @@
+{
+ "meta": {
+  "video_id": "xQNLeIXXaX4",
+  "role": "owner_reference",
+  "note": "オーナーが見つけた真似したい品質の動画(Shorts)",
+  "domain": "owner_ref"
+ },
+ "model": "gemini-3.8-flash",
+ "usage": {
+  "prompt": 7221,
+  "output": 1984,
+  "thoughts": null,
+  "total": 9205,
+  "by_modality": {
+   "VIDEO": 6544,
+   "TEXT": 677
+  }
+ },
+ "cost_usd_est": 0.0129,
+ "cost_basis": "price table",
+ "video_tokens_counted": true,
+ "audio_tokens_counted": false,
+ "analysed": false,
+ "result": {
+  "video": {
+   "duration_mmss": "01:11",
+   "format": "縦型(9:16)・地理解説3Dサテライトマップ動画"
+  },
+  "cuts": {
+   "estimated_total_visual_changes": 22,
+   "per_minute_counts": [
+    18,
+    4
+   ],
+   "typical_interval_sec_median_est": 3.2,
+   "longest_static_or_same_scene_sec_est": 5.5,
+   "change_types_observed": [
+    "カメラ視点移動(パン・チルト・ズーム)",
+    "発光ライン・境界線オーバーレイ描画",
+    "写真・静止画ポップアップ表示",
+    "テロップ切り替え"
+   ],
+   "confidence": 0.9
+  },
+  "hook_first_30s": [
+   {
+    "t": "00:00",
+    "observed": "衛星マップ俯瞰。河川が光り「入る川約237本→約450本」の数値表示とナレーション。",
+    "interpretation": "流入河川の多さを視覚化し、スケール感を提示して引き込む。"
+   },
+   {
+    "t": "00:04",
+    "observed": "カメラが南へ移動し、「出ていく川はたった1本」と表示。瀬田川〜淀川ルートが光る。",
+    "interpretation": "「入る川多数 vs 出口は1本」の強い対比で疑問と興味を誘発。"
+   },
+   {
+    "t": "00:07",
+    "observed": "滋賀県の輪郭が発光。「日本一の湖 滋賀県の約6分の1」と提示。",
+    "interpretation": "琵琶湖の基本的な規模と重要性を再認識させる。"
+   },
+   {
+    "t": "00:18",
+    "observed": "「なぜ出口は1か所だけ？」の問いかけテロップとともにカメラが低角にチルト。",
+    "interpretation": "動画全体の核心となる問いを提示し、離脱を防ぐ。"
+   },
+   {
+    "t": "00:25",
+    "observed": "山脈の輪郭が光り「まわりは山がぐるり」と表示。",
+    "interpretation": "地形的要因という回答の導入部。"
+   }
+  ],
+  "bgm": {
+   "present": true,
+   "genre": "アンビエント／シネマティックドキュメンタリー",
+   "tempo_bpm_est": 110,
+   "instrumentation": "シンセパッド、ピアノ、低音サブベース",
+   "volume_vs_narration": "ナレーションよりかなり小さい",
+   "volume_ratio_db_est": -18,
+   "confidence": 0.85,
+   "dynamics_timeline": [
+    {
+     "t": "00:00",
+     "intensity_0_10": 4,
+     "note": "静かな導入、パルス音とパッド"
+    },
+    {
+     "t": "00:30",
+     "intensity_0_10": 5,
+     "note": "地形解説に合わせて中音域がやや厚くなる"
+    },
+    {
+     "t": "01:00",
+     "intensity_0_10": 5,
+     "note": "疏水の歴史からまとめにかけて安定したトーンを維持"
+    }
+   ],
+   "climax_time": null,
+   "climax_description": "明確な音量ピークはなく、解説を邪魔しない均一なループ構成",
+   "buildup_style": "起伏は抑えめで、展開に応じてシンセレイヤーが微増する程度",
+   "ends_how": "フェードアウト"
+  },
+  "sfx": {
+   "present": true,
+   "types_and_timing": [
+    "00:00-00:03 発光ライン描画に伴う低音のヒュッシュ／スウ音",
+    "00:04 出口河川のトレース音",
+    "00:13 写真フレーム表示のポップ音",
+    "00:48 洗堰の写真表示音",
+    "00:59 蹴上発電所の写真表示音"
+   ]
+  },
+  "narration": {
+   "speed_est_chars_per_sec": 6.8,
+   "speed_label": "標準〜やや速め",
+   "pauses_style": "文節ごとに短い無音を挟むテンポの良い区切り",
+   "voice_type": "AI合成音声（落ち着いた男性トーン）"
+  },
+  "on_screen": {
+   "subtitles_style": "左下に白太ゴシック体、黄色アクセント、黒半透明ボックス背景",
+   "diagrams_maps_how_introduced": "3D地形マップ上にネオン風グローラインが順次トレース出現",
+   "numbers_or_counters": "冒頭の河川数カウントアップ（237→450）、歴史年数（約400万年）、年代（1891年）"
+  },
+  "visual_style": {
+   "rendering_look": "高解像度衛星テクスチャ＋3D標高データ（DEM）、コントラスト高めのダークトーン",
+   "camera_moves": [
+    "真上俯瞰から斜め見下ろしへの連続的なピッチ傾斜",
+    "南下トラッキング（琵琶湖→宇治→大阪湾）",
+    "水流に沿うフライスルー"
+   ],
+   "color_palette": "ダークグレー、シアン（水域）、ゴールド／ウォームホワイト（発光ライン）",
+   "typography_and_text_animation": "角ゴシック体、フェードおよびワイプによるシンプルな出現",
+   "transitions_and_effects": [
+    "光の筋（ライトトレイル）エフェクト",
+    "ピクチャーインピクチャー枠のフェードイン",
+    "境界線のアウトライングロー"
+   ],
+   "what_makes_it_high_quality": [
+    "正確なDEM標高データによる山脈の立体感",
+    "カメラワークとナレーション情報の完全な同期",
+    "余計な装飾を削ぎ落とした洗練されたライングラフィック"
+   ],
+   "likely_tools_or_methods_guess": "Google Earth Studio または Blender/Cinema 4D + After Effects (confidence: 0.88)",
+   "reproducible_with_code_or_free_tools": "Google Earth Studio無料版でカメラパス生成、CapCut/Blenderでライン合成・編集可能"
+  },
+  "structure": [
+   {
+    "t": "00:00",
+    "section": "フック：流入河川約450本に対し出口は1本というパラドックス提示"
+   },
+   {
+    "t": "00:07",
+    "section": "基礎知識：琵琶湖の規模と400万年の歴史"
+   },
+   {
+    "t": "00:18",
+    "section": "地形の謎解き：山脈に囲まれ南端のみ開いている地形構造"
+   },
+   {
+    "t": "00:33",
+    "section": "水流の経路：瀬田川→宇治川→淀川→大阪湾"
+   },
+   {
+    "t": "00:47",
+    "section": "人工的な制御と歴史：瀬田川洗堰、琵琶湖疏水、蹴上発電所"
+   },
+   {
+    "t": "01:05",
+    "section": "結び：現代も続く都市への給水"
+   }
+  ],
+  "retention_devices": [
+   "冒頭の数字ギャップ（450本 vs 1本）による知的好奇心刺激",
+   "「なぜ？」という問いかけ直後に視点を倒して山を強調する演出",
+   "川の流れに沿って画面が移動し続ける流動感"
+  ],
+  "not_observable": [
+   "ナレーション音声合成エンジンの正確なソフトウェア名",
+   "マップデータの厳密な提供元メタデータ"
+  ]
+ },
+ "raw_text": null
+}

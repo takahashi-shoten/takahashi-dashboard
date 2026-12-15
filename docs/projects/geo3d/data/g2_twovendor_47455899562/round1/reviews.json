@@ -1,0 +1,119 @@
+{
+ "gemini": {
+  "verdict": "pass",
+  "issues": [],
+  "verified": [
+   {
+    "claim": "1930年ごろの死海湖面は海面下約390mであり、2010年代半ばには約430m、2025年ごろには約439mまで低下すると予測されている",
+    "source": "1930年ごろの水位は約-390m、2015年ごろには約-430mに達し、2025年には約-439mになるとする予測・観測データが多数の文献や水資源管理機関の報告で確認できます。"
+   },
+   {
+    "claim": "ヨルダン地溝（死海トランスフォーム断層系）はアフリカプレートとアラビアプレートの境界であるとされる",
+    "source": "死海トランスフォーム（ヨルダン地溝帯を含む）は、アフリカプレート（シナイ亜プレートを含む）とアラビアプレートの境界を形成していることが確認できます。"
+   },
+   {
+    "claim": "当該断層は横ずれ断層であるとされる",
+    "source": "この断層は「左横ずれ断層（left-lateral strike-slip fault）」として広く知られています。"
+   },
+   {
+    "claim": "死海の窪地はプルアパート盆地（引き離し盆地）のメカニズムによって形成されたとされる",
+    "source": "死海盆地は、横ずれ断層の屈曲部において地殻が引き伸ばされて沈み込む「プルアパート盆地（pull-apart basin）」のメカニズムで形成されたことが地質学的に確認されています。"
+   },
+   {
+    "claim": "死海は流出河川がない閉鎖湖であるとされる",
+    "source": "死海はヨルダン川などの流入河川はありますが、海への流出口を持たない「閉鎖湖（endorheic basin / terminal lake）」です。"
+   },
+   {
+    "claim": "死海の塩分濃度は海水の約10倍であるとされる",
+    "source": "死海の塩分濃度は約34%以上に達し、一般的な海水の塩分濃度（約3.5%）の約9.6倍〜10倍であることが確認できます。"
+   },
+   {
+    "claim": "近年、死海の湖面は年間約1メートルのペースで低下していると報告されている",
+    "source": "近年、死海の湖面は毎年約1メートル〜1.15メートルのペースで急速に低下し続けていることが報告されています。"
+   },
+   {
+    "claim": "湖面の低下によって周辺でシンクホールが多発している",
+    "source": "湖面の低下による地下水系の変化で地下の岩塩層が溶け、沿岸部で数千個ものシンクホール（陥没穴）が発生し深刻な問題となっていることが確認できます。"
+   },
+   {
+    "claim": "上流での取水増加や人工的な蒸発池が水位低下の主な原因とされている",
+    "source": "ヨルダン川など上流域での生活用水・農業用水の取水増加による流入量の激減と、死海南部（イスラエル側およびヨルダン側）での鉱物採取用人工蒸発池の存在が、水位低下の二大要因とされています。"
+   }
+  ],
+  "unverified_claims": [],
+  "_usage": {
+   "input_tokens": 4543,
+   "output_tokens": 922,
+   "thought_tokens": 5717
+  }
+ },
+ "claude": {
+  "verdict": "revise",
+  "issues": [
+   {
+    "claim": "現在の海水の約10倍とも言われる超高濃度の塩水",
+    "problem": "「約10倍」は表層水の値としては高めです。NOAAは、表層水の塩分を海洋の約5〜9倍としています。水深約40mでは約300pptで、海洋のほぼ10倍に達します。一般には塩分約34%に対し海水は約3.5%で、約9〜10倍と説明されます。台本は「約10倍」と断定的に書いています。また fact_claims_to_verify では「約10倍であるとされる」と単純化されています。",
+    "correction": "「表層で海水の約9倍前後（深部では約10倍近く）」のように範囲を示す表現に直す。",
+    "source": "https://www.noaa.gov/jetstream/dead-max"
+   },
+   {
+    "claim": "2025年ごろには約439mまで下がるという見通しも示されている（予測として提示）",
+    "problem": "439mは将来予測ではなく、直近の実測・報告値として紹介されています。出典（MSN記事）は「約439m、年1m超の低下」と報じています。この記事は二次情報で、公的機関の一次データは確認できていません。「予測データ」「公的機関の観測」という台本の表現は裏付けがありません。",
+    "correction": "「近年の測定では約439m（海面下）に達したと報じられている」と実測ベースの表現にする。可能なら、イスラエル地質調査所など一次機関の水位データで数値を確認する。",
+    "source": "https://www.msn.com/en-us/science/environmental-science/why-the-dead-sea-is-vanishing-faster-than-expected-scientists-explain/ar-AA1Q5P2b"
+   },
+   {
+    "claim": "年間約1メートルのペースで低下（「公的機関の継続的な観測データによると」）",
+    "problem": "低下ペースはおおむね妥当です。ただ、確認できた出典は二次資料でした。The Natural Historianは2014年までの10年間で年約3フィート（約0.9m）、MSNは1m超と報じています。「公的機関」という帰属は未確認です。",
+    "correction": "「年に約1メートル前後」とし、「公的機関の観測データ」という帰属は一次資料を確認できるまで外すか、「報告されている」程度にとどめる。",
+    "source": "https://thenaturalhistorian.com/2024/12/09/dead-sea-chronicles-part-ii-the-lowest-place-on-earth-goes-lower-the-dead-seas-ongoing-crisis/"
+   }
+  ],
+  "verified": [
+   {
+    "claim": "1930年ごろの湖面は海面下約390m",
+    "source": "https://thenaturalhistorian.com/2024/12/09/dead-sea-chronicles-part-ii-the-lowest-place-on-earth-goes-lower-the-dead-seas-ongoing-crisis/"
+   },
+   {
+    "claim": "2014年までに約37m低下し、2010年代半ばには約427m前後（約430m）になった",
+    "source": "https://thenaturalhistorian.com/2024/12/09/dead-sea-chronicles-part-ii-the-lowest-place-on-earth-goes-lower-the-dead-seas-ongoing-crisis/"
+   },
+   {
+    "claim": "死海盆地はアフリカ・アラビアプレート境界にあり、プルアパート盆地の典型例である",
+    "source": "https://www.researchgate.net/publication/215755490_Anatomy_of_the_Dead_Sea_Transform_Does_it_reflect_continuous_changes_in_plate_motion"
+   },
+   {
+    "claim": "死海トランスフォーム断層系は横ずれ（strike-slip）の活断層系で、プレート境界である",
+    "source": "https://en.wikipedia.org/wiki/1995_Gulf_of_Aqaba_earthquake"
+   },
+   {
+    "claim": "死海は主な流入河川がヨルダン川で、流出河川がない閉鎖（内陸）湖である",
+    "source": "https://en.wikipedia.org/wiki/Dead_Sea"
+   },
+   {
+    "claim": "水位低下で地下の塩層が淡水の地下水に溶け、シンクホールが多発している",
+    "source": "https://www.researchgate.net/publication/236549224_Salt_Dissolution_and_Sinkhole_Formation_along_the_Dead_Sea_Shore"
+   },
+   {
+    "claim": "イスラエル側だけで6,000以上のシンクホール（ドリーネ）が生じた",
+    "source": "https://www.spacegroup.no/more-than-6000-sinkholes-opened-along-the-dead-sea-ground-collapse-not-caused-by-rift-earthquakes-or-wave-erosion/"
+   }
+  ],
+  "unverified_claims": [
+   "水位低下の主因はヨルダン川上流での取水増加で、人工蒸発池（鉱物抽出）が加速要因という配分・順位。検索では一次資料まで確認できませんでした。",
+   "過去に海水が流入して巨大な塩水湖ができたという説。今回の検索では確認していません。",
+   "断層帯全体のずれが数十km〜100km以上という数値。今回の検索では確認していません。",
+   "「塩分濃度が高まれば蒸発が抑えられ水位が均衡する」という説の位置づけ。今回の検索では確認していません。",
+   "「川の浸食だけでは説明できない」「周辺山地との比高が400m以上」といった地形記述。標高データ（SRTM/ETOPO1）での確認が必要です。",
+   "「陸上で最も低い場所」「約430m以上」という現在値。確認できた資料では、geology.comが約413m、simple Wikipediaが約420mと古い値を示しています。MSNは約439mとしています。「現在約430m超」は、基準年を明記して表現を揃えるのが望ましいです。"
+  ],
+  "_usage": {
+   "model": "claude-sonnet-5-5",
+   "in": 47669,
+   "out": 2925,
+   "web_searches": 6,
+   "usd_tokens_only": 0.1869,
+   "stop": "end_turn"
+  }
+ }
+}

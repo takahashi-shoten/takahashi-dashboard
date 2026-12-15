@@ -1,0 +1,172 @@
+{
+ "pages": {
+  "x_rules": {
+   "url": "https://help.x.com/en/rules-and-policies/x-rules",
+   "status": 403,
+   "chars": 0,
+   "snippets": []
+  },
+  "x_automation": {
+   "url": "https://help.x.com/en/rules-and-policies/x-automation",
+   "status": 403,
+   "chars": 0,
+   "snippets": []
+  },
+  "x_ai_content": {
+   "url": "https://help.x.com/en/rules-and-policies/authenticity",
+   "status": 403,
+   "chars": 0,
+   "snippets": []
+  },
+  "x_terms": {
+   "url": "https://x.com/en/tos",
+   "status": 200,
+   "chars": 67264,
+   "snippets": [
+    " X Terms of Service Skip to main content Terms of Service <path opacity=\"0\" d=\"M0 0h24v24H0z\" /> <path d=\"M17.207 11.293l-7.5-7.5c-.39-.39-1.023-.39-1.414 0s-.39 1.023 0 1.414L15.086 12l-6.793 6.793c-.39.39-.39 1.023 0 1.414.195.195.45.293.707.293s.512-.098.707-.293l7.5-7.5c.39-.39.39-1.023 0-1.414z\" /> </svg>\" data-icon-arrow-left=\"<svg width=\"28px\" height",
+    "7.5c.39-.39.39-1.023 0-1.414z\" /> </svg>\" data-icon-close=\"<svg version=\"1.1\" xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" x=\"0px\" y=\"0px\" viewbox=\"0 0 24 24\" style=\"enable-background:new 0 0 24 24;\" xml:space=\"preserve\" aria-hidden=\"true\" focusable=\"false\" role=\"none\" class=\"twtr-icon--md\"> <g> <g> <defs> <rect id=\"SVGID_1_\" x=\"-468\" y=\"-1360\" width=\"1440\" height=\"3027\" /> </defs> <clippath id=\"SVGID_2_\"> <use xl",
+    "2.308 15 9C15 5.692 12.308 3 9 3C5.692 3 3 5.692 3 9Z\" fill=\"white\" /> </svg>\" data-bg-color=\"white-neutral\" data-root-page-title=\"Terms of Service\" data-search-placeholder=\"Search\" data-search-query-key=\"q\" data-search-query-type=\"?\" data-scribe-element=\"RJPO\" data-scribe-section=\"u01b-navigation\" data-cta-enabled=\"true\" data-cta-text=\"Download PDF\" data-cta-link=\"https://legal.x.com/content/dam/legal-twitter/site-assets/x-terms-of-service-2026-",
+    "ationship with X. You should read these Terms in full, but here are a few key things you should take away: You will see advertising on the platform. In exchange for accessing the Services, X and our third-party providers and partners may display advertising to you. When posting Content and otherwise using the Services, you must comply with this User Agreement and Applicable Law. You are responsible for your use of the Services and your Content. Y",
+    "de by the Services’ acceptable use terms. You may not access the Services in any way other than through the currently available, published interfaces that we provide. For example, this means that, except as required by applicable law, you cannot scrape the Services without X’s express written permission, try to work around any technical limitations we impose, or otherwise attempt to disrupt the operation of the Services. Unless you are a recipien",
+    "forceable for any reason, then the dispute will be arbitrated. To the extent permitted by applicable law, you agree to waive any right to bring a class action or other representative action. We have broad enforcement rights. X reserves the right to take enforcement actions against you if you do violate these terms, such as, for example, removing your Content, limiting visibility, discontinuing your access to X, or taking legal action. Certain jur",
+    " may also suspend or terminate your account for other reasons, such as prolonged inactivity, risk of legal exposure, or commercial inviability. There are intellectual property licenses in these Terms. You retain ownership and rights to any of your Content you post or share, and you provide us with a broad, royalty-free license to make your Content available to the rest of the world and to let others do the same. Conversely, we provide you a licen",
+    " benefit of the Services. Your use of the Services is at your own risk. We provide the Services on an “AS IS” and “AS AVAILABLE” basis, and we disclaim all warranties, responsibility, and liability to you or others to the extent permitted by law. You may be exposed to offensive or harmful Content posted by other users. The Services may change from time to time, and we may limit or terminate availability of the Services or particular features to y",
+    "our account and discontinuing use of the Services. Depending on your country of residence, we may not be liable for certain types of damages as described in the agreement, and in any event, our aggregate liability shall not exceed the greater of $100 USD or the amount you paid us, if any, in the past six months for the Services giving rise to the claim. Further, if you believe that your Content has been displayed on the Services in an unauthorize",
+    " challenge enforcement actions (such as Content removal or account suspension) that breach these Terms by filing a complaint through our internal complaints process or by bringing a claim in a competent court, as provided under the Online Safety Act 2023. You can find details on how to file a complaint here . If you are a recipient of the X Service in the European Union, you may challenge certain decisions we make under the Digital Services Act (",
+    "anything otherwise relating to, our or our corporate affiliates’ services, including our various websites, SMS, APIs, email notifications, applications, buttons, widgets, ads, commerce services, and our other services (collectively, the “Services”), and any information, text, links, graphics, photos, audio, videos, or other materials or arrangements of materials uploaded, downloaded or appearing on the Services (collectively referred to as “Conte",
+    " and “our” mean X Corp. 1. Who May Use the Services 2. Privacy 3. Content on the Services 4. Using the Services 5. Disclaimers and Limitations of Liability 6. General 1. Who May Use the Services 2. Privacy 3. Content on the Services 4. Using the Services 5. Disclaimers and Limitations of Liability 6. General 1. Who May Use the Services You may use the Services only if you agree to form a binding contract with us and are not a person barred from r"
+   ]
+  },
+  "insta_terms": {
+   "url": "https://help.instagram.com/581066165581870",
+   "status": 200,
+   "chars": 13,
+   "snippets": []
+  },
+  "insta_guidelines": {
+   "url": "https://help.instagram.com/477434105621119",
+   "status": 200,
+   "chars": 20,
+   "snippets": []
+  },
+  "meta_ai_label": {
+   "url": "https://transparency.meta.com/policies/community-standards/manipulated-media/",
+   "status": 200,
+   "chars": 15,
+   "snippets": []
+  },
+  "tiktok_community": {
+   "url": "https://www.tiktok.com/community-guidelines/en",
+   "status": 200,
+   "chars": 7181,
+   "snippets": [
+    " Policies & engagement | TikTok Skip to main content Community Guidelines Community Guidelines Released August 25, 2026 Effective September 24, 2026 Previous Versions: Here TikTok is where people discover things they love, build communities, and express themselves. Our mission is simple: we want to inspire creativity and bring joy. We have Com",
+    " what we don’t allow across each of the major topics covered in our Community Guidelines. If you're looking for more details, they can be found after this section. Safety and Civility Violent and Criminal Behavior: We don’t allow threats, encouragement or glorification of violence, promotion of crime, or instructions on how to commit harmful acts. Hate Speech and Hateful Behavior: We don’t allow content that promotes hate or attacks people based ",
+    " gender, or sexual orientation. Violent and Hateful Organizations and Individuals: We don’t allow people or groups that promote violence or hate, including violent extremists, criminal organizations, or those responsible for mass violence. Supporting, recruiting for, or promoting these entities is also prohibited. Youth Sexual and Physical Abuse: We don't allow content that shows, promotes, or facilitates the sexual abuse, exploitation, or harm o",
+    "omotes, or facilitates adult sexual abuse or exploitation. Human Trafficking and Smuggling: We don’t allow content that promotes or facilitates human trafficking or smuggling. Harassment and Bullying: We don’t allow content that harasses or bullies others, including degrading remarks about appearance, doxing, sexual harassment, or coordinated abuse. We allow commentary about political figures which may be critical, but remove content that crosses",
+    "low content that shows, promotes, or provides instructions for suicide or self-harm. Disordered Eating, Risky Weight Management, and Body Image: We don’t allow content that promotes disordered eating, risky weight loss or muscle gain methods, or harmful body comparisons. Dangerous Activity and Challenges: We don’t allow content that shows or promotes dangerous stunts, dares, or challenges that could lead to physical harm. Sensitive and Mature The",
+    "g content—especially when it could cause viewers emotional distress. Animal Abuse: We don’t allow content that shows or promotes animal abuse, cruelty, neglect, or exploitation. Integrity and Authenticity Misinformation: We don’t allow misinformation that could cause significant harm to individuals or society. Civic and Election Integrity: We don’t allow content that could mislead voters or interfere with elections, including false claims about h",
+    "ow to vote, who can vote, or the outcome of an election. Edited Media and AI-Generated Content (AIGC): We require clear labeling when AI or editing is used to realistically depict people or scenes. We don’t allow AIGC that misleads about matters of public importance or that harms individuals. Unoriginal Content and Intellectual Property Rights: We don’t allow content that violates intellectual property rights, including reposts of copyrighted or ",
+    "on’t allow accounts that mislead or try to manipulate our platform, or the trade of services that artificially boost engagement or trick the recommendation system. Regulated Goods, Services, and Commercial Activities Regulated Goods, Services, and Commercial Activities: We don’t allow trade, marketing, or providing access to regulated, prohibited, or high-risk goods and services. Verified business accounts and verified TikTok Shop sellers may be ",
+    "ll or market some regulated items if they meet strict requirements. Commercial Disclosure and Paid Marketing: If you're promoting a product, brand, or business, you must use TikTok’s content disclosure setting. Frauds and Scams: We don’t allow content that promotes or facilitates scams, fraud, or deceptive schemes. Privacy and Security Personal Information: We don’t allow sharing personal information that could lead to harm, such as identity thef",
+    "’s systems. Want a closer look at these rules, how we enforce them, and how they apply across different areas? We encourage you to keep reading. Content Moderation We want TikTok to be a safe, fun, and creative place for everyone. Here’s how we support that goal: We Remove Content Everyone on TikTok can share content, but when we identify content that falls under the “Not Allowed” rules in our Community Guidelines, we’ll remove it. We Age-Restric",
+    "ore about what qualifies here . We give you tools and resources to stay informed and in control You are empowered to manage your experience on TikTok. We provide a safety toolkit that helps you customize your content preferences and account settings , and manage interactions. In addition, for some content, you'll see opt-in screens or banners to give you more context about a post. You can also visit our Safety Center resources for extra support. "
+   ]
+  },
+  "tiktok_terms": {
+   "url": "https://www.tiktok.com/legal/page/row/terms-of-service/en",
+   "status": 200,
+   "chars": 50234,
+   "snippets": [
+    "rvices, applications, products and content (collectively, the “ Services ”). Our Services are provided for private, non-commercial use. For purposes of these Terms, “ you ” and “ your ” means you as the user of the Services. The Terms form a legally binding agreement between you and us. Please take the time to read them carefully. 2. Accepting the Terms By accessing or using our Services, you confirm that you can form a binding contract with TikT",
+    "cy and Community Guidelines , the terms of which can be found directly on the Platform, or where the Platform is made available for download, on your mobile device’s applicable app store, and are incorporated herein by reference. By using the Services, you consent to the terms of the Privacy Policy. If you access or use the Services from within a jurisdiction for which there are separate supplemental terms, you also hereby agree to the supplement",
+    "rvices as well as for the access or use of your account by others affiliated with your entity, including any employees, agents or contractors. You can accept the Terms by accessing or using our Services. You understand and agree that we will treat your access or use of the Services as acceptance of the Terms from that point onwards. You should print off or save a local copy of the Terms for your records. 3. Changes to the Terms We amend these Ter",
+    "erated by us or our affiliates into a single combined service or app, or when there are regulatory changes. We will use commercially reasonable efforts to generally notify all users of any material changes to these Terms, such as through a notice on our Platform, however, you should look at the Terms regularly to check for such changes. We will also update the “Last Updated” date at the top of these Terms, which reflect the effective date of such",
+    " with us. When you create this account, you must provide accurate and up-to-date information. It is important that you maintain and promptly update your details and any other information you provide to us, to keep such information current and complete. It is important that you keep your account password confidential and that you do not disclose it to any third party. If you know or suspect that any third party knows your password or has accessed ",
+    "y that occurs under your account. We reserve the right to disable your user account at any time, including if you have failed to comply with any of the provisions of these Terms, or if activities occur on your account which, in our sole discretion, would or might cause damage to or impair the Services or infringe or violate any third party rights, or violate any applicable laws or regulations. If you no longer want to use our Services again, and ",
+    "ervices or any derivative works thereof; market, rent or lease the Services for a fee or charge, or use the Services to advertise or perform any commercial solicitation; use the Services, without our express written consent, for any commercial or unauthorized purpose, including communicating or facilitating any commercial advertisement or solicitation or spamming; interfere with or attempt to interfere with the proper working of the Services, dis",
+    " we reserve the right to refuse service, terminate accounts or limit access to the Services in our sole discretion; use automated scripts to collect information from or otherwise interact with the Services; impersonate any person or entity, or falsely state or otherwise misrepresent you or your affiliation with any person or entity, including giving the impression that any content you upload, post, transmit, distribute or otherwise make available",
+    "licit material, violence or discrimination based on race, sex, religion, nationality, disability, sexual orientation or age; use or attempt to use another’s account, service or system without authorisation from TikTok, or create a false identity on the Services; use the Services in a manner that may create a conflict of interest or undermine the purposes of the Services, such as trading reviews with other users or writing or soliciting fake revie",
+    "ans, worms, logic bombs or other material that is malicious or technologically harmful; any unsolicited or unauthorised advertising, solicitations, promotional materials, “junk mail,” “spam,” “chain letters,” “pyramid schemes,” or any other prohibited form of solicitation; any private information of any third party, including addresses, phone numbers, email addresses, number and feature in the personal identity document (e.g., National Insurance ",
+    "ory of any person, obscene, offensive, pornographic, hateful or inflammatory; any material that would constitute, encourage or provide instructions for a criminal offence, dangerous activities or self-harm; any material that is deliberately designed to provoke or antagonise people, especially trolling and bullying, or is intended to harass, harm, hurt, scare, distress, embarrass or upset people; any material that contains a threat of any kind, in",
+    "ence; any material that is racist or discriminatory, including discrimination on the basis of someone’s race, religion, age, gender, disability or sexuality; any answers, responses, comments, opinions, analysis or recommendations that you are not properly licensed or otherwise qualified to provide; or material that, in the sole judgment of TikTok, is objectionable or which restricts or inhibits any other person from using the Services, or which m"
+   ]
+  },
+  "tiktok_ai_label": {
+   "url": "https://support.tiktok.com/en/using-tiktok/creating-videos/ai-generated-content",
+   "status": 200,
+   "chars": 28,
+   "snippets": []
+  },
+  "youtube_altered": {
+   "url": "https://support.google.com/youtube/answer/14328491",
+   "status": 200,
+   "chars": 6483,
+   "snippets": [
+    " 生成 AI コンテンツの使用に関する開示 - Android スマートフォン、Android タブレット - YouTube ヘルプ メイン コンテンツにスキップ YouTube ヘルプ ログイン Google ヘルプ ヘルプ センター 問題の解決 動画の再生 アカウントと設定を管理する YouTube の保護者向け管理機能 YouTube Premium チャンネルを作成して成長させる コンテンツを収益化する ポリシー、安全性、著作権 コミュニティ YouTube プライバシー ポリシー YouTube 利用規約 フィードバックを送信 送信するフィードバックの内容... このヘルプ コンテンツと情報 ヘルプセンター全般 まとめ 次へ ヘルプ センター コミ",
+    "保存または共有する 動画の再生に関する問題のトラブルシューティング YouTube で映画、テレビ番組、商品を購入、管理する アカウントと設定を管理する アカウントを登録して管理する アカウントの設定を管理する プライバシー設定を管理する 広告設定を管理する ユーザー補助機能の設定を管理する アカウントの問題のトラブルシューティング YouTube の最新情報 YouTube の保護者向け管理機能 子ども向けの管理対象のアカウント 13 歳以上のお子様向けの管理対象アカウント YouTube Premium YouTube Premium に登録する YouTube Premium の特典 Premium メンバーシップを管理する Manage Premium billing & payments YouTube Premium の問題を解決する チャンネルを作成して成長させる 動画をアップロードする 動画と動画設定を編集する ショート動画を作成する YouTube Create で動画",
+    " コミュニティ YouTube でポッドキャスト クリエイターになる クリエイター ツールと Studio アプリの最新情報 コンテンツを収益化する YouTube パートナー プログラム YouTube で収益を獲得する 支払いを受ける 広告のポリシーと関連ポリシーについて理解する YouTube パートナー プログラムのサポートを受ける YouTube とコンテンツ管理者 ポリシー、安全性、著作権 YouTube のポリシー 問題の報告と処置 プライバシーとセーフティ センター 著作権と著作権管理 YouTube のポリシー 生成 AI コンテンツの使用に関する開示 通知 X（旧 Twitter）で @TeamYouTube をフォローすると、最新情報やフランス語およびロシア語での質問への回答を受け取ることができます。YouTube がサポートいたします。 生成 AI コンテンツの使用に関する開示 YouTube は、コンテンツの編集ツールや生成ツールを工夫を凝らして、かつ責任を持っ",
+    "りたがっていることも認識しています。 AI 生成コンテンツまたは改変コンテンツが本物のように見える場合、クリエイターによる開示が必要になります。クリエイターは、アップロード処理時にこの開示を行うことができます。 クリエイターは、以下の生成 AI コンテンツを開示する必要があります。 実在する人物が実際には発言または行動していないことを、発言または行動しているように見せている。 実際の出来事や場所の映像を改変している。 現実には起こっていないシーンをリアルに生成している。 動画の中心となる音楽を作成する。 これには、AI ツールを使用してすべてまたは一部が改変または生成されたコンテンツが含まれます。 AI 使用の開示の要件と例 コンテンツが、AI で生成または AI により大幅に改変されたものであることを開示するには、パソコンまたはモバイル デバイスで YouTube Studio を開き、[AI の使用] の設定を使用します。 クリエイターがこのフィールドを選択してコンテンツをアップロー",
+    "す。 生成 AI コンテンツの例 AI コンテンツの例を以下に示します。AI コンテンツには、AI を活用した音声、動画、画像の作成ツールや編集ツールによって、そのすべてまたは一部が生成されたり、改変されたりしたものが含まれます。リアルな AI コンテンツや大幅な変更を加えた場合は開示が必要ですが、非現実的なものや軽微な編集であればその必要はありません。なお、このリストはすべてを網羅しているわけではありません。 コンテンツ クリエイターによる開示が不要なコンテンツの例 AI を使用して作成された非現実的なコンテンツや、リアルなコンテンツへの軽微な編集については、開示する必要はありません。軽微な編集とは、主に見た目を良くすることが目的で、実際に何が起きたかについて視聴者に誤解を与えるようなコンテンツ改変を含まない編集を指します。 クリエイターによる開示が不要なコンテンツ、編集、動画制作支援の例: 非現実的な内容 ユニコーンに乗って幻想的な世界を旅する人物 グリーン スクリーンを使って、宇宙",
+    "クの作成や改善など） 字幕の作成 動画のシャープネス調整、アップスケーリング、修復、または音声の修復 アイデア生成 自分の声をクローニングしたナレーションや吹き替え ビデオゲームのゲームプレイ映像 車が動いているように見せるために、背景を AI で生成または拡張 過去に録音された音声を、エフェクトを使用して補正 なお、このリストはすべてを網羅しているわけではありません。 コンテンツ クリエイターによる開示が必要なコンテンツの例 視聴者が目にしているコンテンツについて、常に正しい情報を得られるようにするために、AI によって生成または大幅に改変が行われたコンテンツが本物のように見える場合は、AI で生成または改変されたコンテンツである旨を開示することになっています。 クリエイターによる開示が必要なコンテンツ、編集、動画制作支援の例: AI 生成の音楽 AI で生成された、実在する場所の追加映像（プロモーション用旅行動画に、マウイ島のサーファーの AI 生成動画を追加するなど） AI で生成",
+    "人やけが人を追い返したかのように見せる 著名人による窃盗行為や、著名人が窃盗行為を認めている場面を含む偽の映像を作成する 実在する人物が逮捕または収監されているように見せる なお、このリストはすべてを網羅しているわけではありません。 生成 AI コンテンツを開示する方法 AI 生成コンテンツまたは改変コンテンツが本物のように見える場合、クリエイターによる開示が必要になります。クリエイターは、アップロード処理時にこの開示を行うことができます。音楽アーティストの場合は、 音楽コンテンツでの生成 AI の使用状況を開示する の記事をご覧ください。 YouTube Studio にアクセスします。 手順に沿ってコンテンツをアップロードします。 [属性] セクションの [AI の使用] で、コンテンツが開示の要件を満たしている場合は [ はい ] をタップし、満たしていない場合は [ いいえ ] をタップします。 動画の他の詳細情報の選択を続けます。 AI コンテンツのラベル クリエイターが [は",
+    "して、リアルに見えるコンテンツが AI によって生成または大幅に改変されたものであることを明らかにすると、動画にラベルが追加されます。 音楽の AI コンテンツまたは写真のようにリアルな AI コンテンツの動画プレーヤーに表示されるラベル AI 生成の音楽、または写真のようにリアルな AI 生成コンテンツの場合は、動画プレーヤーにラベルが表示されることもあります。 説明欄を開いたときに表示されるラベル 音楽以外の AI 生成音声、または写真のようにリアルではない AI コンテンツやアニメーションの AI コンテンツについては、説明欄を開いたときにラベルが表示されることがあります。 注: AI コンテンツについて開示を行うだけで、動画の視聴者に制限が設けられたり、収益化の資格に影響が及んだりすることはありません。 AI コンテンツの自動検出 YouTube は、次のような場合に、動画プレーヤーまたは開いた状態の説明欄に AI ラベルを自動的に適用することがあります。 YouTube の生成",
+    "YouTube の内部システムが AI で生成または改変されたと検出したコンテンツ 動画プレーヤーの上または下に AI ラベルが自動的に適用された場合は、YouTube Studio に通知が届きます。 YouTube のシステムが誤って AI ラベルを適用した場合、クリエイターは YouTube Studio の [属性] にある AI 使用の開示アンケート で [ いいえ ] を選択することで、ほとんどの場合 AI 使用の開示を変更できます。クリエイターが開示アンケートのセクションを更新するまで、YouTube Studio の通知は表示されたままになります。 ただし、YouTube の AI ツールで作成されたコンテンツ、C2PA メタデータを含むコンテンツ、手動審査後にラベルが付けられたコンテンツについては、AI 使用の開示を変更することはできません。 開示しない場合のリスク クリエイターがこの情報開示を繰り返し意図的に怠る場合は、YouTube によるラベルの手動適用やペナルテ",
+    "止など）が発生する可能性があります。 AI で生成されたコンテンツや AI を使用して改変されたコンテンツを含め、YouTube 上のすべてのコンテンツには YouTube の コミュニティ ガイドライン が適用されます。 このページには、AI 技術を使用して翻訳されたコンテンツが含まれている場合があります。AI 翻訳には誤りが含まれている可能性があります。 この情報は役に立ちましたか？ 改善できる点がありましたらお聞かせください。 はい いいえ 送信 Android スマートフォン、Android タブレット パソコン iPhone と iPad その他 さらにサポートが必要な場合 次の手順をお試しください。 ヘルプ コミュニティに投稿する コミュニティ メンバーから回答を得る true YouTube のポリシー 1/10 YouTube が教育、ドキュメンタリー、科学、芸術（EDSA）のコンテンツを評価する方法 2/10 クリエイターの責任 3/10 子どもが出演するコンテンツに関",
+    "とポリシー 5/10 YouTube Kids のコンテンツ ポリシー 6/10 生成 AI コンテンツの使用に関する開示 7/10 SynthID と C2PA Content Credentials を使用して YouTube 動画に AI が使用されているかどうかを確認する 8/10 YouTube の「このコンテンツの作成手段」に関する開示について 9/10 YouTube での信頼の構築: 「カメラで撮影」の開示 10/10 コンテンツと第三者の企業によるトレーニング ©2026 Google プライバシー ポリシー YouTube 利用規約 言語 Afrikaans‎ azərbaycan‎ bosanski‎ català‎ dansk‎ Deutsch‎ eesti‎ English‎ English (United Kingdom)‎ español‎ español (Latinoamérica)‎ euskara‎ Filipino‎ français‎ franç"
+   ]
+  },
+  "youtube_spam": {
+   "url": "https://support.google.com/youtube/answer/2801973",
+   "status": 200,
+   "chars": 5561,
+   "snippets": [
+    "と設定を管理する YouTube の保護者向け管理機能 YouTube Premium チャンネルを作成して成長させる コンテンツを収益化する ポリシー、安全性、著作権 コミュニティ YouTube プライバシー ポリシー YouTube 利用規約 フィードバックを送信 送信するフィードバックの内容... このヘルプ コンテンツと情報 ヘルプセンター全般 まとめ 次へ ヘルプ センター コミュニティ クリエイター向けのヒント YouTube 問題の解決 動画の再生に関する問題のトラブルシューティング アカウントの問題のトラブルシューティング アップロードの問題を解決する YouTube パートナー プログラムのサポートを受ける YouTube の最新情報について確認する YouTube に関するサポート 動画の再生 見たい動画を探す 動画の設定を変更する さまざまなデバイスで動画を視聴する コメント、チャンネル登録、クリエイターとの交流 動画や再生リストを保存または共有する 動画の再生に",
+    "も向けの管理対象のアカウント 13 歳以上のお子様向けの管理対象アカウント YouTube Premium YouTube Premium に登録する YouTube Premium の特典 Premium メンバーシップを管理する Manage Premium billing & payments YouTube Premium の問題を解決する チャンネルを作成して成長させる 動画をアップロードする 動画と動画設定を編集する ショート動画を作成する YouTube Create で動画を編集する チャンネルをカスタマイズして管理する アナリティクスでパフォーマンスを分析する 動画や字幕を翻訳する コミュニティとコメントを管理する YouTube でライブ配信する YouTube クリエイター コミュニティ YouTube でポッドキャスト クリエイターになる クリエイター ツールと Studio アプリの最新情報 コンテンツを収益化する YouTube パートナー プログラム You",
+    "るようにプラットフォームを操作するなど、YouTube コミュニティを悪用することを目的としたコンテンツ、メタデータ、行為は許可されません。また、コンテンツのエンゲージメントを高める目的で視聴者を欺くことや、コミュニティ スペースを人為的な宣伝で埋め尽くす行為も禁止されています。 このポリシーに違反するコンテンツを見つけた場合は、コミュニティ ガイドライン違反の報告に関する こちらの手順に沿ってご報告ください 。同じチャンネル内で報告したい動画やコメントが複数ある場合は、そのチャンネル自体を報告することもできます。 このポリシーは、限定公開や非公開のコンテンツ、コメント、リンク、投稿、サムネイル、さらにはチャンネルの組織的なネットワークなど、YouTube 上のあらゆる形式のコンテンツに適用されます。 クリエイターは、AI によって生成または大幅に改変されたコンテンツについて開示する必要がありますが、開示したからといって YouTube のポリシーに対する違反が許されるわけではありません",
+    "テンツや AI を使用して改変されたコンテンツを含め、YouTube 上のすべてのコンテンツには YouTube のコミュニティ ガイドラインが適用されます。 ポリシーによる影響 YouTube では、クリエイターの皆様が自身のチャンネルを宣伝し、新しい視聴者にリーチするために、さまざまな戦略を活用していることを認識しています。安全かつ持続的に視聴者を増やすには、人為的なエンゲージメントに依存する手法や、プラットフォームの健全性を損なう手法、または視聴者体験を妨げるような手法は避ける必要があります。以下に具体例を挙げますが、これらがすべてではありません。 エンゲージメントの操作: bot や強制的な手法を利用したり、高評価、視聴回数、チャンネル登録者数と引き換えに報酬を提供したりすることで、エンゲージメントを人為的に水増しすることを目的とした、繰り返しの多いコンテンツや定型的なコンテンツ（視聴者に高評価、コメント、チャンネル登録をお願いすることは問題ありません）。 例: 組織的な「相互登",
+    "ツへのトラフィックを誘導したりエンゲージメントを操作したりする行為。 例: 「自分のチャンネルを見て」という内容と同一または類似したメッセージを、何百もの動画に対して投稿する。 プラットフォーム外への誘導: ユーザーを YouTube から外部サイトに誘導することのみを目的として作成されたコンテンツ。特に、マルウェア、アダルト コンテンツ、違法な商品やサービスなどの禁止されているコンテンツを掲載しているサイトへの誘導。 例: 「未公開映画を無料公開」などと謳い、説明欄からマルウェアを含む URL へ視聴者を誘導する 10 秒程度の動画。 検出の回避: 不正行為の検出を免れることを目的とした技術的な操作（音声の加速、過度なフィルタの使用、切り抜きなど）。 例: 検出を回避するために、左右を反転させたテレビ番組のエピソードをアップロードする。 自動化または合成による大量生成: 自動化ツールや AI を使用して、類似したコンテンツを最小限の変更で大量に量産する行為。新しい作成ツールを試したり、",
+    "複するコンテンツをプラットフォーム上に大量に投稿することは禁止されています。これには、フィルタを回避したり視聴者を欺いたりすることを目的とした、組織的な大量生成や技術的な操作が含まれます。 例: 多数の動画でまったく同じ BGM や単調な AI 生成画像を使い回し、AI 作成の台本を読み上げているだけのチャンネル。 無断複製されたコンテンツ: 独自の解説、教育的価値、独自の編集などを加えることなく、他のウェブサイトやプラットフォームの素材、または他の動画をそのまま再投稿する行為。 例: 人気のあるクリップを収集し、独自の編集やリアクション、教育的な解説などを一切加えず、そのまま再アップロードしているチャンネル。 詐欺: 「一攫千金」を謳う投資話や偽の求人情報を宣伝したり、偽の「カスタマー サポート」の連絡先を共有したりして、銀行口座情報、パスワード、政府発行の身分証明書などの個人データを盗み取る行為。 例: 実在する企業や行政サービスを装った動画で視聴者を欺き、「給付金の無料受け取り」な",
+    "れます。違反を繰り返すと、ポリシーに関するトレーニングを受講できなくなる可能性があります。 90 日以内に違反警告を 3 回受けると、そのチャンネルは停止される場合があります。詳しくは、 違反警告システム をご覧ください。 このページには、AI 技術を使用して翻訳されたコンテンツが含まれている場合があります。AI 翻訳には誤りが含まれている可能性があります。 この情報は役に立ちましたか？ 改善できる点がありましたらお聞かせください。 はい いいえ 送信 さらにサポートが必要な場合 次の手順をお試しください。 ヘルプ コミュニティに投稿する コミュニティ メンバーから回答を得る true YouTube のポリシー 1/6 スパムに関するポリシー 2/6 なりすましに関するポリシー 3/6 外部リンクに関するポリシー 4/6 虚偽のエンゲージメントに関するポリシー 5/6 その他のポリシー 6/6 再生リストに関するポリシー ©2026 Google プライバシー ポリシー YouTube",
+    "là‎ dansk‎ Deutsch‎ eesti‎ English‎ English (United Kingdom)‎ español‎ español (Latinoamérica)‎ euskara‎ Filipino‎ français‎ français (Canada)‎ Gaeilge‎ galego‎ hrvatski‎ Indonesia‎ isiZulu‎ italiano‎ Kiswahili‎ latviešu‎ lietuvių‎ magyar‎ Malti‎ Melayu‎ Nederlands‎ norsk‎ o‘zbek‎ polski‎ português‎ português (Brasil)‎ română‎ shqip‎ slovenčina‎ slovenščina‎ suomi‎ svenska‎ Tiếng Việt‎ Türkçe‎ íslenska‎ čeština‎ Ελληνικά‎ беларуская‎ български‎ к"
+   ]
+  },
+  "coconala_terms": {
+   "url": "https://coconala.com/terms",
+   "status": 202,
+   "chars": 0,
+   "snippets": []
+  },
+  "coconala_guide_seller": {
+   "url": "https://coconala.com/guidelines",
+   "status": 202,
+   "chars": 0,
+   "snippets": []
+  },
+  "coconala_prohibited": {
+   "url": "https://coconala.com/rules/prohibited",
+   "status": 202,
+   "chars": 0,
+   "snippets": []
+  },
+  "coconala_sns": {
+   "url": "https://coconala.com/help/sns",
+   "status": 202,
+   "chars": 0,
+   "snippets": []
+  },
+  "soumu_media": {
+   "url": "https://www.soumu.go.jp/main_sosiki/joho_tsusin/eng/pressrelease/2024/6/20240626_1.html",
+   "status": 404,
+   "chars": 0,
+   "snippets": []
+  },
+  "cfa_minors": {
+   "url": "https://www.cfa.go.jp/policies/youth-environment/",
+   "status": 404,
+   "chars": 0,
+   "snippets": []
+  }
+ },
+ "n_competitors": 40
+}

@@ -1,0 +1,99 @@
+name: geo3d-video-g2
+on:
+  workflow_dispatch:
+  push:
+    branches: ['claude/geo3d-**']
+    paths: [.github/workflows/geo3d-video-g2.yml, geo3d/scene.py]
+permissions:
+  contents: write
+env:
+  SCRIPT_DIR: docs/projects/geo3d/data/g2_twovendor_47455899562/round2
+  GEO3D_SCENE: G2
+  GEO3D_ID: G2
+  GEO3D_TITLE: "なぜ海面より430m低い場所に、塩の湖があるのか?3D標高データで見る大地溝帯"
+  GEO3D_ATTR: "【出典・帰属】標高データ: USGS SRTM/GMTED2010(AWS Terrain Tiles経由、joerd attribution)。地形は縦方向を約1.8倍に強調し、赤い部分は海面(0m)より低い土地です。"
+jobs:
+  tts:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    services:
+      voicevox:
+        image: voicevox/voicevox_engine:cpu-latest
+        ports: ["50021:50021"]
+    env:
+      VOICEVOX_URL: http://127.0.0.1:50021
+      VOICEVOX_SPEAKER: "13"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: |
+          pip install requests
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - name: Wait for engine
+        run: for i in $(seq 1 60); do curl -fsS $VOICEVOX_URL/version && break; sleep 3; done
+      - name: TTS
+        run: python3 geo3d/tts.py $SCRIPT_DIR/script.json audio
+      - uses: actions/upload-artifact@v4
+        with: {name: audio, path: audio, retention-days: 14}
+  render:
+    needs: tts
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        sec: [0, 1, 2, 3, 4, 5]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: |
+          pip install numpy pillow
+          sudo apt-get update -qq && sudo apt-get install -y -qq fonts-ipafont-gothic ffmpeg
+      - uses: actions/download-artifact@v4
+        with: {name: audio, path: audio}
+      - name: Render section clip
+        run: |
+          D=$(python3 -c "import json;print(json.load(open('audio/timing.json'))['sections'][${{ matrix.sec }}]['duration'])")
+          echo "section ${{ matrix.sec }} duration $D"
+          python3 geo3d/scene.py ${{ matrix.sec }} $D clip${{ matrix.sec }}.mp4 15
+      - uses: actions/upload-artifact@v4
+        with:
+          name: clip${{ matrix.sec }}
+          path: |
+            clip${{ matrix.sec }}.mp4
+            clip${{ matrix.sec }}.mp4.facts.json
+          retention-days: 14
+  assemble:
+    needs: render
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: |
+          pip install numpy pillow
+          sudo apt-get update -qq && sudo apt-get install -y -qq fonts-ipafont-gothic ffmpeg
+      - uses: actions/download-artifact@v4
+        with: {name: audio, path: work}
+      - uses: actions/download-artifact@v4
+        with: {pattern: "clip*", path: work, merge-multiple: true}
+      - name: Assemble + quality
+        run: python3 geo3d/assemble.py work $SCRIPT_DIR/script.json $SCRIPT_DIR/reviews.json out
+      - name: Thumbnail
+        run: |
+          python3 geo3d/scene.py hero hero.png 1 0.5
+          T="海面より|約430m低い"
+          python3 geo3d/thumb.py hero.png "$T" out/thumbnail.jpg
+      - uses: actions/upload-artifact@v4
+        with: {name: g2_package, path: out, retention-days: 30}
+      - name: Commit package
+        run: |
+          mkdir -p docs/projects/geo3d/g2 && cp out/quality.json out/title.txt out/description.txt docs/projects/geo3d/g2/   # thumbnail.jpg is owned by geo3d-thumb (avoids rebase conflict) && cp work/timing.json docs/projects/geo3d/g2/
+          git config user.name "geo3d-video"; git config user.email "actions@users.noreply.github.com"
+          git add docs/projects/geo3d/g2
+          git commit -m "geo3d-video: G2 package (run ${{ github.run_id }})" || exit 0
+          git pull --rebase -X theirs origin ${{ github.ref_name }}
+          git push origin HEAD:${{ github.ref_name }}

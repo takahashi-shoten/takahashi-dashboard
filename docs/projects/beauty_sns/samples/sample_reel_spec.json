@@ -1,0 +1,53 @@
+{
+ "clips": [
+  {
+   "path": "../../../../studio/assets/kitsuke_demo/kitsuke_f1_obi_hands.jpg",
+   "seconds": 3.0,
+   "zoom": 0.08
+  },
+  {
+   "path": "../../../../studio/assets/kitsuke_demo/kitsuke_f2_back_view.jpg",
+   "seconds": 3.0,
+   "zoom": 0.08
+  },
+  {
+   "path": "../../../../studio/assets/kitsuke_demo/kitsuke_3_accessories.jpg",
+   "seconds": 3.0,
+   "zoom": 0.08
+  },
+  {
+   "path": "../../../../studio/assets/kitsuke_demo/kitsuke_f4_finished_back.jpg",
+   "seconds": 3.0,
+   "zoom": 0.08
+  }
+ ],
+ "xfade": 0.4,
+ "telops": [
+  {
+   "at": 0.0,
+   "dur": 11.0,
+   "text": "AI生成の見本画像",
+   "style": "top"
+  },
+  {
+   "at": 0.3,
+   "dur": 2.0,
+   "text": "帯を結ぶ手元"
+  },
+  {
+   "at": 2.9,
+   "dur": 2.0,
+   "text": "後ろ姿を整える"
+  },
+  {
+   "at": 5.5,
+   "dur": 2.0,
+   "text": "小物で仕上げ"
+  }
+ ],
+ "cta": "ご予約はDMかお電話へ",
+ "cta_seconds": 2.5,
+ "cover_at": 1.5,
+ "caption": "【見本】着付けの流れのイメージです(AI生成の画像。実際の施術ではありません)。ご予約・ご相談はDMかお電話へ。#着付け #成人式 #七五三",
+ "out": "sample_reel.mp4"
+}

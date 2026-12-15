@@ -1,0 +1,25 @@
+{"knowledge_id": 25, "outcome": null, "outcome_detail": null, "task": "reel proposal copy for small salon", "used_at": "2026-12-05T23:45:00Z", "used_in": "beauty_sns:D-005:2026-12-05"}
+{"knowledge_id": 26, "outcome": null, "outcome_detail": null, "task": "reel proposal copy for small salon", "used_at": "2026-12-05T23:45:00Z", "used_in": "beauty_sns:D-005:2026-12-05"}
+{"knowledge_id": 18, "outcome": null, "outcome_detail": null, "task": "reel proposal copy for small salon", "used_at": "2026-12-05T23:45:00Z", "used_in": "beauty_sns:D-005:2026-12-05"}
+{"knowledge_id": 9, "outcome": null, "outcome_detail": null, "task": "reel proposal copy for small salon", "used_at": "2026-12-05T23:45:00Z", "used_in": "beauty_sns:D-005:2026-12-05"}
+{"knowledge_id": 15, "outcome": null, "outcome_detail": null, "task": "short video telop hook retention", "used_at": "2026-12-05T23:45:00Z", "used_in": "beauty_sns:D-005:2026-12-05"}
+{"knowledge_id": 14, "outcome": null, "outcome_detail": null, "task": "short video telop hook retention", "used_at": "2026-12-05T23:45:00Z", "used_in": "beauty_sns:D-005:2026-12-05"}
+{"knowledge_id": 19, "outcome": null, "outcome_detail": null, "task": "short video telop hook retention", "used_at": "2026-12-05T23:45:00Z", "used_in": "beauty_sns:D-005:2026-12-05"}
+{"knowledge_id": 1, "outcome": null, "outcome_detail": null, "task": "short video telop hook retention", "used_at": "2026-12-05T23:45:00Z", "used_in": "beauty_sns:D-005:2026-12-05"}
+{"knowledge_id": 6, "outcome": null, "outcome_detail": null, "task": "short video telop hook retention", "used_at": "2026-12-05T23:45:00Z", "used_in": "beauty_sns:D-005:2026-12-05"}
+{"knowledge_id": 19, "outcome": null, "outcome_detail": null, "task": "service proposal to small shop owner", "used_at": "2026-12-05T23:45:00Z", "used_in": "beauty_sns:D-005:2026-12-05"}
+{"knowledge_id": 4, "outcome": null, "outcome_detail": null, "task": "service proposal to small shop owner", "used_at": "2026-12-05T23:45:00Z", "used_in": "beauty_sns:D-005:2026-12-05"}
+{"knowledge_id": 5, "outcome": null, "outcome_detail": null, "task": "service proposal to small shop owner", "used_at": "2026-12-05T23:45:00Z", "used_in": "beauty_sns:D-005:2026-12-05"}
+{"knowledge_id": 11, "outcome": null, "outcome_detail": null, "task": "service proposal to small shop owner", "used_at": "2026-12-05T23:45:00Z", "used_in": "beauty_sns:D-005:2026-12-05"}
+{"knowledge_id": 25, "outcome": "keep", "outcome_detail": "Instagramの寄与は小さく根拠の薄い数字もある→提案文・1枚資料で成果を約束せず、需要は未確認と明記", "task": "beauty_sns deliverables D-005", "used_at": "2026-12-05T23:45:17Z", "used_in": "beauty_sns:D-005:2026-12-05"}
+{"knowledge_id": 18, "outcome": "keep", "outcome_detail": "発信→予約の受け皿が切れている観察(n=1)→CTAに連絡先を必須化(REEL_KIT)。奥さんの店の観察のため独立した需要の証拠にしない", "task": "beauty_sns deliverables D-005", "used_at": "2026-12-05T23:45:17Z", "used_in": "beauty_sns:D-005:2026-12-05"}
+{"knowledge_id": 14, "outcome": "keep", "outcome_detail": "伸びるShortsの75%は他者映像で再現不可→当方は店自身の実写のみを使う方針の裏づけ。逆に『実写が伸びる』証拠ではない", "task": "beauty_sns deliverables D-005", "used_at": "2026-12-05T23:45:17Z", "used_in": "beauty_sns:D-005:2026-12-05"}
+{"knowledge_id": 15, "outcome": "modify", "outcome_detail": "実写の実用・体験型は仮説(未集計)→T3(1ポイント解説)を採用。効果は未検証の仮説としてテスト対象にする", "task": "beauty_sns deliverables D-005", "used_at": "2026-12-05T23:45:17Z", "used_in": "beauty_sns:D-005:2026-12-05"}
+{"knowledge_id": 1, "outcome": "modify", "outcome_detail": "冒頭で言い切る型はショート解説の観察→成果の断定は禁止のため、冒頭は事実の問いかけ(例『帯はどう結ぶ?』)の変種を1つ作って測る", "task": "beauty_sns deliverables D-005", "used_at": "2026-12-05T23:45:17Z", "used_in": "beauty_sns:D-005:2026-12-05"}
+{"knowledge_id": 5, "outcome": "keep", "outcome_detail": "売り込みを下げる語り→提案文の『ご負担ならお断りください』『お約束するものではありません』と整合", "task": "beauty_sns deliverables D-005", "used_at": "2026-12-05T23:45:17Z", "used_in": "beauty_sns:D-005:2026-12-05"}
+{"knowledge_id": 6, "outcome": "modify", "outcome_detail": "テロップ+切替の頻度で単調さを防ぐ→見本v2は静止画の拡大のみで単調。実写ではクリップ切替3〜5秒を目安にし、実測する", "task": "beauty_sns deliverables D-005", "used_at": "2026-12-05T23:45:17Z", "used_in": "beauty_sns:D-005:2026-12-05"}
+{"knowledge_id": 26, "outcome": "reject", "outcome_detail": "帯の形の参照は帯の分類用で、リール構成・提案文には無関係", "task": "beauty_sns deliverables D-005", "used_at": "2026-12-05T23:45:17Z", "used_in": "beauty_sns:D-005:2026-12-05"}
+{"knowledge_id": 9, "outcome": "reject", "outcome_detail": "YouTube長尺のタイトル・サムネの型。リールの構成には適用しない", "task": "beauty_sns deliverables D-005", "used_at": "2026-12-05T23:45:17Z", "used_in": "beauty_sns:D-005:2026-12-05"}
+{"knowledge_id": 4, "outcome": "reject", "outcome_detail": "海外の権威を借りる手法。店の提案・リールでは実績がなく適用できない", "task": "beauty_sns deliverables D-005", "used_at": "2026-12-05T23:45:17Z", "used_in": "beauty_sns:D-005:2026-12-05"}
+{"knowledge_id": 11, "outcome": "reject", "outcome_detail": "長尺の語りの構成の観察。ショートの店舗リールには適用しない", "task": "beauty_sns deliverables D-005", "used_at": "2026-12-05T23:45:17Z", "used_in": "beauty_sns:D-005:2026-12-05"}
+{"knowledge_id": 19, "outcome": "reject", "outcome_detail": "Gemini動画入力のトークン計上の事実。評価の費用算出には既に使用済みだが、制作・提案の判断には不要", "task": "beauty_sns deliverables D-005", "used_at": "2026-12-05T23:45:17Z", "used_in": "beauty_sns:D-005:2026-12-05"}

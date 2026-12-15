@@ -138,10 +138,50 @@ class GeminiVoice:
         d = Path(os.environ.get("STUDIO_TTS_CACHE", Path(__file__).resolve().parent.parent / "work" / "tts_cache"))
         return d / f"{key}.pcm"
 
+    STYLE_JA_OPTIONS = {"none": "", "jp": "落ち着いた中年の日本人男性のナレーターとして、友人に話しかけるように、自然な話し言葉の日本語で、穏やかに読み上げてください。"}
+
+    def _style(self, lang):
+        import os
+        if self.style is not None:
+            return self.style
+        opt = os.environ.get("VOICE_STYLE_JA")              # diagnosis/fix of an English-start defect (E1 v4, 2026-12-10): 'none' = no direction, 'jp' = Japanese direction
+        if lang == "ja" and opt in self.STYLE_JA_OPTIONS:
+            return self.STYLE_JA_OPTIONS[opt]
+        return self.STYLE.get(lang, self.STYLE["en"])
+
+    @staticmethod
+    def chunk_text(text, max_chars):
+        """Split at sentence ends into chunks <= max_chars (a longer single sentence stays whole). max_chars falsy = no split."""
+        if not max_chars or len(text) <= max_chars:
+            return [text]
+        out, cur = [], ""
+        for sent in split_sentences(text):
+            if cur and len(cur) + len(sent) > max_chars:
+                out.append(cur); cur = ""
+            cur += sent
+        if cur:
+            out.append(cur)
+        return out
+
     def synthesize(self, text, lang, out_path):
+        import os
         import wave
+        mc = getattr(self, "max_chars", None)
+        if mc is None:
+            mc = int(os.environ.get("VOICE_MAX_CHARS", "0") or 0)
+        pcms, rate = [], 24000
+        for chunk in self.chunk_text(text, mc):
+            pcm, rate = self._synth_pcm(chunk, lang)
+            pcms.append(pcm)
+        Path(out_path).parent.mkdir(parents=True, exist_ok=True)
+        data = b"".join(pcms)
+        with wave.open(str(out_path), "wb") as w:
+            w.setnchannels(1); w.setsampwidth(2); w.setframerate(rate); w.writeframes(data)
+        return len(data) / 2 / rate
+
+    def _synth_pcm(self, text, lang):
         from . import gemini
-        style = self.style if self.style is not None else self.STYLE.get(lang, self.STYLE["en"])
+        style = self._style(lang)
         models = [self.model] + [m for m in self.FALLBACK_MODELS if m != self.model]
         self.models_used = getattr(self, "models_used", [])
         last = None
@@ -176,11 +216,8 @@ class GeminiVoice:
                 raise last
         if pcm is None:
             raise last
-        Path(out_path).parent.mkdir(parents=True, exist_ok=True)
-        with wave.open(str(out_path), "wb") as w:
-            w.setnchannels(1); w.setsampwidth(2); w.setframerate(rate); w.writeframes(pcm)
         self.usage.append(u)
-        return len(pcm) / 2 / rate
+        return pcm, rate
 
     def describe(self):
         import os

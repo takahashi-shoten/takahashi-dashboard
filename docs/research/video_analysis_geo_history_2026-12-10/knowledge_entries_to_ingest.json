@@ -1,0 +1,54 @@
+[
+ {
+  "category": "retention",
+  "content": "編集テンポ: 3D地理の長尺参考動画(ヒット4+低再生の反例2、計6本+3Dで地球を解く1本=n=7)で、画面変化の中央値間隔は4.2〜8.5秒(中央値5.5秒)、同一場面の最長は約9.5〜22秒。日本語歴史の長尺(ヒット5+反例2、n=7)は中央値2.8〜5.2秒(4.5秒)、最長6.5〜18秒。数値はGeminiの推定(信頼度0.85〜0.88)で、実測のフレーム解析ではない。",
+  "conditions": "3D地理・歴史の長尺(10〜24分)解説。ショート(1:50、間隔中央値7秒)は別。",
+  "success_factors": "短い間隔の画面変化(カット・図の出現・字幕切替・地図切替)を継続",
+  "failure_factors": "(反例)同じ作りでも再生が伸びない動画が同チャンネルにある=テンポは必要条件であって十分条件ではない(ジオレンズ622回・1,089回、歴史の反例22,389回・158,069回は、テンポ・BGMがヒットと同程度)",
+  "confidence": 0.4,
+  "status": "observed",
+  "source_url": null,
+  "evidence": "docs/research/video_analysis_geo_history_2026-12-10/ (Gemini gemini-3.8-flash 映像+音声、15本、162円(価格表))。観察事実=説明欄のクレジット、他はAI推定",
+  "audience": "日本語の長尺解説(3D地理・歴史)",
+  "market": "YouTube JP"
+ },
+ {
+  "category": "design_implication",
+  "content": "BGM: 分析した長尺14本の全てにBGMあり(AI判定)。地理=アンビエント/ミニマル/エレクトロニカ(テンポ80〜105、中央値85bpm)、歴史=シネマティック・和風劇伴・ダークアンビエント(68〜115、中央値75bpm)。ナレーションよりかなり小さい背景音(音量は『かなり小さい』が一貫。dB値は13/14本が同一の−18.0でテンプレ的=信頼しない)。事実(説明欄の実測): ジオマニア7/7本がBGMクレジットあり、OpenTracks(旧DOVA-SYNDROME)6本+YouTubeオーディオライブラリ1本、効果音はOtoLogic・効果音ラボ。",
+  "conditions": "長尺解説。BGMの有無・ジャンルはGemini動画解析(映像+音声)の推定。",
+  "success_factors": "語りを邪魔しない低音量の持続的BGM+章替わりでの音色・厚みの変化",
+  "failure_factors": "(反例)BGMの作りが同じでも低再生の動画あり。クラシック調の山場BGMは分析範囲に見られない",
+  "confidence": 0.4,
+  "status": "observed",
+  "source_url": null,
+  "evidence": "docs/research/video_analysis_geo_history_2026-12-10/ (Gemini gemini-3.8-flash 映像+音声、15本、162円(価格表))。観察事実=説明欄のクレジット、他はAI推定",
+  "audience": "日本語の長尺解説(3D地理・歴史)",
+  "market": "YouTube JP"
+ },
+ {
+  "category": "retention",
+  "content": "山場の位置: 山場(最もBGM・内容が盛り上がる場面)をAIが特定できた12本で、動画長に対する位置の中央値は0.83(範囲0.30〜0.95)=終盤。3D地理の2本(ジオレンズ『活火山』『海面…』系の1本と3Dで地球を解く)は山場なしの平坦なBGM。立ち上がり方: 地理は派手なクレッシェンドを使わず、章替わりで音色の厚み・密度が増す程度、歴史は悲劇・決戦の直前に低音弦・和太鼓・シンセを段階的に重ねる。",
+  "conditions": "Gemini推定。山場の定義はAI判断。",
+  "success_factors": "終盤(約8割)にテーマの核心(数字・結論・悲劇)を置き、BGMを段階的に厚くする",
+  "failure_factors": "(反例)山場なしの平坦な構成でも伸びる地理動画がある(ジオレンズ最高の2.95M回の動画は『24時間時計』の対比を9:40付近に置くが、BGMは静か)",
+  "confidence": 0.35,
+  "status": "observed",
+  "source_url": null,
+  "evidence": "docs/research/video_analysis_geo_history_2026-12-10/ (Gemini gemini-3.8-flash 映像+音声、15本、162円(価格表))。観察事実=説明欄のクレジット、他はAI推定",
+  "audience": "日本語の長尺解説(3D地理・歴史)",
+  "market": "YouTube JP"
+ },
+ {
+  "category": "design_implication",
+  "content": "ナレーション速度: 3D地理 4.1〜5.8字/秒(中央値4.8)、日本語歴史 4.2〜7.8字/秒(中央値5.2。速い2本は7.2・7.8)。声は人間のプロ声優/合成の判別はAIにも不明と回答した動画が多い(推定)。Gemini推定。",
+  "conditions": "日本語長尺解説",
+  "success_factors": "標準的でゆったり〜標準の速度",
+  "failure_factors": "",
+  "confidence": 0.35,
+  "status": "observed",
+  "source_url": null,
+  "evidence": "docs/research/video_analysis_geo_history_2026-12-10/ (Gemini gemini-3.8-flash 映像+音声、15本、162円(価格表))。観察事実=説明欄のクレジット、他はAI推定",
+  "audience": "日本語の長尺解説(3D地理・歴史)",
+  "market": "YouTube JP"
+ }
+]

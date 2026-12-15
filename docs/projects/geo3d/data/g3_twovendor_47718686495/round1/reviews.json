@@ -1,0 +1,85 @@
+{
+ "gemini": {
+  "verdict": "pass",
+  "issues": [],
+  "verified": [
+   {
+    "claim": "東京都港湾局の資料において、江東区等にまたがるゼロメートル地帯の面積が東京23区の約2割とされていること",
+    "source": "東京都港湾局の資料「高潮・津波から都民を守る」等において、満潮面以下のゼロメートル地帯が23区面積の約2割あると記載されています。"
+   },
+   {
+    "claim": "東京東部から千葉県にかけての低地が、河川の働きによる三角州や氾濫原であるとされること",
+    "source": "東京東部及び千葉県南西端の平野は、荒川・江戸川などの河川の働きによって形成された平坦な三角州（デルタ）平野・沖積平野（氾濫原を含む）であることが確認できます。"
+   },
+   {
+    "claim": "江東区の南砂などの一部地域で、累積で最大約4.5メートル沈下したとされる観測記録が存在すること",
+    "source": "東京都や江東区の公的な資料・記録において、最も沈下した江東区南砂での累計沈下量が約4.5メートルに達していることが確認できます。"
+   },
+   {
+    "claim": "昭和31年の工業用水法、昭和37年の建築物用地下水の採取の規制に関する法律、昭和40年代の東京都公害防止条例による揚水規制の施行時期",
+    "source": "工業用水法は昭和31年（1956年）、建築物用地下水の採取の規制に関する法律は昭和37年（1962年） にそれぞれ制定・施行されました。東京都公害防止条例は昭和44年（1969年）に公布され昭和45年（1970年）に施行され、揚水規制は昭和40年代に本格化しました。"
+   },
+   {
+    "claim": "東京都などが公開している高潮浸水想定区域図で、最大規模の台風時に堤防を越える浸水リスクが示されているとされること",
+    "source": "東京都が公開している高潮浸水想定区域図は、想定し得る最大規模の高潮（室戸台風級の中心気圧や伊勢湾台風級の規模等）による氾濫（堤防を越える、あるいは堤防が決壊するリスク等）を想定して浸水想定区域を策定しています。"
+   }
+  ],
+  "unverified_claims": [],
+  "_usage": {
+   "input_tokens": 3927,
+   "output_tokens": 660,
+   "thought_tokens": 1722
+  }
+ },
+ "claude": {
+  "verdict": "revise",
+  "issues": [
+   {
+    "claim": "高潮浸水想定区域図では、最大規模の台風時に「堤防を越えて」大規模に浸水するリスクが示されている",
+    "problem": "東京都の高潮浸水想定区域図［想定最大規模］は、室戸台風級（911hPa）の台風を想定しています。高潮と同時の河川洪水を考慮し、最悪の事態として堤防等の決壊を見込んで作成されています。そのため「堤防を越えて」とだけ書くと、想定の前提と少しずれます。",
+    "correction": "「想定し得る最大規模の高潮が発生し、堤防等が決壊した場合などに大規模な浸水が想定されている」のように書き換える。「越流」に限定しない。",
+    "source": "東京都港湾局「高潮浸水想定区域図」https://www.kouwan.metro.tokyo.lg.jp/jishin_kouwankyoku_oshirase/takashio/shinsuisoutei／東京都オープンデータカタログ https://catalog.data.metro.tokyo.lg.jp/dataset/t000015d1700000007"
+   }
+  ],
+  "verified": [
+   {
+    "claim": "ゼロメートル地帯（満潮面以下）の面積が23区面積の約2割",
+    "source": "東京都港湾局 https://www.kouwan.metro.tokyo.lg.jp/inquiry/madoguchi/kensetsu-jimusyo/umetatekankyo （満潮面以下のゼロメートル地帯が23区面積の約2割で、約150万人が生活、と記載）"
+   },
+   {
+    "claim": "江東区南砂で累積約4.5m沈下した観測記録がある",
+    "source": "東京都環境局 https://www.kankyo1.metro.tokyo.lg.jp/data/photo/scenery/subsidence/film_01.html （江東区南砂2丁目で大正7年の観測開始から平成24年末までに累積約4.5m）／環境省 地盤環境情報 https://www.env.go.jp/water/jiban/directory/13kantouminami.html／東京都建設局の水準基標資料（4.5046〜4.5129m）"
+   },
+   {
+    "claim": "地盤沈下の原因は工業用水や天然ガス採取のための地下水の過剰揚水であり、現在は沈静化している",
+    "source": "東京都環境局 https://www.kankyo1.metro.tokyo.lg.jp/data/photo/scenery/subsidence/film_01.html／環境省 https://www.env.go.jp/water/jiban/directory/13kantouminami.html"
+   },
+   {
+    "claim": "工業用水法は昭和31年、建築物用地下水の採取の規制に関する法律（ビル用水法）は昭和37年に施行された",
+    "source": "大田区 https://www.city.ota.tokyo.jp/seikatsu/sumaimachinami/kankyou/mizu/chikasui.html／東京都環境局 https://www.kankyo1.metro.tokyo.lg.jp/groundwater/1227/pdf/Sustainablegroundwater_7.pdf"
+   },
+   {
+    "claim": "昭和40年代に東京都公害防止条例による揚水規制が始まった",
+    "source": "環境省 https://www.env.go.jp/water/jiban/directory/13kantouminami.html は昭和45年11月の条例改正と記載。東京都環境局の資料は昭和47年の施行と記載。大田区の資料は昭和45年4月と記載。資料により年月に差はあるが、いずれも昭和40年代に収まる。"
+   },
+   {
+    "claim": "東京都が水防法に基づき、想定し得る最大規模の高潮浸水想定区域図を公表している",
+    "source": "東京都港湾局 https://www.kouwan.metro.tokyo.lg.jp/jishin_kouwankyoku_oshirase/takashio/shinsuisoutei"
+   }
+  ],
+  "unverified_claims": [
+   "東京東部から千葉県にかけての低地が、河川の働きによる三角州・氾濫原であるとされる点（検索では直接の一次資料を確認できなかった。環境省の資料には、荒川・江戸川沿いの沖積低地という記述はある）",
+   "徳川家康入府以降の埋め立てや新田開発の段階的な経緯（今回は検索していない）",
+   "国や自治体が堤防強化や広域避難計画の策定を進めているとされる点（今回は検索していない）",
+   "「専門家の間で説が分かれる」という表現の根拠（具体的な出典が示されていない）"
+  ],
+  "_usage": {
+   "model": "claude-sonnet-5-5",
+   "in": 55155,
+   "out": 3313,
+   "web_searches": 6,
+   "usd_tokens_only": 0.2152,
+   "stop": "end_turn"
+  }
+ }
+}

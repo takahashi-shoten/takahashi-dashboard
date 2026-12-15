@@ -1,9 +1,9 @@
 name: yt-thumb-bright
-# E1サムネ4案(信長の顔+炎上の本能寺。1要素ずつ変更)を生成し、168px縮小の比較シートも作る。自ブランチへのpushで1回動く。
+# E1サムネ4案(信長の顔+炎上の本能寺。1要素ずつ変更)を生成し、168px縮小の比較シートも作る。トリガーファイル `.github/triggers/yt-thumb-bright` を変更してpushすると1回動く(2026-12-07〜: ワークフロー自体の編集では動かない=費用の事故防止)。
 on:
   push:
     branches: [claude/youtube-quiet-work]
-    paths: [".github/workflows/yt-thumb-bright.yml"]
+    paths: [".github/triggers/yt-thumb-bright"]
 permissions:
   contents: write
 jobs:
@@ -14,6 +14,8 @@ jobs:
       GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
     steps:
       - uses: actions/checkout@v4
+      - name: Ledger baseline (PROTOCOL 9c)
+        run: echo "LEDGER_N=$(wc -l < docs/projects/youtube_quiet/costs.csv)" >> "$GITHUB_ENV"
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -29,3 +31,18 @@ jobs:
           git init -q -b claude/youtube-e1-bright && git config user.name ytr-bot && git config user.email ytr-bot@users.noreply.github.com
           git remote add origin "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"
           git add -A && git commit -qm "thumb study $(date -u +%FT%TZ)" && git push -q --force origin HEAD:claude/youtube-e1-bright
+      - name: Push cost ledger rows (PROTOCOL 9c)
+        if: always()
+        run: |
+          f=docs/projects/youtube_quiet/costs.csv
+          tail -n +$(( LEDGER_N + 1 )) "$f" > /tmp/newrows.csv || true
+          if [ -s /tmp/newrows.csv ]; then
+            git config user.name ytr-bot; git config user.email ytr-bot@users.noreply.github.com
+            for i in 1 2 3 4; do
+              git fetch -q origin claude/youtube-quiet-work
+              git checkout -q -f -B ledger FETCH_HEAD
+              cat /tmp/newrows.csv >> "$f"
+              git add "$f" && git commit -q -m "cost ledger rows (${{ github.workflow }} run ${{ github.run_id }})"
+              git push -q origin ledger:claude/youtube-quiet-work && break || sleep 6
+            done
+          fi
