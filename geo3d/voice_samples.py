@@ -6,7 +6,7 @@ import numpy as np
 out = Path(sys.argv[1]); out.mkdir(parents=True, exist_ok=True); VV = os.environ.get("VOICEVOX_URL", "http://127.0.0.1:50021"); KEY = os.environ.get("GEMINI_API_KEY"); SR = 24000
 script = json.load(open("docs/projects/geo3d/data/g1v2_rev3/script.json"))
 def sents(t): return [s for s in re.findall(r"[^。！？]+[。！？]?", t) if s.strip()]
-S = [sents(script["sections"][4]["narration"])[-1]] + sents(script["sections"][5]["narration"])
+S = sents(script["sections"][5]["narration"])[:7]   # intro of the climax .. summit sentence (about 30-35 s)
 TEXT = "".join(S); usage = []
 def http(url, data=None, headers=None, timeout=300):
     req = urllib.request.Request(url, data=data, headers=headers or {}); return urllib.request.urlopen(req, timeout=timeout).read()
@@ -37,8 +37,7 @@ def gemini_sample(voice, style):
     return np.frombuffer(d, np.int16)   # raw L16 24 kHz assumed (recorded in meta)
 V_PLAN_CONST = [(0.95, 0.25, 1.0)] * len(S)
 # tempo-curve plan (ki-sho-ten-ketsu): section-4 tail -> longer breath before the climax intro; ascent sentences slightly faster/more intonation; summit and the close slower with longer pauses
-V_PLAN_CURVE = [(0.95, 0.0, 1.0), (0.92, 1.0, 1.05), (0.9, 0.6, 1.05), (0.9, 0.5, 1.05), (1.0, 0.3, 1.15), (1.0, 0.25, 1.15), (0.9, 0.5, 1.1), (0.88, 0.9, 1.1), (0.86, 0.7, 1.1)]
-V_PLAN_CURVE = (V_PLAN_CURVE + [(0.88, 0.5, 1.0)] * len(S))[: len(S)]
+V_PLAN_CURVE = [(0.92, 0.0, 1.05), (0.9, 0.6, 1.05), (0.9, 0.5, 1.05), (1.0, 0.3, 1.15), (1.0, 0.25, 1.15), (0.9, 0.5, 1.1), (0.86, 0.9, 1.1)]
 STYLE = "落ち着いた低めの声で、ドキュメンタリー番組のナレーションのように、ゆっくり丁寧に語る。重要な数字の前で少し間を置き、最後の一文は力強く、ゆっくりと。"
 CAND = {"A_aoyama_const": lambda: vv_sample(vv_id("青山龍星", "ノーマル"), V_PLAN_CONST), "B_aoyama_curve": lambda: vv_sample(vv_id("青山龍星", "ノーマル"), V_PLAN_CURVE),
         "C_no7_announce": lambda: vv_sample(vv_id("No.7", "アナウンス"), V_PLAN_CONST), "D_gemini_charon": lambda: gemini_sample("Charon", STYLE), "E_gemini_orus": lambda: gemini_sample("Orus", STYLE)}
@@ -62,7 +61,7 @@ def asr(path):
     a = base64.b64encode(Path(path).read_bytes()).decode()
     body = {"contents": [{"parts": [{"inline_data": {"mime_type": "audio/wav", "data": a}}, {"text": "この音声を日本語で、聞こえた通りに書き起こしてください。数字は算用数字、句読点は付けてください。書き起こしのみ出力。"}]}]}
     r = json.loads(http(f"https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent?key={KEY}", data=json.dumps(body).encode(), headers={"Content-Type": "application/json"}))
-    usage.append({"asr": str(path), "usage": r.get("usageMetadata")}); t = r["candidates"][0]["content"]["parts"][0]["text"].strip(); norm = lambda x: re.sub(r"[、。，．,.\s「」]", "", x)
+    usage.append({"asr": str(path), "usage": r.get("usageMetadata")}); t = r["candidates"][0]["content"]["parts"][0]["text"].strip(); norm = lambda x: re.sub(r"[、。，．,.\s「」]", "", x.replace("m", "メートル").replace("+", "プラス").replace("-", "マイナス").replace("1本", "一本").replace(",", ""))
     return {"text": t, "similarity_to_script": round(difflib.SequenceMatcher(None, norm(TEXT), norm(t)).ratio(), 3)}
 names = list(tmp); random.Random(2026).shuffle(names); key = {}; rep = {}
 for i, n in enumerate(names, 1):
