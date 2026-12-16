@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-12-16T10:28:20Z",
+ "fetched_at": "2026-12-16T10:38:56Z",
  "voicevox_speakers": [
   {
    "name": "四国めたん",
@@ -783,6 +783,50 @@
    "url": "https://voicevox.hiroshiba.jp/product/kenzaki_mesuo/",
    "status": 200,
    "chars": 579
+  }
+ },
+ "char_terms": {
+  "aoyama_ryusei": {
+   "links": [
+    "/term/"
+   ],
+   "status": 200,
+   "fetched": [
+    {
+     "url": "https://voicevox.hiroshiba.jp/term/",
+     "file": "char_aoyama_ryusei_556.txt",
+     "chars": 529
+    }
+   ]
+  },
+  "no7": {
+   "error": "HTTP Error 404: Not Found"
+  },
+  "kenzaki_mesuo": {
+   "links": [
+    "/term/"
+   ],
+   "status": 200,
+   "fetched": [
+    {
+     "url": "https://voicevox.hiroshiba.jp/term/",
+     "file": "char_kenzaki_mesuo_556.txt",
+     "chars": 529
+    }
+   ]
+  },
+  "kurono_takehiro": {
+   "links": [
+    "/term/"
+   ],
+   "status": 200,
+   "fetched": [
+    {
+     "url": "https://voicevox.hiroshiba.jp/term/",
+     "file": "char_kurono_takehiro_556.txt",
+     "chars": 529
+    }
+   ]
   }
  },
  "gemini_models_tts": [
