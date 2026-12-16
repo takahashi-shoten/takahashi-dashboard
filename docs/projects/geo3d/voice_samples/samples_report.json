@@ -1,0 +1,281 @@
+{
+ "text": "しかし、それが富士山の高さや約6,000メートルの巨大な落差を生んだ直接の要因であるかについては、確認されておらず説が分かれます。それでは、約6,000メートルの高低差を、一本のカメラで体感してみましょう。ここは、この地図データ上で最も深い地点。水深約2,500メートルの海底です。ここから一気に、北に向かって上昇を開始します。急激な斜面を駆け上がり、海岸線を越えます。そのまま広大な陸地を抜け、雲を突き抜けます。到達するのが、標高3,776メートルの日本最高峰、富士山の山頂です。マイナス2,500メートルから、プラス3,776メートルへ。これが、長い時間をかけた地球の活動が生み出した、約6,000メートルの壮大な落差です。",
+ "chars": 314,
+ "answer_key": {
+  "1": "B_aoyama_curve",
+  "2": "E_gemini_orus",
+  "3": "D_gemini_charon",
+  "4": "C_no7_announce",
+  "5": "A_aoyama_const"
+ },
+ "metrics": {
+  "B_aoyama_curve": {
+   "sample_no": 1,
+   "seconds": 59.3,
+   "chars_per_sec_incl_pauses": 5.3,
+   "pauses_ge_0.25s": 22,
+   "pause_total_s": 12.3,
+   "pause_max_s": 1.18,
+   "lufs": -16.3,
+   "asr": {
+    "text": "しかし、それが富士山の高さや約6000メートルの巨大な落差を生んだ直接の要因であるかについては、確認されておらず説が分かれます。\nそれでは、約6000メートルの高低差を、1本のカメラで体感してみましょう。\nここは、この地図データ上で最も深い地点。\n水深約2500メートルの海底です。\nここから一気に、北に向かって上昇を開始します。\n急激な斜面を駆け上がり、海岸線を越えます。\nそのまま広大な陸地を抜け、雲を突き抜けます。\n到達するのが、標高3776メートルの日本最高峰、富士山の山頂です。\nマイナス2500メートルから、プラス3776メートルへ。\nこれが、長い時間をかけた地球の活動が生み出した、約6000メートルの壮大な落差です。",
+    "similarity_to_script": 0.996
+   }
+  },
+  "E_gemini_orus": {
+   "sample_no": 2,
+   "seconds": 63.5,
+   "chars_per_sec_incl_pauses": 4.95,
+   "pauses_ge_0.25s": 26,
+   "pause_total_s": 14.2,
+   "pause_max_s": 1.07,
+   "lufs": -16.2,
+   "asr": {
+    "text": "しかし、それが富士山の高さや、約6000mの巨大な落差を生んだ直接の要因であるかについては、確認されておらず説が分かれます。\nそれでは、約6000mの高低差を1本のカメラで体感してみましょう。\nここは、この地図データ上で最も深い地点、水深約2500mの海底です。\nここから一気に北に向かって上昇を開始します。\n急激な斜面を駆け上がり、海岸線を越えます。\nそのまま広大な陸地を抜け、雲を突き抜けます。\n到達するのが、標高3776mの日本最高峰、富士山の山頂です。\n-2500mから+3776mへ。\nこれが、長い時間をかけた地球の活動が生み出した、約6000mの壮大な落差です。",
+    "similarity_to_script": 0.915
+   }
+  },
+  "D_gemini_charon": {
+   "sample_no": 3,
+   "seconds": 65.9,
+   "chars_per_sec_incl_pauses": 4.77,
+   "pauses_ge_0.25s": 28,
+   "pause_total_s": 12.6,
+   "pause_max_s": 0.85,
+   "lufs": -16.5,
+   "asr": {
+    "text": "しかし、それが富士山の高さや約6000メートルの巨大な落差を生んだ直接の要因であるかについては確認されておらず、説が分かれます。\n\nそれでは、約6000メートルの高低差を1本のカメラで体感してみましょう。\n\nここは、この地図データ上で最も深い地点、水深約2500メートルの海底です。\n\nここから一気に北に向かって上昇を開始します。\n\n急激な斜面を駆け上がり、海岸線を越えます。\n\nそのまま広大な陸地を抜け、雲を突き抜けます。\n\n到達するのが、標高3776メートルの日本最高峰、富士山の山頂です。\n\nマイナス2500メートルからプラス3776メートルへ。\n\nこれが、長い時間をかけた地球の活動が生み出した約6000メートルの壮大な落差です。",
+    "similarity_to_script": 0.996
+   }
+  },
+  "C_no7_announce": {
+   "sample_no": 4,
+   "seconds": 52.8,
+   "chars_per_sec_incl_pauses": 5.94,
+   "pauses_ge_0.25s": 23,
+   "pause_total_s": 8.7,
+   "pause_max_s": 0.47,
+   "lufs": -16.4,
+   "asr": {
+    "text": "しかし、それが富士山の高さや約6000メートルの巨大な落差を生んだ直接の要因であるかについては、確認されておらず説が分かれます。それでは、約6000メートルの高低差を、1本のカメラで体感してみましょう。ここは、この地図データ上で最も深い地点、水深約2500メートルの海底です。ここから一気に、北に向かって上昇を開始します。急激な斜面を駆け上がり、海岸線を越えます。そのまま広大な陸地を抜け、雲を突き抜けます。到達するのが、標高3776メートルの日本最高峰、富士山の山頂です。マイナス2500メートルから、プラス3776メートルへ。これが、長い時間をかけた地球の活動が生み出した、約6000メートルの壮大な落差です。",
+    "similarity_to_script": 0.996
+   }
+  },
+  "A_aoyama_const": {
+   "sample_no": 5,
+   "seconds": 54.5,
+   "chars_per_sec_incl_pauses": 5.76,
+   "pauses_ge_0.25s": 23,
+   "pause_total_s": 9.5,
+   "pause_max_s": 0.54,
+   "lufs": -16.2,
+   "asr": {
+    "text": "しかし、それが富士山の高さや約6000mの巨大な落差を生んだ直接の要因であるかについては、確認されておらず説が分かれます。それでは、約6000mの高低差を、1本のカメラで体感してみましょう。ここは、この地図データ上で最も深い地点、水深約2500mの海底です。ここから一気に、北に向かって上昇を開始します。急激な斜面を駆け上がり、海岸線を越えます。そのまま広大な陸地を抜け、雲を突き抜けます。到達するのが、標高3776mの日本最高峰、富士山の山頂です。マイナス2500mからプラス3776mへ。これが、長い時間をかけた地球の活動が生み出した、約6000mの壮大な落差です。",
+    "similarity_to_script": 0.932
+   }
+  }
+ },
+ "usage": [
+  {
+   "voice": "Charon",
+   "usage": {
+    "total_tokens": 1846,
+    "total_input_tokens": 198,
+    "input_tokens_by_modality": [
+     {
+      "modality": "text",
+      "tokens": 198
+     }
+    ],
+    "total_cached_tokens": 0,
+    "total_output_tokens": 1648,
+    "output_tokens_by_modality": [
+     {
+      "modality": "audio",
+      "tokens": 1648
+     }
+    ],
+    "total_tool_use_tokens": 0,
+    "total_thought_tokens": 0,
+    "initial_input_tokens": 198
+   }
+  },
+  {
+   "voice": "Orus",
+   "usage": {
+    "total_tokens": 1785,
+    "total_input_tokens": 198,
+    "input_tokens_by_modality": [
+     {
+      "modality": "text",
+      "tokens": 198
+     }
+    ],
+    "total_cached_tokens": 0,
+    "total_output_tokens": 1587,
+    "output_tokens_by_modality": [
+     {
+      "modality": "audio",
+      "tokens": 1587
+     }
+    ],
+    "total_tool_use_tokens": 0,
+    "total_thought_tokens": 0,
+    "initial_input_tokens": 198
+   }
+  },
+  {
+   "asr": "samples/B_aoyama_curve.wav",
+   "usage": {
+    "promptTokenCount": 1514,
+    "candidatesTokenCount": 199,
+    "totalTokenCount": 2772,
+    "promptTokensDetails": [
+     {
+      "modality": "AUDIO",
+      "tokenCount": 1482
+     },
+     {
+      "modality": "TEXT",
+      "tokenCount": 32
+     }
+    ],
+    "thoughtsTokenCount": 1059,
+    "serviceTier": "standard"
+   }
+  },
+  {
+   "asr": "samples/E_gemini_orus.wav",
+   "usage": {
+    "promptTokenCount": 1619,
+    "candidatesTokenCount": 188,
+    "totalTokenCount": 2321,
+    "promptTokensDetails": [
+     {
+      "modality": "TEXT",
+      "tokenCount": 32
+     },
+     {
+      "modality": "AUDIO",
+      "tokenCount": 1587
+     }
+    ],
+    "thoughtsTokenCount": 514,
+    "serviceTier": "standard"
+   }
+  },
+  {
+   "asr": "samples/D_gemini_charon.wav",
+   "usage": {
+    "promptTokenCount": 1680,
+    "candidatesTokenCount": 194,
+    "totalTokenCount": 3377,
+    "promptTokensDetails": [
+     {
+      "modality": "TEXT",
+      "tokenCount": 32
+     },
+     {
+      "modality": "AUDIO",
+      "tokenCount": 1648
+     }
+    ],
+    "thoughtsTokenCount": 1503,
+    "serviceTier": "standard"
+   }
+  },
+  {
+   "asr": "samples/C_no7_announce.wav",
+   "usage": {
+    "promptTokenCount": 1354,
+    "candidatesTokenCount": 190,
+    "totalTokenCount": 2652,
+    "promptTokensDetails": [
+     {
+      "modality": "TEXT",
+      "tokenCount": 32
+     },
+     {
+      "modality": "AUDIO",
+      "tokenCount": 1322
+     }
+    ],
+    "thoughtsTokenCount": 1108,
+    "serviceTier": "standard"
+   }
+  },
+  {
+   "asr": "samples/A_aoyama_const.wav",
+   "usage": {
+    "promptTokenCount": 1396,
+    "candidatesTokenCount": 183,
+    "totalTokenCount": 2438,
+    "promptTokensDetails": [
+     {
+      "modality": "TEXT",
+      "tokenCount": 32
+     },
+     {
+      "modality": "AUDIO",
+      "tokenCount": 1364
+     }
+    ],
+    "thoughtsTokenCount": 859,
+    "serviceTier": "standard"
+   }
+  }
+ ],
+ "gemini_style": "落ち着いた低めの声で、ドキュメンタリー番組のナレーションのように、ゆっくり丁寧に語る。重要な数字の前で少し間を置き、最後の一文は力強く、ゆっくりと。",
+ "tempo_plan_curve": [
+  [
+   0.95,
+   0.0,
+   1.0
+  ],
+  [
+   0.92,
+   1.0,
+   1.05
+  ],
+  [
+   0.9,
+   0.6,
+   1.05
+  ],
+  [
+   0.9,
+   0.5,
+   1.05
+  ],
+  [
+   1.0,
+   0.3,
+   1.15
+  ],
+  [
+   1.0,
+   0.25,
+   1.15
+  ],
+  [
+   0.9,
+   0.5,
+   1.1
+  ],
+  [
+   0.88,
+   0.9,
+   1.1
+  ],
+  [
+   0.86,
+   0.7,
+   1.1
+  ],
+  [
+   0.88,
+   0.5,
+   1.0
+  ]
+ ]
+}
