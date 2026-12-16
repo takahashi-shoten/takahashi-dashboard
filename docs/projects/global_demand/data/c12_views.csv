@@ -11,5 +11,5 @@ date,views,owner_own_views_reported,source,note
 2026-12-12,5,unknown,owner admin graph (screenshot 2026-12-15 12:32 JST; range 11/15-12/14; total 64),
 2026-12-13,4,unknown,owner admin graph,
 2026-12-14,4,1,owner admin graph,others ~3 (owner's report: opened once)
-2026-12-15,,2,owner report only (day not aggregated yet),views not yet available
-# total 64 for 12/3-12/14 (matches sum of daily values); sales 0; favorites 0
+2026-12-15,3,2,owner admin graph (screenshot 2026-12-16 15:33 JST; range 11/16-12/15; total 67),others ~1 (owner's report: opened twice)
+# total 67 for 12/3-12/15 (64 + 3); sales 0; favorites 0
