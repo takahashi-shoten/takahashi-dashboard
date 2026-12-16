@@ -17,6 +17,17 @@ for k, u in pages.items():
         st, b = get(u); t = b.decode("utf-8", "replace"); open(f"{out}/{k}.html", "w", encoding="utf-8").write(t)
         txt = re.sub(r"\s+", " ", re.sub(r"<(script|style)[\s\S]*?</\1>|<[^>]+>", " ", t)); open(f"{out}/{k}.txt", "w", encoding="utf-8").write(txt[:60000]); res["pages"][k] = {"url": u, "status": st, "chars": len(txt)}
     except Exception as e: res["pages"][k] = {"url": u, "error": str(e)[:200]}
+res["char_terms"] = {}
+for prod in ("aoyama_ryusei", "no7", "kenzaki_mesuo", "kurono_takehiro"):
+    try:
+        st, b = get(f"https://voicevox.hiroshiba.jp/product/{prod}/"); h = b.decode("utf-8", "replace"); links = sorted(set(re.findall(r'href="([^"]+)"', h))); tl = [l for l in links if "term" in l.lower() or "rule" in l.lower() or "kiyaku" in l.lower() or "terms" in l.lower()]
+        res["char_terms"][prod] = {"links": tl[:10], "status": st}
+        for l in tl[:3]:
+            u = l if l.startswith("http") else "https://voicevox.hiroshiba.jp" + l
+            try:
+                st2, b2 = get(u); t = re.sub(r"\s+", " ", re.sub(r"<(script|style)[\s\S]*?</\1>|<[^>]+>", " ", b2.decode("utf-8", "replace"))); fn = f"char_{prod}_{abs(hash(u)) % 10000}.txt"; open(f"{out}/{fn}", "w", encoding="utf-8").write(f"URL: {u}\nFETCHED: {now}\n" + t[:20000]); res["char_terms"][prod].setdefault("fetched", []).append({"url": u, "file": fn, "chars": len(t)})
+            except Exception as e: res["char_terms"][prod].setdefault("errors", []).append(str(e)[:120])
+    except Exception as e: res["char_terms"][prod] = {"error": str(e)[:200]}
 key = os.environ.get("GEMINI_API_KEY")
 if key:
     try:
