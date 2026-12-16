@@ -1,0 +1,38 @@
+name: geo3d-voice-samples
+on:
+  workflow_dispatch:
+  push:
+    branches: ['claude/geo3d-**']
+    paths: [.github/workflows/geo3d-voice-samples.yml, geo3d/voice_samples.py]
+permissions:
+  contents: write
+jobs:
+  samples:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    services:
+      voicevox:
+        image: voicevox/voicevox_engine:cpu-latest
+        ports: ["50021:50021"]
+    env:
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      VOICEVOX_URL: http://127.0.0.1:50021
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install numpy && sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-ipafont-gothic
+      - run: for i in $(seq 1 60); do curl -fsS $VOICEVOX_URL/version && break; sleep 3; done
+      - run: python3 geo3d/voice_samples.py samples
+      - uses: actions/upload-artifact@v4
+        with:
+          name: g1_voice_samples
+          path: samples/g1_voice_samples.mp4
+          retention-days: 14
+          compression-level: 0
+      - name: Commit report (no audio)
+        run: |
+          D=docs/projects/geo3d/voice_samples; mkdir -p $D && cp samples/samples_report.json $D/
+          git config user.name "geo3d-probe"; git config user.email "actions@users.noreply.github.com"
+          git add $D; git commit -m "geo3d: voice samples report" || exit 0
+          for i in 1 2 3; do git pull --rebase -X theirs origin ${{ github.ref_name }} && git push origin HEAD:${{ github.ref_name }} && break; sleep 5; done
