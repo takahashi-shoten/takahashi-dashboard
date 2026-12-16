@@ -47,7 +47,7 @@ class World:
         up = up[oy:oy + h.shape[0], ox:ox + h.shape[1]]; h = np.where(h > 0.5, h, np.minimum(h, up)); self.hraw = h
         col = colour(h) * (0.45 + 0.75 * shade(h))[..., None]; n0, n1 = h.shape
         d = np.minimum.reduce(np.meshgrid(np.minimum(np.arange(n1), n1 - 1 - np.arange(n1)), np.minimum(np.arange(n0), n0 - 1 - np.arange(n0)))); w = np.clip(d / 160, 0, 1); w = w * w * (3 - 2 * w)
-        self.h = h * w; self.col = col * w[..., None] + np.array([200, 215, 235]) * (1 - w[..., None]); self.hh, self.ww = h.shape
+        self.wflat = w.reshape(-1); self.h = h * w; self.col = col; self.hh, self.ww = h.shape
         a, b = [int(round(v)) for v in ll_px(35.15, 138.15)][::-1], [int(round(v)) for v in ll_px(34.55, 138.75)][::-1]
         sub = h[a[0]:b[0], a[1]:b[1]]; iy, ix = np.unravel_index(np.argmin(sub), sub.shape); self.deep_px = (a[1] + ix, a[0] + iy); self.deep = px_ll(*self.deep_px); self.deep_h = float(sub.min())
         fy, fx = [int(round(v)) for v in ll_px(*FUJI)][::-1]; self.fuji_h = float(h[fy - 8:fy + 9, fx - 8:fx + 9].max())
@@ -147,6 +147,8 @@ def render_points(w, col, cam, f, r, up):
     sx = (W / 2 + foc * (P @ r) / z1).astype(np.int32); sy = (H / 2 - foc * (P @ up) / z1).astype(np.int32)
     sel = ok & (sx >= 0) & (sx < W - 1) & (sy >= 0) & (sy < H - 1); zc, sx, sy = zc[sel], sx[sel], sy[sel]; c = col.reshape(-1, 3)[sel]
     fog = np.clip((zc - 45000) / 150000, 0, 0.85)[:, None]; c = c * (1 - fog) + np.array([200, 215, 235]) * fog
+    ew = (1 - w.wflat[sel])[:, None]; gg = (sy / H)[:, None]   # map border: fade into the sky gradient of the same screen row (after fog) so no edge is visible
+    c = c * (1 - ew) + (np.array([120, 160, 215]) * (1 - gg) + np.array([215, 228, 240]) * gg) * ew
     k = np.clip(np.ceil(MPP * foc / zc * 1.5).astype(np.int32), 1, 24); idx = np.repeat(np.arange(len(zc)), k * k); start = np.cumsum(k * k) - k * k
     loc = np.arange(len(idx)) - np.repeat(start, k * k); kk = k[idx]; px, py = np.clip(sx[idx] + loc % kk - kk // 2, 0, W - 1), np.clip(sy[idx] + loc // kk - kk // 2, 0, H - 1)
     order = np.argsort(-zc[idx], kind="stable"); img = np.empty((H, W, 3)); g = np.linspace(0, 1, H)[:, None, None]
@@ -213,8 +215,9 @@ def overlays(sc, img, z, t, seg, cam, f, r, up, foc, p_climb):
             d.text((W - 700 * S, 250 * S), "約6,000mの落差", font=ImageFont.truetype(FONT, int(90 * S)), fill=(255, 235, 120, 255), stroke_width=5, stroke_fill=(0, 0, 0, 255))
         label(*FUJI, w.fuji_h, "富士山", "標高 3,776m")
     if t < 6.5: d.text((60 * S, 50 * S), "富士山と駿河湾 ― 約6,000mの落差", font=ImageFont.truetype(FONT, int(54 * S)), fill=(255, 255, 255, int(255 * fade)), stroke_width=4, stroke_fill=(0, 0, 0, int(255 * fade)))
-    cr = "標高データ: SRTM/GMTED2010・ETOPO1 (AWS Terrain Tiles)  地形は縦に1.8倍強調"; bw = d.textlength(cr, font=sc.f_xs)
-    d.rectangle([12 * S, H - 46 * S, 12 * S + bw + 24 * S, H - 14 * S], fill=(0, 0, 0, 120)); d.text((24 * S, H - 42 * S), cr, font=sc.f_xs, fill=(255, 255, 255, 235))
+    if os.environ.get("GEO3D_NO_CREDIT") != "1":   # in v2.4 the credit bar is drawn in the assemble step (over the dark bottom band)
+        cr = "標高データ: SRTM/GMTED2010・ETOPO1 (AWS Terrain Tiles)  地形は縦に1.8倍強調"; bw = d.textlength(cr, font=sc.f_xs)
+        d.rectangle([12 * S, H - 46 * S, 12 * S + bw + 24 * S, H - 14 * S], fill=(0, 0, 0, 120)); d.text((24 * S, H - 42 * S), cr, font=sc.f_xs, fill=(255, 255, 255, 235))
     im = Image.alpha_composite(im, lay); return np.asarray(im.convert("RGB"))
 def frame(sc, t):
     cam, f, r, up, p = sc.camera(t)[0] + (None,) if False else None, None, None, None, None

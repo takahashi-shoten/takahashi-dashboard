@@ -11,10 +11,20 @@ def main(w, script_p, review_p, out):
     run(["ffmpeg", "-y", "-v", "error", "-f", "concat", "-safe", "0", "-i", str(w / "a.txt"), "-c:a", "pcm_s16le", str(w / "voice.wav")])
     run(["ffmpeg", "-y", "-v", "error", "-f", "concat", "-safe", "0", "-i", str(w / "v.txt"), "-c", "copy", str(w / "video_raw.mp4")])
     # voice loudnorm first, then BGM ducked by sidechain compression so narration stays on top; BGM base level ~ -22 dB under voice
+    from PIL import Image as _I
+    import numpy as _np
+    gh = 130; al = (_np.linspace(0, 1, gh) ** 1.4 * 200).astype(_np.uint8); band = _np.zeros((gh, 1920, 4), _np.uint8); band[..., 3] = al[:, None]; _I.fromarray(band, "RGBA").save(w / "band.png")
     fc = "[0:a]loudnorm=I=-16:TP=-1.5:LRA=11,asplit=2[v][vs];[1:a]volume=0.55[b];[b][vs]sidechaincompress=threshold=0.03:ratio=6:attack=40:release=500[bd];[3:a]volume=0.8[sx];[v][bd][sx]amix=inputs=3:duration=first:normalize=0,alimiter=limit=0.95[a]"
-    final = out / "G1v23_final.mp4"; style = "FontName=IPAGothic,FontSize=16,PrimaryColour=&H00FFFFFF,OutlineColour=&H00000000,BackColour=&H99000000,BorderStyle=3,Outline=1,Shadow=0,MarginV=60,Alignment=2"
-    run(["ffmpeg", "-y", "-v", "error", "-i", str(w / "voice.wav"), "-i", str(w / "bgm.wav"), "-i", str(w / "video_raw.mp4"), "-i", str(w / "sfx.wav"), "-filter_complex", fc + f";[2:v]eq=brightness=-0.10:contrast=1.2:gamma=0.92:saturation=1.15,vignette=PI/5,split[a0][b0];[b0]crop=iw:ih*0.28:0:ih*0.72,hqdn3d=3:3:8:8[bb];[a0][bb]overlay=0:H*0.72,subtitles={w / 'subs.srt'}:force_style='{style}'[vv]",
-         "-map", "[vv]", "-map", "[a]", "-c:v", "libx264", "-crf", "19", "-maxrate", "6M", "-bufsize", "12M", "-preset", "medium", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k", "-shortest", str(final)])
+    final = out / "G1v24_final.mp4"; style = "FontName=IPAGothic,FontSize=16,PrimaryColour=&H00FFFFFF,OutlineColour=&H00000000,BackColour=&H99000000,BorderStyle=3,Outline=1,Shadow=0,MarginV=60,Alignment=2"
+    (w / "credit.txt").write_text("標高データ: SRTM/GMTED2010・ETOPO1 (AWS Terrain Tiles)  地形は縦に1.8倍強調", encoding="utf-8")
+    font = "/usr/share/fonts/opentype/ipafont-gothic/ipag.ttf"
+    credit = f"drawtext=fontfile={font}:textfile={w / 'credit.txt'}:fontsize=22:fontcolor=white@0.92:box=1:boxcolor=black@0.40:boxborderw=8:x=24:y=h-48"
+    def enc(dst, with_band):
+        grade = "eq=brightness=-0.10:contrast=1.2:gamma=0.92:saturation=1.15,vignette=PI/5,split[a0][b0];[b0]crop=iw:ih*0.28:0:ih*0.72,hqdn3d=3:3:8:8[bb];[a0][bb]overlay=0:H*0.72"
+        chain = f"[2:v]{grade}[g];" + (f"[g][4:v]overlay=0:H-{gh}[gb];[gb]" if with_band else "[g]") + f"subtitles={w / 'subs.srt'}:force_style='{style}',{credit}[vv]"
+        run(["ffmpeg", "-y", "-v", "error", "-i", str(w / "voice.wav"), "-i", str(w / "bgm.wav"), "-i", str(w / "video_raw.mp4"), "-i", str(w / "sfx.wav"), "-i", str(w / "band.png"), "-filter_complex", fc + ";" + chain,
+             "-map", "[vv]", "-map", "[a]", "-c:v", "libx264", "-crf", "19", "-maxrate", "6M", "-bufsize", "12M", "-preset", "medium", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k", "-shortest", str(dst)])
+    enc(final, True); enc(out / "G1v24_noband.mp4", False)
     q = {}; vd, ad = dur(final), dur(w / "voice.wav"); pr = json.loads(run(["ffprobe", "-v", "error", "-show_streams", "-of", "json", str(final)]).stdout); vs = [s for s in pr["streams"] if s["codec_type"] == "video"][0]
     q["V1"] = {"ok": vs["height"] == 1080 and eval(vs["r_frame_rate"]) >= 24 and (final.stat().st_size * 8 / vd / 1e6) >= 3.0, "res": f"{vs['width']}x{vs['height']}", "fps": vs["r_frame_rate"], "mbps": round(final.stat().st_size * 8 / vd / 1e6, 2), "size_mb": round(final.stat().st_size / 1e6, 1)}
     q["V0_length"] = {"ok": 360 <= vd <= 480, "seconds": round(vd, 1)}; q["audio_video_sync"] = {"ok": abs(dur(w / "video_raw.mp4") - ad) <= 1.0}
