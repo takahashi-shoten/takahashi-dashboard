@@ -17,7 +17,7 @@ with sync_playwright() as p:
         try:
             pg.goto(u, wait_until="networkidle", timeout=60000); time.sleep(3)
             txt = re.sub(r"\s+", " ", pg.inner_text("body"))
-            out[kw] = {"chars": len(txt), "head": txt[:2500], "hits": re.findall(r"[\d,]{1,7}\s*件", txt[:3000])[:4]}
+            out[kw] = {"chars": len(txt), "head": re.sub(r"(?:\d{1,3},\d{3}\s*){5,}", " <prices> ", txt)[:6000]}
         except Exception as e:
             out[kw] = {"error": str(e)[:120]}
         time.sleep(3)
