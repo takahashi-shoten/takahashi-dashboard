@@ -10,3 +10,6 @@ timestamp_utc,project,provider,model,purpose,run_id,input_tokens,output_tokens_i
 2026-12-17T11:14:47Z,global_demand,gemini,gemini-3.8-flash,,50039339479,258,10042,0,0,3.78,tokens=measured; price=assumed_upper,https://ai.google.dev/gemini-api/docs/pricing
 2026-12-17T11:15:09Z,global_demand,gemini,gemini-pro-latest,,50039339479,4817,3746,0,0,6.52,tokens=measured; price=assumed_upper,https://ai.google.dev/gemini-api/docs/pricing
 2026-12-17T11:16:14Z,global_demand,gemini,gemini-pro-latest,,50039339479,8377,13230,0,0,21.42,tokens=measured; price=assumed_upper,https://ai.google.dev/gemini-api/docs/pricing
+2026-12-17T11:22:19Z,global_demand,gemini,gemini-3.8-flash,,50040846907,298,10634,0,0,4.0,tokens=measured; price=assumed_upper,https://ai.google.dev/gemini-api/docs/pricing
+2026-12-17T11:22:46Z,global_demand,gemini,gemini-pro-latest,,50040846907,4474,5681,0,0,9.36,tokens=measured; price=assumed_upper,https://ai.google.dev/gemini-api/docs/pricing
+2026-12-17T11:23:42Z,global_demand,gemini,gemini-pro-latest,,50040846907,8474,12169,0,0,19.84,tokens=measured; price=assumed_upper,https://ai.google.dev/gemini-api/docs/pricing

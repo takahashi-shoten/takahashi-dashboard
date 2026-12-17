@@ -1,0 +1,14 @@
+{
+ "generated": 48,
+ "excluded": 3,
+ "python_checked": 18,
+ "python_eval_errors": 1,
+ "picked": 20,
+ "answer_position_counts": {
+  "\u30a2": 4,
+  "\u30a4": 10,
+  "\u30a6": 5,
+  "\u30a8": 1
+ },
+ "calc_in_pick": 16
+}
