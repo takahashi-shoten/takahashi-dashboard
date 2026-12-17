@@ -1,0 +1,98 @@
+{
+ "coconala_help_top": {
+  "url": "https://help.coconala.com/hc/ja",
+  "status": 403,
+  "error": "HTTP Error 403: Forbidden"
+ },
+ "coconala_help_art_21120044955801": {
+  "url": "https://help.coconala.com/hc/ja/articles/21120044955801",
+  "status": 403,
+  "error": "HTTP Error 403: Forbidden"
+ },
+ "coconala_help_art_218177948": {
+  "url": "https://help.coconala.com/hc/ja/articles/218177948",
+  "status": 403,
+  "error": "HTTP Error 403: Forbidden"
+ },
+ "coconala_help_art_218179888": {
+  "url": "https://help.coconala.com/hc/ja/articles/218179888",
+  "status": 403,
+  "error": "HTTP Error 403: Forbidden"
+ },
+ "coconala_help_art_218721047": {
+  "url": "https://help.coconala.com/hc/ja/articles/218721047",
+  "status": 403,
+  "error": "HTTP Error 403: Forbidden"
+ },
+ "coconala_help_art_218723027": {
+  "url": "https://help.coconala.com/hc/ja/articles/218723027",
+  "status": 403,
+  "error": "HTTP Error 403: Forbidden"
+ },
+ "coconala_help_art_360020727554": {
+  "url": "https://help.coconala.com/hc/ja/articles/360020727554",
+  "status": 403,
+  "error": "HTTP Error 403: Forbidden"
+ },
+ "coconala_help_art_360020926253": {
+  "url": "https://help.coconala.com/hc/ja/articles/360020926253",
+  "status": 403,
+  "error": "HTTP Error 403: Forbidden"
+ },
+ "coconala_help_art_900005474606": {
+  "url": "https://help.coconala.com/hc/ja/articles/900005474606",
+  "status": 403,
+  "error": "HTTP Error 403: Forbidden"
+ },
+ "coconala_help_sec_360001513854": {
+  "url": "https://help.coconala.com/hc/ja/sections/360001513854",
+  "status": 403,
+  "error": "HTTP Error 403: Forbidden"
+ },
+ "coconala_help_sec_360001538473": {
+  "url": "https://help.coconala.com/hc/ja/sections/360001538473",
+  "status": 403,
+  "error": "HTTP Error 403: Forbidden"
+ },
+ "coconala_help_sec_360001538593": {
+  "url": "https://help.coconala.com/hc/ja/sections/360001538593",
+  "status": 403,
+  "error": "HTTP Error 403: Forbidden"
+ },
+ "coconala_help_sec_360001538613": {
+  "url": "https://help.coconala.com/hc/ja/sections/360001538613",
+  "status": 403,
+  "error": "HTTP Error 403: Forbidden"
+ },
+ "coconala_cm_search_uranai": {
+  "url": "https://coconala.com/contents_market/search?content_kind=pdf&keyword=%E5%8D%A0%E3%81%84",
+  "status": 200,
+  "chars": 1204,
+  "hits": 0
+ },
+ "coconala_cm_search_shichusuimei": {
+  "url": "https://coconala.com/contents_market/search?content_kind=pdf&keyword=%E5%9B%9B%E6%9F%B1%E6%8E%A8%E5%91%BD",
+  "status": 200,
+  "chars": 1204,
+  "hits": 0
+ },
+ "coconala_cm_search_tarot": {
+  "url": "https://coconala.com/contents_market/search?content_kind=pdf&keyword=%E3%82%BF%E3%83%AD%E3%83%83%E3%83%88",
+  "status": 200,
+  "chars": 1204,
+  "hits": 0
+ },
+ "coconala_cm_search_seiza": {
+  "url": "https://coconala.com/contents_market/search?content_kind=pdf&keyword=%E6%98%9F%E5%BA%A7",
+  "status": 200,
+  "chars": 1204,
+  "hits": 0
+ },
+ "coconala_cm_search_suhi": {
+  "url": "https://coconala.com/contents_market/search?content_kind=pdf&keyword=%E6%95%B0%E7%A7%98%E8%A1%93",
+  "status": 200,
+  "chars": 1204,
+  "hits": 0
+ },
+ "observed_at": "2026-12-17T10:35:13.801329Z"
+}
