@@ -16,7 +16,7 @@ try:
             fn = "policy_" + sp_["speaker_uuid"][:8] + ".md"; open(f"{out}/{fn}", "w", encoding="utf-8").write(f"VOICEVOX engine /speaker_info policy (fetched {now}) for {sp_['name']}\n\n" + pol); res["policies"][sp_["name"]] = {"file": fn, "chars": len(pol)}
         except Exception as e: res["policies"][sp_["name"]] = {"error": str(e)[:100]}
 except Exception as e: res["policies_error"] = str(e)[:200]
-pages = {"voicevox_terms": "https://voicevox.hiroshiba.jp/term/", "voicevox_home": "https://voicevox.hiroshiba.jp/", "coeiroink_terms": "https://coeiroink.com/term", "gemini_terms": "https://ai.google.dev/gemini-api/terms",
+pages = {"virvox_terms": "https://www.virvoxproject.com/" + urllib.request.quote("voicevoxの利用規約"), "nanahapi_contact": "https://v.seventhh.com/contact/", "voicevox_terms": "https://voicevox.hiroshiba.jp/term/", "voicevox_home": "https://voicevox.hiroshiba.jp/", "coeiroink_terms": "https://coeiroink.com/term", "gemini_terms": "https://ai.google.dev/gemini-api/terms",
          "gemini_tts_doc": "https://ai.google.dev/gemini-api/docs/speech-generation", "gemini_pricing": "https://ai.google.dev/gemini-api/docs/pricing", "voicevox_aoyama": "https://voicevox.hiroshiba.jp/product/aoyama_ryusei/",
          "voicevox_kurono": "https://voicevox.hiroshiba.jp/product/kurono_takehiro/", "voicevox_shirakami": "https://voicevox.hiroshiba.jp/product/shirakami_kotarou/", "voicevox_kenzaki": "https://voicevox.hiroshiba.jp/product/kenzaki_mesuo/"}
 res["pages"] = {}
