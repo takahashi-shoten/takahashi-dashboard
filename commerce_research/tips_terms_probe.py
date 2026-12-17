@@ -7,7 +7,7 @@ def txt(b): return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", re.
 base = "https://tips.jp/"
 out = {"links": [], "pages": []}
 seen = set()
-queue = ["https://tips.jp/terms", "https://tips.jp/"]
+queue = ["https://tips.jp/help"]
 cand = []
 for u in queue:
     try:
@@ -18,7 +18,7 @@ for u in queue:
         t = re.sub(r"<[^>]+>", "", a).strip()[:40]
         if re.search(r"規約|ガイド|ヘルプ|よくある|利用|ライター|FAQ|ポリシー|AI", t + h):
             full = urllib.parse.urljoin(u, h.replace("&amp;", "&"))
-            if full.startswith("https://tips.jp") or "tips" in full:
+            if full.startswith("https://tips.jp/help") or "/terms" in full:
                 cand.append((t, full))
     time.sleep(1.5)
 uniq = []
@@ -26,7 +26,7 @@ for t, f in cand:
     if f not in seen: seen.add(f); uniq.append((t, f))
 out["links"] = uniq[:40]
 KW = r"AI|生成|人工知能|機械的|自動生成|ChatGPT|手数料|本人確認|審査|禁止|未完成|二次"
-for t, f in uniq[:14]:
+for t, f in uniq[:30]:
     try:
         b = get(f)
     except Exception as e:
