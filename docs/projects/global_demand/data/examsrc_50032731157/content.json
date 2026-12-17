@@ -1,0 +1,104 @@
+[
+ {
+  "url": "https://www.ipa.go.jp/",
+  "status": 200,
+  "len": 6878,
+  "snips": [],
+  "pdfs": [],
+  "links": [
+   [
+    "マナビDX（デラックス）\n                 ",
+    "https://manabi-dx.ipa.go.jp/?utm_source=internal&amp;utm_medium=banner&amp;utm_campaign=202502"
+   ],
+   [
+    "サイバーセキュリティお助け隊サービス\n           ",
+    "https://www.ipa.go.jp/security/otasuketai-pr/"
+   ],
+   [
+    "ウェブサイトのご利用について",
+    "/siteinfo.html"
+   ]
+  ]
+ },
+ {
+  "url": "https://www.ipa.go.jp/about/policy/index.html",
+  "error": "HTTP Error 404: Not Found"
+ },
+ {
+  "url": "https://www.ipa.go.jp/about/website/index.html",
+  "error": "HTTP Error 404: Not Found"
+ },
+ {
+  "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/index.html",
+  "status": 200,
+  "len": 6555,
+  "snips": [],
+  "pdfs": [],
+  "links": [
+   [
+    "ウェブサイトのご利用について",
+    "/siteinfo.html"
+   ]
+  ]
+ },
+ {
+  "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/2024r06.html",
+  "status": 200,
+  "len": 8579,
+  "snips": [],
+  "pdfs": [
+   "/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06a_ap_am_ans.pdf",
+   "/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06a_ap_am_qs.pdf",
+   "/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06a_ap_pm_ans.pdf",
+   "/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06a_ap_pm_cmnt.pdf",
+   "/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06a_ap_pm_qs.pdf",
+   "/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06a_au_am2_ans.pdf",
+   "/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06a_au_am2_qs.pdf",
+   "/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06a_au_pm1_ans.pdf",
+   "/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06a_au_pm1_cmnt.pdf",
+   "/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06a_au_pm1_qs.pdf",
+   "/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06a_au_pm2_ans.pdf",
+   "/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06a_au_pm2_cmnt.pdf"
+  ],
+  "links": [
+   [
+    "ウェブサイトのご利用について",
+    "/siteinfo.html"
+   ]
+  ]
+ },
+ {
+  "url": "https://www.ipa.go.jp/terms/index.html",
+  "error": "HTTP Error 404: Not Found"
+ },
+ {
+  "url": "https://www.ipa.go.jp/shiken/copyright.html",
+  "error": "HTTP Error 404: Not Found"
+ },
+ {
+  "url": "https://www.ipa.go.jp/shiken/index.html",
+  "status": 200,
+  "len": 2969,
+  "snips": [],
+  "pdfs": [],
+  "links": [
+   [
+    "ウェブサイトのご利用について",
+    "/siteinfo.html"
+   ]
+  ]
+ },
+ {
+  "url": "https://www.ipa.go.jp/shiken/kubun/ip.html",
+  "status": 200,
+  "len": 6437,
+  "snips": [],
+  "pdfs": [],
+  "links": [
+   [
+    "ウェブサイトのご利用について",
+    "/siteinfo.html"
+   ]
+  ]
+ }
+]
