@@ -40,7 +40,7 @@ V_PLAN_CONST = [(0.95, 0.25, 1.0)] * len(S)
 V_PLAN_CURVE = [(0.92, 0.0, 1.05), (0.9, 0.6, 1.05), (0.9, 0.5, 1.05), (1.0, 0.3, 1.15), (1.0, 0.25, 1.15), (0.9, 0.5, 1.1), (0.86, 0.9, 1.1)]
 STYLE = "落ち着いた低めの声で、ドキュメンタリー番組のナレーションのように、ゆっくり丁寧に語る。重要な数字の前で少し間を置き、最後の一文は力強く、ゆっくりと。"
 CAND = {"A_aoyama_const": lambda: vv_sample(vv_id("青山龍星", "ノーマル"), V_PLAN_CONST), "B_aoyama_curve": lambda: vv_sample(vv_id("青山龍星", "ノーマル"), V_PLAN_CURVE),
-        "C_no7_announce": lambda: vv_sample(vv_id("No.7", "アナウンス"), V_PLAN_CONST), "D_gemini_charon": lambda: gemini_sample("Charon", STYLE), "E_gemini_orus": lambda: gemini_sample("Orus", STYLE)}
+        "D_gemini_charon": lambda: gemini_sample("Charon", STYLE), "E_gemini_orus": lambda: gemini_sample("Orus", STYLE)}
 tmp = {}
 for k, f in CAND.items():
     if k.startswith(("D_", "E_")) and not KEY: continue
