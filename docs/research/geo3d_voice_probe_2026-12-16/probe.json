@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-12-17T10:33:27Z",
+ "fetched_at": "2026-12-17T10:36:36Z",
  "voicevox_speakers": [
   {
    "name": "四国めたん",
@@ -734,6 +734,184 @@
    ]
   }
  ],
+ "policies": {
+  "四国めたん": {
+   "file": "policy__.md",
+   "chars": 132
+  },
+  "ずんだもん": {
+   "file": "policy__.md",
+   "chars": 136
+  },
+  "春日部つむぎ": {
+   "file": "policy__.md",
+   "chars": 137
+  },
+  "雨晴はう": {
+   "file": "policy__.md",
+   "chars": 123
+  },
+  "波音リツ": {
+   "file": "policy__.md",
+   "chars": 126
+  },
+  "玄野武宏": {
+   "file": "policy__.md",
+   "chars": 135
+  },
+  "白上虎太郎": {
+   "file": "policy__.md",
+   "chars": 137
+  },
+  "青山龍星": {
+   "file": "policy__.md",
+   "chars": 215
+  },
+  "冥鳴ひまり": {
+   "file": "policy__.md",
+   "chars": 146
+  },
+  "九州そら": {
+   "file": "policy__.md",
+   "chars": 130
+  },
+  "もち子さん": {
+   "file": "policy__.md",
+   "chars": 277
+  },
+  "剣崎雌雄": {
+   "file": "policy__.md",
+   "chars": 143
+  },
+  "WhiteCUL": {
+   "file": "policy_WhiteCUL.md",
+   "chars": 138
+  },
+  "後鬼": {
+   "file": "policy__.md",
+   "chars": 214
+  },
+  "No.7": {
+   "file": "policy_No_7.md",
+   "chars": 207
+  },
+  "ちび式じい": {
+   "file": "policy__.md",
+   "chars": 177
+  },
+  "櫻歌ミコ": {
+   "file": "policy__.md",
+   "chars": 131
+  },
+  "小夜/SAYO": {
+   "file": "policy__SAYO.md",
+   "chars": 153
+  },
+  "ナースロボ＿タイプＴ": {
+   "file": "policy__.md",
+   "chars": 130
+  },
+  "†聖騎士 紅桜†": {
+   "file": "policy__.md",
+   "chars": 144
+  },
+  "雀松朱司": {
+   "file": "policy__.md",
+   "chars": 133
+  },
+  "麒ヶ島宗麟": {
+   "file": "policy__.md",
+   "chars": 135
+  },
+  "春歌ナナ": {
+   "file": "policy__.md",
+   "chars": 138
+  },
+  "猫使アル": {
+   "file": "policy__.md",
+   "chars": 138
+  },
+  "猫使ビィ": {
+   "file": "policy__.md",
+   "chars": 138
+  },
+  "中国うさぎ": {
+   "file": "policy__.md",
+   "chars": 132
+  },
+  "栗田まろん": {
+   "file": "policy__.md",
+   "chars": 129
+  },
+  "あいえるたん": {
+   "file": "policy__.md",
+   "chars": 147
+  },
+  "満別花丸": {
+   "file": "policy__.md",
+   "chars": 146
+  },
+  "琴詠ニア": {
+   "file": "policy__.md",
+   "chars": 135
+  },
+  "Voidoll": {
+   "file": "policy_Voidoll.md",
+   "chars": 211
+  },
+  "ぞん子": {
+   "file": "policy__.md",
+   "chars": 193
+  },
+  "中部つるぎ": {
+   "file": "policy__.md",
+   "chars": 132
+  },
+  "離途": {
+   "file": "policy__.md",
+   "chars": 125
+  },
+  "黒沢冴白": {
+   "file": "policy__.md",
+   "chars": 135
+  },
+  "ユーレイちゃん": {
+   "file": "policy__.md",
+   "chars": 250
+  },
+  "東北ずん子": {
+   "file": "policy__.md",
+   "chars": 132
+  },
+  "東北きりたん": {
+   "file": "policy__.md",
+   "chars": 134
+  },
+  "東北イタコ": {
+   "file": "policy__.md",
+   "chars": 132
+  },
+  "あんこもん": {
+   "file": "policy__.md",
+   "chars": 132
+  },
+  "夜語トバリ": {
+   "file": "policy__.md",
+   "chars": 135
+  },
+  "暁記ミタマ": {
+   "file": "policy__.md",
+   "chars": 135
+  },
+  "里石ユカ": {
+   "file": "policy__.md",
+   "chars": 150
+  },
+  "ブイブイ・コバコ": {
+   "file": "policy__.md",
+   "chars": 127
+  }
+ },
  "pages": {
   "voicevox_terms": {
    "url": "https://voicevox.hiroshiba.jp/term/",
@@ -889,7 +1067,7 @@
    "fetched": [
     {
      "url": "https://voicevox.hiroshiba.jp/term/",
-     "file": "char_aoyama_ryusei_2510.txt",
+     "file": "char_aoyama_ryusei_3128.txt",
      "chars": 529
     }
    ]
@@ -905,7 +1083,7 @@
    "fetched": [
     {
      "url": "https://voicevox.hiroshiba.jp/term/",
-     "file": "char_kenzaki_mesuo_2510.txt",
+     "file": "char_kenzaki_mesuo_3128.txt",
      "chars": 529
     }
    ]
@@ -918,7 +1096,7 @@
    "fetched": [
     {
      "url": "https://voicevox.hiroshiba.jp/term/",
-     "file": "char_kurono_takehiro_2510.txt",
+     "file": "char_kurono_takehiro_3128.txt",
      "chars": 529
     }
    ]
