@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
   push:
     branches: ['claude/geo3d-**']
-    paths: [.github/workflows/geo3d-video-v2.yml, geo3d/v2/**]
+    paths: [.github/workflows/geo3d-video-v2.yml]
 permissions:
   contents: write
 env:
