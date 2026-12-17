@@ -1,6 +1,6 @@
 """Check public source + usage terms of IPA past exam questions (IT Passport). Public pages only, snippets only. Usage: python3 exam_source_probe.py OUT.json"""
 import json, re, sys, time, urllib.request, html
-URLS = ["https://www.ipa.go.jp/","https://www.ipa.go.jp/about/policy/index.html","https://www.ipa.go.jp/about/website/index.html","https://www.ipa.go.jp/shiken/mondai-kaiotu/index.html", "https://www.ipa.go.jp/shiken/mondai-kaiotu/2024r06.html", "https://www.ipa.go.jp/terms/index.html", "https://www.ipa.go.jp/shiken/copyright.html", "https://www.ipa.go.jp/shiken/index.html", "https://www.ipa.go.jp/shiken/kubun/ip.html"]
+URLS = ["https://www.ipa.go.jp/siteinfo.html"]
 out = []
 for u in URLS:
     try:
