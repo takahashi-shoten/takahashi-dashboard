@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-12-16T10:38:56Z",
+ "fetched_at": "2026-12-17T10:33:27Z",
  "voicevox_speakers": [
   {
    "name": "四国めたん",
@@ -762,7 +762,7 @@
   "gemini_pricing": {
    "url": "https://ai.google.dev/gemini-api/docs/pricing",
    "status": 200,
-   "chars": 136671
+   "chars": 143431
   },
   "voicevox_aoyama": {
    "url": "https://voicevox.hiroshiba.jp/product/aoyama_ryusei/",
@@ -785,6 +785,101 @@
    "chars": 579
   }
  },
+ "aoyama_links": {
+  "all": [
+   "/",
+   "/_astro/how_to_use.07t-dFJm.css",
+   "/_astro/icon.DUOt12x4_Z2jw1DM.webp",
+   "/apple-touch-icon.png",
+   "/dormitory/",
+   "/dormitory/aoyama_ryusei/",
+   "/favicon-16x16.png",
+   "/favicon-32x32.png",
+   "/how_to_use/",
+   "/nemo/",
+   "/product/aierutan/",
+   "/product/akatsuki_mitama/",
+   "/product/amehare_hau/",
+   "/product/ankomon/",
+   "/product/aoyama_ryusei/",
+   "/product/buibui_kobako/",
+   "/product/chibishikiji/",
+   "/product/chubu_tsurugi/",
+   "/product/chugoku_usagi/",
+   "/product/goki/",
+   "/product/haruka_nana/",
+   "/product/horinaito_benizakura/",
+   "/product/kasukabe_tsumugi/",
+   "/product/kenzaki_mesuo/",
+   "/product/kigashima_sourin/",
+   "/product/kotoyomi_nia/",
+   "/product/kurita_maron/",
+   "/product/kurono_takehiro/",
+   "/product/kurosawa_kohaku/",
+   "/product/kyushu_sora/",
+   "/product/manbetsu_hanamaru/",
+   "/product/meimei_himari/",
+   "/product/mochikosan/",
+   "/product/namine_ritsu/",
+   "/product/nekotsuka_aru/",
+   "/product/nekotsuka_bi/",
+   "/product/number_seven/",
+   "/product/nurserobo_typet/",
+   "/product/ouka_miko/",
+   "/product/rito/",
+   "/product/satoishi_yuka/",
+   "/product/sayo/",
+   "/product/shikoku_metan/",
+   "/product/shirakami_kotarou/",
+   "/product/tohoku_itako/",
+   "/product/tohoku_kiritan/",
+   "/product/tohoku_zunko/",
+   "/product/voidoll/",
+   "/product/wakamatsu_akashi/",
+   "/product/white_cul/",
+   "/product/yogatari_tobari/",
+   "/product/yureichan/",
+   "/product/zonko/",
+   "/product/zundamon/",
+   "/qa/",
+   "/site.webmanifest",
+   "/sitemap-index.xml",
+   "/song/",
+   "/term/",
+   "/update_history/",
+   "https://github.com/VOICEVOX/voicevox",
+   "https://hiho.fanbox.cc/",
+   "https://voicevox.hiroshiba.jp/product/aoyama_ryusei/",
+   "https://x.com/voicevox_pj"
+  ],
+  "fetched": [
+   {
+    "url": "https://voicevox.hiroshiba.jp/dormitory/aoyama_ryusei/",
+    "file": "aoyama_https_voicevox_hiroshiba_jp_dormitory_aoyama_ryusei_.txt",
+    "chars": 368
+   },
+   {
+    "url": "https://voicevox.hiroshiba.jp/nemo/",
+    "file": "aoyama_https_voicevox_hiroshiba_jp_nemo_.txt",
+    "chars": 550
+   },
+   {
+    "url": "https://voicevox.hiroshiba.jp/product/aoyama_ryusei/",
+    "file": "aoyama_https_voicevox_hiroshiba_jp_product_aoyama_ryusei_.txt",
+    "chars": 566
+   },
+   {
+    "url": "https://voicevox.hiroshiba.jp/term/",
+    "file": "aoyama_https_voicevox_hiroshiba_jp_term_.txt",
+    "chars": 529
+   },
+   {
+    "url": "https://voicevox.hiroshiba.jp/product/aoyama_ryusei/",
+    "file": "aoyama_https_voicevox_hiroshiba_jp_product_aoyama_ryusei_.txt",
+    "chars": 566
+   }
+  ]
+ },
  "char_terms": {
   "aoyama_ryusei": {
    "links": [
@@ -794,7 +889,7 @@
    "fetched": [
     {
      "url": "https://voicevox.hiroshiba.jp/term/",
-     "file": "char_aoyama_ryusei_556.txt",
+     "file": "char_aoyama_ryusei_2510.txt",
      "chars": 529
     }
    ]
@@ -810,7 +905,7 @@
    "fetched": [
     {
      "url": "https://voicevox.hiroshiba.jp/term/",
-     "file": "char_kenzaki_mesuo_556.txt",
+     "file": "char_kenzaki_mesuo_2510.txt",
      "chars": 529
     }
    ]
@@ -823,7 +918,7 @@
    "fetched": [
     {
      "url": "https://voicevox.hiroshiba.jp/term/",
-     "file": "char_kurono_takehiro_556.txt",
+     "file": "char_kurono_takehiro_2510.txt",
      "chars": 529
     }
    ]
@@ -839,5 +934,5 @@
   "models/gemini-2.5-flash-native-audio-preview-09-2025",
   "models/gemini-2.5-flash-native-audio-preview-12-2025"
  ],
- "gemini_models_count": 71
+ "gemini_models_count": 73
 }
