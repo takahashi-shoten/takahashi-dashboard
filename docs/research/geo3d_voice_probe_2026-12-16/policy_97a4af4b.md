@@ -1,4 +1,4 @@
-VOICEVOX engine /speaker_info policy (fetched 2026-12-17T10:38:13Z) for 琴詠ニア
+VOICEVOX engine /speaker_info policy (fetched 2026-12-17T10:40:13Z) for 琴詠ニア
 
 琴詠ニアの音声ライブラリを用いて生成した音声は、
 「VOICEVOX:琴詠ニア」とクレジットを記載すれば、商用・非商用で利用可能です。

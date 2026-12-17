@@ -1,4 +1,4 @@
-VOICEVOX engine /speaker_info policy (fetched 2026-12-17T10:38:13Z) for ブイブイ・コバコ
+VOICEVOX engine /speaker_info policy (fetched 2026-12-17T10:40:13Z) for ブイブイ・コバコ
 
 ブイブイ・コバコの音声ライブラリを用いて生成した音声は、
 「VOICEVOX:ブイブイ・コバコ」とクレジットを記載すれば、商用・非商用で利用可能です。

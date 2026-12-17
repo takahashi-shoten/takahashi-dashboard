@@ -1,4 +1,4 @@
-VOICEVOX engine /speaker_info policy (fetched 2026-12-17T10:38:13Z) for 栗田まろん
+VOICEVOX engine /speaker_info policy (fetched 2026-12-17T10:40:13Z) for 栗田まろん
 
 栗田まろんの音声ライブラリを用いて生成した音声は、
 「VOICEVOX:栗田まろん」とクレジットを記載すれば、商用・非商用で利用可能です。

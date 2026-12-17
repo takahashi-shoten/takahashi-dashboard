@@ -1,4 +1,4 @@
-VOICEVOX engine /speaker_info policy (fetched 2026-12-17T10:38:13Z) for 波音リツ
+VOICEVOX engine /speaker_info policy (fetched 2026-12-17T10:40:13Z) for 波音リツ
 
 波音リツの音声ライブラリを用いて生成した音声は、
 「VOICEVOX:波音リツ」とクレジットを記載すれば、商用・非商用で利用可能です。

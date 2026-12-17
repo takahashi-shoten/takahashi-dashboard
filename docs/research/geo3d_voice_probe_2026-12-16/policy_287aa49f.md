@@ -1,4 +1,4 @@
-VOICEVOX engine /speaker_info policy (fetched 2026-12-17T10:38:13Z) for 満別花丸
+VOICEVOX engine /speaker_info policy (fetched 2026-12-17T10:40:13Z) for 満別花丸
 
 満別花丸の音声ライブラリを用いて生成した音声は、
 「VOICEVOX:満別花丸」とクレジットを記載すれば、商用・非商用で利用可能です。

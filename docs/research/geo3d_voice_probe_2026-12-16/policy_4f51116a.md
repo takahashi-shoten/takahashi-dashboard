@@ -1,4 +1,4 @@
-VOICEVOX engine /speaker_info policy (fetched 2026-12-17T10:38:13Z) for 青山龍星
+VOICEVOX engine /speaker_info policy (fetched 2026-12-17T10:40:13Z) for 青山龍星
 
 個人が青山龍星の音声ライブラリを用いて生成した音声は、
 「VOICEVOX:青山龍星」とクレジットを記載すれば、商用・非商用で利用可能です。

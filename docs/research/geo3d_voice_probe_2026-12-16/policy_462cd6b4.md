@@ -1,4 +1,4 @@
-VOICEVOX engine /speaker_info policy (fetched 2026-12-17T10:38:13Z) for ユーレイちゃん
+VOICEVOX engine /speaker_info policy (fetched 2026-12-17T10:40:13Z) for ユーレイちゃん
 
 個人がユーレイちゃんの音声ライブラリを用いて生成した音声は、
 「VOICEVOX:ユーレイちゃん(CV:神崎零)」とクレジットを記載すれば、非商用（同人利用や配信による収入は OK）で利用可能です。

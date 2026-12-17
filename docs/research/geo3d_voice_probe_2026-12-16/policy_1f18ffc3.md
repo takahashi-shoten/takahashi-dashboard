@@ -1,4 +1,4 @@
-VOICEVOX engine /speaker_info policy (fetched 2026-12-17T10:38:13Z) for 中国うさぎ
+VOICEVOX engine /speaker_info policy (fetched 2026-12-17T10:40:13Z) for 中国うさぎ
 
 中国うさぎの音声ライブラリを用いて生成した音声は、
 「VOICEVOX:中国うさぎ」とクレジットを記載すれば、商用・非商用で利用可能です。

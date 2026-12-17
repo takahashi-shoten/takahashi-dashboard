@@ -1,4 +1,4 @@
-VOICEVOX engine /speaker_info policy (fetched 2026-12-17T10:38:13Z) for あんこもん
+VOICEVOX engine /speaker_info policy (fetched 2026-12-17T10:40:13Z) for あんこもん
 
 あんこもんの音声ライブラリを用いて生成した音声は、
 「VOICEVOX:あんこもん」とクレジットを記載すれば、商用・非商用で利用可能です。

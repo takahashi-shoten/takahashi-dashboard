@@ -1,4 +1,4 @@
-VOICEVOX engine /speaker_info policy (fetched 2026-12-17T10:38:13Z) for もち子さん
+VOICEVOX engine /speaker_info policy (fetched 2026-12-17T10:40:13Z) for もち子さん
 
 個人がもち子さんの音声ライブラリを用いて生成した音声は、
 「VOICEVOX:もち子(cv 明日葉よもぎ)」とクレジットを記載すれば、

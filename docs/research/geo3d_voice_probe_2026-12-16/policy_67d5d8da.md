@@ -1,4 +1,4 @@
-VOICEVOX engine /speaker_info policy (fetched 2026-12-17T10:38:13Z) for WhiteCUL
+VOICEVOX engine /speaker_info policy (fetched 2026-12-17T10:40:13Z) for WhiteCUL
 
 WhiteCULの音声ライブラリを用いて生成した音声は、
 「VOICEVOX:WhiteCUL」とそれぞれクレジットを記載すれば、商用・非商用で利用可能です。

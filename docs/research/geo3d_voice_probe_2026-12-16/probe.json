@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-12-17T10:38:13Z",
+ "fetched_at": "2026-12-17T10:40:13Z",
  "voicevox_speakers": [
   {
    "name": "四国めたん",
@@ -913,6 +913,14 @@
   }
  },
  "pages": {
+  "virvox_terms": {
+   "url": "https://www.virvoxproject.com/voicevox%E3%81%AE%E5%88%A9%E7%94%A8%E8%A6%8F%E7%B4%84",
+   "error": "HTTP Error 503: Service Unavailable"
+  },
+  "nanahapi_contact": {
+   "url": "https://v.seventhh.com/contact/",
+   "error": "HTTP Error 403: Forbidden"
+  },
   "voicevox_terms": {
    "url": "https://voicevox.hiroshiba.jp/term/",
    "status": 200,
@@ -1067,7 +1075,7 @@
    "fetched": [
     {
      "url": "https://voicevox.hiroshiba.jp/term/",
-     "file": "char_aoyama_ryusei_6176.txt",
+     "file": "char_aoyama_ryusei_7183.txt",
      "chars": 529
     }
    ]
@@ -1083,7 +1091,7 @@
    "fetched": [
     {
      "url": "https://voicevox.hiroshiba.jp/term/",
-     "file": "char_kenzaki_mesuo_6176.txt",
+     "file": "char_kenzaki_mesuo_7183.txt",
      "chars": 529
     }
    ]
@@ -1096,7 +1104,7 @@
    "fetched": [
     {
      "url": "https://voicevox.hiroshiba.jp/term/",
-     "file": "char_kurono_takehiro_6176.txt",
+     "file": "char_kurono_takehiro_7183.txt",
      "chars": 529
     }
    ]
