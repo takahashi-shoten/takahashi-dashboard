@@ -17,6 +17,17 @@ for k, u in pages.items():
         st, b = get(u); t = b.decode("utf-8", "replace"); open(f"{out}/{k}.html", "w", encoding="utf-8").write(t)
         txt = re.sub(r"\s+", " ", re.sub(r"<(script|style)[\s\S]*?</\1>|<[^>]+>", " ", t)); open(f"{out}/{k}.txt", "w", encoding="utf-8").write(txt[:60000]); res["pages"][k] = {"url": u, "status": st, "chars": len(txt)}
     except Exception as e: res["pages"][k] = {"url": u, "error": str(e)[:200]}
+res["aoyama_links"] = {}
+try:
+    st, b = get("https://voicevox.hiroshiba.jp/product/aoyama_ryusei/"); h = b.decode("utf-8", "replace"); L = sorted(set(re.findall(r'href="([^"]+)"', h))); res["aoyama_links"]["all"] = L
+    for l in L:
+        if re.search(r"(?i)aoyama|ryusei|rule|term|kiyaku|character|chara|nemo|ryuusei", l) and not l.startswith("#"):
+            u = l if l.startswith("http") else "https://voicevox.hiroshiba.jp" + l
+            try:
+                st2, b2 = get(u); t = re.sub(r"\s+", " ", re.sub(r"<(script|style)[\s\S]*?</\1>|<[^>]+>", " ", b2.decode("utf-8", "replace"))); fn = "aoyama_" + re.sub(r"[^a-z0-9]+", "_", u.lower())[-60:] + ".txt"
+                open(f"{out}/{fn}", "w", encoding="utf-8").write(f"URL: {u}\nFETCHED: {now}\n" + t[:30000]); res["aoyama_links"].setdefault("fetched", []).append({"url": u, "file": fn, "chars": len(t)})
+            except Exception as e: res["aoyama_links"].setdefault("errors", []).append({"url": u, "err": str(e)[:100]})
+except Exception as e: res["aoyama_links"]["error"] = str(e)[:200]
 res["char_terms"] = {}
 for prod in ("aoyama_ryusei", "no7", "kenzaki_mesuo", "kurono_takehiro"):
     try:
