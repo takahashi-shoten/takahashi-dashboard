@@ -39,11 +39,16 @@ V_PLAN_CONST = [(0.95, 0.25, 1.0)] * len(S)
 # tempo-curve plan (ki-sho-ten-ketsu): section-4 tail -> longer breath before the climax intro; ascent sentences slightly faster/more intonation; summit and the close slower with longer pauses
 V_PLAN_CURVE = [(0.92, 0.0, 1.05), (0.9, 0.6, 1.05), (0.9, 0.5, 1.05), (1.0, 0.3, 1.15), (1.0, 0.25, 1.15), (0.9, 0.5, 1.1), (0.86, 0.9, 1.1)]
 STYLE = "落ち着いた低めの声で、ドキュメンタリー番組のナレーションのように、ゆっくり丁寧に語る。重要な数字の前で少し間を置き、最後の一文は力強く、ゆっくりと。"
-CAND = {"A_aoyama_const": lambda: vv_sample(vv_id("青山龍星", "ノーマル"), V_PLAN_CONST), "B_aoyama_curve": lambda: vv_sample(vv_id("青山龍星", "ノーマル"), V_PLAN_CURVE),
-        "D_gemini_charon": lambda: gemini_sample("Charon", STYLE), "E_gemini_orus": lambda: gemini_sample("Orus", STYLE)}
+def plan(speed, pause, inton=1.0): return [(speed, 0.0 if k == 0 else pause, inton) for k in range(len(S))]
+STY_STD = STYLE
+STY_FAST = "落ち着いた低めの声で、ドキュメンタリー番組のナレーションのように、やや速めのテンポで歯切れよく語る。間は短め。最後の一文だけ力強く。"
+STY_SLOW = "落ち着いた低めの声で、ドキュメンタリー番組のナレーションのように、かなりゆっくり、噛みしめるように語る。文と文の間は長めに取り、重要な数字の前では特に間を置く。最後の一文は力強く、ゆっくりと。"
+CAND = {"01_aoyama_std": lambda: vv_sample(vv_id("青山龍星", "ノーマル"), plan(0.95, 0.25)), "02_aoyama_slow": lambda: vv_sample(vv_id("青山龍星", "ノーマル"), plan(0.85, 0.65)), "03_aoyama_fast": lambda: vv_sample(vv_id("青山龍星", "ノーマル"), plan(1.05, 0.12)),
+        "04_kurono_std": lambda: vv_sample(vv_id("玄野武宏", "ノーマル"), plan(0.95, 0.25)), "05_gemini_charon_std": lambda: gemini_sample("Charon", STY_STD), "06_gemini_charon_slow": lambda: gemini_sample("Charon", STY_SLOW),
+        "07_gemini_rasalgethi_std": lambda: gemini_sample("Rasalgethi", STY_STD), "08_gemini_sadaltager_std": lambda: gemini_sample("Sadaltager", STY_STD)}
 tmp = {}
 for k, f in CAND.items():
-    if k.startswith(("D_", "E_")) and not KEY: continue
+    if "gemini" in k and not KEY: continue
     try: tmp[k] = f(); print("ok", k, len(tmp[k]) / SR, "s", flush=True)
     except Exception as e: print("FAIL", k, str(e)[:300], flush=True)
 def save(name, a):
