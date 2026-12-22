@@ -1,12 +1,12 @@
 {
- "generated_at": "2026-12-18T12:02:39.109228+09:00",
+ "generated_at": "2026-12-22T12:03:17.890567+09:00",
  "rows": [
   {
    "id": "parent",
    "name": "親(経営本部)",
    "branch": "claude/epic-albattani-qohzgb",
    "session_id": "session_015qHeR9Q4m51cJjY5VjP8x1",
-   "state": "OK",
+   "state": "STALE",
    "problems": [],
    "status": {
     "project": "parent",
@@ -64,7 +64,7 @@
    "problems": [],
    "status": {
     "project": "global_demand",
-    "updated_at": "2026-12-18T08:45:00+09:00",
+    "updated_at": "2026-12-22T08:45:00+09:00",
     "report_by": "session_015qHeRB2rcPoj1DvZaowMEq",
     "progress": "C-12: ココナラに公開済み(service_id 4553440。公開ページを D0=2026-12-03 18:25 JST 以降、8回取得して存在を確認=実測。公開時刻18:19はオーナー・親の画面確認で、当方は未確認)。D4時点 販売0・お気に入り0・評価なし。判定日 12-17。C-25: 需要実測・A/B・感情カード・設計案(条件付き)。C-12 SNS集客設計は承認前。セルフ版の法務確認は一部未確認。",
     "achievements_since_last": [
@@ -146,7 +146,7 @@
     ],
     "next_actions": [
      "親がTips公開依頼(約10分)をオーナーに1問で提出(本文は私が保持)",
-     "公開後14日: PV・ユーザー数・購入率を測定(オーナー画面スクショは14日後に1回のみ)",
+     "公開後14日: PV・ユーザー数・購入率(オーナー画面スクショは14日後に1回のみ)",
      "累計0〜2の出品者の公開ページ観測(費用0)",
      "C-12は受動計測、12-31に公開表示を記録"
     ],
@@ -160,9 +160,9 @@
      "PROTOCOL-9e"
     ],
     "achievements": [],
-    "summary_today": "12-17: C-12は受動計測(公開表示 販売0・評価なし・お気に入り0、12-17 23:42 UTC観測、管理画面の閲覧累計73/12-16まで)。AI自立型の候補を比較し、推奨=資格試験のAI解説つき演習(C-24)。AI解答一致98.75%(実測、IPA応用情報午前80問、汚染・作問精度は別)、AI作成問題は別モデル・Python・親Claudeの独立解答で20/20一致(人の確認は未実施)。Tips規約・手数料14%・SMS認証・MCP連携を公式ヘルプで確認。オーナー依頼は親が声サンプルの後に1問で提出予定。"
+    "summary_today": "新しい指示なし(親ブランチ更新なし)。C-12は受動計測(公開表示 販売0・評価なし・お気に入り0、12-21 23:42 UTC観測)。C-24(Tips ¥500)は記事本文・手順を保持、親の提出待ち(オーナー未依頼、未公開=市場データなし)。12-31にC-12の公開表示を記録。"
    },
-   "branch_last_commit": "2026-12-18T00:41:03+00:00",
+   "branch_last_commit": "2026-12-22T02:42:18+00:00",
    "branch_last_subject": "demand-c12-watch: daily public-page observation",
    "unacked_directives": [],
    "monthly_cap_jpy": null
@@ -176,11 +176,11 @@
    "problems": [],
    "status": {
     "project": "beauty_sns",
-    "updated_at": "2026-12-18T08:44:36+09:00",
+    "updated_at": "2026-12-22T08:44:47+09:00",
     "report_by": "session_015qHeRAtiUF6hSmpjXFFQzD",
     "progress": "9基準の自己評価を提出(推奨: 縮小。12-26までに市場検証V1が出せなければ停止)。実写素材は未受領。市場検証は未実施(売上0・外部への提案0)",
     "achievements_since_last": [
-     "前回(12-17、commit 88c83a8)以降の新規成果なし。INBOX に新しい指示なし(D-001・D-002・D-003・D-005は実行済み)。親が縮小で確定(日次→週1、有料API・制作は凍結。V1は現時点でオーナーに依頼しない)。実写素材は未受領(intake/ に素材なし)。有料APIの呼び出し: なし(追加費用0円、台帳合計は約985円[推定]のまま)。オーナーの手を借りた作業: 0分(実測)"
+     "前回(12-21、commit d95576f)以降の新規成果なし。INBOX に新しい指示なし(D-001・D-002・D-003・D-005は実行済み)。縮小中(12-26に停止判定、残り4日)。実写素材は未受領(intake/ に素材なし)。有料APIの呼び出し: なし(追加費用0円、台帳合計は約985円[推定]のまま)。オーナーの手を借りた作業: 0分(実測)"
     ],
     "market_results": [],
     "finance": {
@@ -227,8 +227,8 @@
      "PROTOCOL-9e"
     ]
    },
-   "branch_last_commit": "2026-12-17T23:44:36+00:00",
-   "branch_last_subject": "beauty_sns: daily STATUS update (shrink confirmed by parent; no approvals reques",
+   "branch_last_commit": "2026-12-21T23:44:47+00:00",
+   "branch_last_subject": "beauty_sns: daily STATUS update",
    "unacked_directives": [],
    "monthly_cap_jpy": null
   },
@@ -241,11 +241,11 @@
    "problems": [],
    "status": {
     "project": "youtube_quiet",
-    "updated_at": "2026-12-18T08:50:00+09:00",
+    "updated_at": "2026-12-22T08:50:00+09:00",
     "report_by": "session_youtube_quiet(作業ブランチ claude/youtube-quiet-work)",
     "progress": "オーナーが3D地理を最優先に変更(12-11)。E1の有料の新規生成(診断・第1節TTS・v5本番・台本再構成)はすべて保留。オーナー評価『冒頭3〜4分で30点、公開は70〜80点が必要』=E1 v4は公開不可のまま。公開0本・収益0円(実測)。",
     "achievements_since_last": [
-     "前回報告(12-17)から新規の成果なし。親ブランチ取り込み済み、新しい指示なし(CLAUDE.md 第16=9基準は12-17に自己評価で対応済み)。縮小(保留)・有償生成凍結を維持、台帳の増加0。オーナーに頼む事項なし(0分)"
+     "前回報告(12-21)から新規の成果なし。親ブランチ取り込み済み、新しい指示なし。縮小(保留)・有償生成凍結を維持、台帳の増加0。オーナーに頼む事項なし(0分)"
     ],
     "market_results": [],
     "finance": {
@@ -281,7 +281,7 @@
      "D-005"
     ]
    },
-   "branch_last_commit": "2026-12-17T23:48:16+00:00",
+   "branch_last_commit": "2026-12-21T23:48:11+00:00",
    "branch_last_subject": "youtube_quiet: 定期STATUS更新(新規指示なし)",
    "unacked_directives": [],
    "monthly_cap_jpy": 5000
@@ -295,7 +295,7 @@
    "problems": [],
    "status": {
     "project": "geo3d",
-    "updated_at": "2026-12-17T23:51:12Z",
+    "updated_at": "2026-12-21T23:51:17Z",
     "report_by": "session_015qHeR7M1QQ3dRZu39NygGy",
     "progress": "G1 v2 台本をrev2に修正(親QAの再混入5点を反映、手編集3点)。Gemini確認はrev1でpass。親の再確認待ち(音声・映像の本番は保留)。公開・チャンネル作成は未承認で未実行。",
     "achievements_since_last": [
@@ -327,7 +327,8 @@
      "【要対応】Anthropic APIが12-11(UTC 00:00ごろ)に再び『credit balance is too low』(HTTP 400)。親が12-05にオーナーが入れた$20の残高が尽きたか、他プロジェクトで消費された可能性(未確認)。G1 v2の台本はClaude確認が未了のため下書き扱い",
      "速いカットの見やすさ・酔いは未検証(公開後に区間別維持率で測定)",
      "スマホ版(圧縮)の孤立明点は元の約3倍(20〜33個/フレーム)=圧縮由来の残り(最終書出しで調整余地)",
-     "1080p版ビットレート 2.96Mbps は事前登録V1(≥3Mbps)の閾値を僅かに下回る(映像が滑らかになったため。画質指標の代理であり主観画質の劣化ではない、と判断・未検証)"
+     "1080p版ビットレート 2.96Mbps は事前登録V1(≥3Mbps)の閾値を僅かに下回る(映像が滑らかになったため。画質指標の代理であり主観画質の劣化ではない、と判断・未検証)",
+     "スマホ用成果物の保持期限: g1v24_mobile_* 12-30、g2v2_mobile_* 12-31、声サンプル(4本)12-31。期限後に必要なら再生成(0円)"
     ],
     "failures_and_fixes": [
      "ここ3日は調査寄りで制作が遅れた → 12-04に制作を最優先に切替え、同日に完成",
@@ -357,7 +358,7 @@
      "D-005"
     ]
    },
-   "branch_last_commit": "2026-12-17T23:51:12+00:00",
+   "branch_last_commit": "2026-12-21T23:51:17+00:00",
    "branch_last_subject": "geo3d: daily STATUS refresh",
    "unacked_directives": [],
    "monthly_cap_jpy": null
@@ -367,7 +368,7 @@
    "name": "AI占い収益化事業",
    "branch": "claude/fortune-ops",
    "session_id": "session_015qHeRBBosA6VfVKaV6LrKq",
-   "state": "OK",
+   "state": "STALE",
    "problems": [],
    "status": {
     "project": "fortune_ai",
@@ -424,6 +425,8 @@
   }
  ],
  "alerts": [
+  "parent: STALE ",
+  "fortune_ai: STALE ",
   "youtube_quiet: cost 8064 exceeds its cap 5000"
  ],
  "approvals": [
