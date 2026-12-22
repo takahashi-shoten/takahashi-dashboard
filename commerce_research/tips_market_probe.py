@@ -4,13 +4,13 @@ UA = {"User-Agent": "Mozilla/5.0 (research; low-rate)", "Accept-Language": "ja"}
 def get(u): return urllib.request.urlopen(urllib.request.Request(u, headers=UA), timeout=30).read().decode("utf-8", "ignore")
 def txt(b): return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", re.sub(r"<script.*?</script>|<style.*?</style>", " ", b, flags=re.S))))
 base = "https://tips.jp/category/" + urllib.parse.quote("その他テクノロジー")
-pages = [base, base + "/ranking", base + "/new", base + "?sort=new"]
+pages = [base, base + "/ranking", "https://tips.jp/", "https://tips.jp/category/" + urllib.parse.quote("ビジネス"), "https://tips.jp/category/" + urllib.parse.quote("マネー")]
 arts = {}
 out = {"pages": {}, "articles": [], "writers": {}}
 for u in pages:
     try:
-        b = get(u); hs = re.findall(r'href="(/u/[^"/]+/a/[^"?#]+)"', b)
-        out["pages"][u] = {"n_links": len(set(hs)), "head": txt(b)[:200]}
+        b = get(u); hs = re.findall(r'(/u/[A-Za-z0-9_\-]+/a/[A-Za-z0-9_\-]+)', b)
+        out["pages"][u] = {"n_links": len(set(hs)), "head": txt(b)[:200], "html_len": len(b)}
         for h in hs: arts.setdefault("https://tips.jp" + h, u)
     except Exception as e:
         out["pages"][u] = str(e)[:60]
