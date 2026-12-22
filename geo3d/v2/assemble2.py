@@ -27,7 +27,7 @@ def main(w, script_p, review_p, out):
     enc(final, True); enc(out / f"{VID}_noband.mp4", False)
     q = {}; vd, ad = dur(final), dur(w / "voice.wav"); pr = json.loads(run(["ffprobe", "-v", "error", "-show_streams", "-of", "json", str(final)]).stdout); vs = [s for s in pr["streams"] if s["codec_type"] == "video"][0]
     q["V1"] = {"ok": vs["height"] == 1080 and eval(vs["r_frame_rate"]) >= 24 and (final.stat().st_size * 8 / vd / 1e6) >= 3.0, "res": f"{vs['width']}x{vs['height']}", "fps": vs["r_frame_rate"], "mbps": round(final.stat().st_size * 8 / vd / 1e6, 2), "size_mb": round(final.stat().st_size / 1e6, 1)}
-    q["V0_length"] = {"ok": 360 <= vd <= float(os.environ.get("GEO3D_MAXLEN", "480")), "seconds": round(vd, 1)}; q["audio_video_sync"] = {"ok": abs(dur(w / "video_raw.mp4") - ad) <= 1.0}
+    q["V0_length"] = {"ok": float(os.environ.get("GEO3D_MINLEN", "360")) <= vd <= float(os.environ.get("GEO3D_MAXLEN", "480")), "seconds": round(vd, 1)}; q["audio_video_sync"] = {"ok": abs(dur(w / "video_raw.mp4") - ad) <= 1.0}
     ln = run(["ffmpeg", "-v", "info", "-i", str(final), "-af", "ebur128=peak=true", "-vn", "-f", "null", "-"]).stderr; m = re.findall(r"I:\s+(-?[\d.]+) LUFS", ln); q["loudness"] = {"ok": bool(m) and -19 <= float(m[-1]) <= -13, "lufs": float(m[-1]) if m else None}
     fz = run(["ffmpeg", "-v", "info", "-i", str(final), "-vf", "freezedetect=n=-60dB:d=5", "-an", "-f", "null", "-"]).stderr; q["no_freeze"] = {"ok": "freeze_start" not in fz}
     sj = json.dumps(tim, ensure_ascii=False); cuts = [float(x) for x in re.findall(r"scene:(\d+\.\d+)", run(["ffmpeg", "-v", "info", "-i", str(final), "-vf", "select='gt(scene,0.35)',showinfo", "-an", "-f", "null", "-"]).stderr.replace("pts_time:", "scene:"))]

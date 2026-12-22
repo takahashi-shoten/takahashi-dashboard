@@ -4,7 +4,7 @@ import json, os, subprocess, sys, tempfile
 from pathlib import Path
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "studio"))
 from studio.voice import VoicevoxVoice, split_sentences, probe_duration
-GAP, SEC_GAP, SR = 0.25, 0.6, 24000
+GAP, SEC_GAP, SR = float(os.environ.get("VOICEVOX_GAP", "0.25")), 0.6, 24000
 
 def silence(path, sec):
     subprocess.run(["ffmpeg", "-y", "-v", "error", "-f", "lavfi", "-i", f"anullsrc=r={SR}:cl=mono", "-t", f"{sec}", "-c:a", "pcm_s16le", str(path)], check=True)
@@ -19,6 +19,7 @@ def main(script_path, out):
     SPEED = float(os.environ.get("VOICEVOX_SPEED", "0.88"))   # first run at 1.0 gave 465 s (6.3 chars/s) < the 480 s floor of Q2 -> slower, calmer pace
     def one(sentence):
         q = v._post("/audio_query", params={"text": sentence, "speaker": v.speaker}).json(); q["speedScale"] = SPEED
+        if os.environ.get("VOICEVOX_PAD"): q["prePhonemeLength"] = q["postPhonemeLength"] = float(os.environ["VOICEVOX_PAD"])   # sample 7 settings (0.05)
         return v._post("/synthesis", params={"speaker": v.speaker}, json=q).content
     v._one = one
     import requests
