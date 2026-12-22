@@ -3,7 +3,7 @@ import json, re, sys, time, urllib.request, html
 UA = {"User-Agent": "Mozilla/5.0 (research; low-rate)", "Accept-Language": "ja"}
 KEEP = r"審査|ガイドライン|手数料|MCP|AI|生成|本人|出金|振込|公開|禁止|自動|API|SMS|認証|規約"
 out = {"titles": {}, "kept": {}}
-for i in [91, 160, 161, 166]:
+for i in [137, 122, 78, 1]:
     try:
         b = urllib.request.urlopen(urllib.request.Request(f"https://tips.jp/help/articles/{i}", headers=UA), timeout=20).read().decode("utf-8", "ignore")
     except Exception as e:
