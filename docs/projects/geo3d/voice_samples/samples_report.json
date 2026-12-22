@@ -2,61 +2,117 @@
  "text": "それでは、約6,000メートルの高低差を、一本のカメラで体感してみましょう。ここは、この地図データ上で最も深い地点。水深約2,500メートルの海底です。ここから一気に、北に向かって上昇を開始します。急激な斜面を駆け上がり、海岸線を越えます。そのまま広大な陸地を抜け、雲を突き抜けます。到達するのが、標高3,776メートルの日本最高峰、富士山の山頂です。",
  "chars": 176,
  "answer_key": {
-  "1": "D_gemini_charon",
-  "2": "E_gemini_orus",
-  "3": "B_aoyama_curve",
-  "4": "A_aoyama_const"
+  "1": "07_gemini_rasalgethi_std",
+  "2": "08_gemini_sadaltager_std",
+  "3": "04_kurono_std",
+  "4": "01_aoyama_std",
+  "5": "06_gemini_charon_slow",
+  "6": "05_gemini_charon_std",
+  "7": "03_aoyama_fast",
+  "8": "02_aoyama_slow"
  },
  "metrics": {
-  "D_gemini_charon": {
+  "07_gemini_rasalgethi_std": {
    "sample_no": 1,
-   "seconds": 40.8,
-   "chars_per_sec_incl_pauses": 4.31,
-   "pauses_ge_0.25s": 18,
-   "pause_total_s": 9.3,
-   "pause_max_s": 1.38,
-   "lufs": -15.9,
+   "seconds": 39.3,
+   "chars_per_sec_incl_pauses": 4.48,
+   "pauses_ge_0.25s": 16,
+   "pause_total_s": 9.5,
+   "pause_max_s": 1.22,
+   "lufs": -16.7,
    "asr": {
-    "text": "それでは、約6000mの高低差を、1本のカメラで体感してみましょう。ここは、この地図データ上で最も深い地点、水深約2500mの海底です。ここから一気に北に向かって上昇を開始します。急激な斜面を駆け上がり、海岸線を越えます。そのまま広大な陸地を抜け、雲を突き抜けます。到達するのが、標高3776mの、日本最高峰富士山の山頂です。",
+    "text": "それでは約6000mの高低差を1本のカメラで体感してみましょう。ここは、この地図データ上で最も深い地点、水深約2500mの海底です。ここから一気に北に向かって上昇を開始します。急激な斜面を駆け上がり、海岸線を越えます。そのまま広大な陸地を抜け、雲を突き抜けます。到達するのが、標高3776mの日本最高峰富士山の山頂です。",
     "similarity_to_script": 1.0
    }
   },
-  "E_gemini_orus": {
+  "08_gemini_sadaltager_std": {
    "sample_no": 2,
-   "seconds": 43.1,
-   "chars_per_sec_incl_pauses": 4.08,
-   "pauses_ge_0.25s": 22,
-   "pause_total_s": 11.4,
-   "pause_max_s": 1.03,
-   "lufs": -16.3,
+   "seconds": 41.3,
+   "chars_per_sec_incl_pauses": 4.26,
+   "pauses_ge_0.25s": 19,
+   "pause_total_s": 8.4,
+   "pause_max_s": 0.79,
+   "lufs": -16.5,
    "asr": {
-    "text": "それでは、約6000メートルの高低差を、1本のカメラで体感してみましょう。ここは、この地図データ上で最も深い地点、水深約2500メートルの海底です。ここから一気に北に向かって上昇を開始します。急激な斜面を駆け上がり、海岸線を越えます。そのまま広大な陸地を抜け、雲を突き抜けます。到達するのが、標高3776メートルの日本最高峰、富士山の山頂です。",
+    "text": "それでは、約6000mの高低差を1本のカメラで体感してみましょう。ここは、この地図データ上で最も深い地点、水深約2500mの海底です。ここから一気に北に向かって上昇を開始します。急激な斜面を駆け上がり、海岸線を越えます。そのまま広大な陸地を抜け、雲を突き抜けます。到達するのが、標高3776mの日本最高峰、富士山の山頂です。",
     "similarity_to_script": 1.0
    }
   },
-  "B_aoyama_curve": {
+  "04_kurono_std": {
    "sample_no": 3,
-   "seconds": 34.5,
-   "chars_per_sec_incl_pauses": 5.11,
+   "seconds": 30.0,
+   "chars_per_sec_incl_pauses": 5.87,
    "pauses_ge_0.25s": 14,
-   "pause_total_s": 7.5,
-   "pause_max_s": 1.07,
-   "lufs": -16.4,
-   "asr": {
-    "text": "それでは約6000mの高低差を1本のカメラで体感してみましょう。ここはこの地図データ上で最も深い地点。水深約2500mの海底です。ここから一気に北に向かって上昇を開始します。急激な斜面を駆け上がり、海岸線を越えます。そのまま広大な陸地を抜け、雲を突き抜けます。到達するのが標高3776mの日本最高峰、富士山の山頂です。",
-    "similarity_to_script": 1.0
-   }
-  },
-  "A_aoyama_const": {
-   "sample_no": 4,
-   "seconds": 32.1,
-   "chars_per_sec_incl_pauses": 5.48,
-   "pauses_ge_0.25s": 15,
-   "pause_total_s": 6.2,
-   "pause_max_s": 0.54,
-   "lufs": -16.4,
+   "pause_total_s": 5.9,
+   "pause_max_s": 0.52,
+   "lufs": -17.1,
    "asr": {
     "text": "それでは、約6000メートルの高低差を、1本のカメラで体感してみましょう。ここは、この地図データ上で最も深い地点、水深約2500メートルの海底です。ここから一気に、北に向かって上昇を開始します。急激な斜面を駆け上がり、海岸線を越えます。そのまま広大な陸地を抜け、雲を突き抜けます。到達するのが、標高3776メートルの日本最高峰、富士山の山頂です。",
+    "similarity_to_script": 1.0
+   }
+  },
+  "01_aoyama_std": {
+   "sample_no": 4,
+   "seconds": 31.9,
+   "chars_per_sec_incl_pauses": 5.52,
+   "pauses_ge_0.25s": 14,
+   "pause_total_s": 5.9,
+   "pause_max_s": 0.54,
+   "lufs": -16.3,
+   "asr": {
+    "text": "それでは、約6000mの高低差を、1本のカメラで体感してみましょう。ここは、この地図データ上で最も深い地点、水深約2500mの海底です。ここから一気に、北に向かって上昇を開始します。急激な斜面を駆け上がり、海岸線を越えます。そのまま広大な陸地を抜け、雲を突き抜けます。到達するのが、標高3776mの日本最高峰、富士山の山頂です。",
+    "similarity_to_script": 1.0
+   }
+  },
+  "06_gemini_charon_slow": {
+   "sample_no": 5,
+   "seconds": 44.3,
+   "chars_per_sec_incl_pauses": 3.98,
+   "pauses_ge_0.25s": 24,
+   "pause_total_s": 11.5,
+   "pause_max_s": 0.81,
+   "lufs": -16.3,
+   "asr": {
+    "text": "それでは、約6000メートルの高低差を、1本のカメラで体感してみましょう。ここは、この地図データ上で最も深い地点。水深、約2500メートルの海底です。ここから一気に、北に向かって上昇を開始します。急激な斜面を駆け上がり、海岸線を越えます。そのまま、広大な陸地を抜け、雲を突き抜けます。到達するのが、標高3776メートルの、日本最高峰、富士山の山頂です。",
+    "similarity_to_script": 1.0
+   }
+  },
+  "05_gemini_charon_std": {
+   "sample_no": 6,
+   "seconds": 40.3,
+   "chars_per_sec_incl_pauses": 4.36,
+   "pauses_ge_0.25s": 15,
+   "pause_total_s": 7.7,
+   "pause_max_s": 1.03,
+   "lufs": -16.2,
+   "asr": {
+    "text": "それでは、約6000mの高低差を、1本のカメラで体感してみましょう。ここは、この地図データ上で最も深い地点。水深約2500mの海底です。ここから一気に北に向かって上昇を開始します。急激な斜面を駆け上がり、海岸線を越えます。そのまま広大な陸地を抜け、雲を突き抜けます。到達するのが標高3776mの日本最高峰、富士山の山頂です。",
+    "similarity_to_script": 1.0
+   }
+  },
+  "03_aoyama_fast": {
+   "sample_no": 7,
+   "seconds": 28.1,
+   "chars_per_sec_incl_pauses": 6.27,
+   "pauses_ge_0.25s": 14,
+   "pause_total_s": 4.6,
+   "pause_max_s": 0.48,
+   "lufs": -16.4,
+   "asr": {
+    "text": "それでは、約6000mの高低差を、1本のカメラで体感してみましょう。ここは、この地図データ上で最も深い地点、水深約2500mの海底です。ここから一気に、北に向かって上昇を開始します。急激な斜面を駆け上がり、海岸線を越えます。そのまま広大な陸地を抜け、雲を突き抜けます。到達するのが、標高3776mの日本最高峰、富士山の山頂です。",
+    "similarity_to_script": 1.0
+   }
+  },
+  "02_aoyama_slow": {
+   "sample_no": 8,
+   "seconds": 37.9,
+   "chars_per_sec_incl_pauses": 4.64,
+   "pauses_ge_0.25s": 14,
+   "pause_total_s": 8.8,
+   "pause_max_s": 0.89,
+   "lufs": -16.3,
+   "asr": {
+    "text": "それでは、約6000mの高低差を1本のカメラで体感してみましょう。ここは、この地図データ上で最も深い地点、水深約2500mの海底です。ここから一気に北に向かって上昇を開始します。急激な斜面を駆け上がり、海岸線を越えます。そのまま広大な陸地を抜け、雲を突き抜けます。到達するのが、標高3776mの日本最高峰、富士山の山頂です。",
     "similarity_to_script": 1.0
    }
   }
@@ -65,7 +121,7 @@
   {
    "voice": "Charon",
    "usage": {
-    "total_tokens": 1135,
+    "total_tokens": 1122,
     "total_input_tokens": 113,
     "input_tokens_by_modality": [
      {
@@ -74,11 +130,11 @@
      }
     ],
     "total_cached_tokens": 0,
-    "total_output_tokens": 1022,
+    "total_output_tokens": 1009,
     "output_tokens_by_modality": [
      {
       "modality": "audio",
-      "tokens": 1022
+      "tokens": 1009
      }
     ],
     "total_tool_use_tokens": 0,
@@ -87,9 +143,9 @@
    }
   },
   {
-   "voice": "Orus",
+   "voice": "Charon",
    "usage": {
-    "total_tokens": 1191,
+    "total_tokens": 1220,
     "total_input_tokens": 113,
     "input_tokens_by_modality": [
      {
@@ -98,11 +154,11 @@
      }
     ],
     "total_cached_tokens": 0,
-    "total_output_tokens": 1078,
+    "total_output_tokens": 1107,
     "output_tokens_by_modality": [
      {
       "modality": "audio",
-      "tokens": 1078
+      "tokens": 1107
      }
     ],
     "total_tool_use_tokens": 0,
@@ -111,81 +167,208 @@
    }
   },
   {
-   "asr": "samples/D_gemini_charon.wav",
+   "voice": "Rasalgethi",
    "usage": {
-    "promptTokenCount": 1054,
-    "candidatesTokenCount": 104,
-    "totalTokenCount": 1158,
-    "promptTokensDetails": [
+    "total_tokens": 1096,
+    "total_input_tokens": 113,
+    "input_tokens_by_modality": [
      {
-      "modality": "AUDIO",
-      "tokenCount": 1022
-     },
+      "modality": "text",
+      "tokens": 113
+     }
+    ],
+    "total_cached_tokens": 0,
+    "total_output_tokens": 983,
+    "output_tokens_by_modality": [
+     {
+      "modality": "audio",
+      "tokens": 983
+     }
+    ],
+    "total_tool_use_tokens": 0,
+    "total_thought_tokens": 0,
+    "initial_input_tokens": 113
+   }
+  },
+  {
+   "voice": "Sadaltager",
+   "usage": {
+    "total_tokens": 1146,
+    "total_input_tokens": 113,
+    "input_tokens_by_modality": [
+     {
+      "modality": "text",
+      "tokens": 113
+     }
+    ],
+    "total_cached_tokens": 0,
+    "total_output_tokens": 1033,
+    "output_tokens_by_modality": [
+     {
+      "modality": "audio",
+      "tokens": 1033
+     }
+    ],
+    "total_tool_use_tokens": 0,
+    "total_thought_tokens": 0,
+    "initial_input_tokens": 113
+   }
+  },
+  {
+   "asr": "samples/07_gemini_rasalgethi_std.wav",
+   "usage": {
+    "promptTokenCount": 1015,
+    "candidatesTokenCount": 101,
+    "totalTokenCount": 1116,
+    "promptTokensDetails": [
      {
       "modality": "TEXT",
       "tokenCount": 32
+     },
+     {
+      "modality": "AUDIO",
+      "tokenCount": 983
      }
     ],
     "serviceTier": "standard"
    }
   },
   {
-   "asr": "samples/E_gemini_orus.wav",
+   "asr": "samples/08_gemini_sadaltager_std.wav",
    "usage": {
-    "promptTokenCount": 1110,
-    "candidatesTokenCount": 108,
-    "totalTokenCount": 1903,
+    "promptTokenCount": 1065,
+    "candidatesTokenCount": 103,
+    "totalTokenCount": 1610,
     "promptTokensDetails": [
-     {
-      "modality": "AUDIO",
-      "tokenCount": 1078
-     },
      {
       "modality": "TEXT",
       "tokenCount": 32
+     },
+     {
+      "modality": "AUDIO",
+      "tokenCount": 1033
      }
     ],
-    "thoughtsTokenCount": 685,
+    "thoughtsTokenCount": 442,
     "serviceTier": "standard"
    }
   },
   {
-   "asr": "samples/B_aoyama_curve.wav",
+   "asr": "samples/04_kurono_std.wav",
    "usage": {
-    "promptTokenCount": 894,
-    "candidatesTokenCount": 100,
-    "totalTokenCount": 1367,
-    "promptTokensDetails": [
-     {
-      "modality": "AUDIO",
-      "tokenCount": 862
-     },
-     {
-      "modality": "TEXT",
-      "tokenCount": 32
-     }
-    ],
-    "thoughtsTokenCount": 373,
-    "serviceTier": "standard"
-   }
-  },
-  {
-   "asr": "samples/A_aoyama_const.wav",
-   "usage": {
-    "promptTokenCount": 836,
+    "promptTokenCount": 783,
     "candidatesTokenCount": 109,
-    "totalTokenCount": 1563,
+    "totalTokenCount": 1604,
     "promptTokensDetails": [
      {
       "modality": "AUDIO",
-      "tokenCount": 804
+      "tokenCount": 751
      },
      {
       "modality": "TEXT",
       "tokenCount": 32
      }
     ],
-    "thoughtsTokenCount": 618,
+    "thoughtsTokenCount": 712,
+    "serviceTier": "standard"
+   }
+  },
+  {
+   "asr": "samples/01_aoyama_std.wav",
+   "usage": {
+    "promptTokenCount": 829,
+    "candidatesTokenCount": 105,
+    "totalTokenCount": 934,
+    "promptTokensDetails": [
+     {
+      "modality": "AUDIO",
+      "tokenCount": 797
+     },
+     {
+      "modality": "TEXT",
+      "tokenCount": 32
+     }
+    ],
+    "serviceTier": "standard"
+   }
+  },
+  {
+   "asr": "samples/06_gemini_charon_slow.wav",
+   "usage": {
+    "promptTokenCount": 1139,
+    "candidatesTokenCount": 111,
+    "totalTokenCount": 1854,
+    "promptTokensDetails": [
+     {
+      "modality": "AUDIO",
+      "tokenCount": 1107
+     },
+     {
+      "modality": "TEXT",
+      "tokenCount": 32
+     }
+    ],
+    "thoughtsTokenCount": 604,
+    "serviceTier": "standard"
+   }
+  },
+  {
+   "asr": "samples/05_gemini_charon_std.wav",
+   "usage": {
+    "promptTokenCount": 1041,
+    "candidatesTokenCount": 103,
+    "totalTokenCount": 1826,
+    "promptTokensDetails": [
+     {
+      "modality": "AUDIO",
+      "tokenCount": 1009
+     },
+     {
+      "modality": "TEXT",
+      "tokenCount": 32
+     }
+    ],
+    "thoughtsTokenCount": 682,
+    "serviceTier": "standard"
+   }
+  },
+  {
+   "asr": "samples/03_aoyama_fast.wav",
+   "usage": {
+    "promptTokenCount": 734,
+    "candidatesTokenCount": 105,
+    "totalTokenCount": 1322,
+    "promptTokensDetails": [
+     {
+      "modality": "AUDIO",
+      "tokenCount": 702
+     },
+     {
+      "modality": "TEXT",
+      "tokenCount": 32
+     }
+    ],
+    "thoughtsTokenCount": 483,
+    "serviceTier": "standard"
+   }
+  },
+  {
+   "asr": "samples/02_aoyama_slow.wav",
+   "usage": {
+    "promptTokenCount": 980,
+    "candidatesTokenCount": 103,
+    "totalTokenCount": 1469,
+    "promptTokensDetails": [
+     {
+      "modality": "AUDIO",
+      "tokenCount": 948
+     },
+     {
+      "modality": "TEXT",
+      "tokenCount": 32
+     }
+    ],
+    "thoughtsTokenCount": 386,
     "serviceTier": "standard"
    }
   }
