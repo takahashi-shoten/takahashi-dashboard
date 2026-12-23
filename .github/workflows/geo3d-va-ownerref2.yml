@@ -1,0 +1,37 @@
+name: geo3d-va-ownerref2
+on:
+  push:
+    branches: ['claude/geo3d-**']
+    paths: [geo3d/va/owner_ref2_list.json, .github/workflows/geo3d-va-ownerref2.yml]
+permissions:
+  contents: write
+jobs:
+  va:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      OUT: docs/research/video_analysis_geo_history_2026-12-10/owner_ref2
+      COST_PROJECT: geo3d
+      PROMPT_EXTRA: |
+        
+        追加で、JSONのトップレベルに次のキーも含めること: "production": {"ai_generated_elements": [str](AIで生成されたと見える要素と根拠), "real_or_stock_or_still_elements": [str](実写・素材・静止画と見える要素), "asset_reuse": str(同じ画像・素材・構図の使い回しの有無と頻度、観察事実), "image_change_methods": [str](画の変化の付け方: ズーム/パン/切替/モーフィング等), "narrative_arc": str(起承転結と山場の位置)}, "voice_bgm_tempo": {"voice": str, "bgm": str, "tempo_notes": str}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install requests
+      - name: Metadata (public)
+        env:
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+        run: |
+          mkdir -p $OUT
+          curl -s "https://www.googleapis.com/youtube/v3/videos?part=snippet,statistics,contentDetails&id=ODR7pf0UGVE&key=$YOUTUBE_API_KEY" > $OUT/meta.json
+      - name: Analyse owner reference video (cost-guarded)
+        run: python3 geo3d/va/run_analysis.py geo3d/va/owner_ref2_list.json $OUT gemini-3.8-flash 1.0
+      - if: always()
+        run: |
+          git config user.name "geo3d-va"; git config user.email "actions@users.noreply.github.com"
+          git add -f $OUT docs/projects/geo3d/costs.csv
+          git commit -m "geo3d-va: owner reference video analysis (run ${{ github.run_id }})" || exit 0
+          for i in 1 2 3; do git pull --rebase -X theirs origin ${{ github.ref_name }} && git push origin HEAD:${{ github.ref_name }} && break; sleep 5; done

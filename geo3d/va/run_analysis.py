@@ -25,7 +25,7 @@ def main(lst, out, model, max_usd):
         vid = it["video_id"]
         if total >= float(max_usd): log.append({"video_id": vid, "skipped": "cost guard"}); continue
         try:
-            r = VA.analyze(vid, model, prompt=PROMPT, resolution="low", max_out=12000)
+            r = VA.analyze(vid, model, prompt=PROMPT + os.environ.get('PROMPT_EXTRA', ''), resolution="low", max_out=12000)
         except Exception as e:
             log.append({"video_id": vid, "error": str(e)[:300]}); print("ERR", vid, str(e)[:200], flush=True); continue
         u = r["usage"]; v, a = VA.video_input_confirmed(u); cost = r["cost_usd"]
