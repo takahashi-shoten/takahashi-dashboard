@@ -1,0 +1,498 @@
+{
+ "channel": {
+  "title": "さすらいの渋男 | 先人の知恵と心理学",
+  "created": "2026-10-20T11:35:46.956752Z",
+  "country": "JP",
+  "subscribers": "2100",
+  "hidden_subs": false,
+  "total_views": "352587",
+  "video_count": "53",
+  "description": "変化がとても速い激動の時代。情報に溢れる時代。迷いに溢れる時代。\nそんな時代を生き抜くヒントは、過去の歴史や偉人の考え、人間の本質の中に隠れているのではないか。\n\nさすらいの渋い男が、心理学や行動科学の研究、古典や偉人の言葉、言葉の成り立ちまで、いろいろな角度から、今を生きる手がかりをひもといていきます。\nお茶を片手に、気楽に聞いてください🍵\n\n——\n※語りの声・音楽・画像はAIの力を借りて作っていますが、一本ずつ心をこめて作っています。\n※話には解釈も含まれます。ひとつの読み方として、気楽に楽しんでいただけたらうれしいです。\n"
+ },
+ "fetched_uploads": 53,
+ "first_upload": "2026-10-21T07:23:10Z",
+ "last_upload": "2026-12-23T08:00:15Z",
+ "median_gap_days": 1.0,
+ "views_median": 1134,
+ "views_max": 294950,
+ "views_min": 48,
+ "videos": [
+  {
+   "id": "MNyW-4E7-L8",
+   "title": "【人付き合い】『徒然草』が教える、相手に合わせて自分をすり減らさないための心得｜兼好法師・第117段に学ぶ人間関係",
+   "published": "2026-10-21T07:23:10Z",
+   "duration": "PT20M2S",
+   "views": 463,
+   "likes": 8,
+   "comments": 0
+  },
+  {
+   "id": "pXrLU0nYCwA",
+   "title": "全員に合わせなくていい｜徒然草「友にしない七つ」",
+   "published": "2026-10-22T05:32:31Z",
+   "duration": "PT48S",
+   "views": 1629,
+   "likes": 15,
+   "comments": 0
+  },
+  {
+   "id": "V1xvYsRdvug",
+   "title": "【生き方】環境が合わないと悩む人へ。不本意な境遇で腐らず、確かな拠り所を築く思考法｜禅の教え・臨済の「随処作主」",
+   "published": "2026-10-22T06:40:01Z",
+   "duration": "PT13M25S",
+   "views": 1277,
+   "likes": 19,
+   "comments": 0
+  },
+  {
+   "id": "fqojClPs9ls",
+   "title": "輝く人ほど、場所を選ばない｜禅の教え「随処作主」",
+   "published": "2026-10-22T06:40:30Z",
+   "duration": "PT30S",
+   "views": 1279,
+   "likes": 9,
+   "comments": 0
+  },
+  {
+   "id": "dPgPbQDF-uE",
+   "title": "後悔した選択、そう決めるのはまだ早い｜塞翁が馬の元の話",
+   "published": "2026-10-23T11:12:45Z",
+   "duration": "PT40S",
+   "views": 1378,
+   "likes": 12,
+   "comments": 0
+  },
+  {
+   "id": "zDjlGBOC5EA",
+   "title": "【人生】「今さら…」と諦める前に。過去の経験が新たな扉を開く、歴史と科学の教え｜伊能忠敬・五十歳からの学び直し",
+   "published": "2026-10-24T12:08:45Z",
+   "duration": "PT12M29S",
+   "views": 299,
+   "likes": 8,
+   "comments": 0
+  },
+  {
+   "id": "c1IVRAgAvws",
+   "title": "「今さら遅い」は思い込み｜伊能忠敬に学ぶ",
+   "published": "2026-10-24T12:09:11Z",
+   "duration": "PT55S",
+   "views": 797,
+   "likes": 5,
+   "comments": 0
+  },
+  {
+   "id": "cuCTOPP7hDo",
+   "title": "挑戦に足りないのは勇気じゃない｜渋沢栄一に学ぶ",
+   "published": "2026-10-26T09:30:22Z",
+   "duration": "PT50S",
+   "views": 1195,
+   "likes": 12,
+   "comments": 0
+  },
+  {
+   "id": "eBw_bWD13eA",
+   "title": "【思考の整理】無理に安心しようとする癖をやめる。『列子』が教える、考えすぎない生き方｜故事成語「杞憂」と心配性",
+   "published": "2026-10-28T09:00:09Z",
+   "duration": "PT11M49S",
+   "views": 423,
+   "likes": 7,
+   "comments": 0
+  },
+  {
+   "id": "lhpMR1HaaEY",
+   "title": "その心配、今は考えなくていい｜『列子』杞憂に学ぶ",
+   "published": "2026-10-28T09:30:17Z",
+   "duration": "PT54S",
+   "views": 1124,
+   "likes": 8,
+   "comments": 0
+  },
+  {
+   "id": "FNVPpDX7Hbc",
+   "title": "デキる人ほど、明日に回す｜「行雲流水」に学ぶ",
+   "published": "2026-10-30T10:00:37Z",
+   "duration": "PT44S",
+   "views": 239,
+   "likes": 6,
+   "comments": 0
+  },
+  {
+   "id": "B8ABQaWVDLI",
+   "title": "体の弱かった学者が、養生の本のはじめに書いたこと｜貝原益軒『養生訓』に学ぶ",
+   "published": "2026-10-31T10:00:27Z",
+   "duration": "PT49S",
+   "views": 1632,
+   "likes": 17,
+   "comments": 0
+  },
+  {
+   "id": "21zqDBjxIKU",
+   "title": "【心の整え方】他人の幸せを見て落ち込む自分を責めないで。沈んだ心を上向きにするヒント｜嫉妬と福沢諭吉『学問のすゝめ』",
+   "published": "2026-11-01T09:00:07Z",
+   "duration": "PT12M52S",
+   "views": 1821,
+   "likes": 17,
+   "comments": 0
+  },
+  {
+   "id": "H3hEEM0aCxY",
+   "title": "嫉妬は捨てなくていい｜福沢諭吉の「怨望」に学ぶ",
+   "published": "2026-11-01T09:15:06Z",
+   "duration": "PT50S",
+   "views": 1392,
+   "likes": 14,
+   "comments": 0
+  },
+  {
+   "id": "SozgDIQLwBM",
+   "title": "【生き方】優秀な人と比べて落ち込む理由。他人の物差しを手放し「自己本位」を取り戻すヒント｜夏目漱石『私の個人主義』と孔子",
+   "published": "2026-11-03T06:56:53Z",
+   "duration": "PT10M9S",
+   "views": 182,
+   "likes": 4,
+   "comments": 2
+  },
+  {
+   "id": "D_Xc5Iw6iHw",
+   "title": "「成功」は自分で決めていい｜夏目漱石と論語",
+   "published": "2026-11-03T06:57:11Z",
+   "duration": "PT55S",
+   "views": 1209,
+   "likes": 6,
+   "comments": 0
+  },
+  {
+   "id": "H6n2iXtTZm0",
+   "title": "AIで仕事が増えたのは、頑張りが足りないからではない｜「道具」の元の意味に学ぶ",
+   "published": "2026-11-05T09:18:29Z",
+   "duration": "PT53S",
+   "views": 1189,
+   "likes": 14,
+   "comments": 0
+  },
+  {
+   "id": "TMjw5egnlLQ",
+   "title": "ドーパミンが生むのは「次が欲しい」｜暇の過ごし方を変える",
+   "published": "2026-11-06T09:15:28Z",
+   "duration": "PT54S",
+   "views": 1480,
+   "likes": 14,
+   "comments": 0
+  },
+  {
+   "id": "xOx5iGG3UBk",
+   "title": "お金が貯まらないのは意志のせいじゃない｜石川啄木の日記に学ぶ",
+   "published": "2026-11-07T09:02:02Z",
+   "duration": "PT48S",
+   "views": 1329,
+   "likes": 16,
+   "comments": 0
+  },
+  {
+   "id": "1YwDQPuDT3Q",
+   "title": "頼まれた人は、思うより気持ちよく手を貸している｜フランクリンが本を一冊借りた話",
+   "published": "2026-11-08T09:15:36Z",
+   "duration": "PT47S",
+   "views": 1389,
+   "likes": 13,
+   "comments": 0
+  },
+  {
+   "id": "JbhdBglJqFA",
+   "title": "【心の整理】変えられない事と決められる事に分ける、心理学と古典が教える思考法｜良寛の手紙と「しょうがない」",
+   "published": "2026-11-09T10:26:35Z",
+   "duration": "PT9M42S",
+   "views": 270,
+   "likes": 5,
+   "comments": 0
+  },
+  {
+   "id": "Gl_621yxra0",
+   "title": "「しょうがない」の本当の意味",
+   "published": "2026-11-09T10:26:56Z",
+   "duration": "PT58S",
+   "views": 1494,
+   "likes": 24,
+   "comments": 0
+  },
+  {
+   "id": "Ah3il2Eg1WA",
+   "title": "インドアは才能だ｜部屋を旅した軍人の話",
+   "published": "2026-11-11T09:43:19Z",
+   "duration": "PT51S",
+   "views": 1209,
+   "likes": 12,
+   "comments": 0
+  },
+  {
+   "id": "2Vsx_K4Stg4",
+   "title": "探すほど、好きは遠のく｜億万長者・本多静六",
+   "published": "2026-11-13T10:16:05Z",
+   "duration": "PT53S",
+   "views": 1134,
+   "likes": 14,
+   "comments": 0
+  },
+  {
+   "id": "5x4vrAPzASs",
+   "title": "【人間関係】腹が立った瞬間に、相手の「性格」ではなく「事情」に目を向ける習慣｜イライラと荘子「空の舟」・徒然草",
+   "published": "2026-11-14T12:31:55Z",
+   "duration": "PT10M43S",
+   "views": 411,
+   "likes": 9,
+   "comments": 0
+  },
+  {
+   "id": "9uhmHLZNXOI",
+   "title": "ついイライラしてしまう時に知っておくと良い考え方｜荘子の空の舟",
+   "published": "2026-11-14T12:32:12Z",
+   "duration": "PT52S",
+   "views": 1269,
+   "likes": 11,
+   "comments": 0
+  },
+  {
+   "id": "C0qClRFKE28",
+   "title": "【自己理解】「やりたいことがない」の正体。情熱は最初からあるものではなく、後から育つ｜好きなことが見つからない人へ、本多静六に学ぶ",
+   "published": "2026-11-16T07:53:43Z",
+   "duration": "PT11M22S",
+   "views": 457,
+   "likes": 11,
+   "comments": 0
+  },
+  {
+   "id": "Y2dWcphFoKw",
+   "title": "「好きこそ物の上手なれ」は、順番が逆だった",
+   "published": "2026-11-16T08:02:52Z",
+   "duration": "PT1M3S",
+   "views": 1138,
+   "likes": 13,
+   "comments": 0
+  },
+  {
+   "id": "LJVVihwnnlI",
+   "title": "なぜ人は、誰も見ていないのに見られている気がするのか｜人の目が気になる心理、スポットライト効果と自意識が人づきあいを疲れさせる構造",
+   "published": "2026-11-18T09:00:26Z",
+   "duration": "PT10M21S",
+   "views": 445,
+   "likes": 4,
+   "comments": 0
+  },
+  {
+   "id": "SMvmKlDZcRI",
+   "title": "人は、思ったよりあなたを見ていない｜恥ずかしいTシャツの実験",
+   "published": "2026-11-18T09:15:17Z",
+   "duration": "PT1M4S",
+   "views": 1063,
+   "likes": 11,
+   "comments": 0
+  },
+  {
+   "id": "JcqqoC__z1Y",
+   "title": "考えないようにするほど、考えてしまう｜白い熊の実験",
+   "published": "2026-11-20T09:00:15Z",
+   "duration": "PT1M4S",
+   "views": 1039,
+   "likes": 6,
+   "comments": 0
+  },
+  {
+   "id": "rCgv6B9EK0U",
+   "title": "思考の罠｜なぜ人は、疲れた夜ほど小さなことが頭から離れなくなるのか｜ドストエフスキーの白い熊と森田正馬「あるがまま」",
+   "published": "2026-11-20T09:00:32Z",
+   "duration": "PT10M48S",
+   "views": 149,
+   "likes": 0,
+   "comments": 0
+  },
+  {
+   "id": "8drkf5gL2B0",
+   "title": "部下は、上司を二つの物差しで見ている｜好感と信頼が別々に積み上がる、職場の人間関係の心理学",
+   "published": "2026-11-22T09:00:38Z",
+   "duration": "PT10M24S",
+   "views": 323,
+   "likes": 3,
+   "comments": 0
+  },
+  {
+   "id": "QJRBpZXrMiw",
+   "title": "リーダーを決めずに会議をさせると、何が起きるのか",
+   "published": "2026-11-22T09:15:16Z",
+   "duration": "PT51S",
+   "views": 1290,
+   "likes": 7,
+   "comments": 0
+  },
+  {
+   "id": "uUL97wrGqCQ",
+   "title": "なぜ人は、何もしない時間より無意味な用事を選ぶのか｜忙しさが地位になった社会の構造とパスカル『パンセ』",
+   "published": "2026-11-24T09:00:34Z",
+   "duration": "PT10M17S",
+   "views": 487,
+   "likes": 14,
+   "comments": 0
+  },
+  {
+   "id": "-WdjPr6nvYY",
+   "title": "なぜ人は、何もしない空白より無意味な用事を選んでしまうのか",
+   "published": "2026-11-24T09:15:29Z",
+   "duration": "PT49S",
+   "views": 1179,
+   "likes": 7,
+   "comments": 0
+  },
+  {
+   "id": "Wc-ne7YCY5U",
+   "title": "人生の方向は、考えても決まらない｜動きながら自分の適性を見つける人の条件・モンテーニュとジュリア・チャイルド",
+   "published": "2026-11-26T09:00:07Z",
+   "duration": "PT14M30S",
+   "views": 499,
+   "likes": 11,
+   "comments": 0
+  },
+  {
+   "id": "Y_I2P1orN10",
+   "title": "計画通りにいかなかった日こそ、想像以上の場所への入り口",
+   "published": "2026-11-26T09:15:25Z",
+   "duration": "PT1M4S",
+   "views": 414,
+   "likes": 9,
+   "comments": 2
+  },
+  {
+   "id": "AEAlTq5tz8k",
+   "title": "AI要約の時代にあえて本を読む価値｜「遅い読書」が思考の体力をつくる3つの理由・ニーチェとキーツ",
+   "published": "2026-11-28T09:00:05Z",
+   "duration": "PT13M46S",
+   "views": 18339,
+   "likes": 247,
+   "comments": 11
+  },
+  {
+   "id": "Hk38tBdspTc",
+   "title": "一日の質は「誰にも邪魔されない朝の30分」で決まる｜モンテーニュの「店の奥の小部屋」と朝の習慣",
+   "published": "2026-12-02T09:30:24Z",
+   "duration": "PT9M46S",
+   "views": 560,
+   "likes": 2,
+   "comments": 0
+  },
+  {
+   "id": "YuPbQmPaavY",
+   "title": "論理だけでは人は動かない｜正論で人間関係を壊さない、フランクリンと楚の荘王の知恵",
+   "published": "2026-12-03T09:30:11Z",
+   "duration": "PT9M38S",
+   "views": 2274,
+   "likes": 48,
+   "comments": 2
+  },
+  {
+   "id": "rzDn1E4QgJ4",
+   "title": "読書とは、最強の軍師を隣に呼ぶ技術である｜孤独な判断を支える「もう一つの視点」の構造",
+   "published": "2026-12-05T09:30:02Z",
+   "duration": "PT10M1S",
+   "views": 2744,
+   "likes": 35,
+   "comments": 9
+  },
+  {
+   "id": "b5G0TfcYYPs",
+   "title": "安全な時代になぜ心は張り詰めるのか。ざわつく心をなだめて、今日を穏やかに終える方法｜荘子の「空っぽの舟」",
+   "published": "2026-12-07T09:30:32Z",
+   "duration": "PT9M22S",
+   "views": 271,
+   "likes": 3,
+   "comments": 2
+  },
+  {
+   "id": "MdEq_l_p1m8",
+   "title": "AI翻訳が「意味」を訳せても、人間の「距離」までは縮められない理由｜ウィトゲンシュタインの言葉の哲学",
+   "published": "2026-12-09T09:30:24Z",
+   "duration": "PT9M41S",
+   "views": 503,
+   "likes": 5,
+   "comments": 0
+  },
+  {
+   "id": "2D0_WKP7fpQ",
+   "title": "「100人の知人 vs 3人の親友」後半生が楽しいのはどっち？｜生涯発達の心理学と『徒然草』に学ぶ「ひとり・深い縁・ゆるい繋がり」の役割",
+   "published": "2026-12-11T08:00:28Z",
+   "duration": "PT9M55S",
+   "views": 559,
+   "likes": 10,
+   "comments": 2
+  },
+  {
+   "id": "Gg8Mj_wnO18",
+   "title": "始まりの心理学｜「一年の計は元旦にあり」より、年末の小さな試運転が一年を軽くする構造",
+   "published": "2026-12-12T08:00:33Z",
+   "duration": "PT9M40S",
+   "views": 380,
+   "likes": 5,
+   "comments": 0
+  },
+  {
+   "id": "6EXop3JE-Z4",
+   "title": "大きな決断で後悔しないための思考法｜意思決定の科学と名将の逸話から読み解く「迷いの晴らし方」",
+   "published": "2026-12-13T07:46:09Z",
+   "duration": "PT10M",
+   "views": 1112,
+   "likes": 20,
+   "comments": 1
+  },
+  {
+   "id": "PnrLXJ9q37o",
+   "title": "40代からの働き方と能力の伸びしろ｜結晶性知能の科学と葛飾北斎の歩みから見る円熟の強み",
+   "published": "2026-12-15T08:00:21Z",
+   "duration": "PT9M58S",
+   "views": 975,
+   "likes": 10,
+   "comments": 1
+  },
+  {
+   "id": "SBrgRI0-05I",
+   "title": "上手に生きる人は、お金と時間を両方守っている｜セネカ『人生の短さについて』",
+   "published": "2026-12-16T08:00:30Z",
+   "duration": "PT10M2S",
+   "views": 11103,
+   "likes": 104,
+   "comments": 2
+  },
+  {
+   "id": "ODR7pf0UGVE",
+   "title": "なぜかいつも満たされている人の正体｜ディオゲネスと『老子』の「足るを知る」",
+   "published": "2026-12-18T08:00:16Z",
+   "duration": "PT9M2S",
+   "views": 294950,
+   "likes": 2285,
+   "comments": 55
+  },
+  {
+   "id": "e90iRRYY4GI",
+   "title": "たくさんの本を読む人より、同じ一冊を読み返す人に教養が滲む理由｜モンテーニュと孔子の「韋編三絶」",
+   "published": "2026-12-19T08:00:27Z",
+   "duration": "PT9M47S",
+   "views": 23838,
+   "likes": 219,
+   "comments": 16
+  },
+  {
+   "id": "r0ZCmevpgak",
+   "title": "なぜか優しいのに絶対にナメられない人の正体｜アダム・グラントの研究と二宮尊徳",
+   "published": "2026-12-21T08:00:27Z",
+   "duration": "PT9M21S",
+   "views": 11326,
+   "likes": 113,
+   "comments": 5
+  },
+  {
+   "id": "ZxbJBC09Vvs",
+   "title": "なぜ便利になるほど毎日が慌ただしいのか｜ソローと徒然草に学ぶ、人生の手応えを取り戻す「時間の見方」",
+   "published": "2026-12-23T08:00:15Z",
+   "duration": "PT9M29S",
+   "views": 48,
+   "likes": 3,
+   "comments": 0
+  }
+ ]
+}
