@@ -1,0 +1,24 @@
+{
+ "model": "gemini-3.8-flash",
+ "total_usd_est": 0.036,
+ "total_jpy_est": 5,
+ "log": [
+  {
+   "video_id": "ODR7pf0UGVE",
+   "role": "owner_reference_2",
+   "analysed": false,
+   "usage": {
+    "prompt": 50157,
+    "output": 3064,
+    "thoughts": 540,
+    "total": 53761,
+    "by_modality": {
+     "VIDEO": 49313,
+     "TEXT": 844
+    }
+   },
+   "cost_usd": 0.0359,
+   "seconds": 31.9
+  }
+ ]
+}
