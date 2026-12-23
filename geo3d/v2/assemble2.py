@@ -16,7 +16,7 @@ def main(w, script_p, review_p, out):
     gh = 130; al = (_np.linspace(0, 1, gh) ** 1.4 * 200).astype(_np.uint8); band = _np.zeros((gh, 1920, 4), _np.uint8); band[..., 3] = al[:, None]; _I.fromarray(band, "RGBA").save(w / "band.png")
     fc = "[0:a]loudnorm=I=-16:TP=-1.5:LRA=11,asplit=2[v][vs];[1:a]volume=0.55[b];[b][vs]sidechaincompress=threshold=0.03:ratio=6:attack=40:release=500[bd];[3:a]volume=0.8[sx];[v][bd][sx]amix=inputs=3:duration=first:normalize=0,alimiter=limit=0.95[a]"
     VID = os.environ.get("GEO3D_ID", "G1v24"); final = out / f"{VID}_final.mp4"; style = "FontName=IPAGothic,FontSize=16,PrimaryColour=&H00FFFFFF,OutlineColour=&H00000000,BackColour=&H99000000,BorderStyle=3,Outline=1,Shadow=0,MarginV=60,Alignment=2"
-    (w / "credit.txt").write_text("標高データ: SRTM/GMTED2010・ETOPO1 (AWS Terrain Tiles)  地形は縦に1.8倍強調", encoding="utf-8")
+    (w / "credit.txt").write_text("標高データ: SRTM/GMTED2010・ETOPO1 (AWS Terrain Tiles)  地形の縦方向は強調(倍率は画面左上に表示、最大1.8倍)", encoding="utf-8")
     font = "/usr/share/fonts/opentype/ipafont-gothic/ipag.ttf"
     credit = f"drawtext=fontfile={font}:textfile={w / 'credit.txt'}:fontsize=22:fontcolor=white@0.92:box=1:boxcolor=black@0.40:boxborderw=8:x=24:y=h-48"
     def enc(dst, with_band):
@@ -34,6 +34,6 @@ def main(w, script_p, review_p, out):
     q["cuts_detected"] = {"count": len(cuts), "median_interval_s": (round(float(sorted([b - a for a, b in zip(cuts, cuts[1:])])[len(cuts) // 2]), 2) if len(cuts) > 2 else None), "note": "AI-measured, camera moves can be missed"}
     q["pass_all_auto"] = all(v["ok"] for v in q.values() if isinstance(v, dict) and "ok" in v); json.dump(q, open(out / "quality.json", "w"), ensure_ascii=False, indent=1)
     title = os.environ.get("GEO3D_TITLE", "なぜ富士山のすぐ隣に、日本一深い湾があるのか? 約6,000mの落差を3D地形で見る"); vname = tim["speaker"].split("(")[0]
-    desc = script["description"].strip() + f"\n\n【AI利用の開示】台本はAIが作成し、ウェブ検索で事実確認して修正しています。音声は音声合成(VOICEVOX:{vname})、BGMと効果音は自作、映像は公開標高データから自作した3Dアニメーションです。\n【出典】United States 3DEP (formerly NED) and global GMTED2010 and SRTM terrain data courtesy of the U.S. Geological Survey. / Global ETOPO1 terrain data: U.S. National Oceanic and Atmospheric Administration. 標高データはAWS Terrain Tiles(Mapzen Terrain Tiles)経由。\n【表現について】地形は縦方向を約1.8倍に強調しています。表示している標高・水深は概数で、地図データ上の値と公式値で差があります。\nVOICEVOX:{vname}"
+    desc = script["description"].strip() + f"\n\n【AI利用の開示】台本はAIが作成し、ウェブ検索で事実確認して修正しています。音声は音声合成(VOICEVOX:{vname})、BGMと効果音は自作、映像は公開標高データから自作した3Dアニメーションです。\n【出典】United States 3DEP (formerly NED) and global GMTED2010 and SRTM terrain data courtesy of the U.S. Geological Survey. / Global ETOPO1 terrain data: U.S. National Oceanic and Atmospheric Administration. 標高データはAWS Terrain Tiles(Mapzen Terrain Tiles)経由。\n【表現について】地形は縦方向を強調して表示しています(場面により約1.0〜1.8倍。倍率は画面左上に表示)。表示している標高・水深は概数で、地図データ上の値と公式値で差があります。\nVOICEVOX:{vname}"
     (out / "description.txt").write_text(desc, encoding="utf-8"); (out / "title.txt").write_text(title, encoding="utf-8"); print(json.dumps(q, ensure_ascii=False))
 if __name__ == "__main__": main(*sys.argv[1:5])
