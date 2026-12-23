@@ -28,7 +28,8 @@ order = sorted(cands, key=lambda c: (cands[c][0] != "brain_search", -cands[c][1]
 brain = [c for c in cands if cands[c][0] == "brain_search"]
 brain = sorted(brain, key=lambda c: -cands[c][1])[:30]
 allc = list(dict.fromkeys([r["channel"] for r in old["channels"] if "channel" in r][:40] + brain))
-CITE = re.compile(r"論文|et al|doi|DOI|ジャーナル|Journal|大学|研究チーム|参考文献|出典|\(20\d\d\)|（20\d\d）|20\d\d年の研究|Nature|Science|PubMed|https?://")
+CITE = re.compile(r"論文|et al|doi|DOI|ジャーナル|Journal|参考文献|出典|\(20\d\d\)|（20\d\d）|20\d\d年.{0,12}研究|Nature|Science|PubMed|研究チーム|研究によ")
+URLP = re.compile(r"https?://")
 CLAIM = re.compile(r"必ず|確実|100%|完全に|劇的|科学的に証明|証明された|治る|治す|うつ|病気|脳が変わる|人生が変わる|一瞬で|奇跡")
 chrows = []; vrows = []
 for c in allc:
@@ -42,7 +43,7 @@ for c in allc:
         for v in vs:
             sn = v["snippet"]; ds = sn.get("description", "")
             vrows.append({"channel": c, "vid": v["id"], "pub": sn["publishedAt"][:10], "views": int(v["statistics"].get("viewCount", 0)), "likes": int(v["statistics"].get("likeCount", 0) or 0), "comments": int(v["statistics"].get("commentCount", 0) or 0), "dur": dur(v["contentDetails"]["duration"]), "title": sn["title"][:80],
-                          "cite_marker": int(bool(CITE.search(ds))), "claim_word": int(bool(CLAIM.search(sn["title"] + ds[:300]))), "desc_len": len(ds)})
+                          "cite_marker": int(bool(CITE.search(ds))), "url_in_desc": int(bool(URLP.search(ds))), "desc_head": ds[:260].replace("\n"," | "), "claim_word": int(bool(CLAIM.search(sn["title"]))), "desc_len": len(ds)})
         chrows.append({"channel": c, "title": ch["snippet"]["title"][:40], "created": ch["snippet"]["publishedAt"][:10], "subs": ch["statistics"].get("subscriberCount"), "videos": ch["statistics"].get("videoCount"), "src": cands[c][0], "hits": cands[c][1]})
     except Exception as e:
         chrows.append({"channel": c, "error": str(e)[:60]})
