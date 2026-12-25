@@ -1,10 +1,10 @@
 {
  "project": "beauty_sns",
- "updated_at": "2026-12-26T08:44:45+09:00",
+ "updated_at": "2026-12-26T08:45:51+09:00",
  "report_by": "session_015qHeRAtiUF6hSmpjXFFQzD",
- "progress": "12-26停止判定日。停止条件(12-26までにV1を出せない)に該当。判断は親。停止した場合の資産・後始末は WIND_DOWN.md。実写素材は0本、売上0円",
+ "progress": "停止(2026-12-26、親の決定。事前条件『12-26までにV1を出せなければ停止』に該当)。再開条件: 実写素材の到着、または外部提案の承認。資産・再開条件は WIND_DOWN.md、最終知識は knowledge_entries_export.json",
  "achievements_since_last": [
-  "前回(12-25、commit ceb2ce3)以降: 12-26の停止判定の材料と、停止した場合の資産の再利用先・後始末を WIND_DOWN.md に整理(完成)。判定条件の事実: V1は出せていない(承認は依頼せず)、実写素材0本(25日)、需要の証拠=ココナラの新規出品は売れない(実測)、売上0円、費用約985円[推定]、オーナー手間0分。INBOX に新しい指示なし。有料API 0円"
+  "停止を実施(親の指示 12-26): ①progress=停止、WIND_DOWN.md の再開条件を最終確認 ②再利用資産の場所・再利用先を WIND_DOWN.md(1ページ)に確定 ③最終知識5件を knowledge_entries_export.json に出力(親が取り込み)、RETURN_TO_PARENT に最終行 ④費用を約985円[推定](最大約3,100円)で確定(BUDGET_LEDGER、COSTS.md)。顧客・店舗の識別情報は公開リポジトリに無い。オーナー依頼0件、オーナーの手を借りた作業0分"
  ],
  "market_results": [],
  "finance": {
@@ -32,11 +32,9 @@
   "失敗: 費用の過小申告(従来約820〜920円。reel_moments等が未計上、動画の単価は未検証のまま)→再集計し、未確認の単価と感度を明記",
   "失敗: 前任の美容セッションの資産(別ブランチ)を引き継げていなかった→回収"
  ],
- "in_progress": [
-  "最初の実写素材の到着待ち"
- ],
+ "in_progress": [],
  "next_actions": [
-  "親の停止/継続の判断を待つ(停止の場合: progress を『停止』に更新して終了。再開条件は素材の到着または外部提案の承認)"
+  "なし(停止)。再開条件が満たされた場合のみ再開(WIND_DOWN.md)"
  ],
  "approvals_needed": [],
  "acked_directives": [
@@ -46,6 +44,7 @@
   "D-003",
   "D-005",
   "PROTOCOL-9c",
-  "PROTOCOL-9e"
+  "PROTOCOL-9e",
+  "STOP-2026-12-26"
  ]
 }
