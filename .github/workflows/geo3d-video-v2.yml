@@ -8,7 +8,7 @@ permissions:
   contents: write
 env:
   SCRIPT_DIR: docs/projects/geo3d/data/g1v2_rev3
-  GEO3D_ID: G1v27
+  GEO3D_ID: G1v28
   GEO3D_MINLEN: '300'
 jobs:
   tts:
@@ -64,7 +64,7 @@ jobs:
         with: {name: audio, path: audio}
       - env:
           GEO3D_NO_CREDIT: '1'
-        run: python3 geo3d/v2/scene2_v27.py chunk audio/timing.json $SCRIPT_DIR/script.json ${{ matrix.chunk }} 20 chunk${{ matrix.chunk }}.mp4
+        run: python3 geo3d/v2/scene2_v28.py chunk audio/timing.json $SCRIPT_DIR/script.json ${{ matrix.chunk }} 20 chunk${{ matrix.chunk }}.mp4
       - uses: actions/upload-artifact@v4
         with:
           name: chunk${{ matrix.chunk }}
@@ -89,7 +89,7 @@ jobs:
       - name: Line check (frame-level, 90 km path)
         run: |
           pip install scipy
-          GEO3D_W=640 GEO3D_H=360 python3 geo3d/v2/scene2_v27.py linecheck work/timing.json | tee linecheck.txt
+          GEO3D_W=640 GEO3D_H=360 python3 geo3d/v2/scene2_v28.py linecheck work/timing.json | tee linecheck.txt
       - name: Review frames (every 20 s + number checkpoints)
         run: |
           mkdir -p out/frames
@@ -102,14 +102,14 @@ jobs:
           ts += [c0-2, c0+3, (c0+c1)/2, c1-1, c1+3, t['total_seconds']-5]
           print(' '.join(str(round(x,1)) for x in sorted(set(ts)) if 0 < x < t['total_seconds']-1))
           PY
-          for t in $(cat times.txt); do ffmpeg -v error -ss $t -i out/G1v27_final.mp4 -frames:v 1 -vf scale=960:-1 out/frames/f_$t.jpg || true; done
+          for t in $(cat times.txt); do ffmpeg -v error -ss $t -i out/G1v28_final.mp4 -frames:v 1 -vf scale=960:-1 out/frames/f_$t.jpg || true; done
       - uses: actions/upload-artifact@v4
-        with: {name: g1v27_package, path: out, retention-days: 30}
+        with: {name: g1v28_package, path: out, retention-days: 30}
       - name: Commit quality + frames (small, no video)
         run: |
-          mkdir -p docs/projects/geo3d/g1v27 && cp linecheck.txt docs/projects/geo3d/g1v27/ 2>/dev/null || true; cp out/quality.json out/title.txt out/description.txt docs/projects/geo3d/g1v27/ && cp work/timing.json work/subs.srt docs/projects/geo3d/g1v27/ && cp -r out/frames docs/projects/geo3d/g1v27/
+          mkdir -p docs/projects/geo3d/g1v28 && cp linecheck.txt docs/projects/geo3d/g1v28/ 2>/dev/null || true; cp out/quality.json out/title.txt out/description.txt docs/projects/geo3d/g1v28/ && cp work/timing.json work/subs.srt docs/projects/geo3d/g1v28/ && cp -r out/frames docs/projects/geo3d/g1v28/
           git config user.name "geo3d-video"; git config user.email "actions@users.noreply.github.com"
-          git add docs/projects/geo3d/g1v27; git commit -m "geo3d-video-v2: G1v27 quality+frames (run ${{ github.run_id }})" || exit 0
+          git add docs/projects/geo3d/g1v28; git commit -m "geo3d-video-v2: G1v28 quality+frames (run ${{ github.run_id }})" || exit 0
           for i in 1 2 3; do git pull --rebase -X theirs origin ${{ github.ref_name }} && git push origin HEAD:${{ github.ref_name }} && break; sleep 5; done
   variants:
     needs: assemble
@@ -121,34 +121,34 @@ jobs:
       - uses: actions/checkout@v4
       - run: pip install numpy && sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
       - uses: actions/download-artifact@v4
-        with: {name: g1v27_package, path: src}
+        with: {name: g1v28_package, path: src}
       - name: Encode variants (720p/2M, 1080p/4.5M; with/without bottom band)
         run: |
           mkdir -p out
           X="-c:v libx264 -preset slow -pix_fmt yuv420p -profile:v high -movflags +faststart -c:a copy -x264-params aq-mode=3:deblock=-1,-1"
           for v in noband band; do
-            S=src/G1v27_final.mp4; [ $v = noband ] && S=src/G1v27_noband.mp4
+            S=src/G1v28_final.mp4; [ $v = noband ] && S=src/G1v28_noband.mp4
             ffmpeg -y -v error -i $S -vf scale=1280:720:flags=lanczos -r 24 $X -crf 22 -maxrate 2000k -bufsize 4000k out/m720_$v.mp4
             ffmpeg -y -v error -i $S $X -crf 20 -maxrate 4500k -bufsize 9000k out/m1080_$v.mp4
           done
           ls -l out
       - name: Measure bottom band
-        run: python3 geo3d/variant_probe.py variants.json src_band=src/G1v27_final.mp4 src_noband=src/G1v27_noband.mp4 m720_noband=out/m720_noband.mp4 m720_band=out/m720_band.mp4 m1080_noband=out/m1080_noband.mp4 m1080_band=out/m1080_band.mp4
+        run: python3 geo3d/variant_probe.py variants.json src_band=src/G1v28_final.mp4 src_noband=src/G1v28_noband.mp4 m720_noband=out/m720_noband.mp4 m720_band=out/m720_band.mp4 m1080_noband=out/m1080_noband.mp4 m1080_band=out/m1080_band.mp4
       - uses: actions/upload-artifact@v4
         with:
-          name: g1v27_mobile_1080
+          name: g1v28_mobile_1080
           path: out/m1080_band.mp4
           retention-days: 14
           compression-level: 0
       - uses: actions/upload-artifact@v4
         with:
-          name: g1v27_mobile_720
+          name: g1v28_mobile_720
           path: out/m720_band.mp4
           retention-days: 14
           compression-level: 0
       - uses: actions/upload-artifact@v4
         with:
-          name: g1v27_mobile_noband
+          name: g1v28_mobile_noband
           path: |
             out/m720_noband.mp4
             out/m1080_noband.mp4
@@ -156,7 +156,7 @@ jobs:
           compression-level: 0
       - name: Commit measurement
         run: |
-          mkdir -p docs/projects/geo3d/g1v27 && cp variants.json docs/projects/geo3d/g1v27/variants.json
+          mkdir -p docs/projects/geo3d/g1v28 && cp variants.json docs/projects/geo3d/g1v28/variants.json
           git config user.name "geo3d-video"; git config user.email "actions@users.noreply.github.com"
-          git add docs/projects/geo3d/g1v27/variants.json; git commit -m "geo3d: G1v27 variant measurement" || exit 0
+          git add docs/projects/geo3d/g1v28/variants.json; git commit -m "geo3d: G1v28 variant measurement" || exit 0
           for i in 1 2 3; do git pull --rebase -X theirs origin ${{ github.ref_name }} && git push origin HEAD:${{ github.ref_name }} && break; sleep 5; done

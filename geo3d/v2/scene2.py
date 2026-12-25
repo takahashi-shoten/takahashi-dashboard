@@ -9,6 +9,8 @@ W, H = int(os.environ.get("GEO3D_W", 1920)), int(os.environ.get("GEO3D_H", 1080)
 S = W / 1920.0
 CACHE = os.environ.get("TILE_CACHE", "/tmp/geo3d_tiles"); FONT = "/usr/share/fonts/opentype/ipafont-gothic/ipag.ttf"
 EXAG = 1.8
+SPLAT_SOFT = False                  # v2.8: blend near-field (large splat) areas toward a blurred image so square splats do not show as blocks
+PROF_BOX = (1280, 730, 560, 180)   # profile chart box in 1920x1080 units (x, y, w, h)
 FUJI = (35.3606, 138.7274)
 OFF_MIN, OFF_MAX = -2500.0, 3776.0   # official figures shown on screen (narration uses the same)
 def tile(x, y):
@@ -153,6 +155,7 @@ def render_points(w, col, cam, f, r, up):
     loc = np.arange(len(idx)) - np.repeat(start, k * k); kk = k[idx]; px, py = np.clip(sx[idx] + loc % kk - kk // 2, 0, W - 1), np.clip(sy[idx] + loc // kk - kk // 2, 0, H - 1)
     order = np.argsort(-zc[idx], kind="stable"); img = np.empty((H, W, 3)); g = np.linspace(0, 1, H)[:, None, None]
     img[:] = np.array([120, 160, 215]) * (1 - g) + np.array([215, 228, 240]) * g; z = np.full((H, W), 1e12); img[py[order], px[order]] = c[idx[order]]; z[py[order], px[order]] = zc[idx[order]]
+    if SPLAT_SOFT: kimg = np.zeros((H, W), np.float32); kimg[py[order], px[order]] = kk[order]
     hole = z > 1e11
     for _ in range(3):   # fill remaining pinholes from neighbours (removes sky-coloured dots inside terrain)
         pad = np.pad(~hole, 1); cnt = sum(pad[1 + dy:1 + dy + H, 1 + dx:1 + dx + W].astype(np.int32) for dy in (-1, 0, 1) for dx in (-1, 0, 1) if (dx, dy) != (0, 0))
@@ -162,6 +165,10 @@ def render_points(w, col, cam, f, r, up):
         img[fill] = acc[fill] / cnt[fill][:, None]; z[fill] = 1e9; hole = hole & ~fill
     im = Image.fromarray(np.clip(img, 0, 255).astype(np.uint8)); sharp = np.asarray(im.filter(ImageFilter.GaussianBlur(0.7 * S))).astype(np.float64)
     soft = np.asarray(im.filter(ImageFilter.GaussianBlur(3.0 * S))).astype(np.float64)   # bottom band: near terrain is the flicker source -> blend to a soft version toward the bottom edge
+    if SPLAT_SOFT:
+        kim = Image.fromarray(np.clip(kimg * 10, 0, 255).astype(np.uint8), mode="L").filter(ImageFilter.MaxFilter(5)).filter(ImageFilter.GaussianBlur(4 * S)); kk_ = (np.asarray(kim).astype(np.float64) / 10.0)[..., None]
+        b1 = np.asarray(im.filter(ImageFilter.GaussianBlur(1.7 * S))).astype(np.float64); b2 = np.asarray(im.filter(ImageFilter.GaussianBlur(4.5 * S))).astype(np.float64)
+        w1 = np.clip((kk_ - 2.0) / 5.0, 0, 1); w2 = np.clip((kk_ - 8.0) / 10.0, 0, 1); sharp = sharp * (1 - w1) + b1 * w1; sharp = sharp * (1 - 0.5 * w2) + b2 * 0.5 * w2
     ramp = np.clip((np.arange(H) / H - 0.68) / 0.22, 0, 1)[:, None, None] ** 1.3; img = sharp * (1 - ramp) + soft * ramp
     return img, z, foc
 def project(w, cam, f, r, up, foc, lat, lon, hgt):
@@ -196,7 +203,7 @@ def overlays(sc, img, z, t, seg, cam, f, r, up, foc, p_climb):
             mid = len(sc.line_fd) // 2; q = project(w, cam, f, r, up, foc, *sc.line_fd[mid], w.hat(*sc.line_fd[mid]) + 600)
             if q: d.text((q[0], q[1]), "約90km", font=sc.f_l, fill=(255, 214, 90, 255), stroke_width=4, stroke_fill=(0, 0, 0, 255))
         # mini elevation profile (DEM values; axes labelled as map-data values)
-        bx, by, bw, bh = int(1280 * S), int(730 * S), int(560 * S), int(180 * S); d.rectangle([bx, by, bx + bw, by + bh], fill=(0, 0, 0, 120)); hs = sc.prof; lo, hi = hs.min(), hs.max(); n = max(2, int(len(hs) * prog))
+        bx, by, bw, bh = (int(v * S) for v in PROF_BOX); d.rectangle([bx, by, bx + bw, by + bh], fill=(0, 0, 0, 120)); hs = sc.prof; lo, hi = hs.min(), hs.max(); n = max(2, int(len(hs) * prog))
         pts = [(bx + i / (len(hs) - 1) * bw, by + bh - (hs[i] - lo) / (hi - lo) * (bh - 20 * S) - 10 * S) for i in range(n)]
         if len(pts) > 1: d.line(pts, fill=(255, 214, 90, 255), width=max(2, int(4 * S)))
         d.text((bx + 8 * S, by + 4 * S), "標高の断面(この地図データ上)", font=sc.f_xs, fill=(255, 255, 255, 255)); d.text((bx + 8 * S, by + bh - 28 * S), "海底", font=sc.f_xs, fill=(180, 220, 255, 255)); d.text((bx + bw - 60 * S, by + 4 * S), "山頂", font=sc.f_xs, fill=(255, 255, 255, 255))
