@@ -1,0 +1,29 @@
+{
+ "V1": {
+  "ok": false,
+  "res": "1920x1080",
+  "fps": "24/1",
+  "mbps": 2.57,
+  "size_mb": 106.5
+ },
+ "V0_length": {
+  "ok": true,
+  "seconds": 330.9
+ },
+ "audio_video_sync": {
+  "ok": true
+ },
+ "loudness": {
+  "ok": true,
+  "lufs": -15.9
+ },
+ "no_freeze": {
+  "ok": true
+ },
+ "cuts_detected": {
+  "count": 2,
+  "median_interval_s": null,
+  "note": "AI-measured, camera moves can be missed"
+ },
+ "pass_all_auto": false
+}
