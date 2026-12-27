@@ -1,0 +1,43 @@
+name: geo3d-yt-upload
+# geo3d: check the channel connection / PRIVATE upload of a finished video artifact / publish (only with an explicit owner approval reference). Manual dispatch only.
+on:
+  workflow_dispatch:
+    inputs:
+      mode: {description: "check | upload | publish", required: true, default: check}
+      run_id: {description: "Actions run id that holds the video artifact (upload)", required: false, default: "51695127098"}
+      artifact: {description: "artifact name (upload)", required: false, default: g1v28_package}
+      video_file: {description: "file inside the artifact (upload)", required: false, default: G1v28_final.mp4}
+      thumb: {description: "thumbnail path in repo (upload)", required: false, default: docs/projects/geo3d/g1v24/thumbs/thumb_b_trough.jpg}
+      video_id: {description: "video id (publish)", required: false}
+      approval_ref: {description: "owner approval reference text (publish; required)", required: false}
+permissions:
+  contents: read
+  actions: read
+jobs:
+  yt:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      YT_OAUTH_CLIENT_ID: ${{ secrets.YT_OAUTH_CLIENT_ID }}
+      YT_OAUTH_CLIENT_SECRET: ${{ secrets.YT_OAUTH_CLIENT_SECRET }}
+      YT_OAUTH_REFRESH_TOKEN: ${{ secrets.GEO3D_YT_OAUTH_REFRESH_TOKEN }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install requests pillow
+      - name: Guard (no geo3d token -> stop; never falls back to the other channel's token)
+        run: |
+          [ -n "$YT_OAUTH_REFRESH_TOKEN" ] || { echo "GEO3D_YT_OAUTH_REFRESH_TOKEN is not set -> stop"; exit 1; }
+      - name: check
+        if: inputs.mode == 'check'
+        run: python3 geo3d/yt_upload.py check
+      - name: upload (private)
+        if: inputs.mode == 'upload'
+        run: |
+          mkdir -p dl && gh run download ${{ inputs.run_id }} -n ${{ inputs.artifact }} -D dl --repo ${{ github.repository }}
+          python3 geo3d/yt_upload.py upload dl/${{ inputs.video_file }} docs/projects/geo3d/g1v28/title.txt docs/projects/geo3d/g1v28/description.txt ${{ inputs.thumb }}
+      - name: publish (owner approval ref required)
+        if: inputs.mode == 'publish'
+        run: python3 geo3d/yt_upload.py publish "${{ inputs.video_id }}" "${{ inputs.approval_ref }}"
