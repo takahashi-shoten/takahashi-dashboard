@@ -1,9 +1,23 @@
-date,views,source,note
-2026-12-03,8,owner admin graph (read by parent),includes owner's own views possibly
-2026-12-04,6,owner admin graph,
-2026-12-05,5,owner admin graph,
-2026-12-06,7,owner admin graph,
-2026-12-07,8,owner admin graph,
-2026-12-08,2,owner admin graph,partial day possible
-2026-12-09,4,owner admin graph tooltip (screenshot 2026-12-10 11:37 JST; range 2026/11/10-12/09; total 40),mostly before/just after the changes -> NOT usable to judge effect
-2026-12-10,2,owner admin graph (screenshot 2026-12-11 09:54 JST; range 11/11-12/10; headline total 44 vs graph-day sum 42: diff 2 unverified),first full day after changes; may include 1 owner view
+date,views,owner_own_views_reported,source,note
+2026-12-03,8,unknown,owner admin graph,
+2026-12-04,6,unknown,owner admin graph,
+2026-12-05,5,unknown,owner admin graph,
+2026-12-06,7,unknown,owner admin graph,
+2026-12-07,8,unknown,owner admin graph,
+2026-12-08,2,unknown,owner admin graph,
+2026-12-09,4,unknown,owner admin graph,changes applied the evening of 12-09 (CH-1/2/4)
+2026-12-10,4,~1,owner admin graph (screenshot 2026-12-12 11:15 JST),corrected from 2 (the earlier value was an in-progress partial); owner views reported by owner the day before
+2026-12-11,7,1,owner admin graph (screenshot 2026-12-12 11:15 JST),owner opened the listing page once (owner's report) -> others ~6
+2026-12-12,5,unknown,owner admin graph (screenshot 2026-12-15 12:32 JST; range 11/15-12/14; total 64),
+2026-12-13,4,unknown,owner admin graph,
+2026-12-14,4,1,owner admin graph,others ~3 (owner's report: opened once)
+2026-12-15,3,2,owner admin graph (screenshot 2026-12-16 15:33 JST; range 11/16-12/15; total 67),others ~1 (owner's report: opened twice)
+2026-12-16,6,,owner admin graph (screenshot 2026-12-17 19:57 JST; cumulative 73 for 11/17-12/16),sales 0 favorites 0
+2026-12-17,5,,owner admin graph (screenshot 2026-12-22 14:02 JST; cumulative 95 for 11/22-12/21; daily read from graph, sum 22 = 95-73),sales 0 favorites 0
+2026-12-18,4,,owner admin graph (screenshot 2026-12-22 14:02 JST; cumulative 95 for 11/22-12/21; daily read from graph, sum 22 = 95-73),sales 0 favorites 0
+2026-12-19,5,,owner admin graph (screenshot 2026-12-22 14:02 JST; cumulative 95 for 11/22-12/21; daily read from graph, sum 22 = 95-73),sales 0 favorites 0
+2026-12-20,4,,owner admin graph (screenshot 2026-12-22 14:02 JST; cumulative 95 for 11/22-12/21; daily read from graph, sum 22 = 95-73),sales 0 favorites 0
+2026-12-21,4,,owner admin graph (screenshot 2026-12-22 14:02 JST; cumulative 95 for 11/22-12/21; daily read from graph, sum 22 = 95-73),sales 0 favorites 0
+2026-12-22,8,,owner analysis screenshot (taken 2026-12-23 19:29 JST; graph read by eye, error possible); balloon-confirmed (ties max since 12/3),sales 0 favorites 0
+2026-12-23,4,,owner analysis screenshot (taken 2026-12-23 19:29 JST; graph read by eye, error possible); last point, date UNCONFIRMED (presumed 12/23),sales 0 favorites 0
+# total ~107 for 12/3-12/23 (95 to 12/21 + 8 + 4 unconfirmed); sales 0; favorites 0

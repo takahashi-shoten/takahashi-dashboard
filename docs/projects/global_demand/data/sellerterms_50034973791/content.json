@@ -1,0 +1,65 @@
+[
+ {
+  "url": "https://gumroad.com/prohibited",
+  "status": 200,
+  "len": 7324,
+  "bot_check": false,
+  "snips": [
+   "ts or services AI services which includes selling access to AI tools, chatbots, image or content generation services, or subscriptions to AI services that are fulfilled outside of Gumroad alcohol which inclu"
+  ]
+ },
+ {
+  "url": "https://gumroad.com/terms",
+  "status": 200,
+  "len": 111118,
+  "bot_check": false,
+  "snips": [
+   "as applicable), and may pause, decline, delay or reduce any payout, in each case in Gumroad's sole discretion and whether or not Supplier's Account is suspended or terminated, where Gumroad suspects or has ",
+   "lier has not provided information Gumroad has requested for identity verification, risk review or compliance purposes; or (v) any of Gumroad's payment partners, a card network, or applicable law requires or instructs Gumr",
+   "able satisfaction and Gumroad's payment partners permit the payout, less any amounts Gumroad is entitled to retain, deduct, offset or apply under this Agreement, including under Section 11.3(a); (4) held fu",
+   "r on an account that is specific to Supplier's then-current payout country (a connected account). Those amounts cannot be moved onto a connected account in a different country, or onto a different payout me",
+   "requires a different connected account. If Supplier changes payout country, or changes payout method in a way that requires a different connected account, any unpaid amount that cannot be transferred is for",
+   "confirms. Gumroad will not process a country change while a payout to Supplier is in progress. A forfeiture under this Section 11.4 is not a hold under Section 11.3(c). Forfeited amounts are not later relea"
+  ]
+ },
+ {
+  "url": "https://help.gumroad.com/article/66-gumroads-fees",
+  "status": 200,
+  "len": 4004,
+  "bot_check": false,
+  "snips": [
+   "ult content on Gumroad Having multiple accounts Filling out payout settings Account login security Add a product Prepare videos for streaming Adding cover and thumbnail images Custom product URLs Selling me",
+   "ng fraud on Gumroad Payoneer, Transferwise, and Gumroad The payouts dashboard Adding PayPal to checkout Payout delays Fraudulent purchases Indirect taxes on sales via Gumroad Discover Connect your Stripe ac",
+   "gs and reviews URL parameters Create an application for the API Turn off third-party trackers Facebook domain verification Integrating products with external services Accessibility statement for Gumroad "
+  ]
+ },
+ {
+  "url": "https://tips.jp/terms",
+  "status": 200,
+  "len": 16584,
+  "bot_check": false,
+  "snips": [
+   "せていただきます。 プラス会員はいつでも退会いただけます。 プラス会員を退会した場合、自動的に以下の処理が行われます。 販売価格が50,001円以上の記事については販売停止となります。 数量制限を設定していた記事については無制限の設定となります。 予約投稿を設定していた記事については予約投稿が実行されなくなります。 アフィリエイト目的の記事は公開停止となりますが、公開停止対象記事が多い場合にはアカウント自",
+   "きません。（セルフバックは発生しません。） 販売者は、当社が定める方法に従っていつでも紹介料を変更することができます。 販売手数料及び振込手数料については、Tipsライター 利用規約第5条決済・売上についてに準ずるものとします。 登録情報に関する権利 本サービスを利用して登録情報を投稿する会員は、当社に対し、登録情報が第三者の権利を侵害していないことを保証するものとします。 万一、第三者との間で何らかの紛争",
+   "も、有料購入者にのみ公開することもできます。 有料で記事を販売する場合、販売者は当社が定める金額の範囲内で、1件あたりの販売価格を設定することができます。 本サービスで記事を作成する際、本サービスのエディター上からの入力（テキスト、画像、表等の全て）のみ公開時の表示を保証します。他サイトや他媒体からコピーペーストした場合の表示の保証はしません。 記事公開を行った場合、インターネット上に公開されることとなり",
+   "の場合には引用元を明記すれば問題ない） 他の記事（自分の記事含む）とほぼ同じ内容の記事を複数公開すること 他人の著作物の二次販売をすること（著作権者が二次販売を許可していても当サイトでは禁止） 自分の記事の二次販売を推奨する記事を公開すること 他人のプライバシーを侵害する記事を公開すること 外部の商用目的サイトや当サイト以外の決済手段へ誘導した記事を公開すること 内容が未完成、もしくは意味不明な記事を公開",
+   "等をクレジットカード会社等に譲渡することに予め同意するものとします。 販売者は、本サービスを利用して記事を販売した場合、販売手数料として売上代金の14%(税込) をお支払いいただきます。 販売者は、本サービスを利用して対話型コンテンツ（ビデオ通話・音声通話・チャット）を販売した場合、販売手数料として売上代金（延長料金を含みます）に対し、以下の割合(税込)をお支払いいただきます。 ビデオ通話・音声通話：26%",
+   "金を含みます）に対し、以下の割合(税込)をお支払いいただきます。 ビデオ通話・音声通話：26% チャット：19% なお、販売手数料の割合は購入時点のものを適用します。 紹介者は、本サービス内で紹介者用に発行された紹介用リンクを介して有料商品の紹介を行い、紹介によって有料商品が販売された場合、販売手数料として売上代金の14%(税込) をお支払いいただきます。 出金申請をする際には通常会員の場合は1申請毎に55",
+   ")、プラス会員の場合は330円(税込)の振込手数料が発生します。 販売者及び紹介者から出金申請があった場合、売上代金から販売手数料、振込手数料、および金融機関の振込手数料を差し引いた残額（以下「支払金額」といいます。）を販売者及び紹介者にお支払いします。 出金申請をする際には事前にSMS認証（携帯電話のショートメールによる認証）が必要です。 販売者及び紹介者から出金申請があった場合、当社所定の申請手続きを行"
+  ]
+ },
+ {
+  "url": "https://tips.jp/",
+  "status": 200,
+  "len": 8231,
+  "bot_check": false,
+  "snips": [
+   ") 270 ¥ 42,800 1 %獲得 (428 円相当) みお 2026/03/19 20:42 2 ピンタレスト×AIで月30万円！誰も知らない【穴場副業】完全ガイド AIテクノロジー 0 ¥ 500 1 %獲得 (5 円相当) メイシン 2025/09/21 20:00 3 ゼロから3日で始動｜AIコンサル大全 AIテクノロジー 特典記事1件 5 ( 1件 ) 23 ¥ 124,800 1 %獲",
+   "経験からChatGPT×X×アフィリエイト完全自動化で月10万円 AI記事制作〜収益化の全体像が繋がる実践教材 5 単にAIで記事を書くやり方だけでなく、商品作りから集客・販売まで全体の流れがきれいに体系化されていて良かったです。普段からClaude CodeやCodexを触っていますが、作業の役割分担やチェック... えいた＠副業月20万円界隈 2026/12/14に投稿 （クーポン利用） 14人 が"
+  ]
+ },
+ {
+  "url": "https://tips.jp/writer/terms",
+  "error": "HTTP Error 404: Not Found"
+ }
+]
