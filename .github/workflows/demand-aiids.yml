@@ -1,0 +1,24 @@
+name: demand-aiids
+on:
+  workflow_dispatch:
+  push:
+    branches: [claude/demand-research]
+    paths: [.github/workflows/demand-aiids.yml]
+permissions:
+  contents: write
+jobs:
+  terms:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch terms snippets
+        run: mkdir -p docs/projects/global_demand/data/aiids_${{ github.run_id }} && python3 commerce_research/coconala_listing_probe.py docs/projects/global_demand/data/aiids_${{ github.run_id }}/aiids.csv 2403921 4374393 2189449 3897623 4174647 3684654 1860489 1326436 3907988 3025660 2314246 4393644 4455379 4567352 4557536 436185 4501832 42057
+      - name: Commit results
+        if: always()
+        run: |
+          git config user.name "demand-probe"; git config user.email "actions@users.noreply.github.com"
+          git add docs/projects/global_demand/data
+          git commit -m "demand-aiids: public terms snippets (run ${{ github.run_id }})" || exit 0
+          git pull --rebase origin ${{ github.ref_name }} || true
+          git push origin HEAD:${{ github.ref_name }}

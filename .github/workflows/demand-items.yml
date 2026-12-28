@@ -1,0 +1,29 @@
+name: demand-items
+on:
+  workflow_dispatch:
+  push:
+    branches: [claude/demand-research]
+    paths: [commerce_research/content_market_items.py]
+permissions:
+  contents: write
+jobs:
+  terms:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Deps
+        run: pip install playwright && playwright install --with-deps chromium
+      - name: Content market probe
+        run: mkdir -p docs/projects/global_demand/data/items_${{ github.run_id }} && python3 commerce_research/content_market_items.py docs/projects/global_demand/data/items_${{ github.run_id }}/content.json
+      - name: Commit results
+        if: always()
+        run: |
+          git config user.name "demand-probe"; git config user.email "actions@users.noreply.github.com"
+          git add docs/projects/global_demand/data
+          git commit -m "demand-items: public terms snippets (run ${{ github.run_id }})" || exit 0
+          git pull --rebase origin ${{ github.ref_name }} || true
+          git push origin HEAD:${{ github.ref_name }}

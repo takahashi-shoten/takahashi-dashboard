@@ -5,7 +5,7 @@ on:
     - cron: "17 21 * * *"   # daily 06:17 JST (runs only once this file is on the default branch)
   push:
     branches: [claude/demand-research]
-    paths: [docs/projects/global_demand/experiments/C12_listing.json]
+    paths: [docs/projects/global_demand/experiments/C12_listing.json, commerce_research/tips_article_watch.py]
 permissions:
   contents: write
 jobs:
@@ -18,6 +18,8 @@ jobs:
           ref: claude/demand-research
       - name: Fetch public listing page (1 request)
         run: python3 commerce_research/c12_listing_watch.py docs/projects/global_demand/experiments/C12_listing.json docs/projects/global_demand/data/c12_listing_series.csv
+      - name: Fetch public Tips article page (1 request)
+        run: python3 commerce_research/tips_article_watch.py
       - name: Commit
         run: |
           git config user.name "demand-probe"; git config user.email "actions@users.noreply.github.com"
