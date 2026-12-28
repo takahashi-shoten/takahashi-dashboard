@@ -138,6 +138,7 @@ def main(argv=None):
     ap.add_argument("--project", default="meta-micron-515404-j5")
     ap.add_argument("--downloads")
     ap.add_argument("--overwrite", action="store_true")
+    ap.add_argument("--refresh-secret-name", default="YT_OAUTH_REFRESH_TOKEN", help="geo3d: GEO3D_YT_OAUTH_REFRESH_TOKEN (then ONLY the refresh token is stored; the existing client id/secret and the other channel's token are left untouched)")
     a = ap.parse_args(argv)
     try:
         path = find_client_json(a.downloads)
@@ -156,7 +157,9 @@ def main(argv=None):
         tokens = exchange_code(client, code)
         info = verify_channel(tokens["access_token"], a.expect_title)
         print(f"4/5 チャンネルを確認: {info['title']}(ID {info['id']}、登録者 {info['subscribers']}、動画 {info['videos']})")
-        names = store_secrets({"YT_OAUTH_CLIENT_ID": client["client_id"], "YT_OAUTH_CLIENT_SECRET": client["client_secret"], "YT_OAUTH_REFRESH_TOKEN": tokens["refresh_token"]}, overwrite=a.overwrite)
+        vals = {"YT_OAUTH_CLIENT_ID": client["client_id"], "YT_OAUTH_CLIENT_SECRET": client["client_secret"], "YT_OAUTH_REFRESH_TOKEN": tokens["refresh_token"]}
+        if a.refresh_secret_name != "YT_OAUTH_REFRESH_TOKEN": vals = {a.refresh_secret_name: tokens["refresh_token"]}
+        names = store_secrets(vals, overwrite=a.overwrite)
         print("5/5 GitHubに登録しました(値は表示していません): " + ", ".join(names))
         print("完了。Claudeに『登録できた』と伝えてください。")
         return 0
