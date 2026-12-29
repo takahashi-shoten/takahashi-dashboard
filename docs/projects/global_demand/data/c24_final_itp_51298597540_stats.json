@@ -1,0 +1,19 @@
+{
+ "generated": 56,
+ "excluded": 0,
+ "python_checked": 12,
+ "python_eval_errors": 0,
+ "picked": 20,
+ "calc_in_pick": 8,
+ "fields": {
+  "マネジメント": 7,
+  "テクノロジ": 6,
+  "ストラテジ": 7
+ },
+ "answer_position_counts": {
+  "ア": 5,
+  "イ": 9,
+  "ウ": 5,
+  "エ": 1
+ }
+}

@@ -1,0 +1,36 @@
+name: demand-c24-itp
+on:
+  workflow_dispatch:
+  push:
+    branches: [claude/demand-research]
+    paths: [studio/studio/c24_final_itp.py]
+permissions:
+  contents: write
+jobs:
+  c12:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests && (which pdftotext || sudo apt-get install -y poppler-utils)
+      - name: Run C-24d final set (encrypted)
+        working-directory: studio
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          COST_PROJECT: global_demand
+          COST_RUN_ID: ${{ github.run_id }}
+        run: |
+          python -m studio.c24_final_itp $RUNNER_TEMP/q.json ../docs/projects/global_demand/data/c24_final_itp_${{ github.run_id }}_stats.json
+          openssl smime -encrypt -aes256 -binary -outform DER -in $RUNNER_TEMP/q.json -out ../docs/projects/global_demand/data/c24_final_itp_${{ github.run_id }}.enc ../commerce_research/gd_pub.pem
+          rm -f $RUNNER_TEMP/q.json
+      - name: Commit results
+        if: always()
+        run: |
+          git config user.name "demand-probe"; git config user.email "actions@users.noreply.github.com"
+          git add docs/projects/global_demand/data docs/projects/global_demand/costs.csv
+          git commit -m "demand-c24-itp: results (run ${{ github.run_id }})" || exit 0
+          git pull --rebase origin ${{ github.ref_name }} || true
+          git push origin HEAD:${{ github.ref_name }}

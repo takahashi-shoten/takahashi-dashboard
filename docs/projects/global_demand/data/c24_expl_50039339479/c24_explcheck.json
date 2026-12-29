@@ -1,0 +1,67 @@
+{
+ "gen_model": "gemini-3.8-flash",
+ "check_model": "gemini-pro-latest",
+ "n": 40,
+ "python_checked": 19,
+ "python_mismatch": [
+  1
+ ],
+ "python_eval_error_ids": [],
+ "checker_solve_agree": 39,
+ "judge_ambiguous": [
+  24
+ ],
+ "judge_answer_wrong": [
+  1,
+  40
+ ],
+ "judge_explanation_error": [
+  1,
+  40
+ ],
+ "judge_reasons": {
+  "1": "正解はア（-5.5）。解説の計算4+1+0.5=6.5も誤り。",
+  "24": "「真・偽の組み合わせ」という表現は複数条件網羅と混同し曖昧",
+  "40": "システムテストは要件定義に対応するのが一般的。正解はア。"
+ },
+ "usable_after_exclusion": 37,
+ "usable_ids": [
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8,
+  9,
+  10,
+  11,
+  12,
+  13,
+  14,
+  15,
+  16,
+  17,
+  18,
+  19,
+  20,
+  21,
+  22,
+  23,
+  25,
+  26,
+  27,
+  28,
+  29,
+  30,
+  31,
+  32,
+  33,
+  34,
+  35,
+  36,
+  37,
+  38,
+  39
+ ]
+}
