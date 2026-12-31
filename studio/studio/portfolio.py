@@ -1,6 +1,7 @@
 """Portfolio manager: collect the common STATUS.json of every child project, detect stale/missing/invalid reports, aggregate cost/revenue/approvals, and pass directives down.
 No API calls, no secrets. Reads git branches only (works in a Claude session and in GitHub Actions with fetch-depth 0).
 Usage (from the repo root or studio/):
+  python -m studio.portfolio audit              # local refs only, print monthly estimates without writing files
   python -m studio.portfolio collect            # fetch, read every project's STATUS.json from its branch, write docs/projects/PORTFOLIO.{md,json}
   python -m studio.portfolio send ID "text"     # append a numbered directive to docs/projects/ID/INBOX_FROM_PARENT.md (children ack it in STATUS.json)
   python -m studio.portfolio new ID "name" BRANCHPREFIX   # scaffold docs/projects/ID/ (README, TASKS, STATUS.json, INBOX) and register it
@@ -14,12 +15,14 @@ import sys
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
+from . import monthly
+
 REQUIRED = ["project", "updated_at", "progress", "achievements_since_last", "market_results", "finance", "technical_issues",
             "failures_and_fixes", "in_progress", "next_actions", "approvals_needed", "acked_directives"]
 FINANCE_KEYS = ["revenue_jpy", "cost_jpy", "profit_jpy", "basis"]
 DEFAULT_STALE_HOURS = 36
 MONTHLY_BUDGET_JPY = 30000
-JST = timezone(timedelta(hours=9))
+JST = monthly.JST
 
 
 def repo_root():
@@ -125,8 +128,7 @@ def pending_directives(root, pid):
 def collect(root=None, fetch=True, now=None):
     root = root or repo_root()
     now = now or datetime.now(timezone.utc)
-    if fetch:
-        git(root, "fetch", "--quiet", "origin")
+    fetch_failed = fetch and git(root, "fetch", "--quiet", "origin").returncode != 0
     reg = load_registry(root)["projects"]
     found = discover(root)
     rows, seen = [], set()
@@ -161,7 +163,7 @@ def collect(root=None, fetch=True, now=None):
         problems = probs or validate(status)
         rows.append(dict(id=pid, name=pid, branch=branches[0], session_id="", state="UNREGISTERED" if not problems else "INVALID", problems=problems,
                          status=status, branch_last_commit=None, branch_last_subject="", unacked_directives=[], monthly_cap_jpy=None))
-    alerts = []
+    alerts = ["Git fetch failed. Using cached refs."] if fetch_failed else []
     for r in rows:
         if r["state"] in ("STALE", "MISSING", "INVALID", "UNREGISTERED"):
             alerts.append(f"{r['id']}: {r['state']} {('; '.join(r['problems']))[:120]}")
@@ -175,27 +177,55 @@ def collect(root=None, fetch=True, now=None):
         if r["unacked_directives"]:
             alerts.append(f"{r['id']}: unacknowledged directives {', '.join(r['unacked_directives'])}")
     total_cost = sum((r["status"] or {}).get("finance", {}).get("cost_jpy") or 0 for r in rows if r["status"])
-    if total_cost > MONTHLY_BUDGET_JPY:
-        alerts.append(f"total cost {total_cost} > monthly budget {MONTHLY_BUDGET_JPY}")
-    for r in rows:
-        cap, c = r.get("monthly_cap_jpy"), ((r["status"] or {}).get("finance", {}).get("cost_jpy") or 0)
-        if cap and c > cap:
-            alerts.append(f"{r['id']}: cost {c} exceeds its cap {cap}")
+    # STATUS.finance costs can span several months. Compare only dated entries to limits.
+    ledgers = {}
+    for row in rows:
+        pid = row["id"]
+        if pid == "parent":
+            continue
+        ref = row["branch"]
+        ledger = git(root, "show", f"origin/{ref}:docs/projects/{pid}/costs.csv") if ref else None
+        ledgers[pid] = ledger.stdout if ledger and ledger.returncode == 0 else None
+    month = monthly.aggregate(ledgers, now.astimezone(JST).strftime("%Y-%m"))
+    warning = monthly.cap_warning(month, MONTHLY_BUDGET_JPY)
+    if warning:
+        alerts.append(warning)
+    for row in rows:
+        pid, cap = row["id"], row["monthly_cap_jpy"]
+        if pid not in ledgers:
+            continue
+        summary = month["projects"][pid]
+        if summary.get("error") or summary.get("unknown") or summary.get("invalid"):
+            alerts.append(f"{pid}: 月次費用の明細に未確認項目あり")
+        warning = monthly.cap_warning(summary, cap)
+        if warning:
+            alerts.append(f"{pid}: {warning}")
+        elif summary.get("error"):
+            cost = (row["status"] or {}).get("finance", {}).get("cost_jpy")
+            if cap is not None and isinstance(cost, (int, float)) and cost > cap:
+                alerts.append(f"{pid}: cost {cost} exceeds its cap {cap} (申告額、対象月未確認)")
     approvals = [(r["id"], a) for r in rows for a in ((r["status"] or {}).get("approvals_needed") or [])]
-    return dict(generated_at=now.astimezone(JST).isoformat(), rows=rows, alerts=alerts, approvals=approvals, total_cost_jpy=total_cost)
+    return dict(generated_at=now.astimezone(JST).isoformat(), rows=rows, alerts=alerts, approvals=approvals, total_cost_jpy=total_cost, monthly_estimate=month)
 
 
 def render_md(data):
+    summary = data.get("monthly_estimate")
     L = [f"# ポートフォリオ状況(自動生成 {data['generated_at']}。`python -m studio.portfolio collect`)",
          "状態: OK=期限内の有効な報告 / STALE=報告が古い / MISSING=報告なし / INVALID=必須項目欠落 / UNREGISTERED=未登録だが発見。**報告は、各プロジェクト自身の申告(測定値/推定/未確認の区別は各報告に従う)。親の評価・判断は `PORTFOLIO_REVIEW.md`。**", "",
-         "| プロジェクト | 状態 | 報告の最終更新 | 最後のコミット | 現在の作業 | 次の作業 | 費用(円) | 収益(円) | 承認待ち |", "|---|---|---|---|---|---|---|---|---|"]
+         "| プロジェクト | 状態 | 報告の最終更新 | 最後のコミット | 現在の作業 | 次の作業 | 申告費用(期間混在) | 申告売上(円) | 承認待ち |", "|---|---|---|---|---|---|---|---|---|"]
     for r in data["rows"]:
         s = r["status"] or {}
         f = s.get("finance") or {}
+        sales = f.get("revenue_jpy")
+        if sales is None:
+            sales = "未確認"
+        elif f.get("revenue_verified") is not True:
+            sales = f"{sales}（未照合）"
         L.append("| {} | **{}** | {} | {} | {} | {} | {} | {} | {} |".format(
             r["name"], r["state"], s.get("updated_at", "—"), (r["branch_last_commit"] or "—")[:16], "; ".join(s.get("in_progress") or [])[:80] or "—",
-            "; ".join(s.get("next_actions") or [])[:80] or "—", f.get("cost_jpy", "—"), f.get("revenue_jpy", "—"), len(s.get("approvals_needed") or [])))
-    L += ["", f"全体の費用(申告の合計): {data['total_cost_jpy']} 円 / 月 {MONTHLY_BUDGET_JPY} 円(全プロジェクト合計の上限)", "", "## 警告(自動検知)"]
+            "; ".join(s.get("next_actions") or [])[:80] or "—", f.get("cost_jpy", "—"), sales, len(s.get("approvals_needed") or [])))
+    L += ["", "購入記録と請求の照合が済むまで、純利益は未確定。", "",
+          monthly.render(summary) if summary else "月次費用は未集計。", "", "## 警告(自動検知)"]
     L += [f"- {a}" for a in data["alerts"]] or ["- なし"]
     L += ["", "## オーナーの承認が必要な事項(各プロジェクトの申告)"]
     L += [f"- [{pid}] {a}" for pid, a in data["approvals"]] or ["- なし"]
@@ -247,7 +277,22 @@ def new_project(root, pid, name, branch_prefix, session_id="", monthly_cap_jpy=N
 def main(argv):
     root = repo_root()
     cmd = argv[1] if len(argv) > 1 else "collect"
-    if cmd == "collect":
+    if cmd == "audit":
+        # Avoid lazy network reads when running on a partial clone.
+        import os
+        previous = os.environ.get("GIT_NO_LAZY_FETCH")
+        os.environ["GIT_NO_LAZY_FETCH"] = "1"
+        try:
+            data = collect(root, fetch=False)
+        finally:
+            if previous is None:
+                os.environ.pop("GIT_NO_LAZY_FETCH", None)
+            else:
+                os.environ["GIT_NO_LAZY_FETCH"] = previous
+        print(monthly.render(data["monthly_estimate"]))
+        for alert in data["alerts"]:
+            print(f"- {alert}")
+    elif cmd == "collect":
         data = collect(root)
         out = root / "docs" / "projects"
         (out / "PORTFOLIO.json").write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding="utf-8")
