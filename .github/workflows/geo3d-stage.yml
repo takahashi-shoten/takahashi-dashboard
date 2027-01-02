@@ -1,0 +1,91 @@
+name: Geo3D private review
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: Inspect only, upload privately once, or repair a thumbnail
+        type: choice
+        options: [inspect, stage, thumbnail]
+        default: inspect
+        required: true
+      artifact:
+        description: Numeric Actions artifact ID from this repository
+        required: true
+      sha256:
+        description: Expected SHA-256 of the original artifact ZIP
+        required: true
+      video:
+        description: MP4 filename inside the ZIP
+        required: true
+      revision:
+        description: Full commit SHA containing reviewed metadata and thumbnail
+        required: true
+      metadata:
+        description: Directory relative to docs/projects/geo3d containing title.txt and description.txt
+        required: true
+      thumbnail:
+        description: JPEG path relative to docs/projects/geo3d
+        required: true
+permissions:
+  actions: read
+  contents: read
+concurrency:
+  group: geo3d-private-review
+  cancel-in-progress: false
+jobs:
+  review:
+    if: github.ref == 'refs/heads/main' && github.run_attempt == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    defaults:
+      run:
+        working-directory: studio
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: studio
+      - name: Fetch verified assets without YouTube credentials
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ARTIFACT: ${{ inputs.artifact }}
+          DIGEST: ${{ inputs.sha256 }}
+          VIDEO: ${{ inputs.video }}
+          REVISION: ${{ inputs.revision }}
+          METADATA: ${{ inputs.metadata }}
+          THUMBNAIL: ${{ inputs.thumbnail }}
+        run: |
+          set -euo pipefail
+          [[ "$ARTIFACT" =~ ^[0-9]+$ && "$DIGEST" =~ ^[a-f0-9]{64}$ && "$REVISION" =~ ^[a-f0-9]{40}$ ]]
+          [[ "$METADATA" =~ ^[a-zA-Z0-9_-]+$ && "$THUMBNAIL" =~ ^[a-zA-Z0-9_/-]+\.jpg$ ]]
+          base="repos/$GITHUB_REPOSITORY"
+          cd "$RUNNER_TEMP"
+          gh api "$base/actions/artifacts/$ARTIFACT/zip" > source.zip
+          echo "$DIGEST  source.zip" | sha256sum -c -
+          for file in "$METADATA/title.txt" "$METADATA/description.txt" "$THUMBNAIL"; do
+            gh api -H 'Accept: application/vnd.github.raw+json' "$base/contents/docs/projects/geo3d/$file?ref=$REVISION" > "${file##*/}"
+          done
+          mv -- "${THUMBNAIL##*/}" preview.jpeg
+          python3 - <<'PY'
+          import os, re, shutil, zipfile
+          name = os.environ['VIDEO']
+          if not re.fullmatch(r'[A-Za-z0-9_-]+\.mp4', name):
+              raise ValueError('Invalid filename')
+          with zipfile.ZipFile('source.zip') as z:
+              if z.namelist().count(name) != 1 or not 0 < z.getinfo(name).file_size <= 1024**3:
+                  raise ValueError('Missing, duplicate or oversized video')
+              with z.open(name) as source, open('review.mp4', 'xb') as dest:
+                  shutil.copyfileobj(source, dest)
+          PY
+      - name: Verify uploader offline
+        run: |
+          python3 -m venv "$RUNNER_TEMP/venv"
+          "$RUNNER_TEMP/venv/bin/pip" install -q requests pytest
+          "$RUNNER_TEMP/venv/bin/python" -m pytest -q tests/test_geo3d_stage.py tests/test_youtube.py
+      - name: Guard destination and check review status
+        env:
+          MODE: ${{ inputs.mode }}
+          YT_OAUTH_CLIENT_ID: ${{ secrets.YT_OAUTH_CLIENT_ID }}
+          YT_OAUTH_CLIENT_SECRET: ${{ secrets.YT_OAUTH_CLIENT_SECRET }}
+          YT_OAUTH_REFRESH_TOKEN: ${{ secrets.YT_OAUTH_REFRESH_TOKEN }}
+        run: '"$RUNNER_TEMP/venv/bin/python" -m studio.geo3d_stage'
