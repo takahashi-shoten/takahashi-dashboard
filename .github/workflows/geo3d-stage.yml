@@ -60,12 +60,25 @@ jobs:
           [[ "$METADATA" =~ ^[a-zA-Z0-9_-]+$ && "$THUMBNAIL" =~ ^[a-zA-Z0-9_/-]+\.jpg$ ]]
           base="repos/$GITHUB_REPOSITORY"
           cd "$RUNNER_TEMP"
-          gh api "$base/actions/artifacts/$ARTIFACT/zip" > source.zip
+          # Avoid printing signed redirect URLs on a download failure.
+          gh api "$base/actions/artifacts/$ARTIFACT/zip" > source.zip 2>/dev/null || {
+            echo "Artifact download failed. Check access and expiration."
+            exit 1
+          }
           echo "$DIGEST  source.zip" | sha256sum -c -
-          for file in "$METADATA/title.txt" "$METADATA/description.txt" "$THUMBNAIL"; do
-            gh api -H 'Accept: application/vnd.github.raw+json' "$base/contents/docs/projects/geo3d/$file?ref=$REVISION" > "${file##*/}"
-          done
-          mv -- "${THUMBNAIL##*/}" preview.jpeg
+          # The raw+json media type can make gh try to decode JPEG bytes as text.
+          # Read the Contents API's base64 field and verify the blob at the pinned revision.
+          fetch_asset() {
+            local path="$1" dest="$2"
+            gh api "$base/contents/docs/projects/geo3d/$path?ref=$REVISION" > "$dest.json"
+            jq -er 'select(.type == "file" and .encoding == "base64") | .content' "$dest.json" \
+              | base64 --decode > "$dest"
+            test -s "$dest"
+            test "$(git hash-object --no-filters "$dest")" = "$(jq -er .sha "$dest.json")"
+          }
+          fetch_asset "$METADATA/title.txt" title.txt
+          fetch_asset "$METADATA/description.txt" description.txt
+          fetch_asset "$THUMBNAIL" preview.jpeg
           python3 - <<'PY'
           import os, re, shutil, zipfile
           name = os.environ['VIDEO']
