@@ -1,0 +1,71 @@
+name: Geo3D 4K private review
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: Inspect first. Stage once or repair the thumbnail only.
+        type: choice
+        options: [inspect, stage, thumbnail]
+        default: inspect
+        required: true
+      draft:
+        description: Numeric ID of the unpublished review draft in this repository
+        type: string
+        required: true
+      package_sha256:
+        description: Package checksum from the offline preflight
+        type: string
+        required: true
+      seconds:
+        description: Reviewed running time in whole seconds
+        type: string
+        required: true
+permissions: {}
+concurrency:
+  group: geo3d-private-review
+  cancel-in-progress: false
+jobs:
+  review:
+    if: github.ref == 'refs/heads/main' && github.run_attempt == 1 && github.repository == 'takahashi-shoten/takahashi-dashboard'
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    # GitHub restricts draft releases to collaborators with push access.
+    # Only checkout and the read-only draft fetch receive the repository token.
+    permissions:
+      contents: write
+    defaults:
+      run:
+        working-directory: studio
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+          sparse-checkout: studio
+      - name: Read and verify draft assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DRAFT: ${{ inputs.draft }}
+          PIN: ${{ inputs.package_sha256 }}
+        run: |
+          mkdir -m 700 "$RUNNER_TEMP/review"
+          python3 -m studio.geo3d_4k fetch --folder "$RUNNER_TEMP/review" --draft="$DRAFT" --pin="$PIN"
+      - name: Verify media and run offline tests
+        env:
+          SECONDS_EXPECTED: ${{ inputs.seconds }}
+        run: |
+          if ! command -v ffprobe >/dev/null; then
+            sudo apt-get update -qq
+            sudo apt-get install -y --no-install-recommends ffmpeg
+          fi
+          python3 -m studio.geo3d_4k probe --folder "$RUNNER_TEMP/review" --seconds="$SECONDS_EXPECTED"
+          python3 -m venv "$RUNNER_TEMP/venv"
+          "$RUNNER_TEMP/venv/bin/pip" install -q requests pytest
+          "$RUNNER_TEMP/venv/bin/python" -m pytest -q tests/test_geo3d_4k.py tests/test_geo3d_stage.py tests/test_youtube.py
+      - name: Guard destination and check private review
+        env:
+          MODE: ${{ inputs.mode }}
+          YT_OAUTH_CLIENT_ID: ${{ secrets.YT_OAUTH_CLIENT_ID }}
+          YT_OAUTH_CLIENT_SECRET: ${{ secrets.YT_OAUTH_CLIENT_SECRET }}
+          YT_OAUTH_REFRESH_TOKEN: ${{ secrets.YT_OAUTH_REFRESH_TOKEN }}
+        run: |
+          RUNNER_TEMP="$RUNNER_TEMP/review" "$RUNNER_TEMP/venv/bin/python" -m studio.geo3d_stage

@@ -7,6 +7,8 @@ from any API key (public reads only; not used here).
 """
 import json
 import os
+import re
+import time
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -112,11 +114,72 @@ def _gate(privacy, con, project_id):
 
 
 # ---------------------------------------------------------------- upload
+UPLOAD_CHUNK = 8 * 1024 * 1024
+
+
+def _send_resumable(session, location, path, size, headers, timeout):
+    # Keep small uploads on the original single PUT path. Large uploads use the
+    # same session throughout, including after a lost final response.
+    def put(payload, span):
+        return session.put(location, data=payload, timeout=timeout, allow_redirects=False,
+                           headers={**headers, "Content-Type": "video/*", "Content-Range": span})
+
+    offset = failures = sent_end = 0
+    query = False
+    with path.open("rb") as source:
+        while True:
+            probing = query
+            if probing:
+                payload = b""
+                span = f"bytes */{size}"
+            else:
+                source.seek(offset)
+                length = min(UPLOAD_CHUNK, size - offset)
+                payload = source.read(length)
+                if length <= 0 or len(payload) != length:
+                    raise YouTubeError("invalid upload length")
+                sent_end = offset + length
+                span = f"bytes {offset}-{sent_end - 1}/{size}"
+            try:
+                response = put(payload, span)
+            except (requests.Timeout, requests.ConnectionError):
+                response = None
+            if response is not None and response.status_code in (200, 201):
+                if sent_end != size:
+                    raise YouTubeError("unexpected early completion")
+                return response
+            if response is not None and response.status_code == 308:
+                acknowledged = response.headers.get("Range")
+                match = re.fullmatch(r"bytes=0-([0-9]+)", acknowledged or "")
+                if acknowledged is not None and not match:
+                    raise YouTubeError("invalid upload acknowledgement")
+                received = int(match[1]) + 1 if match else 0
+                if not offset <= received <= sent_end:
+                    raise YouTubeError("unexpected upload offset")
+                if received > offset and received < size:
+                    offset, failures, query = received, 0, False
+                    continue
+                # No progress: query once before repeating a range. If all bytes
+                # arrived, only query for the final result; never send more data.
+                query = not probing or received == size
+            elif response is None or response.status_code in (429, 500, 502, 503, 504):
+                query = True
+            else:
+                raise YouTubeError(f"upload failed: HTTP {response.status_code}")
+            failures += 1
+            if failures > 5:
+                raise YouTubeError("upload uncertain; inspect Studio before retrying")
+            time.sleep(2 ** (failures - 1))
+
+
 def upload_video(path, title, description="", tags=None, privacy="private", category_id="22",
                  made_for_kids=False, synthetic_media=True, default_language=None,
                  session=None, con=None, project_id=None, timeout=600) -> str:
     _gate(privacy, con, project_id)
-    data = Path(path).read_bytes()
+    path = Path(path)
+    size = path.stat().st_size
+    if size <= 0:
+        raise YouTubeError("empty upload")
     snippet = {"title": title, "description": description, "tags": list(tags or []), "categoryId": str(category_id)}
     if default_language:
         snippet["defaultLanguage"] = default_language
@@ -126,14 +189,17 @@ def upload_video(path, title, description="", tags=None, privacy="private", cate
     hdr = _auth(session)
     r = s.post(UPLOAD_URL, params={"uploadType": "resumable", "part": "snippet,status"}, timeout=60,
                data=json.dumps(body), headers={**hdr, "Content-Type": "application/json; charset=UTF-8",
-                                               "X-Upload-Content-Length": str(len(data)),
+                                               "X-Upload-Content-Length": str(size),
                                                "X-Upload-Content-Type": "video/*"})
     if r.status_code != 200:
         raise _err(r, "upload init")
     loc = r.headers.get("Location")
     if not loc:
         raise YouTubeError("upload init returned no resumable session URL")
-    r = s.put(loc, data=data, timeout=timeout, headers={**hdr, "Content-Type": "video/*"})
+    if size > UPLOAD_CHUNK:
+        r = _send_resumable(s, loc, path, size, hdr, timeout)
+    else:
+        r = s.put(loc, data=path.read_bytes(), timeout=timeout, headers={**hdr, "Content-Type": "video/*"})
     if r.status_code not in (200, 201):
         raise _err(r, "upload")
     vid = r.json().get("id")
